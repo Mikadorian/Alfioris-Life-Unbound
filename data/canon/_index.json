@@ -1,0 +1,186 @@
+{
+ "readme": {
+  "sheet": "Читай_мене",
+  "rows": 7
+ },
+ "gods": {
+  "sheet": "Боги",
+  "rows": 6
+ },
+ "races": {
+  "sheet": "Раси",
+  "rows": 4
+ },
+ "kingdoms": {
+  "sheet": "Королівства",
+  "rows": 5
+ },
+ "religions": {
+  "sheet": "Релігії",
+  "rows": 6
+ },
+ "rarity": {
+  "sheet": "Рідкість",
+  "rows": 6
+ },
+ "skill_levels": {
+  "sheet": "Рівні_навичок",
+  "rows": 5
+ },
+ "skills": {
+  "sheet": "Навички",
+  "rows": 37
+ },
+ "stats": {
+  "sheet": "Стати",
+  "rows": 6
+ },
+ "professions": {
+  "sheet": "Професії",
+  "rows": 17
+ },
+ "elements": {
+  "sheet": "Стихії",
+  "rows": 6
+ },
+ "magic_circles": {
+  "sheet": "Кола_магії",
+  "rows": 7
+ },
+ "creatures": {
+  "sheet": "Істоти",
+  "rows": 22
+ },
+ "resources": {
+  "sheet": "Ресурси",
+  "rows": 20
+ },
+ "clothing": {
+  "sheet": "Одяг",
+  "rows": 21
+ },
+ "books": {
+  "sheet": "Книги",
+  "rows": 22
+ },
+ "ingredients": {
+  "sheet": "Інгредієнти",
+  "rows": 29
+ },
+ "equipment": {
+  "sheet": "Посуд_і_обладнання",
+  "rows": 15
+ },
+ "recipes": {
+  "sheet": "Рецепти",
+  "rows": 15
+ },
+ "formulas": {
+  "sheet": "Формули",
+  "rows": 8
+ },
+ "constants": {
+  "sheet": "Константи",
+  "rows": 29
+ },
+ "names": {
+  "sheet": "Імена",
+  "rows": 60
+ },
+ "epithets": {
+  "sheet": "Прізвиська",
+  "rows": 25
+ },
+ "origins": {
+  "sheet": "Місця_походження",
+  "rows": 25
+ },
+ "name_rules": {
+  "sheet": "Правила_імен",
+  "rows": 10
+ },
+ "events": {
+  "sheet": "Події",
+  "rows": 42
+ },
+ "calendar": {
+  "sheet": "Календар",
+  "rows": 6
+ },
+ "holidays": {
+  "sheet": "Свята",
+  "rows": 12
+ },
+ "dialogues": {
+  "sheet": "Діалоги",
+  "rows": 70
+ },
+ "dialogue_vars": {
+  "sheet": "Змінні_діалогів",
+  "rows": 5
+ },
+ "player_replies": {
+  "sheet": "Відповіді_гравця",
+  "rows": 11
+ },
+ "guild_ranks": {
+  "sheet": "Ранги_гільдії",
+  "rows": 9
+ },
+ "guild_quests": {
+  "sheet": "Завдання_гільдії",
+  "rows": 27
+ },
+ "guild_exams": {
+  "sheet": "Іспити_гільдій",
+  "rows": 6
+ },
+ "dungeon_tiers": {
+  "sheet": "Рівні_підземель",
+  "rows": 5
+ },
+ "dungeons": {
+  "sheet": "Підземелля",
+  "rows": 16
+ },
+ "dungeon_loot": {
+  "sheet": "Здобич_підземель",
+  "rows": 5
+ },
+ "puzzles": {
+  "sheet": "Загадки_і_пасхалки",
+  "rows": 10
+ },
+ "music": {
+  "sheet": "Музика",
+  "rows": 26
+ },
+ "sounds": {
+  "sheet": "Звуки",
+  "rows": 48
+ },
+ "sound_sources": {
+  "sheet": "Джерела_звуків",
+  "rows": 5
+ },
+ "voice": {
+  "sheet": "Озвучка",
+  "rows": 5
+ },
+ "balance_skills": {
+  "sheet": "Баланс_навичок",
+  "rows": 31
+ },
+ "balance_damage": {
+  "sheet": "Баланс_шкоди",
+  "rows": 13
+ },
+ "balance_prices": {
+  "sheet": "Баланс_цін",
+  "rows": 16
+ },
+ "balance_weight": {
+  "sheet": "Баланс_ваги",
+  "rows": 8
+ }
+}

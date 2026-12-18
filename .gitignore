@@ -1,0 +1,8 @@
+# Godot 3
+.import/
+export.cfg
+*.translation
+build/
+# OS
+.DS_Store
+Thumbs.db
