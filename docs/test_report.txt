@@ -1,0 +1,54 @@
+Godot Engine v3.6.stable.official.de2f0f147 - https://godotengine.org
+ 
+PASS  canon data loads
+PASS  all canon sheets present
+PASS  data references valid
+PASS  12 rumors parsed from Змінні_діалогів
+PASS  day 184 is autumn (Календар)
+PASS  calendar season edges
+PASS  price with max reputation discount (Константи)
+PASS  player spawned
+PASS  world batched into chunk meshes
+PASS  2 NPCs spawned
+PASS  interactables placed
+      mesh instances: 253, interactables: 35
+PASS  player blocked by house wall
+PASS  player walks along road
+PASS  player stays on ground (no falling)
+PASS  river bank blocks player
+PASS  bridge lets player cross river
+PASS  input map: move_down moves player south
+      nearest: well at (-3, 0, 4.051)
+PASS  E at the well gives clean water
+PASS  running drains stamina
+PASS  apple tree gives apples
+PASS  farming skill gained
+PASS  tree needs regrow time
+PASS  cannot harvest twice
+PASS  rock gives stone
+PASS  garden bed gives cabbage
+PASS  buy bread: money -10, bread +1
+PASS  buying raises loyalty
+PASS  cannot buy without money
+PASS  greeting picked from canon
+PASS  rumor placeholders filled
+PASS  eating bread restores hunger
+PASS  cook vegetable soup from canon recipe
+PASS  cooking consumes ingredients
+PASS  day advances at midnight
+PASS  season switch to winter
+PASS  winter visuals: bare trees + snowy roofs
+PASS  baker goes home at night
+PASS  baker appears in the morning
+PASS  interior mode on
+PASS  hearth inside the home
+PASS  save game
+PASS  load game
+PASS  state restored after load
+PASS  quality presets apply without errors
+PASS  english UI strings
+PASS  ukrainian item names from canon
+PASS  main menu has 5 buttons
+PASS  continue enabled when save exists
+
+RESULT: 48 passed, 0 failed

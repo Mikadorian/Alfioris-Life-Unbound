@@ -1,0 +1,80 @@
+extends Node
+# Settings — профілі Low/Medium/High (з документа 04), роздільність, повний екран, мова.
+# Зберігається у user://settings.cfg
+
+signal changed
+
+const PATH = "user://settings.cfg"
+const RESOLUTIONS = [Vector2(1280, 720), Vector2(1600, 900), Vector2(1920, 1080)]
+
+# Параметри профілів — таблиця «Графічні профілі» з 04_Cloud_Master_Prompt
+const PRESETS = {
+	"low":    {"shadows": false, "view_distance": 45.0, "decor": 0.35, "particles": 0.25, "lights": false, "fps_cap": 30, "smoke": false},
+	"medium": {"shadows": true,  "view_distance": 65.0, "decor": 0.7,  "particles": 0.6,  "lights": true,  "fps_cap": 45, "smoke": true},
+	"high":   {"shadows": true,  "view_distance": 90.0, "decor": 1.0,  "particles": 1.0,  "lights": true,  "fps_cap": 60, "smoke": true},
+}
+
+var preset = "medium"
+var resolution_index = 0
+var fullscreen = false
+var vsync = true
+var show_fps = false
+var language = "uk"
+var music_volume = 0.6
+var ui_scale = 1.0
+
+func _ready() -> void:
+	load_settings()
+	apply(false)
+
+func p(key: String):
+	return PRESETS[preset][key]
+
+func load_settings() -> void:
+	var cf = ConfigFile.new()
+	if cf.load(PATH) != OK:
+		return
+	preset = cf.get_value("graphics", "preset", preset)
+	if not PRESETS.has(preset):
+		preset = "medium"
+	resolution_index = int(clamp(cf.get_value("graphics", "resolution_index", resolution_index), 0, RESOLUTIONS.size() - 1))
+	fullscreen = cf.get_value("graphics", "fullscreen", fullscreen)
+	vsync = cf.get_value("graphics", "vsync", vsync)
+	show_fps = cf.get_value("graphics", "show_fps", show_fps)
+	language = cf.get_value("general", "language", language)
+	music_volume = cf.get_value("audio", "music_volume", music_volume)
+	ui_scale = cf.get_value("general", "ui_scale", ui_scale)
+
+func save_settings() -> void:
+	var cf = ConfigFile.new()
+	cf.set_value("graphics", "preset", preset)
+	cf.set_value("graphics", "resolution_index", resolution_index)
+	cf.set_value("graphics", "fullscreen", fullscreen)
+	cf.set_value("graphics", "vsync", vsync)
+	cf.set_value("graphics", "show_fps", show_fps)
+	cf.set_value("general", "language", language)
+	cf.set_value("general", "ui_scale", ui_scale)
+	cf.set_value("audio", "music_volume", music_volume)
+	cf.save(PATH)
+
+func apply(save := true) -> void:
+	I18n.set_lang(language)
+	Engine.target_fps = int(p("fps_cap"))
+	OS.vsync_enabled = vsync
+	if OS.get_name() != "Server" and not _is_headless():
+		OS.window_fullscreen = fullscreen
+		if not fullscreen:
+			var r: Vector2 = RESOLUTIONS[resolution_index]
+			var screen = OS.get_screen_size()
+			if screen.x > 0 and (r.x > screen.x or r.y > screen.y):
+				r = screen * 0.9
+			OS.window_size = r
+			OS.center_window()
+	var bus = AudioServer.get_bus_index("Master")
+	AudioServer.set_bus_volume_db(bus, linear2db(max(music_volume, 0.0001)))
+	if save:
+		save_settings()
+	emit_signal("changed")
+
+func _is_headless() -> bool:
+	return VisualServer.get_video_adapter_name() == "" or OS.has_feature("Server")

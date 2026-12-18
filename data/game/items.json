@@ -1,0 +1,17 @@
+{
+ "_note": "Ігрові предмети тестової зони. id збігаються з аркушами Інгредієнти/Ресурси/Рецепти/Посуд_і_обладнання у alfioris_data.xlsx. price = база 10 × множник рідкості (Баланс_цін). Поля food/stamina/clean — DRAFT значення для тестів.",
+ "apple":       {"source":"ingredients","icon":"apple","rarity":"common","price":10,"food":12,"stamina":4,"weight":0.2,"en":"Apple"},
+ "carrot":      {"source":"ingredients","icon":"carrot","rarity":"common","price":10,"food":6,"weight":0.1,"en":"Carrot"},
+ "cabbage":     {"source":"ingredients","icon":"cabbage","rarity":"common","price":10,"food":6,"weight":0.8,"en":"Cabbage"},
+ "onion":       {"source":"ingredients","icon":"onion","rarity":"common","price":10,"food":3,"weight":0.1,"en":"Onion"},
+ "mint":        {"source":"ingredients","icon":"herb","rarity":"common","price":10,"weight":0.05,"en":"Mint"},
+ "honey":       {"source":"ingredients","icon":"potion_orange","rarity":"uncommon","price":20,"food":8,"weight":0.3,"en":"Honey"},
+ "water_clean": {"source":"ingredients","icon":"water_bucket","rarity":"common","price":10,"weight":1.0,"en":"Clean water"},
+ "flour":       {"source":"ingredients","icon":"flour","rarity":"common","price":10,"weight":1.0,"en":"Flour"},
+ "salt_i":      {"source":"ingredients","icon":"sack","rarity":"uncommon","price":20,"weight":0.2,"en":"Salt"},
+ "stone":       {"source":"resources","icon":"stone","rarity":"common","price":10,"weight":2.0,"en":"Stone"},
+ "bread":       {"source":"recipes","icon":"bread","rarity":"common","price":10,"food":35,"stamina":10,"weight":0.4,"en":"Bread"},
+ "veg_soup":    {"source":"recipes","icon":"soup","rarity":"common","price":10,"food":45,"stamina":20,"weight":0.6,"en":"Vegetable soup"},
+ "herb_tea":    {"source":"recipes","icon":"potion_red","rarity":"common","price":10,"food":4,"stamina":30,"weight":0.3,"en":"Herbal tea"},
+ "pot_clay":    {"source":"equipment","icon":"pot_clay","rarity":"common","price":10,"weight":1.5,"tool":true,"en":"Clay pot"}
+}
