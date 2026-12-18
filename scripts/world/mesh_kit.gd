@@ -205,8 +205,8 @@ func commit(parent: Node) -> int:
 		mi.mesh = mesh
 		mi.material_override = materials[mat_name]
 		mi.name = "%s_%s_%s" % [mat_name, parts[1], parts[2]]
-		var m: SpatialMaterial = materials[mat_name]
-		if m.flags_transparent or mat_name in ["water", "snow_roof", "leaves_decal", "glow"]:
+		var m = materials[mat_name]
+		if (m is SpatialMaterial and m.flags_transparent) or mat_name in ["water", "waterfall", "snow_roof", "leaves_decal", "glow"]:
 			mi.cast_shadow = GeometryInstance.SHADOW_CASTING_SETTING_OFF
 		groups[mat_name].add_child(mi)
 		count += 1

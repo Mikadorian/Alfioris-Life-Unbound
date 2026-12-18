@@ -60,6 +60,7 @@ func _ready() -> void:
 	_build_status()
 	_build_clock()
 	_build_toasts()
+	_build_relations()
 	_build_hotbar()
 	_build_prompt()
 	_build_dialogue()
@@ -83,6 +84,7 @@ func _ready() -> void:
 	Game.connect("money_changed", self, "refresh_money")
 	Game.connect("inventory_changed", self, "refresh_inventory")
 	Game.connect("skill_changed", self, "_on_skill")
+	Game.connect("loyalty_changed", self, "refresh_relations")
 	I18n.connect("language_changed", self, "refresh_all")
 	refresh_all()
 
@@ -159,6 +161,53 @@ func _build_clock() -> void:
 	vb.add_child(season_label)
 	vb.add_child(weather_label)
 	hb.add_child(vb)
+
+# Права панель «Стосунки»: лояльність знайомих NPC (аркуш Константи: −100…100)
+var relations_box: VBoxContainer
+func _build_relations() -> void:
+	var p = PanelContainer.new()
+	p.anchor_left = 1
+	p.anchor_right = 1
+	p.rect_position = Vector2(-250, 12)
+	p.rect_min_size = Vector2(238, 0)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(p)
+	relations_box = VBoxContainer.new()
+	relations_box.add_constant_override("separation", 2)
+	p.add_child(relations_box)
+	refresh_relations()
+
+func refresh_relations(_a = null, _b = null) -> void:
+	if relations_box == null:
+		return
+	for c in relations_box.get_children():
+		relations_box.remove_child(c)
+		c.queue_free()
+	relations_box.add_child(UITheme.label(I18n.t("relations"), 18, "caps", UITheme.GOLD))
+	for nid in Data.npcs.keys():
+		if not Game.talked_today.has(nid) and float(Game.loyalty.get(nid, 0.0)) == 0.0:
+			continue
+		var d: Dictionary = Data.npcs[nid]
+		var row = HBoxContainer.new()
+		row.add_constant_override("separation", 6)
+		row.add_child(UITheme.icon_rect(Data.load_icon("q_heart"), Vector2(16, 16)))
+		var nm = UITheme.label(str(d.get("name_en", "") if I18n.lang == "en" else d.get("name", "")), 15)
+		nm.rect_min_size = Vector2(82, 0)
+		row.add_child(nm)
+		var lo = float(Game.loyalty.get(nid, 0.0))
+		var b = UITheme.bar(Color(0.85, 0.35, 0.4) if lo >= 0 else Color(0.45, 0.45, 0.5), 90, 8)
+		b.min_value = -100
+		b.max_value = 100
+		b.value = lo
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(b)
+		row.add_child(UITheme.label("%+d" % int(round(lo)), 14, "body", UITheme.GOLD))
+		relations_box.add_child(row)
+	if relations_box.get_child_count() == 1:
+		relations_box.add_child(UITheme.label(I18n.t("no_relations"), 14, "body", Color(0.75, 0.72, 0.66)))
+	# сповіщення — під панеллю стосунків
+	if toasts:
+		toasts.rect_position = Vector2(-330, 40 + relations_box.get_child_count() * 24)
 
 func _build_toasts() -> void:
 	toasts = VBoxContainer.new()
@@ -422,7 +471,7 @@ func refresh_stats() -> void:
 
 func refresh_clock() -> void:
 	clock_label.text = Game.clock_text()
-	day_label.text = "%s %d, %s" % [I18n.t("day"), Game.day_in_season(), I18n.t(Game.season_key())]
+	day_label.text = "%s %d, %s · %d %s" % [I18n.t("day"), Game.day_in_season(), I18n.t(Game.season_key()), Game.year, I18n.t("year_short")]
 
 func _on_season(_s) -> void:
 	season_label.text = I18n.t(Game.season_key())

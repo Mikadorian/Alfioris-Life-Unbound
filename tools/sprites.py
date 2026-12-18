@@ -111,13 +111,23 @@ def recolor_dress_blue(px):
     hsv[:,:,0]=np.where(sel,108,hsv[:,:,0]).astype(np.uint8)
     out[:,:,:3]=cv2.cvtColor(hsv,cv2.COLOR_HSV2BGR)
     return out
+def recolor_trader(px):
+    # торговець: жилет темно-бірюзовий, сорочка тепліша
+    out=px.copy(); hsv=cv2.cvtColor(out[:,:,:3],cv2.COLOR_BGR2HSV)
+    H=hsv[:,:,0].astype(int); S=hsv[:,:,1].astype(int); V=hsv[:,:,2].astype(int)
+    h=out.shape[0]; rows=np.arange(h)[:,None]
+    vest=(out[:,:,3]>0)&(H>=5)&(H<=22)&(V<120)&(S>60)&(rows>h*0.22)&(rows<h*0.6)
+    hsv[:,:,0]=np.where(vest,95,hsv[:,:,0]).astype(np.uint8)
+    hsv[:,:,1]=np.where(vest,np.clip(S*1.1,0,255),hsv[:,:,1]).astype(np.uint8)
+    out[:,:,:3]=cv2.cvtColor(hsv,cv2.COLOR_HSV2BGR)
+    return out
 def _old_blue(px):
     out=px.copy(); b,g,r,a=[out[:,:,i].astype(int) for i in range(4)]
     green = (a>0)&(g>r)&(g>b)
     out[green,0]=np.clip(g[green]*1.2,0,255); out[green,1]=np.clip(g[green]*0.75,0,255); out[green,2]=np.clip(r[green]*0.55,0,255)
     return out
 meta={}
-for src,name,rc in [("human_m.png","human_m",None),("human_f.png","human_f",None),("human_m.png","npc_baker",recolor_baker),("human_f.png","npc_farmer",recolor_dress_blue)]:
+for src,name,rc in [("human_m.png","human_m",None),("human_f.png","human_f",None),("human_m.png","npc_baker",recolor_baker),("human_f.png","npc_farmer",recolor_dress_blue),("human_m.png","npc_trader",recolor_trader)]:
     rgba = remove_bg(f"{SRC}/{src}", 6); views = split_views(rgba)
     assert len(views)==3, (src,len(views))
     fw,fh = frames_sheet(views, HD_H, name, rc); meta[name]=(fw,fh)

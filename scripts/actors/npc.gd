@@ -38,7 +38,7 @@ func setup(id: String, d: Dictionary, spot_map: Dictionary, shadow_mat: Material
 func _spot_key(entry: Dictionary) -> String:
 	var s: String = entry.get("spot", "")
 	if s == "home":
-		return "baker_home" if npc_id.begins_with("baker") else "livia_home"
+		return str(data.get("home_spot", "baker_home"))
 	return s
 
 func _entry_for_hour(h: int) -> Dictionary:
@@ -108,7 +108,7 @@ func _physics_process(delta: float) -> void:
 		path.pop_front()
 		if path.empty():
 			_apply_hidden()
-			actor.facing = SpriteActor.Dir.DOWN
+			actor.set_facing_index(0)
 		return
 	var step: Vector3 = d.normalized() * min(speed * delta, d.length())
 	translation += step

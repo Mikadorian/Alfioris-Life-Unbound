@@ -4,9 +4,9 @@ extends Spatial
 
 var target: Spatial
 var cam: Camera
-var pitch_deg = 55.0
-var yaw = 0.0
-var yaw_target = 0.0
+var pitch_deg = 48.0  # ізометрія: огляд згори під кутом
+var yaw = PI / 4
+var yaw_target = PI / 4  # діагональний (ізометричний) кут
 var distance = 24.0
 var distance_target = 24.0
 var min_distance = 8.0

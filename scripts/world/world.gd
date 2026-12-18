@@ -37,6 +37,8 @@ func _ready() -> void:
 	atmosphere = Atmosphere.new()
 	add_child(atmosphere)
 	atmosphere.setup(self, info["materials"], info["lamps"], info["chimneys"], info["season_groups"])
+	if info.has("waterfall_foam"):
+		atmosphere.make_foam(info["waterfall_foam"], info["waterfall_width"])
 	camera = Spatial.new()
 	camera.set_script(IsoCamera)
 	add_child(camera)
@@ -96,7 +98,7 @@ func _spawn_npcs() -> void:
 		it.set_script(Interactable)
 		it.kind = "npc"
 		it.params = {"npc_id": id}
-		it.radius = 1.8
+		it.radius = 2.4
 		n.add_child(it)
 		n.interact_node = it
 		n._apply_hidden()

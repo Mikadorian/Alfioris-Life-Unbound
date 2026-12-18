@@ -37,8 +37,42 @@ const SEASON_COLORS = {
 	"spring": {"grass": Color(0.55, 0.78, 0.38), "a": Color(0.62, 0.85, 0.42), "b": Color(0.98, 0.78, 0.86), "c": Color(0.5, 0.78, 0.36), "apple": Color(0.95, 0.85, 0.9), "pine": Color(0.3, 0.52, 0.32)},
 	"summer": {"grass": Color(0.45, 0.68, 0.3), "a": Color(0.36, 0.62, 0.26), "b": Color(0.45, 0.7, 0.3), "c": Color(0.3, 0.55, 0.24), "apple": Color(0.38, 0.62, 0.28), "pine": Color(0.24, 0.45, 0.28)},
 	"autumn": {"grass": Color(0.8, 0.64, 0.34), "a": Color(0.98, 0.55, 0.16), "b": Color(0.9, 0.3, 0.12), "c": Color(1.0, 0.75, 0.25), "apple": Color(0.85, 0.6, 0.22), "pine": Color(0.26, 0.42, 0.28)},
-	"winter": {"grass": Color(1.0, 1.0, 1.0), "a": Color(1, 1, 1), "b": Color(1, 1, 1), "c": Color(1, 1, 1), "apple": Color(1, 1, 1), "pine": Color(0.85, 0.92, 0.95)},
+	"winter": {"grass": Color(1.0, 1.0, 1.0), "a": Color(0.9, 0.94, 1.0), "b": Color(0.86, 0.9, 0.97), "c": Color(0.94, 0.96, 1.0), "apple": Color(0.9, 0.93, 1.0), "pine": Color(0.78, 0.88, 0.92)},
 }
+
+# Сезонне світло: множник кольору сонця/неба (rgb) і яскравості (a)
+const SEASON_LIGHT = {
+	"spring": Color(1.0, 1.0, 0.98, 1.0),
+	"summer": Color(1.04, 1.02, 0.94, 1.12),
+	"autumn": Color(1.08, 0.94, 0.78, 0.98),
+	"winter": Color(0.86, 0.93, 1.1, 0.92),
+}
+var foam: CPUParticles
+var water_frozen = false
+
+func make_foam(p: Vector3, width: float) -> void:
+	foam = CPUParticles.new()
+	foam.translation = p
+	foam.amount = int(max(8, 28 * Settings.p("particles")))
+	foam.lifetime = 1.1
+	foam.emission_shape = CPUParticles.EMISSION_SHAPE_BOX
+	foam.emission_box_extents = Vector3(width * 0.4, 0.05, 0.2)
+	foam.direction = Vector3(0, 1, 0.6)
+	foam.spread = 35.0
+	foam.initial_velocity = 0.9
+	foam.gravity = Vector3(0, -1.2, 0)
+	var q = QuadMesh.new()
+	q.size = Vector2(0.35, 0.35)
+	foam.mesh = q
+	var m = SpatialMaterial.new()
+	m.flags_transparent = true
+	m.flags_unshaded = true
+	m.params_billboard_mode = SpatialMaterial.BILLBOARD_ENABLED
+	m.albedo_texture = _soft_dot()
+	m.albedo_color = Color(0.95, 0.97, 1.0, 0.7)
+	foam.material_override = m
+	foam.cast_shadow = GeometryInstance.SHADOW_CASTING_SETTING_OFF
+	root.add_child(foam)
 
 func setup(r: Spatial, mats: Dictionary, lamps: Array, chimneys: Array, groups: Dictionary) -> void:
 	root = r
@@ -240,10 +274,14 @@ func update_time() -> void:
 	if b[0] > a[0]:
 		t = (h - a[0]) / (b[0] - a[0])
 	var sun_col: Color = a[1].linear_interpolate(b[1], t)
+	var st: Color = SEASON_LIGHT[Game.season_key()]
+	sun_col = Color(sun_col.r * st.r, sun_col.g * st.g, sun_col.b * st.b)
 	var sun_e: float = lerp(a[2], b[2], t)
 	var sky: Color = a[3].linear_interpolate(b[3], t)
 	var amb: Color = a[4].linear_interpolate(b[4], t)
 	var amb_e: float = lerp(a[5], b[5], t)
+	amb = Color(amb.r * st.r, amb.g * st.g, amb.b * st.b)
+	sun_e *= st.a
 	# хмарність/дощ приглушують
 	var dim = 1.0
 	if Game.weather == "rain":
@@ -277,7 +315,7 @@ func update_time() -> void:
 	# ніч: вікна світяться, ліхтарі горять
 	var night: float = clamp((0.75 - sun_e) / 0.5, 0.0, 1.0)
 	if materials.has("window"):
-		materials["window"].emission_energy = night * 1.6 + (0.15 if Game.weather != "clear" else 0.0)
+		materials["window"].emission_energy = night * 0.85 + (0.15 if Game.weather != "clear" else 0.0)
 	if materials.has("glow"):
 		materials["glow"].albedo_color = Color(1.0, 0.85, 0.55).linear_interpolate(Color(0.55, 0.5, 0.42), 1.0 - night)
 	var lights_on = Settings.p("lights") and night > 0.3 and not interior_mode
@@ -298,14 +336,20 @@ func update_season() -> void:
 	materials["foliage_c"].albedo_color = c["c"]
 	materials["foliage_apple"].albedo_color = c["apple"]
 	materials["foliage_pine"].albedo_color = c["pine"]
-	materials["water"].albedo_color = Color(0.85, 0.95, 1.05) if winter else Color(1, 1, 1)
-	materials["water"].albedo_texture = load("res://assets/textures/snow.png" if winter else "res://assets/textures/water.png")
+	water_frozen = winter
+	materials["water"].set_shader_param("frozen", 1.0 if winter else 0.0)
+	if materials.has("waterfall"):
+		materials["waterfall"].set_shader_param("frozen", 1.0 if winter else 0.0)
+	if foam:
+		foam.emitting = not winter
+		foam.visible = not winter
 	materials["crop"].albedo_color = Color(0.9, 0.92, 0.95) if winter else Color(1, 1, 1)
-	_set_group_visible("Mat_foliage_a", not winter)
-	_set_group_visible("Mat_foliage_b", not winter)
-	_set_group_visible("Mat_foliage_c", not winter)
-	_set_group_visible("Mat_foliage_apple", not winter)
+	# взимку крони не зникають, а стають засніженими (білий відтінок)
 	_set_group_visible("Mat_snow_roof", winter)
+	_set_group_visible("Mat_flowers_spring", key == "spring")
+	_set_group_visible("Mat_flowers_summer", key == "summer")
+	_set_group_visible("Mat_decor_autumn", key == "autumn")
+	_set_group_visible("Mat_decor_winter", winter)
 	if season_groups.has("autumn_leaves"):
 		season_groups["autumn_leaves"].visible = key == "autumn" and Settings.p("decor") > 0.3
 	update_weather()

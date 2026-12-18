@@ -1,9 +1,105 @@
 {
  "_note": "Імена взяті з аркуша Імена (mizavala, Людина). Професії з аркуша Професії. Розклад — DRAFT.",
- "baker_teobald": {"name":"Теобальд","name_en":"Teobald","profession":"baker","race":"human","gender":"m","sprite":"npc_baker","portrait":"portrait_m",
-   "shop":["bread","flour","salt_i","honey"],
-   "schedule":[{"from":6,"to":19,"spot":"bakery_door"},{"from":19,"to":22,"spot":"square"},{"from":22,"to":6,"spot":"home","hidden":true}]},
- "farmer_livia": {"name":"Лівія","name_en":"Livia","profession":"farmer","race":"human","gender":"f","sprite":"npc_farmer","portrait":"portrait_f",
-   "shop":["carrot","cabbage","onion","apple"],
-   "schedule":[{"from":7,"to":17,"spot":"garden"},{"from":17,"to":21,"spot":"well"},{"from":21,"to":7,"spot":"home","hidden":true}]}
+ "baker_teobald": {
+  "name": "Теобальд",
+  "name_en": "Teobald",
+  "profession": "baker",
+  "race": "human",
+  "gender": "m",
+  "sprite": "npc_baker",
+  "portrait": "portrait_m",
+  "shop": [
+   "bread",
+   "flour",
+   "salt_i",
+   "honey"
+  ],
+  "schedule": [
+   {
+    "from": 6,
+    "to": 19,
+    "spot": "bakery_door"
+   },
+   {
+    "from": 19,
+    "to": 22,
+    "spot": "square"
+   },
+   {
+    "from": 22,
+    "to": 6,
+    "spot": "home",
+    "hidden": true
+   }
+  ],
+  "home_spot": "baker_home"
+ },
+ "farmer_livia": {
+  "name": "Лівія",
+  "name_en": "Livia",
+  "profession": "farmer",
+  "race": "human",
+  "gender": "f",
+  "sprite": "npc_farmer",
+  "portrait": "portrait_f",
+  "shop": [
+   "carrot",
+   "cabbage",
+   "onion",
+   "apple"
+  ],
+  "schedule": [
+   {
+    "from": 7,
+    "to": 17,
+    "spot": "garden"
+   },
+   {
+    "from": 17,
+    "to": 21,
+    "spot": "well"
+   },
+   {
+    "from": 21,
+    "to": 7,
+    "spot": "home",
+    "hidden": true
+   }
+  ],
+  "home_spot": "livia_home"
+ },
+ "trader_goran": {
+  "name": "Ґоран",
+  "name_en": "Goran",
+  "profession": "trader",
+  "race": "human",
+  "gender": "m",
+  "sprite": "npc_trader",
+  "portrait": "portrait_m",
+  "home_spot": "trader_home",
+  "shop": [
+   "honey",
+   "salt_i",
+   "pot_clay",
+   "mint"
+  ],
+  "schedule": [
+   {
+    "from": 7,
+    "to": 18,
+    "spot": "market"
+   },
+   {
+    "from": 18,
+    "to": 21,
+    "spot": "square"
+   },
+   {
+    "from": 21,
+    "to": 7,
+    "spot": "home",
+    "hidden": true
+   }
+  ]
+ }
 }

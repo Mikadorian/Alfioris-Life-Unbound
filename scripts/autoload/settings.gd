@@ -10,7 +10,7 @@ const RESOLUTIONS = [Vector2(1280, 720), Vector2(1600, 900), Vector2(1920, 1080)
 # Параметри профілів — таблиця «Графічні профілі» з 04_Cloud_Master_Prompt
 const PRESETS = {
 	"low":    {"msaa": 0, "shadows": false, "view_distance": 45.0, "decor": 0.35, "particles": 0.25, "lights": false, "fps_cap": 30, "smoke": false},
-	"medium": {"msaa": 2, "shadows": true,  "view_distance": 65.0, "decor": 0.7,  "particles": 0.6,  "lights": true,  "fps_cap": 45, "smoke": true},
+	"medium": {"msaa": 2, "shadows": true,  "view_distance": 65.0, "decor": 0.7,  "particles": 0.6,  "lights": false,  "fps_cap": 45, "smoke": true},
 	"high":   {"msaa": 4, "shadows": true,  "view_distance": 90.0, "decor": 1.0,  "particles": 1.0,  "lights": true,  "fps_cap": 60, "smoke": true},
 }
 

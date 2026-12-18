@@ -7,11 +7,101 @@ PASS  12 rumors parsed from Змінні_діалогів
 PASS  day 184 is autumn (Календар)
 PASS  calendar season edges
 PASS  price with max reputation discount (Константи)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 128x128x3 (without mipmaps) = 49152 bytes, got 65535 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 128x128x3 (without mipmaps) = 49152 bytes, got 65535 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x4 (without mipmaps) = 262144 bytes, got 349524 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 290x652x4 (without mipmaps) = 756320 bytes, got 1007820 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 290x652x4 (without mipmaps) = 756320 bytes, got 1007820 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 290x652x4 (without mipmaps) = 756320 bytes, got 1007820 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 52x64x4 (without mipmaps) = 13312 bytes, got 17724 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 92x72x4 (without mipmaps) = 26496 bytes, got 35272 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 290x652x4 (without mipmaps) = 756320 bytes, got 1007820 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 153x101x4 (without mipmaps) = 61812 bytes, got 82000 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 1312x1199x3 (without mipmaps) = 4719264 bytes, got 6289800 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 119x114x4 (without mipmaps) = 54264 bytes, got 71984 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
 PASS  player spawned
 PASS  world batched into chunk meshes
-PASS  2 NPCs spawned
+PASS  3 NPCs spawned (baker, farmer, trader)
 PASS  interactables placed
-      mesh instances: 253, interactables: 35
+      mesh instances: 343, interactables: 36
 PASS  player blocked by house wall
 PASS  player walks along road
 PASS  player stays on ground (no falling)
@@ -21,25 +111,60 @@ PASS  input map: move_down moves player south
       nearest: well at (-3, 0, 4.051)
 PASS  E at the well gives clean water
 PASS  running drains stamina
+PASS  missing animations fall back (sprint→run→walk)
+PASS  walk frames come from JSON metadata
+PASS  modular layer follows body frame
+PASS  8-direction facing (down-left)
 PASS  apple tree gives apples
 PASS  farming skill gained
 PASS  tree needs regrow time
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
 PASS  cannot harvest twice
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
 PASS  rock gives stone
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
 PASS  garden bed gives cabbage
+ERROR: Expected Image data size of 126x114x4 (without mipmaps) = 57456 bytes, got 76368 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
 PASS  buy bread: money -10, bread +1
 PASS  buying raises loyalty
 PASS  cannot buy without money
 PASS  greeting picked from canon
 PASS  rumor placeholders filled
 PASS  eating bread restores hunger
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
 PASS  cook vegetable soup from canon recipe
 PASS  cooking consumes ingredients
 PASS  day advances at midnight
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
 PASS  season switch to winter
-PASS  winter visuals: bare trees + snowy roofs
+PASS  winter visuals: snowy roofs and snowdrifts, no flowers
+PASS  winter: river frozen
+PASS  winter: snow-covered tree crowns
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+PASS  spring: tulips visible, snow gone
+PASS  spring: river flows again
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
 PASS  baker goes home at night
 PASS  baker appears in the morning
+PASS  trader stands at the market stall
+PASS  trader sells canon items
+PASS  iso camera: W moves diagonally up-screen
 PASS  interior mode on
 PASS  hearth inside the home
 PASS  save game
@@ -48,7 +173,31 @@ PASS  state restored after load
 PASS  quality presets apply without errors
 PASS  english UI strings
 PASS  ukrainian item names from canon
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 256x256x3 (without mipmaps) = 196608 bytes, got 262143 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 290x652x4 (without mipmaps) = 756320 bytes, got 1007820 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 290x652x4 (without mipmaps) = 756320 bytes, got 1007820 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 290x652x4 (without mipmaps) = 756320 bytes, got 1007820 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 52x64x4 (without mipmaps) = 13312 bytes, got 17724 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 92x72x4 (without mipmaps) = 26496 bytes, got 35272 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 64x64x4 (without mipmaps) = 16384 bytes, got 21844 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 1672x941x3 (without mipmaps) = 4720056 bytes, got 6290916 bytes instead.
+   at: create (core/image.cpp:1784)
+ERROR: Expected Image data size of 119x114x4 (without mipmaps) = 54264 bytes, got 71984 bytes instead.
+   at: create (core/image.cpp:1784)
 PASS  main menu has 5 buttons
 PASS  continue enabled when save exists
 
-RESULT: 48 passed, 0 failed
+RESULT: 59 passed, 0 failed

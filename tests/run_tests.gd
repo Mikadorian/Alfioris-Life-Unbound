@@ -50,11 +50,14 @@ func _run() -> void:
 	yield(frames(5), "completed")
 	check(world.player != null, "player spawned")
 	check(world.info["mesh_instances"] > 20 and world.info["mesh_instances"] < 400, "world batched into chunk meshes", str(world.info["mesh_instances"]))
-	check(world.npcs.size() == 2, "2 NPCs spawned")
+	check(world.npcs.size() == 3, "3 NPCs spawned (baker, farmer, trader)")
 	check(world.interactables.size() >= 30, "interactables placed", str(world.interactables.size()))
 	_log("      mesh instances: %d, interactables: %d" % [world.info["mesh_instances"], world.interactables.size()])
 
-	# 3. Рух і колізія: йдемо на північ у стіну дому гравця (дім: z -9.5..-4.5 при x=-7)
+	# 3. Рух і колізія: камера тимчасово рівно (yaw 0), щоб вісі вводу збігались зі світом
+	world.camera.yaw_target = 0.0
+	world.camera.snap()
+	yield(frames(2), "completed")
 	var p = world.player
 	p.translation = Vector3(-7, 0, -1.0)
 	p.test_input = Vector2(0, -1)
@@ -109,6 +112,24 @@ func _run() -> void:
 	p.test_run = false
 	check(Game.stats["stamina"] < 95.0, "running drains stamina", str(Game.stats["stamina"]))
 
+	# 3b. Система анімацій і шарів
+	var act = p.actor
+	check(act.resolve_anim("sprint") == "walk" and act.resolve_anim("fishing_unknown") == "idle", "missing animations fall back (sprint→run→walk)")
+	act.play("walk")
+	act.anim_time = 0.3
+	act._update_frame()
+	var fr: int = act.sprite.frame
+	check(fr >= 1 and fr <= 4, "walk frames come from JSON metadata", str(fr))
+	var lay = act.add_layer("res://assets/sprites/npc_baker.png")
+	act.anim_time = 0.55
+	act._update_frame()
+	check(lay != null and lay.frame == act.sprite.frame, "modular layer follows body frame")
+	act.clear_layers()
+	act.directions = ["down", "down_left", "left", "up_left", "up", "up_right", "right", "down_right"]
+	act.face_world_dir(Vector3(-1, 0, 1), 0.0)
+	check(act.facing_name == "down_left", "8-direction facing (down-left)", act.facing_name)
+	act.directions = ["down", "left", "right", "up"]
+	act.face_world_dir(Vector3(0, 0, 1), 0.0)
 	# 4. Збір ресурсу
 	var tree = _find(world, "apple_tree")
 	var before: int = Game.inventory.get("apple", 0)
@@ -157,7 +178,14 @@ func _run() -> void:
 	Game.set_season(3)
 	yield(frames(2), "completed")
 	check(Game.season_key() == "winter", "season switch to winter")
-	check(not world.get_node("Mat_foliage_a").visible and world.get_node("Mat_snow_roof").visible, "winter visuals: bare trees + snowy roofs")
+	var mats: Dictionary = world.info["materials"]
+	check(world.get_node("Mat_snow_roof").visible and world.get_node("Mat_decor_winter").visible and not world.get_node("Mat_flowers_spring").visible, "winter visuals: snowy roofs and snowdrifts, no flowers")
+	check(world.atmosphere.water_frozen, "winter: river frozen")
+	check(mats["foliage_a"].albedo_color.b > 0.95, "winter: snow-covered tree crowns")
+	Game.set_season(0)
+	yield(frames(2), "completed")
+	check(world.get_node("Mat_flowers_spring").visible and not world.get_node("Mat_decor_winter").visible, "spring: tulips visible, snow gone")
+	check(not world.atmosphere.water_frozen, "spring: river flows again")
 	Game.set_season(2)
 	# 10. NPC розклад
 	Game.set_time(23.0)
@@ -168,6 +196,22 @@ func _run() -> void:
 	world._on_hour(8)
 	yield(frames(30), "completed")
 	check(world.npcs["baker_teobald"].visible, "baker appears in the morning")
+	# 10b. Торговець на ринку
+	Game.set_time(10.0)
+	world._on_hour(10)
+	yield(frames(1500), "completed")
+	var tr = world.npcs["trader_goran"]
+	check(tr.visible and tr.translation.distance_to(world.info["spots"]["market"]["pos"]) < 0.5, "trader stands at the market stall", str(tr.translation))
+	check(world.buy_item("trader_goran", "honey") or Game.money < 20, "trader sells canon items")
+	# 10c. Ізометрична камера: введення «вгору» рухає вгору по екрану
+	world.camera.yaw_target = PI / 4
+	world.camera.snap()
+	p.translation = Vector3(0, 0, 0)
+	p.test_input = Vector2(0, -1)
+	yield(frames(30), "completed")
+	p.test_input = Vector2.ZERO
+	var moved: Vector3 = p.translation
+	check(moved.x < -0.5 and moved.z < -0.5, "iso camera: W moves diagonally up-screen", str(moved))
 	# 11. Інтер'єр
 	world._set_interior(true)
 	p.translation = world.info["interior_spawn"]

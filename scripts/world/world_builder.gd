@@ -55,6 +55,9 @@ func build(parent: Spatial, decor := 1.0) -> Dictionary:
 	_orchard()
 	_forest()
 	_meadow()
+	_market()
+	_waterfall(-17.0, -12.0, -27.0)
+	_seasonal_flowers()
 	_autumn_leaves()
 	_interior()
 	_bounds()
@@ -96,9 +99,11 @@ func _make_materials() -> void:
 	M["soil"] = _tex_mat("soil")
 	M["bark"] = _tex_mat("bark")
 	M["door"] = _tex_mat("door")
-	var w = _tex_mat("water")
-	w.metallic_specular = 0.6
-	w.roughness = 0.35
+	var w = ShaderMaterial.new()
+	w.shader = load("res://shaders/water.shader")
+	w.set_shader_param("tex", load("res://assets/textures/water.png"))
+	w.set_shader_param("tex_ice", load("res://assets/textures/snow.png"))
+	w.set_shader_param("frozen", 0.0)
 	M["water"] = w
 	M["snow_roof"] = _tex_mat("snow")
 	var win = _tex_mat("window")
@@ -113,6 +118,16 @@ func _make_materials() -> void:
 	for k in ["foliage_a", "foliage_b", "foliage_c", "foliage_apple", "foliage_pine"]:
 		M[k] = _tex_mat("foliage")
 	M["crop"] = _paint_mat(Color(0.45, 0.7, 0.3))
+	# сезонний декор — окремі матеріали, щоб вмикати групи за порою року
+	M["flowers_spring"] = _paint_mat()
+	M["flowers_summer"] = _paint_mat()
+	M["decor_autumn"] = _paint_mat()
+	M["decor_winter"] = _tex_mat("snow")
+	var wf = ShaderMaterial.new()
+	wf.shader = load("res://shaders/waterfall.shader")
+	wf.set_shader_param("tex", load("res://assets/textures/water.png"))
+	wf.set_shader_param("frozen", 0.0)
+	M["waterfall"] = wf
 	M["paint"] = _paint_mat()
 	M["rock"] = _tex_mat("stonewall", Color(0.85, 0.85, 0.82))
 	var leaves = SpatialMaterial.new()
@@ -227,6 +242,19 @@ func _house(c: Vector3, w: float, d: float, roof: String, rot: float, role: Stri
 	for wz in [-hd * 0.4, hd * 0.4]:
 		_window_side(c, b, rot, Vector3(hw + 0.05, 2.0, wz), 1)
 		_window_side(c, b, rot, Vector3(-hw - 0.05, 2.0, wz), -1)
+	# віконниці та квіткові ящики під вікнами першого поверху
+	var shutter_cols = [Color(0.25, 0.42, 0.3), Color(0.24, 0.33, 0.5), Color(0.5, 0.24, 0.2), Color(0.45, 0.4, 0.25)]
+	var sc = shutter_cols[int(abs(c.x * 3 + c.z * 7)) % shutter_cols.size()]
+	for wx in [-hw * 0.55, hw * 0.55]:
+		for side in [-1.0, 1.0]:
+			kit.box("paint", c + b.xform(Vector3(wx + side * 0.56, 1.9, front + 0.03)), Vector3(0.3, 0.92, 0.05), rot, 1.0, sc)
+			kit.box("paint", c + b.xform(Vector3(wx + side * 0.56, 3.35, front + 0.03)), Vector3(0.3, 0.92, 0.05), rot, 1.0, sc)
+		_flower_box(c + b.xform(Vector3(wx, 1.36, front + 0.16)), rot)
+	# ліхтарик біля дверей
+	var lantern = c + b.xform(Vector3(0.95, 2.05, front + 0.18))
+	kit.box("timber", lantern + b.xform(Vector3(0, 0.22, -0.1)), Vector3(0.05, 0.05, 0.25), rot)
+	kit.box("glow", lantern, Vector3(0.16, 0.24, 0.16), rot, 1.0, Color(1, 1, 1), [])
+	kit.box("timber", lantern + Vector3(0, 0.14, 0), Vector3(0.22, 0.04, 0.22), rot)
 	# двері
 	var dc = c + b.xform(Vector3(0, 0.95, front))
 	var dr = b.xform(Vector3(0.55, 0, 0))
@@ -240,6 +268,8 @@ func _house(c: Vector3, w: float, d: float, roof: String, rot: float, role: Stri
 	var roof_col = Color(1, 1, 1)
 	kit.gable_roof(roof, "plaster", roof_c, w, d, 2.2, 0.45, rot, roof_col)
 	kit.roof_snow("snow_roof", roof_c, w, d, 2.2, 0.45, rot)
+	# гребінь даху
+	kit.box("timber", roof_c + Vector3(0, 2.22, 0), Vector3(w + 1.0, 0.16, 0.18).rotated(Vector3.UP, 0) , rot)
 	# димар
 	var ch = c + b.xform(Vector3(hw * 0.5, 0, -hd * 0.25))
 	kit.box("stonewall", ch + Vector3(0, wall_h + 1.6, 0), Vector3(0.7, 2.4, 0.7), rot, 1.0, Color(0.85, 0.85, 0.85), ["bottom"])
@@ -268,6 +298,7 @@ func _house(c: Vector3, w: float, d: float, roof: String, rot: float, role: Stri
 		"livia":
 			_spot("livia_home", door_out)
 		"house":
+			_spot("trader_home", door_out)
 			_crate(c + b.xform(Vector3(-hw - 0.6, 0, hd - 0.3)), 0.1)
 			_crate(c + b.xform(Vector3(-hw - 0.6, 0.6, hd - 0.3)), 0.5)
 			_logpile(c + b.xform(Vector3(hw + 0.7, 0, 0)), rot)
@@ -383,8 +414,8 @@ func _fences_and_props() -> void:
 	_barrel(Vector3(-10.2, 0, -4.0))
 	_crate(Vector3(-3.6, 0, -5.4), 0.2)
 	_crate(Vector3(-3.5, 0, -6.2), -0.1)
-	# віз
-	var cart = Vector3(4.0, 0, 13.0)
+	# віз (біля луки, поза ринковою площею)
+	var cart = Vector3(8.5, 0, 23.0)
 	kit.box("planks", cart + Vector3(0, 0.75, 0), Vector3(1.4, 0.35, 2.2), 0.15, 1.0, Color(0.85, 0.7, 0.55))
 	for s in [-1.0, 1.0]:
 		kit.cylinder("timber", cart + Vector3(s * 0.8, 0.45, 0.6).rotated(Vector3.UP, 0.15) * Vector3(1, 1, 1), 0.45, 0.1, 8)
@@ -397,7 +428,7 @@ func _fences_and_props() -> void:
 			kit.blob("paint", p + Vector3(rng.randf_range(-0.3, 0.3), 0.5, rng.randf_range(-0.3, 0.3)), Vector3(0.08, 0.06, 0.08), cols[i % 3], rng)
 	# дерева біля будинків
 	for p in [Vector3(-12.5 + 1.0, 0, -12), Vector3(-3.5, 0, -12.5), Vector3(4.2, 0, -12.2), Vector3(10.0, 0, -12.8),
-			Vector3(-9.8, 0, 12.4), Vector3(4.0, 0, 17.0), Vector3(-5.0, 0, 15.0), Vector3(9.5, 0, 12.6)]:
+			Vector3(-9.8, 0, 12.4), Vector3(9.5, 0, 12.6), Vector3(-9.0, 0, 21.5), Vector3(9.8, 0, 19.0)]:
 		_tree(p, rng.randf_range(0.9, 1.25), ["foliage_a", "foliage_b", "foliage_c"][rng.randi() % 3])
 
 # ------------------------------------------------------------------ дерева
@@ -507,7 +538,8 @@ func _garden() -> void:
 	# гарбузи
 	for i in range(int(10 * decor_factor) + 3):
 		var p = Vector3(rng.randf_range(-37, -21), 0.22, rng.randf_range(-1.5 + 4, 12))
-		kit.blob("paint", p, Vector3(0.32, 0.24, 0.3), Color(0.95, 0.5, 0.12), rng, 0.1)
+		kit.blob("decor_autumn", p, Vector3(0.32, 0.24, 0.3), Color(0.95, 0.5, 0.12), rng, 0.1)
+		kit.box("decor_autumn", p + Vector3(0, 0.25, 0), Vector3(0.05, 0.1, 0.05), 0, 1.0, Color(0.35, 0.5, 0.2))
 	_spot("garden", Vector3(-23.0, 0, -2.2))
 	# опудало
 	var sc = Vector3(-29, 0, -8)
@@ -559,6 +591,182 @@ func _meadow() -> void:
 		if abs(p.x) < 4 or (p.x > -19 and p.x < -10) or (p.x > 10 and p.x < 18):
 			continue
 		_tree(p, rng.randf_range(1.0, 1.4), ["foliage_a", "foliage_b"][rng.randi() % 2])
+
+# ------------------------------------------------------------------ сезонний декор
+func _flower_box(p: Vector3, rot: float) -> void:
+	kit.box("planks", p, Vector3(0.85, 0.2, 0.24), rot, 1.0, Color(0.8, 0.6, 0.42))
+	var b = Basis(Vector3.UP, rot)
+	var spring = [Color(0.95, 0.3, 0.35), Color(1.0, 0.85, 0.3), Color(0.98, 0.6, 0.75)]
+	var summer = [Color(0.95, 0.25, 0.2), Color(0.6, 0.45, 0.9), Color(1, 1, 0.95)]
+	var autumn = [Color(0.95, 0.55, 0.12), Color(0.75, 0.25, 0.12), Color(0.95, 0.75, 0.2)]
+	for i in range(4):
+		var q = p + b.xform(Vector3(-0.3 + i * 0.2, 0.15, 0))
+		kit.blob("flowers_spring", q, Vector3(0.07, 0.08, 0.07), spring[i % 3], rng)
+		kit.blob("flowers_summer", q, Vector3(0.08, 0.07, 0.08), summer[i % 3], rng)
+		kit.blob("decor_autumn", q, Vector3(0.08, 0.07, 0.08), autumn[i % 3], rng)
+		kit.blob("crop", q + Vector3(0, -0.06, 0), Vector3(0.09, 0.05, 0.09), Color(0.5, 0.75, 0.4), rng)
+	kit.box("decor_winter", p + Vector3(0, 0.12, 0), Vector3(0.8, 0.06, 0.22), rot, 1.0, Color(1, 1, 1))
+
+func _tulip(p: Vector3, col: Color) -> void:
+	kit.box("flowers_spring", p + Vector3(0, 0.15, 0), Vector3(0.03, 0.3, 0.03), 0, 1.0, Color(0.35, 0.6, 0.25))
+	kit.blob("flowers_spring", p + Vector3(0, 0.34, 0), Vector3(0.06, 0.08, 0.06), col, rng, 0.05)
+
+func _flower_patch(p: Vector3, radius: float, n: int) -> void:
+	var tul = [Color(0.95, 0.25, 0.3), Color(1.0, 0.85, 0.25), Color(0.98, 0.55, 0.75), Color(1, 1, 1), Color(0.6, 0.35, 0.8)]
+	var sum = [Color(0.95, 0.2, 0.15), Color(0.55, 0.45, 0.95), Color(1, 1, 0.92), Color(1.0, 0.75, 0.2)]
+	var aut = [Color(0.95, 0.55, 0.12), Color(0.8, 0.3, 0.12), Color(0.92, 0.72, 0.2)]
+	for i in range(n):
+		var q = p + Vector3(rng.randf_range(-radius, radius), 0, rng.randf_range(-radius, radius))
+		_tulip(q, tul[i % tul.size()])
+		kit.blob("flowers_summer", q + Vector3(0.12, 0.18, 0.05), Vector3(0.07, 0.05, 0.07), sum[i % sum.size()], rng)
+		kit.box("flowers_summer", q + Vector3(0.12, 0.08, 0.05), Vector3(0.025, 0.16, 0.025), 0, 1.0, Color(0.3, 0.55, 0.2))
+		kit.blob("decor_autumn", q + Vector3(-0.08, 0.12, 0.08), Vector3(0.1, 0.08, 0.1), aut[i % aut.size()], rng)
+	kit.blob("decor_winter", p + Vector3(0, 0.05, 0), Vector3(radius * 0.9, 0.14, radius * 0.9), Color(1, 1, 1), rng, 0.1)
+
+func _seasonal_flowers() -> void:
+	var spots = [Vector3(-9.2, 0, -3.6), Vector3(-4.8, 0, -3.6), Vector3(4.8, 0, -3.4), Vector3(9.3, 0, 3.6),
+		Vector3(4.8, 0, 3.6), Vector3(-9.3, 0, 3.6), Vector3(-4.0, 0, 2.6), Vector3(-6.5, 0, 11.2), Vector3(6.8, 0, 11.2),
+		Vector3(-7.5, 0, 20.6), Vector3(7.6, 0, 20.6)]
+	for p in spots:
+		_flower_patch(p, 0.45, 5)
+	var n = int(20 * decor_factor) + 6
+	for i in range(n):
+		var p = Vector3(rng.randf_range(-36, 36), 0, rng.randf_range(24, 40))
+		if abs(p.x) < 3 or (p.x > -18 and p.x < -11) or (p.x > 11 and p.x < 17):
+			continue
+		_flower_patch(p, 0.7, 4)
+	# снігові замети біля парканів і будинків (зима)
+	for p in [Vector3(-10.6, 0, -7), Vector3(10.6, 0, -7), Vector3(-10.6, 0, 7), Vector3(10.6, 0, 7), Vector3(-7, 0, -10.2), Vector3(7, 0, -10.2), Vector3(0, 0, 21.5)]:
+		kit.blob("decor_winter", p + Vector3(0, 0.05, 0), Vector3(1.6, 0.22, 0.9), Color(1, 1, 1), rng, 0.15)
+	# сніговик на ринковій площі
+	var sm = Vector3(3.6, 0, 19.6)
+	kit.blob("decor_winter", sm + Vector3(0, 0.38, 0), Vector3(0.42, 0.38, 0.42), Color(1, 1, 1), rng, 0.04)
+	kit.blob("decor_winter", sm + Vector3(0, 0.95, 0), Vector3(0.3, 0.28, 0.3), Color(1, 1, 1), rng, 0.04)
+	kit.blob("decor_winter", sm + Vector3(0, 1.38, 0), Vector3(0.2, 0.2, 0.2), Color(1, 1, 1), rng, 0.04)
+	kit.cone("decor_winter", sm + Vector3(0, 1.38, 0.17), 0.04, 0.2, 5, Color(1.0, 0.5, 0.15))
+	_collider(sm + Vector3(0, 0.6, 0), Vector3(0.8, 1.2, 0.8))
+
+# ------------------------------------------------------------------ ринок
+func _market() -> void:
+	kit.floor_rect("cobble", -7.5, 11.0, 7.5, 21.5, 0.014, 1.4)
+	for z in [11.0, 21.5]:
+		kit.box("stonewall", Vector3(-4.75, 0.03, z), Vector3(5.5, 0.06, 0.18), 0, 1.0, Color(0.8, 0.78, 0.75))
+		kit.box("stonewall", Vector3(4.75, 0.03, z), Vector3(5.5, 0.06, 0.18), 0, 1.0, Color(0.8, 0.78, 0.75))
+	var red = Color(0.82, 0.3, 0.24)
+	var blue = Color(0.26, 0.4, 0.62)
+	var green = Color(0.32, 0.55, 0.32)
+	_stall(Vector3(-5.2, 0, 15.0), PI / 2, red, ["apple", "cabbage", "pumpkin"])
+	_stall(Vector3(5.2, 0, 15.0), -PI / 2, blue, ["bread", "honey", "flour"])
+	_stall(Vector3(-4.5, 0, 20.3), 0.0, green, ["herbs", "pots", "cloth"])
+	_spot("market", Vector3(-6.0, 0, 15.0))
+	_spot("square", Vector3(2.4, 0, 13.6))
+	# лавки
+	for p in [Vector3(2.8, 0, 12.2), Vector3(-2.8, 0, 12.2)]:
+		kit.box("planks", p + Vector3(0, 0.42, 0), Vector3(1.6, 0.08, 0.42), 0, 1.0, Color(0.85, 0.66, 0.48))
+		for s in [-0.65, 0.65]:
+			kit.box("timber", p + Vector3(s, 0.2, 0), Vector3(0.08, 0.4, 0.36))
+		_collider(p + Vector3(0, 0.3, 0), Vector3(1.6, 0.6, 0.45))
+	_barrel(Vector3(6.4, 0, 18.0))
+	_barrel(Vector3(6.9, 0, 18.7))
+	_crate(Vector3(-6.6, 0, 12.4), 0.2)
+	_crate(Vector3(-6.4, 0.6, 12.4), 0.5)
+
+func _stall(c: Vector3, rot: float, cloth: Color, goods: Array) -> void:
+	var b = Basis(Vector3.UP, rot)
+	var w = 2.6
+	var d = 1.4
+	for sx in [-1.0, 1.0]:
+		for sz in [-1.0, 1.0]:
+			kit.box("timber", c + b.xform(Vector3(sx * w / 2, 1.15, sz * d / 2)), Vector3(0.1, 2.3 + (0.3 if sz < 0 else 0.0), 0.1), rot)
+	# прилавок
+	var counter = c + b.xform(Vector3(0, 0.45, d / 2 - 0.2))
+	kit.box("planks", counter, Vector3(w - 0.1, 0.9, 0.55), rot, 1.0, Color(0.85, 0.66, 0.48))
+	_collider(c + Vector3(0, 0.6, 0), Vector3(w + 0.2, 1.2, d + 0.2), rot)
+	# смугастий навіс
+	var n = 6
+	for i in range(n):
+		var x0 = -w / 2 - 0.1 + i * (w + 0.2) / n
+		var x1 = x0 + (w + 0.2) / n
+		var col = cloth if i % 2 == 0 else Color(0.95, 0.9, 0.8)
+		var a = c + b.xform(Vector3(x0, 2.25, d / 2 + 0.35))
+		var bb = c + b.xform(Vector3(x1, 2.25, d / 2 + 0.35))
+		var cc = c + b.xform(Vector3(x1, 2.7, -d / 2))
+		var dd = c + b.xform(Vector3(x0, 2.7, -d / 2))
+		kit.quad("paint", a, bb, cc, dd, 1.0, col)
+		kit.quad("paint", dd, cc, bb, a, 1.0, col * 0.6)
+	# товари на прилавку
+	var top = counter + Vector3(0, 0.5, 0)
+	for i in range(3):
+		var q = top + b.xform(Vector3(-0.8 + i * 0.8, 0, 0))
+		kit.box("planks", q + Vector3(0, -0.02, 0), Vector3(0.6, 0.1, 0.4), rot, 1.0, Color(0.7, 0.52, 0.36))
+		var g = goods[i % goods.size()]
+		var col = Color(0.85, 0.15, 0.1)
+		var r = Vector3(0.09, 0.09, 0.09)
+		var cnt = 6
+		match g:
+			"cabbage":
+				col = Color(0.55, 0.78, 0.42)
+				r = Vector3(0.13, 0.12, 0.13)
+				cnt = 4
+			"pumpkin":
+				col = Color(0.95, 0.5, 0.12)
+				r = Vector3(0.18, 0.13, 0.17)
+				cnt = 2
+			"bread":
+				col = Color(0.8, 0.52, 0.24)
+				r = Vector3(0.16, 0.08, 0.1)
+				cnt = 3
+			"honey":
+				col = Color(0.95, 0.7, 0.2)
+				r = Vector3(0.08, 0.11, 0.08)
+				cnt = 4
+			"flour":
+				col = Color(0.92, 0.88, 0.78)
+				r = Vector3(0.16, 0.16, 0.14)
+				cnt = 2
+			"herbs":
+				col = Color(0.4, 0.7, 0.35)
+				r = Vector3(0.12, 0.07, 0.1)
+				cnt = 4
+			"pots":
+				col = Color(0.72, 0.42, 0.26)
+				r = Vector3(0.12, 0.13, 0.12)
+				cnt = 3
+			"cloth":
+				col = Color(0.55, 0.35, 0.6)
+				r = Vector3(0.2, 0.06, 0.14)
+				cnt = 2
+		for k in range(cnt):
+			var off = Vector3(rng.randf_range(-0.2, 0.2), r.y + 0.03 + (0.06 if k >= 4 else 0.0), rng.randf_range(-0.12, 0.12))
+			kit.blob("paint", q + b.xform(off), r, col * rng.randf_range(0.9, 1.08), rng, 0.08)
+	# ящики позаду
+	_crate(c + b.xform(Vector3(-0.8, 0, -d / 2 - 0.5)), rot + 0.2)
+
+# ------------------------------------------------------------------ водоспад
+func _waterfall(x0: float, x1: float, z: float) -> void:
+	var cx = (x0 + x1) / 2
+	var w = x1 - x0
+	# скелястий поріг через річку
+	for i in range(7):
+		var x = x0 - 1.2 + i * (w + 2.4) / 6.0
+		var h = 1.4 if (i == 0 or i == 6) else 0.9
+		kit.blob("rock", Vector3(x, h * 0.4 - 0.3, z - 0.4), Vector3(1.0, h, 0.9), Color(0.75, 0.75, 0.72), rng, 0.2)
+	for side in [x0 - 1.6, x1 + 1.6]:
+		kit.blob("rock", Vector3(side, 0.7, z - 1.2), Vector3(1.4, 1.5, 1.4), Color(0.7, 0.7, 0.68), rng, 0.25)
+		kit.blob("rock", Vector3(side, 0.3, z + 0.4), Vector3(0.8, 0.6, 0.7), Color(0.72, 0.72, 0.7), rng, 0.25)
+		_collider(Vector3(side, 1.0, z - 0.6), Vector3(2.4, 2.0, 2.6))
+	# падаюча вода (шейдер прокрутки)
+	for i in range(3):
+		var xa = x0 + 0.5 + i * (w - 1.0) / 3.0
+		var xb = xa + (w - 1.0) / 3.0 - 0.2
+		var top = 0.75
+		var a = Vector3(xa, -0.45, z + 0.2)
+		var bb = Vector3(xb, -0.45, z + 0.2)
+		var cc = Vector3(xb, top, z - 0.35)
+		var dd = Vector3(xa, top, z - 0.35)
+		kit.quad("waterfall", a, bb, cc, dd, 1.0)
+	info["waterfall_foam"] = Vector3(cx, -0.35, z + 0.4)
+	info["waterfall_width"] = w
 
 func _autumn_leaves() -> void:
 	# опале листя — окрема група, видима лише восени

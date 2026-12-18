@@ -28,7 +28,7 @@ func _ready() -> void:
 	add_child(actor)
 	var sheet: String = "res://assets/sprites/human_f.png" if Game.profile.get("gender", "f") == "f" else "res://assets/sprites/human_m.png"
 	actor.setup(sheet, 0.0122)
-	actor.facing = int(Game.player_facing)
+	actor.set_facing_index(int(Game.player_facing))
 	actor.enable_ghost()
 
 func _physics_process(delta: float) -> void:
