@@ -1,5 +1,6 @@
 import cv2, numpy as np, os, sys
 from PIL import Image
+HD_H=144  # висота персонажа в пікселях (HD)
 SRC="/home/claude/src_data"; OUT="/home/claude/game/assets/sprites"; os.makedirs(OUT,exist_ok=True)
 def remove_bg(path, tol):
     img = cv2.imread(path, cv2.IMREAD_COLOR); h,w=img.shape[:2]
@@ -36,8 +37,9 @@ def to_pixel(sub, height, sharpen=True):
     aa = cv2.resize(a[:,:,0],(nw,height),interpolation=cv2.INTER_AREA)
     rgb2 = pm/np.maximum(aa[:,:,None],1e-3)
     if sharpen:
-        bl = cv2.GaussianBlur(rgb2,(0,0),0.8); rgb2 = np.clip(rgb2*1.5-bl*0.5,0,255)
-    alpha = np.where(aa>0.5,255,0).astype(np.uint8)
+        bl = cv2.GaussianBlur(rgb2,(0,0),0.8); rgb2 = np.clip(rgb2*1.25-bl*0.25,0,255)
+    # HD: м'який край альфи (згладжування), а не бінарний піксельний
+    alpha = np.clip((aa-0.08)/0.84*255,0,255).astype(np.uint8)
     out = np.dstack([np.clip(rgb2,0,255).astype(np.uint8), alpha])
     # dark outline where alpha edge
     return out
@@ -49,7 +51,8 @@ def frames_sheet(views, height, name, recolor=None):
     if recolor: front,side,back = [recolor(x) for x in (front,side,back)]
     left = side[:, ::-1].copy()  # source side faces right
     dirs = [front, left, side, back]  # down, left, right, up rows
-    fw = max(d.shape[1] for d in dirs)+4; fh = height+8
+    K = height/60.0
+    fw = max(d.shape[1] for d in dirs)+int(4*K); fh = height+int(8*K)
     nfr = 5  # idle + 4 walk
     sheet = np.zeros((fh*4, fw*nfr, 4), np.uint8)
     for r,d in enumerate(dirs):
@@ -58,19 +61,20 @@ def frames_sheet(views, height, name, recolor=None):
             dy = 0
             if f>0:
                 ph = [0,1,0,-1][f-1]
-                dy = 1 if f in (1,3) else 0
+                dy = int(round(K)) if f in (1,3) else 0
                 hip = int(height*0.62)
                 lower = fr[hip:].copy(); fr[hip:]=0
                 # shear lower body per row to fake stride
                 rows = lower.shape[0]
                 for i in range(rows):
-                    s = int(round(ph*2.2*(i/rows)))
+                    s = int(round(ph*2.2*K*(i/rows)))
                     lower[i] = np.roll(lower[i], s, axis=0)
                 fr[hip:] = lower
-            x0 = (fw-fr.shape[1])//2; y0 = fh-fr.shape[0]-2 - dy
+            x0 = (fw-fr.shape[1])//2; y0 = fh-fr.shape[0]-int(2*K) - dy
             reg = sheet[r*fh+y0:r*fh+y0+fr.shape[0], f*fw+x0:f*fw+x0+fr.shape[1]]
-            m = fr[:,:,3:4]>0
-            reg[:] = np.where(m, fr, reg)
+            a = fr[:,:,3:4].astype(np.float32)/255
+            reg[:] = (fr*a + reg*(1-a)).astype(np.uint8)
+            reg[:,:,3] = np.maximum(reg[:,:,3], fr[:,:,3])
     save(sheet, name)
     return fw, fh
 def recolor_baker(px):
@@ -78,18 +82,17 @@ def recolor_baker(px):
     h=out.shape[0]; rows=np.arange(h)[:,None]
     H,S,V=hsv[:,:,0],hsv[:,:,1],hsv[:,:,2]
     vest=(out[:,:,3]>0)&(H>=5)&(H<=22)&(V<120)&(S>60)&(rows>h*0.22)&(rows<h*0.6)
-    shade=np.clip((V-30)/90.0,0,1)
+    vest=cv2.morphologyEx(vest.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)).astype(bool)&(out[:,:,3]>0)
+    shade=np.clip((cv2.GaussianBlur(V.astype(np.float32),(0,0),2.5)-30)/90.0,0,1)
     for c,base in zip((0,1,2),(200,222,236)):
         out[:,:,c]=np.where(vest,(base*(0.72+0.28*shade)).astype(np.uint8),out[:,:,c])
     # cloth cap on top of head
     ys,xs=np.where(out[:,:,3]>0); top=ys.min(); cols=xs[ys<top+3]
     if len(cols):
-        cx=int(cols.mean()); 
-        for y in range(max(0,top-4),top+4):
-            for x in range(cx-5,cx+6):
-                if 0<=x<out.shape[1]:
-                    edge = x in (cx-5,cx+5) or y==max(0,top-4) or y==top+3
-                    out[y,x]=(150,165,175,255) if edge else (228,238,244,255)
+        cx=int(cols.mean()); K=h/60.0
+        x0,x1=int(cx-5.5*K),int(cx+5.5*K); y0,y1=max(0,int(top+1*K)),int(top+6*K)
+        cv2.rectangle(out,(x0,y0),(x1,y1),(150,165,175,255),-1,cv2.LINE_AA)
+        cv2.rectangle(out,(x0+2,y0+2),(x1-2,y1-2),(228,238,244,255),-1,cv2.LINE_AA)
     return out
 def _old_baker(px):
     out = px.copy(); b,g,r,a = [out[:,:,i].astype(int) for i in range(4)]
@@ -117,8 +120,8 @@ meta={}
 for src,name,rc in [("human_m.png","human_m",None),("human_f.png","human_f",None),("human_m.png","npc_baker",recolor_baker),("human_f.png","npc_farmer",recolor_dress_blue)]:
     rgba = remove_bg(f"{SRC}/{src}", 6); views = split_views(rgba)
     assert len(views)==3, (src,len(views))
-    fw,fh = frames_sheet(views, 60, name, rc); meta[name]=(fw,fh)
-for src,name,h in [("hare.png","hare",26),("fox.png","fox",30)]:
+    fw,fh = frames_sheet(views, HD_H, name, rc); meta[name]=(fw,fh)
+for src,name,h in [("hare.png","hare",64),("fox.png","fox",72)]:
     rgba = remove_bg(f"{SRC}/{src}", 10); views = split_views(rgba)
     v = to_pixel(views[0], h)  # side view facing left
     save(v, name); meta[name]=v.shape[1::-1]

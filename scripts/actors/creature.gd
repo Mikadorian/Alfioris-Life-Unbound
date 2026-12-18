@@ -24,12 +24,12 @@ func setup(id: String, tex_path: String, pixel_size: float, zone: Rect2, shadow_
 	sprite.pixel_size = pixel_size
 	sprite.billboard = SpatialMaterial.BILLBOARD_FIXED_Y
 	sprite.offset = Vector2(0, sprite.texture.get_height() / 2.0)
-	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
 	sprite.cast_shadow = GeometryInstance.SHADOW_CASTING_SETTING_OFF
 	add_child(sprite)
 	shadow = MeshInstance.new()
 	var q = QuadMesh.new()
-	q.size = Vector2(0.7, 0.4) * (pixel_size / 0.03)
+	q.size = Vector2(0.7, 0.4) * (pixel_size / 0.0078)
 	shadow.mesh = q
 	shadow.material_override = shadow_mat
 	shadow.rotation_degrees = Vector3(-90, 0, 0)

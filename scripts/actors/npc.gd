@@ -22,7 +22,7 @@ func setup(id: String, d: Dictionary, spot_map: Dictionary, shadow_mat: Material
 	actor = Spatial.new()
 	actor.set_script(SpriteActor)
 	add_child(actor)
-	actor.setup("res://assets/sprites/%s.png" % d.get("sprite", "human_m"), 0.029, shadow_mat)
+	actor.setup("res://assets/sprites/%s.png" % d.get("sprite", "human_m"), 0.0122, shadow_mat)
 	body = StaticBody.new()
 	var cs = CollisionShape.new()
 	var sh = CylinderShape.new()

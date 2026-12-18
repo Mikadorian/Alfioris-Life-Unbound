@@ -45,9 +45,9 @@ func setup(sheet_path: String, pixel_size := 0.028, shadow_mat: Material = null)
 	sprite.pixel_size = pixel_size
 	sprite.billboard = SpatialMaterial.BILLBOARD_FIXED_Y
 	sprite.centered = true
-	sprite.offset = Vector2(0, sprite.texture.get_height() / ROWS / 2.0 - 2)
+	sprite.offset = Vector2(0, sprite.texture.get_height() / ROWS / 2.0 - 5)
 	sprite.shaded = false
-	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
 	sprite.cast_shadow = GeometryInstance.SHADOW_CASTING_SETTING_OFF
 	add_child(sprite)
 	shadow = MeshInstance.new()

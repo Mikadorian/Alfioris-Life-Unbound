@@ -111,12 +111,12 @@ func _spawn_creatures() -> void:
 		var c = Spatial.new()
 		c.set_script(Creature)
 		add_child(c)
-		c.setup("hare", "res://assets/sprites/hare.png", 0.03, meadow, shadow_mat, 100 + i)
+		c.setup("hare", "res://assets/sprites/hare.png", 0.0085, meadow, shadow_mat, 100 + i)
 		creatures.append(c)
 	var fox = Spatial.new()
 	fox.set_script(Creature)
 	add_child(fox)
-	fox.setup("fox", "res://assets/sprites/fox.png", 0.032, forest, shadow_mat, 77)
+	fox.setup("fox", "res://assets/sprites/fox.png", 0.0085, forest, shadow_mat, 77)
 	creatures.append(fox)
 
 # ---------------------------------------------------------------- цикл

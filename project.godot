@@ -1,5 +1,10 @@
 ; Engine configuration file.
-; Alfioris: Life Unbound — Godot 3.6 / GLES2
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=4
 
@@ -12,9 +17,9 @@ _global_script_class_icons={
 config/name="Alfioris: Life Unbound"
 config/description="HD-2D fantasy life RPG — vertical slice (Mizavala test zone)"
 run/main_scene="res://scenes/main_menu.tscn"
-config/icon="res://icon.png"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Alfioris"
+config/icon="res://icon.png"
 
 [autoload]
 
@@ -26,29 +31,26 @@ Music="*res://scripts/autoload/music.gd"
 
 [debug]
 
-settings/fps/force_fps=0
 gdscript/warnings/unused_argument=false
-gdscript/warnings/return_value_discarded=false
-gdscript/warnings/unused_signal=false
 gdscript/warnings/narrowing_conversion=false
+gdscript/warnings/unused_signal=false
 gdscript/warnings/integer_division=false
 
 [display]
 
 window/size/width=1280
 window/size/height=720
-window/size/resizable=true
 window/stretch/mode="2d"
 window/stretch/aspect="expand"
-window/vsync/use_vsync=true
 
 [importer_defaults]
 
 texture={
 "compress/mode": 0,
 "detect_3d": false,
-"flags/filter": false,
-"flags/mipmaps": false,
+"flags/anisotropic": false,
+"flags/filter": true,
+"flags/mipmaps": true,
 "flags/repeat": 1,
 "flags/srgb": 2
 }
@@ -181,20 +183,15 @@ hotbar_5={
 
 [physics]
 
-common/physics_fps=60
 common/enable_pause_aware_picking=true
 
 [rendering]
 
 quality/driver/driver_name="GLES2"
 quality/driver/fallback_to_gles2=true
-vram_compression/import_etc=false
 vram_compression/import_etc2=false
-quality/shadows/filter_mode=0
 quality/directional_shadow/size=2048
 quality/shadow_atlas/size=1024
-quality/shading/force_vertex_shading=false
-quality/filters/msaa=0
+quality/reflections/texture_array_reflections=false
 environment/default_clear_color=Color( 0.08, 0.07, 0.06, 1 )
 quality/depth/hdr=false
-quality/reflections/texture_array_reflections=false

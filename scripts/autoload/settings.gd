@@ -9,9 +9,9 @@ const RESOLUTIONS = [Vector2(1280, 720), Vector2(1600, 900), Vector2(1920, 1080)
 
 # Параметри профілів — таблиця «Графічні профілі» з 04_Cloud_Master_Prompt
 const PRESETS = {
-	"low":    {"shadows": false, "view_distance": 45.0, "decor": 0.35, "particles": 0.25, "lights": false, "fps_cap": 30, "smoke": false},
-	"medium": {"shadows": true,  "view_distance": 65.0, "decor": 0.7,  "particles": 0.6,  "lights": true,  "fps_cap": 45, "smoke": true},
-	"high":   {"shadows": true,  "view_distance": 90.0, "decor": 1.0,  "particles": 1.0,  "lights": true,  "fps_cap": 60, "smoke": true},
+	"low":    {"msaa": 0, "shadows": false, "view_distance": 45.0, "decor": 0.35, "particles": 0.25, "lights": false, "fps_cap": 30, "smoke": false},
+	"medium": {"msaa": 2, "shadows": true,  "view_distance": 65.0, "decor": 0.7,  "particles": 0.6,  "lights": true,  "fps_cap": 45, "smoke": true},
+	"high":   {"msaa": 4, "shadows": true,  "view_distance": 90.0, "decor": 1.0,  "particles": 1.0,  "lights": true,  "fps_cap": 60, "smoke": true},
 }
 
 var preset = "medium"
@@ -60,6 +60,12 @@ func save_settings() -> void:
 func apply(save := true) -> void:
 	I18n.set_lang(language)
 	Engine.target_fps = int(p("fps_cap"))
+	# згладжування країв (FXAA, дешеве пост-згладжування) — вимкнено на Low.
+	# MSAA не використовуємо: на частині старих iGPU з GLES2 воно дає чорний екран.
+	var vp: Viewport = get_viewport()
+	if vp:
+		vp.msaa = Viewport.MSAA_DISABLED
+		vp.fxaa = int(p("msaa")) > 0
 	OS.vsync_enabled = vsync
 	if OS.get_name() != "Server" and not _is_headless():
 		OS.window_fullscreen = fullscreen
