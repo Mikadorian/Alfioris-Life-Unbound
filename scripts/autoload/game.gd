@@ -40,6 +40,7 @@ var weather = "clear"
 var world_flags = {}     # resource node id -> day*1440+minute коли відросте
 var player_pos = Vector3(0, 0, 6)
 var player_facing = 0
+var player_pos2d = Vector2(-1, -1)   # 2D-світ: позиція в пікселях карти (-1 — точка появи)
 var hotbar_selected = 0
 var new_game_pending = false
 var _acc_minutes = 0.0
@@ -85,6 +86,7 @@ func reset_new_game(p: Dictionary) -> void:
 	world_flags = {}
 	player_pos = Vector3(-7, 0, -2.4)
 	player_facing = 0
+	player_pos2d = Vector2(-1, -1)
 	hotbar_selected = 0
 
 # ---------------- Час ----------------
@@ -321,6 +323,7 @@ func to_dict() -> Dictionary:
 		"day_of_year": day_of_year, "year": year, "minutes": minutes, "weather": weather,
 		"world_flags": world_flags,
 		"player_pos": [player_pos.x, player_pos.y, player_pos.z], "player_facing": player_facing,
+		"player_pos2d": [player_pos2d.x, player_pos2d.y],
 		"hotbar_selected": hotbar_selected,
 	}
 
@@ -338,6 +341,8 @@ func from_dict(d: Dictionary) -> bool:
 	var pp: Array = d.get("player_pos", [0, 0, 0])
 	player_pos = Vector3(pp[0], pp[1], pp[2])
 	player_facing = int(d.get("player_facing", 0))
+	var p2: Array = d.get("player_pos2d", [-1, -1])
+	player_pos2d = Vector2(p2[0], p2[1])
 	hotbar_selected = int(d.get("hotbar_selected", 0))
 	return true
 

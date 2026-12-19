@@ -1,0 +1,1103 @@
+extends Node2D
+# World2D — тестова зона Кавасато у 2D (вид згори 3/4, піксель-арт як на референсах автора).
+# Карта: data/world2d/kavasato.json (той самий файл малює tools/art2d/*.py).
+# Логіка гри (діалоги з канону, торгівля, кулінарія, сон, збір, збереження) — та сама, що в 3D-версії.
+
+const Art2D = preload("res://scripts/world2d/art2d.gd")
+const Player2D = preload("res://scripts/world2d/player2d.gd")
+const NPC2D = preload("res://scripts/world2d/npc2d.gd")
+const Creature2D = preload("res://scripts/world2d/creature2d.gd")
+const Interactable2D = preload("res://scripts/world2d/interactable2d.gd")
+const HUD = preload("res://scripts/ui/hud.gd")
+const GroundShader = preload("res://shaders/ground2d.shader")
+const MAP = "res://data/world2d/kavasato.json"
+
+export var menu_mode := false
+
+var map = {}
+var info = {}                 # spots, spawn, interior...
+var ground: Sprite
+var ground_mat: ShaderMaterial
+var ysort: YSort
+var glow_root: Node2D
+var darkness: ColorRect
+var fog_rect: ColorRect
+var vignette: TextureRect
+var colliders: StaticBody2D
+var player
+var camera: Camera2D
+var hud
+var npcs = {}
+var creatures = []
+var interactables = []
+var current_interactable = null
+var talking_npc = ""
+var in_interior = false
+var busy = false
+var menu_t = 0.0
+
+var occluders = []            # дерева/будинки, що стають напівпрозорими, коли за ними гравець
+var seasonal = []             # [Sprite, шаблон з "{s}"]
+var seasonal_lit = []         # [Sprite, шаблон]
+var season_only = []          # [Node, "autumn"/"winter"...]
+var lamp_glows = []           # Sprite (ореоли ліхтарів/вікон)
+var lit_sprites = []          # усі *_lit спрайти
+var smokes = []
+var particles = {}
+var waterfalls = []
+var night = 0.0
+var ambient = Color(1, 1, 1)
+var current_season = ""
+var road_x = 1280.0
+var road_y = 840.0
+var interior_rect = Rect2()
+
+func _ready() -> void:
+	VisualServer.set_default_clear_color(Color(0.04, 0.03, 0.03))
+	map = Art2D.load_json(MAP)
+	road_x = (map["road_ns"][0] + map["road_ns"][1]) / 2.0
+	road_y = (map["road_ew"][0] + map["road_ew"][1]) / 2.0
+	_build_ground()
+	ysort = YSort.new()
+	ysort.name = "Objects"
+	add_child(ysort)
+	glow_root = Node2D.new()
+	glow_root.name = "Glows"
+	glow_root.z_index = 101
+	colliders = StaticBody2D.new()
+	colliders.name = "Colliders"
+	add_child(colliders)
+	_build_objects()
+	_build_rivers()
+	_build_bounds()
+	_build_interior()
+	_build_spots()
+	_build_atmosphere()
+	add_child(glow_root)
+	camera = Camera2D.new()
+	camera.current = true
+	camera.smoothing_enabled = true
+	camera.smoothing_speed = 7.0
+	add_child(camera)
+	_spawn_npcs()
+	_spawn_creatures()
+	if menu_mode:
+		camera.position = Vector2(1180, 700)
+	else:
+		player = KinematicBody2D.new()
+		player.set_script(Player2D)
+		player.name = "Player"
+		ysort.add_child(player)
+		var p: Vector2 = Game.player_pos2d
+		if p.x < 0:
+			p = info["spawn"]
+		player.position = p
+		for c in creatures:
+			c.player = player
+		hud = HUD.new()
+		add_child(hud)
+		hud.connect("dialogue_choice", self, "_on_dialogue_choice")
+		hud.connect("cook_choice", self, "_on_cook")
+		hud.connect("pause_action", self, "_on_pause_action")
+		hud.connect("item_used", self, "_on_item_used")
+		in_interior = interior_rect.has_point(p)
+		_set_interior(in_interior)
+		camera.position = player.position
+		Game.time_running = true
+		Music.play()
+	camera.reset_smoothing()
+	Game.connect("hour_changed", self, "_on_hour")
+	Game.connect("season_changed", self, "_on_season")
+	Game.connect("weather_changed", self, "_on_weather")
+	Game.connect("time_tick", self, "_on_tick")
+	Settings.connect("changed", self, "_on_settings")
+	update_season()
+	update_time()
+	update_weather()
+	_refresh_resources()
+
+func _exit_tree() -> void:
+	Game.time_running = false
+
+# ================================================================ ПОБУДОВА
+func _build_ground() -> void:
+	ground = Sprite.new()
+	ground.name = "Ground"
+	ground.centered = false
+	ground.z_index = -10
+	ground_mat = ShaderMaterial.new()
+	ground_mat.shader = GroundShader
+	ground_mat.set_shader_param("mask", Art2D.tex("res://assets/art2d/water_mask.png"))
+	ground_mat.set_shader_param("tex_size", Vector2(map["size"][0], map["size"][1]))
+	ground.material = ground_mat
+	add_child(ground)
+
+func pattern_for(o: Dictionary) -> String:
+	var k: String = o["kind"]
+	var x = int(o["x"])
+	var y = int(o["y"])
+	match k:
+		"house":
+			return "house_%s_%d_{s}" % [o["variant"], int(o["w"])]
+		"tree":
+			var v: String = o["variant"]
+			if v.begins_with("oak_"):
+				return "tree_oak%d_{s}" % "abc".find(v.right(v.length() - 1))
+			var n = 2 if v == "apple" else 3
+			return "tree_%s%d_{s}" % [v, (x * 7 + y * 3) % n]
+		"bush":
+			return "bush%d_{s}" % ((x + y) % 3)
+		"flowerbush":
+			return "flowerbush%d_{s}" % ((x / 7) % 2)
+		"rock":
+			if int(o.get("size", 1)) == 2:
+				return "rock2_0_{s}"
+			return "rock1_%d_{s}" % ((x + y) % 3)
+		"crop_bed":
+			return "crop_%s_{s}" % o["item"]
+		"pumpkin":
+			return "pumpkin%d" % ((x + y) % 3)
+		"leafpile":
+			return "leafpile%d" % ((x + y) % 3)
+		"lamp", "barrel", "crate", "sack", "tomato", "scarecrow", "well", "stall", "herb", "boat", "sign_bread":
+			return k + "_{s}"
+	return ""
+
+func _add_sprite(pattern: String, pos: Vector2, parent: Node = null) -> Sprite:
+	var name0 = pattern.replace("{s}", "autumn")
+	if not Art2D.has(name0):
+		return null
+	var s = Art2D.make_sprite(name0)
+	s.position = pos
+	(parent if parent else ysort).add_child(s)
+	if pattern.find("{s}") >= 0:
+		seasonal.append([s, pattern])
+	if Art2D.entry(name0).get("lit", false):
+		var l = Sprite.new()
+		l.centered = false
+		l.texture = Art2D.sprite_tex(name0 + "_lit")
+		l.offset = s.offset
+		l.position = pos
+		l.material = _add_mat()
+		glow_root.add_child(l)
+		lit_sprites.append(l)
+		if pattern.find("{s}") >= 0:
+			seasonal_lit.append([l, pattern + "_lit"])
+		s.set_meta("lit", l)
+	return s
+
+func _add_mat() -> CanvasItemMaterial:
+	var m = CanvasItemMaterial.new()
+	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	return m
+
+func _rect_shape(r: Rect2, parent: CollisionObject2D = null) -> CollisionShape2D:
+	var cs = CollisionShape2D.new()
+	var sh = RectangleShape2D.new()
+	sh.extents = r.size / 2.0
+	cs.shape = sh
+	cs.position = r.position + r.size / 2.0
+	(parent if parent else colliders).add_child(cs)
+	return cs
+
+func _circle_shape(p: Vector2, r: float) -> void:
+	var cs = CollisionShape2D.new()
+	var sh = CircleShape2D.new()
+	sh.radius = r
+	cs.shape = sh
+	cs.position = p
+	colliders.add_child(cs)
+
+func _build_objects() -> void:
+	var idx = {"apple": 0, "bed": 0, "rock": 0, "herb": 0}
+	for o in map["objects"]:
+		var k: String = o["kind"]
+		var pos = Vector2(o["x"], o["y"])
+		if k == "fence_rect":
+			_build_fence(o)
+			continue
+		if k == "bridge":
+			continue
+		var pat = pattern_for(o)
+		if pat == "":
+			continue
+		var s = _add_sprite(pat, pos)
+		if s == null:
+			continue
+		if o.has("season"):
+			season_only.append([s, o["season"]])
+		if k == "tree" or k == "house":
+			occluders.append(s)
+		# зіткнення
+		match k:
+			"house", "well", "stall":
+				var c = o.get("collide", [-20, -16, 20, 0])
+				_rect_shape(Rect2(pos + Vector2(c[0], c[1]), Vector2(c[2] - c[0], c[3] - c[1])))
+			"tree":
+				_circle_shape(pos + Vector2(0, -3), 7.0 if o["variant"] == "pine" else 9.0)
+			"rock":
+				if not o.get("resource", false):
+					_circle_shape(pos + Vector2(0, -6), 22.0 if int(o.get("size", 1)) == 2 else 11.0)
+			"barrel", "crate", "sack":
+				_circle_shape(pos + Vector2(0, -4), 9.0)
+			"lamp", "scarecrow", "sign_bread":
+				_circle_shape(pos + Vector2(0, -2), 4.0)
+		# вогні/дим
+		var e: Dictionary = Art2D.entry(pat.replace("{s}", "autumn"))
+		if e.has("smoke"):
+			for sp in e["smoke"]:
+				smokes.append(_make_smoke(pos + Vector2(sp[0], sp[1])))
+		if k == "lamp":
+			lamp_glows.append(_make_glow(pos + Vector2(0, -75), 1.5))
+		elif k == "house":
+			var lp = e.get("lamp", [-24, -23])
+			lamp_glows.append(_make_glow(pos + Vector2(lp[0], lp[1]), 0.9))
+			lamp_glows.append(_make_glow(pos + Vector2(0, -70), 2.2, 0.35))
+		# взаємодії
+		match k:
+			"house":
+				if o.get("role", "") == "home":
+					_interactable("door_in", "home_door", "home", pos + Vector2(0, 10), {}, null, 30.0)
+			"well":
+				_interactable("well", "well_main", "well", pos + Vector2(0, 8), {}, null, 46.0)
+			"tree":
+				if o.get("resource", false):
+					var it = _interactable("apple_tree", "apple_%d" % idx["apple"], "apple_tree", pos + Vector2(0, 6),
+						{"item": "apple", "count": 2, "skill": "farming", "regrow_minutes": 1440}, s, 48.0)
+					it.art_ready = pat
+					it.art_empty = pat + "_picked"
+					idx["apple"] += 1
+			"crop_bed":
+				var it2 = _interactable("garden_bed", "bed_%d" % idx["bed"], "garden_bed", pos,
+					{"item": o["item"], "count": 2, "skill": "farming", "regrow_minutes": 1440 * 2}, s, 30.0)
+				it2.art_ready = pat
+				it2.art_empty = "crop_sprout_{s}"
+				idx["bed"] += 1
+			"rock":
+				if o.get("resource", false):
+					var it3 = _interactable("rock", "rock_%d" % idx["rock"], "rock", pos,
+						{"item": "stone", "count": 1, "skill": "mining", "regrow_minutes": 720, "difficulty": 1.2}, s, 36.0)
+					it3.art_ready = pat
+					idx["rock"] += 1
+			"herb":
+				var it4 = _interactable("herb", "mint_%d" % idx["herb"], "herb_bush", pos,
+					{"item": "mint", "count": 1, "skill": "herbalism", "regrow_minutes": 1440}, s, 32.0)
+				it4.art_ready = pat
+				idx["herb"] += 1
+	# сніговик (лише взимку)
+	var sm = _add_sprite("snowman", Vector2(1420, 1010))
+	if sm:
+		season_only.append([sm, "winter"])
+	# водоспад: уступ + анімована вода
+	for r in map["rivers"]:
+		var cx = (r[0] + r[1]) / 2.0
+		var wy = float(map["waterfall_y"])
+		var ledge = _add_sprite("ledge_{s}", Vector2(cx, wy - 20))
+		if ledge:
+			ledge.z_index = 0
+		var wf = Sprite.new()
+		wf.texture = Art2D.sprite_tex("waterfall")
+		wf.hframes = 4
+		wf.centered = false
+		wf.offset = -Art2D.anchor("waterfall")
+		wf.position = Vector2(cx, wy - 8)
+		wf.z_index = -5
+		add_child(wf)
+		waterfalls.append(wf)
+
+func _build_fence(o: Dictionary) -> void:
+	var g = o.get("gate", [])
+	var x0 = int(o["x0"])
+	var x1 = int(o["x1"])
+	var y0 = int(o["y0"])
+	var y1 = int(o["y1"])
+	var x = x0
+	while x < x1:
+		for side in ["top", "bottom"]:
+			var yy = y0 if side == "top" else y1
+			if g.size() == 3 and g[0] == side and x + 15 >= int(g[1]) and x + 15 <= int(g[2]):
+				continue
+			_add_sprite("fence_h_{s}", Vector2(x, yy))
+		x += 30
+	var y = y0 + 14
+	while y < y1:
+		_add_sprite("fence_v_{s}", Vector2(x0, y))
+		_add_sprite("fence_v_{s}", Vector2(x1, y))
+		y += 14
+	# зіткнення: чотири сторони з проходом у хвіртці
+	for side in ["top", "bottom"]:
+		var yy2 = y0 if side == "top" else y1
+		if g.size() == 3 and g[0] == side:
+			_rect_shape(Rect2(x0, yy2 - 6, int(g[1]) - x0, 8))
+			_rect_shape(Rect2(int(g[2]), yy2 - 6, x1 - int(g[2]), 8))
+		else:
+			_rect_shape(Rect2(x0, yy2 - 6, x1 - x0, 8))
+	_rect_shape(Rect2(x0 - 3, y0, 6, y1 - y0))
+	_rect_shape(Rect2(x1 - 3, y0, 6, y1 - y0))
+
+func _build_rivers() -> void:
+	var H = float(map["size"][1])
+	var ry0 = float(map["road_ew"][0]) - 4
+	var ry1 = float(map["road_ew"][1]) + 2
+	for r in map["rivers"]:
+		_rect_shape(Rect2(r[0] - 2, 0, r[1] - r[0] + 4, ry0))
+		_rect_shape(Rect2(r[0] - 2, ry1, r[1] - r[0] + 4, H - ry1))
+
+func _build_bounds() -> void:
+	var W = float(map["size"][0])
+	var H = float(map["size"][1])
+	_rect_shape(Rect2(-40, -40, W + 80, 140))      # ліс на півночі: прохід до y≈100
+	_rect_shape(Rect2(-40, H - 20, W + 80, 60))
+	_rect_shape(Rect2(-40, 0, 60, H))
+	_rect_shape(Rect2(W - 20, 0, 60, H))
+
+func _build_interior() -> void:
+	var o = Vector2(map["interior_origin"][0], map["interior_origin"][1])
+	var room = Art2D.make_sprite("interior_home")
+	room.position = o
+	room.z_index = -9
+	add_child(room)
+	var e: Dictionary = Art2D.entry("interior_home")
+	var sz = Vector2(e["size"][0], e["size"][1])
+	interior_rect = Rect2(o, sz)
+	if e.get("lit", false):
+		var l = Sprite.new()
+		l.centered = false
+		l.texture = Art2D.sprite_tex("interior_home_lit")
+		l.position = o
+		l.material = _add_mat()
+		l.modulate = Color(1, 1, 1, 0.8)
+		glow_root.add_child(l)
+		l.set_meta("interior", true)
+	# стіни
+	_rect_shape(Rect2(o.x - 20, o.y - 20, sz.x + 40, 130))                 # задня стіна (з меблями біля неї)
+	_rect_shape(Rect2(o.x - 20, o.y, 36, sz.y))
+	_rect_shape(Rect2(o.x + sz.x - 16, o.y, 36, sz.y))
+	_rect_shape(Rect2(o.x, o.y + sz.y - 18, sz.x / 2 - 24, 40))
+	_rect_shape(Rect2(o.x + sz.x / 2 + 24, o.y + sz.y - 18, sz.x / 2 - 24, 40))
+	_rect_shape(Rect2(o.x + sz.x / 2 - 40, o.y + sz.y + 6, 80, 20))
+	_rect_shape(Rect2(o.x + 30, o.y + 108, 100, 142))                       # ліжко
+	_rect_shape(Rect2(o.x + 212, o.y + 196, 100, 54))                       # стіл
+	_rect_shape(Rect2(o.x + 396, o.y + 108, 108, 42))                       # піч
+	var d = e["door"]
+	var b = e["bed"]
+	var h = e["hearth"]
+	_interactable("door_out", "home_exit", "home", o + Vector2(d[0], d[1]), {}, null, 34.0)
+	_interactable("bed", "bed", "bed", o + Vector2(b[0] + 56, b[1]), {}, null, 40.0)
+	_interactable("hearth", "hearth", "hearth", o + Vector2(h[0], h[1]), {}, null, 40.0)
+	info["interior_spawn"] = o + Vector2(e["spawn"][0], e["spawn"][1])
+
+func _build_spots() -> void:
+	info["spawn"] = Vector2(map["spawn"][0], map["spawn"][1])
+	info["spots"] = {}
+	for k in map["spots"].keys():
+		info["spots"][k] = Vector2(map["spots"][k][0], map["spots"][k][1])
+	var m = map["meadow"]
+	info["meadow"] = Rect2(m[0], m[1], m[2], m[3])
+	var f = map["forest"]
+	info["forest_edge"] = Rect2(f[0], f[1], f[2], f[3])
+
+func _interactable(kind: String, id: String, label: String, pos: Vector2, params: Dictionary, visual, radius: float):
+	var n = Node2D.new()
+	n.set_script(Interactable2D)
+	n.kind = kind
+	n.node_id = id
+	n.label_key = label
+	n.params = params
+	n.visual = visual
+	n.radius = radius
+	n.position = pos
+	add_child(n)
+	interactables.append(n)
+	return n
+
+func _spawn_npcs() -> void:
+	for id in Data.npcs.keys():
+		var n = Node2D.new()
+		n.set_script(NPC2D)
+		n.name = "NPC_" + id
+		ysort.add_child(n)
+		n.setup(id, Data.npcs[id], info["spots"], road_x, road_y)
+		var it = Node2D.new()
+		it.set_script(Interactable2D)
+		it.kind = "npc"
+		it.params = {"npc_id": id}
+		it.radius = 48.0
+		n.add_child(it)
+		n.interact_node = it
+		n._apply_hidden()
+		interactables.append(it)
+		npcs[id] = n
+
+func _spawn_creatures() -> void:
+	var hares = 4 if Settings.preset != "low" else 2
+	for i in range(hares):
+		var c = Node2D.new()
+		c.set_script(Creature2D)
+		ysort.add_child(c)
+		c.setup("hare", info["meadow"], 100 + i)
+		creatures.append(c)
+	var fox = Node2D.new()
+	fox.set_script(Creature2D)
+	ysort.add_child(fox)
+	fox.setup("fox", info["forest_edge"], 77)
+	creatures.append(fox)
+
+# ================================================================ АТМОСФЕРА
+func _soft_tex() -> Texture:
+	return Art2D.sprite_tex("glow")
+
+func _make_glow(p: Vector2, sc: float, alpha := 1.0) -> Sprite:
+	var g = Sprite.new()
+	g.texture = _soft_tex()
+	g.position = p
+	g.scale = Vector2(sc, sc * 0.8)
+	g.material = _add_mat()
+	g.set_meta("alpha", alpha)
+	glow_root.add_child(g)
+	return g
+
+func _make_smoke(p: Vector2) -> CPUParticles2D:
+	var s = CPUParticles2D.new()
+	s.position = p
+	s.texture = _soft_tex()
+	s.amount = 10
+	s.lifetime = 3.2
+	s.direction = Vector2(0.3, -1)
+	s.spread = 12
+	s.gravity = Vector2(6, -4)
+	s.initial_velocity = 18
+	s.scale_amount = 0.12
+	s.scale_amount_random = 0.4
+	s.color = Color(0.85, 0.85, 0.88, 0.35)
+	var grad = Gradient.new()
+	grad.set_color(0, Color(0.8, 0.8, 0.84, 0.45))
+	grad.set_color(1, Color(0.8, 0.8, 0.84, 0.0))
+	s.color_ramp = grad
+	var curve = Curve.new()
+	curve.add_point(Vector2(0, 0.5))
+	curve.add_point(Vector2(1, 2.2))
+	s.scale_amount_curve = curve
+	s.z_index = 50
+	add_child(s)
+	return s
+
+func _line_tex(w: int, h: int, col: Color) -> ImageTexture:
+	var img = Image.new()
+	img.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(col)
+	var t = ImageTexture.new()
+	t.create_from_image(img, 0)
+	return t
+
+func _build_atmosphere() -> void:
+	darkness = ColorRect.new()
+	darkness.name = "Darkness"
+	darkness.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m = CanvasItemMaterial.new()
+	m.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
+	darkness.material = m
+	darkness.rect_size = Vector2(2400, 1400)
+	var dh = Node2D.new()
+	dh.z_index = 100
+	add_child(dh)
+	dh.add_child(darkness)
+	vignette = TextureRect.new()
+	vignette.texture = load("res://assets/art2d/vignette.png")
+	vignette.expand = true
+	vignette.stretch_mode = TextureRect.STRETCH_SCALE
+	vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var vm = CanvasItemMaterial.new()
+	vm.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
+	vignette.material = vm
+	dh.add_child(vignette)
+	fog_rect = ColorRect.new()
+	fog_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fog_rect.rect_size = Vector2(2400, 1400)
+	fog_rect.color = Color(0.8, 0.82, 0.86, 0.0)
+	var fh = Node2D.new()
+	fh.z_index = 102
+	add_child(fh)
+	fh.add_child(fog_rect)
+	# погода: дощ / сніг / листопад (частинки біля камери)
+	var rain = CPUParticles2D.new()
+	rain.texture = _line_tex(1, 9, Color(0.75, 0.82, 0.95, 0.55))
+	rain.amount = 260
+	rain.lifetime = 0.8
+	rain.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	rain.emission_rect_extents = Vector2(760, 20)
+	rain.direction = Vector2(0.15, 1)
+	rain.spread = 2
+	rain.gravity = Vector2(0, 0)
+	rain.initial_velocity = 900
+	rain.z_index = 103
+	particles["rain"] = rain
+	var snow = CPUParticles2D.new()
+	snow.texture = _line_tex(2, 2, Color(1, 1, 1, 0.9))
+	snow.amount = 220
+	snow.lifetime = 7.0
+	snow.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	snow.emission_rect_extents = Vector2(760, 20)
+	snow.direction = Vector2(0.2, 1)
+	snow.spread = 25
+	snow.gravity = Vector2(4, 10)
+	snow.initial_velocity = 60
+	snow.initial_velocity_random = 0.5
+	snow.preprocess = 7.0
+	snow.z_index = 103
+	particles["snow"] = snow
+	var leaves = CPUParticles2D.new()
+	leaves.texture = _line_tex(3, 2, Color(1, 1, 1, 1))
+	leaves.amount = 26
+	leaves.lifetime = 9.0
+	leaves.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	leaves.emission_rect_extents = Vector2(760, 420)
+	leaves.direction = Vector2(1, 0.4)
+	leaves.spread = 30
+	leaves.gravity = Vector2(4, 8)
+	leaves.initial_velocity = 22
+	leaves.angular_velocity = 90
+	leaves.angular_velocity_random = 1.0
+	leaves.preprocess = 9.0
+	var lg = Gradient.new()
+	lg.offsets = PoolRealArray([0.0, 0.15, 0.85, 1.0])
+	lg.colors = PoolColorArray([Color(0.95, 0.55, 0.15, 0.0), Color(0.95, 0.6, 0.18, 1.0), Color(0.85, 0.35, 0.12, 1.0), Color(0.85, 0.35, 0.12, 0.0)])
+	leaves.color_ramp = lg
+	leaves.z_index = 99
+	particles["leaves"] = leaves
+	for k in particles.keys():
+		particles[k].emitting = false
+		add_child(particles[k])
+
+func _view_rect() -> Rect2:
+	var vs = get_viewport_rect().size * camera.zoom
+	return Rect2(camera.get_camera_screen_center() - vs / 2.0, vs)
+
+func _place_screen_fx() -> void:
+	var r = _view_rect().grow(40)
+	darkness.rect_position = r.position
+	darkness.rect_size = r.size
+	vignette.rect_position = r.position
+	vignette.rect_size = r.size
+	vignette.visible = Settings.preset != "low"
+	fog_rect.rect_position = r.position
+	fog_rect.rect_size = r.size
+	var c = r.position + r.size / 2.0
+	particles["rain"].position = Vector2(c.x, r.position.y - 10)
+	particles["snow"].position = Vector2(c.x, r.position.y - 10)
+	particles["leaves"].position = c
+
+# Ключові кадри доби: [година, колір множення (освітлення)]
+const DAY_KEYS = [
+	[0.0, Color(0.20, 0.24, 0.42)],
+	[4.5, Color(0.24, 0.27, 0.46)],
+	[6.0, Color(0.62, 0.50, 0.56)],
+	[7.5, Color(0.98, 0.86, 0.76)],
+	[10.0, Color(1.0, 1.0, 1.0)],
+	[16.0, Color(1.0, 0.98, 0.94)],
+	[18.0, Color(1.0, 0.82, 0.64)],
+	[19.5, Color(0.72, 0.52, 0.54)],
+	[21.0, Color(0.32, 0.32, 0.52)],
+	[24.0, Color(0.20, 0.24, 0.42)],
+]
+const SEASON_TINT = {"spring": Color(1.0, 1.0, 1.0), "summer": Color(1.02, 1.01, 0.96),
+	"autumn": Color(1.04, 0.96, 0.86), "winter": Color(0.9, 0.95, 1.06)}
+
+func update_time() -> void:
+	var h = Game.minutes / 60.0
+	var col: Color = DAY_KEYS[0][1]
+	for i in range(DAY_KEYS.size() - 1):
+		if h >= DAY_KEYS[i][0] and h <= DAY_KEYS[i + 1][0]:
+			var t = (h - DAY_KEYS[i][0]) / max(0.001, DAY_KEYS[i + 1][0] - DAY_KEYS[i][0])
+			col = DAY_KEYS[i][1].linear_interpolate(DAY_KEYS[i + 1][1], t)
+			break
+	var st: Color = SEASON_TINT.get(Game.season_key(), Color(1, 1, 1))
+	col = Color(min(col.r * st.r, 1.0), min(col.g * st.g, 1.0), min(col.b * st.b, 1.0))
+	var dim = {"rain": 0.72, "fog": 0.85, "snow": 0.9}.get(Game.weather, 1.0)
+	col = Color(col.r * dim, col.g * dim, col.b * (dim * 0.5 + 0.5))
+	night = clamp((0.8 - (col.r + col.g + col.b) / 3.0) / 0.45, 0.0, 1.0)
+	if in_interior:
+		col = Color(0.86, 0.74, 0.62)
+		night = 1.0
+	ambient = col
+	darkness.color = col
+	var lights_on = night if not in_interior else 0.0
+	for l in lit_sprites:
+		l.modulate = Color(1, 1, 1, lights_on * 0.95 + (0.08 if Game.weather != "clear" else 0.0) * (1.0 - lights_on))
+	var glow_k = 0.85 if Settings.p("lights") or Settings.preset != "low" else 0.5
+	for g in lamp_glows:
+		g.modulate = Color(1, 1, 1, lights_on * glow_k * float(g.get_meta("alpha")))
+	for c in glow_root.get_children():
+		if c.has_meta("interior"):
+			c.visible = in_interior
+
+func update_season() -> void:
+	var key = Game.season_key()
+	if key != current_season:
+		current_season = key
+		ground.texture = Art2D.tex("res://assets/art2d/ground_%s.png" % key)
+		for e in seasonal:
+			var n = e[1].replace("{s}", key)
+			if Art2D.has(n):
+				Art2D.set_sprite(e[0], n)
+		for e in seasonal_lit:
+			var n2 = e[1].replace("{s}", key)
+			e[0].texture = Art2D.sprite_tex(n2)
+	for e in season_only:
+		e[0].visible = e[1] == key
+	ground_mat.set_shader_param("flow", 0.0 if key == "winter" else 1.0)
+	for wf in waterfalls:
+		wf.visible = key != "winter"
+	_refresh_resources()
+	update_weather()
+
+func update_weather() -> void:
+	var w = Game.weather
+	var low = Settings.preset == "low"
+	particles["rain"].emitting = w == "rain"
+	particles["rain"].amount = 140 if low else 260
+	particles["snow"].emitting = w == "snow" or (current_season == "winter" and w == "clear" and false)
+	particles["leaves"].emitting = current_season == "autumn" and w != "rain" and not low and not in_interior
+	if in_interior:
+		particles["rain"].emitting = false
+		particles["snow"].emitting = false
+	for k in particles.keys():
+		particles[k].visible = particles[k].emitting
+	fog_rect.color.a = 0.32 if w == "fog" and not in_interior else 0.0
+	for s in smokes:
+		s.emitting = not low
+
+func apply_quality() -> void:
+	update_weather()
+	update_time()
+
+# ================================================================ ЦИКЛ
+var wf_t = 0.0
+
+func _process(delta: float) -> void:
+	wf_t += delta * 10.0
+	for wf in waterfalls:
+		wf.frame = int(wf_t) % 4
+	if menu_mode:
+		menu_t += delta
+		camera.position = Vector2(1180 + sin(menu_t * 0.05) * 140.0, 700 + cos(menu_t * 0.04) * 60.0)
+		_place_screen_fx()
+		return
+	if in_interior:
+		camera.position = interior_rect.position + interior_rect.size / 2.0
+	else:
+		camera.position = player.position + Vector2(0, -20)
+	var locked: bool = hud.dialogue_panel.visible or hud.any_panel_open() or busy
+	player.input_enabled = not locked
+	_place_screen_fx()
+	_update_prompt()
+	_update_occluders(delta)
+
+var _alpha_cache = {}
+
+func _alpha_image(t: Texture) -> Image:
+	var k = t.resource_path
+	if not _alpha_cache.has(k):
+		var img = t.get_data()
+		if img and not img.is_empty():
+			img.lock()
+		else:
+			img = null
+		_alpha_cache[k] = img
+	return _alpha_cache[k]
+
+# Чи перекриває непрозорий піксель спрайта тіло гравця (кілька точок від ніг до голови)
+func _covers_player(s: Sprite, pp: Vector2) -> bool:
+	var r = Rect2(s.position + s.offset, s.texture.get_size())
+	if not r.intersects(Rect2(pp + Vector2(-10, -56), Vector2(20, 56))):
+		return false
+	var img = _alpha_image(s.texture)
+	for o in [Vector2(0, -44), Vector2(0, -26), Vector2(-6, -34), Vector2(6, -34), Vector2(0, -10)]:
+		var q = pp + o - r.position
+		if q.x < 0 or q.y < 0 or q.x >= r.size.x or q.y >= r.size.y:
+			continue
+		if img == null or img.get_pixel(int(q.x), int(q.y)).a > 0.5:
+			return true
+	return false
+
+func _update_occluders(delta: float) -> void:
+	var pp: Vector2 = player.position
+	for s in occluders:
+		var target = 1.0
+		if s.position.y > pp.y and abs(s.position.x - pp.x) < 200 and s.position.y - pp.y < 300:
+			if _covers_player(s, pp):
+				target = 0.42
+		var a = s.modulate.a
+		if abs(a - target) > 0.01:
+			s.modulate.a = move_toward(a, target, delta * 3.0)
+			if s.has_meta("lit"):
+				s.get_meta("lit").self_modulate.a = s.modulate.a
+
+func _update_prompt() -> void:
+	var best = null
+	var best_d = 99999.0
+	var pp: Vector2 = player.global_position
+	for it in interactables:
+		if not is_instance_valid(it) or not it.enabled or not it.is_visible_in_tree():
+			continue
+		var d = it.global_position.distance_to(pp)
+		if d < it.radius and d < best_d:
+			best = it
+			best_d = d
+	current_interactable = best
+	if best and not hud.dialogue_panel.visible and not hud.any_panel_open():
+		hud.set_prompt(best.prompt())
+	else:
+		hud.set_prompt("")
+
+func _unhandled_input(event: InputEvent) -> void:
+	if menu_mode or hud == null:
+		return
+	if event.is_action_pressed("pause"):
+		if hud.dialogue_panel.visible:
+			_end_dialogue()
+		elif hud.any_panel_open():
+			hud.close_panels()
+		else:
+			hud.toggle_panel("pause")
+		get_tree().set_input_as_handled()
+		return
+	if get_tree().paused:
+		return
+	if event.is_action_pressed("interact") and not hud.dialogue_panel.visible and not hud.any_panel_open():
+		if current_interactable:
+			interact(current_interactable)
+			get_tree().set_input_as_handled()
+	elif event.is_action_pressed("inventory") and not hud.dialogue_panel.visible:
+		hud.toggle_panel("inventory")
+	elif event.is_action_pressed("skills") and not hud.dialogue_panel.visible:
+		hud.toggle_panel("skills")
+	elif event.is_action_pressed("map") and not hud.dialogue_panel.visible:
+		hud.toggle_panel("map")
+	elif event.is_action_pressed("quicksave"):
+		Game.save_game()
+	elif event.is_action_pressed("quickload"):
+		_load_game()
+	elif event.is_action_pressed("debug_overlay"):
+		hud.toggle_debug()
+	elif event.is_action_pressed("debug_season"):
+		Game.set_season((Game.season() + 1) % 4)
+	elif event.is_action_pressed("debug_weather"):
+		Game.cycle_weather_debug()
+	elif event.is_action_pressed("debug_time"):
+		Game.set_time(fmod(Game.hour() + 3, 24))
+	else:
+		for i in range(5):
+			if event.is_action_pressed("hotbar_%d" % (i + 1)):
+				hud.select_hotbar(i)
+
+# ================================================================ ВЗАЄМОДІЯ
+func interact(it) -> void:
+	match it.kind:
+		"apple_tree", "garden_bed", "herb", "rock":
+			_gather(it)
+		"well":
+			Game.add_item("water_clean", 1)
+			Game.change_stat("cleanliness", 100.0)
+			hud.show_toast(I18n.t("washed"), "water_bucket")
+		"door_in":
+			_go_interior(true)
+		"door_out":
+			_go_interior(false)
+		"bed":
+			_sleep()
+		"hearth":
+			_open_cooking()
+		"npc":
+			_start_dialogue(it.params["npc_id"])
+
+func _gather(it) -> void:
+	if not it.is_ready():
+		hud.show_toast(I18n.t("regrowing"), "hourglass")
+		return
+	var cost = 6.0
+	if Game.stats["stamina"] < cost:
+		hud.show_toast(I18n.t("too_tired"), "q_exclaim")
+		return
+	Game.change_stat("stamina", -cost)
+	var item: String = it.params["item"]
+	var n = int(it.params.get("count", 1))
+	if Game.rng.randf() < float(Game.attributes.get("luck", 5)) / 50.0:
+		n += 1
+	Game.add_item(item, n)
+	Game.practice(it.params.get("skill", "farming"), float(it.params.get("difficulty", 1.0)))
+	Game.node_harvested(it.node_id, int(it.params.get("regrow_minutes", 1440)))
+	it.refresh_visual()
+	Game.advance_minutes(5)
+
+func _refresh_resources() -> void:
+	for it in interactables:
+		if is_instance_valid(it) and it.has_method("refresh_visual"):
+			it.refresh_visual()
+
+func _on_item_used(id: String) -> void:
+	if Game.use_item(id):
+		hud.refresh_inventory()
+
+# ---------------------------------------------------------------- діалоги (канон: аркуш Діалоги)
+func _fill(text: String, npc_id: String, item := "") -> String:
+	var tg = {"ранок": "ранку", "день": "дня", "вечір": "вечора", "ніч": "ночі"}
+	text = text.replace("{time_greeting}", tg.get(Game.time_of_day_key(), "дня"))
+	text = text.replace("{player_name}", str(Game.profile.get("name", "")))
+	if text.find("{rumor}") >= 0:
+		var r = Data.rumors()
+		text = text.replace("{rumor}", r[Game.rng.randi() % r.size()] if r.size() > 0 else "…")
+	text = text.replace("{item}", item)
+	return text
+
+func pick_line(categories: Array, npc_id: String, extra_tags := []) -> String:
+	var lo = float(Game.loyalty.get(npc_id, 0.0))
+	var tod = Game.time_of_day_key()
+	var season_uk: String = Data.SEASON_UK[Game.season()]
+	var pool = []
+	for r in Data.canon.get("dialogues", []):
+		if typeof(r) != TYPE_DICTIONARY:
+			continue
+		if not categories.has(str(r.get("категорія", ""))):
+			continue
+		if lo < float(r.get("лояльність від", -100)) or lo > float(r.get("лояльність до", 100)):
+			continue
+		var t = str(r.get("час", "будь-який"))
+		if t != "будь-який" and t != tod:
+			continue
+		var s = str(r.get("сезон", "будь-який"))
+		if s != "будь-який" and s != season_uk:
+			continue
+		var tag = str(r.get("тег", ""))
+		if tag != "" and not extra_tags.has(tag):
+			continue
+		pool.append(str(r.get("текст", "")))
+	if pool.empty():
+		return "…"
+	return pool[Game.rng.randi() % pool.size()]
+
+func _npc_tags(npc_id: String) -> Array:
+	var d: Dictionary = Data.npcs[npc_id]
+	var tags = ["prof:" + str(d.get("profession", "")), "race:" + str(Game.profile.get("race", "human"))]
+	tags.append("weather:" + {"rain": "rain", "snow": "snow", "fog": "fog"}.get(Game.weather, "none"))
+	if Game.stats["cleanliness"] < float(Data.constant("hygiene_threshold", 30)):
+		tags.append("hygiene_low")
+	return tags
+
+func _npc_display(npc_id: String) -> String:
+	var d: Dictionary = Data.npcs[npc_id]
+	return d.get("name_en", "") if I18n.lang == "en" else d.get("name", "")
+
+func _start_dialogue(npc_id: String) -> void:
+	talking_npc = npc_id
+	var n = npcs[npc_id]
+	n.talking = true
+	n.face_towards(player.position)
+	var tags = _npc_tags(npc_id)
+	var text = ""
+	if tags.has("hygiene_low"):
+		text = pick_line(["реакція на запах"], npc_id, tags)
+	else:
+		var d: Dictionary = Data.npcs[npc_id]
+		var first_item: String = Data.item_name(d.get("shop", ["bread"])[0]).to_lower()
+		text = _fill(pick_line(["привітання"], npc_id, tags), npc_id)
+		var flavour = pick_line(["професія", "погода", "сезон"], npc_id, tags)
+		if flavour != "…":
+			text += " " + _fill(flavour, npc_id, first_item)
+	if int(Game.talked_today.get(npc_id, -1)) != Game.day_index():
+		Game.talked_today[npc_id] = Game.day_index()
+		Game.change_loyalty(npc_id, 1.0)
+		Game.practice("persuasion", 0.5)
+	_show_main_dialogue(npc_id, text)
+
+func _show_main_dialogue(npc_id: String, text: String) -> void:
+	var d: Dictionary = Data.npcs[npc_id]
+	var opts = []
+	var lo = float(Game.loyalty.get(npc_id, 0.0))
+	if lo >= -39:
+		for it in d.get("shop", []):
+			var price = Data.item_price(it, max(lo, 0.0))
+			opts.append({"id": "buy:" + it, "text": "%s %s (%d)" % [I18n.t("buy"), Data.item_name(it).to_lower(), price]})
+			if opts.size() >= 2:
+				break
+	opts.append({"id": "rumors", "text": I18n.t("rumors")})
+	opts.append({"id": "leave", "text": I18n.t("leave")})
+	hud.show_dialogue(_npc_display(npc_id), d.get("portrait", "portrait_m"), text, opts)
+
+func _on_dialogue_choice(id: String) -> void:
+	var npc_id = talking_npc
+	if npc_id == "":
+		hud.hide_dialogue()
+		return
+	if id.begins_with("buy:"):
+		buy_item(npc_id, id.substr(4))
+	elif id == "rumors":
+		_show_main_dialogue(npc_id, _fill(pick_line(["чутки"], npc_id, _npc_tags(npc_id)), npc_id))
+	elif id == "leave":
+		var bye = _fill(pick_line(["прощання"], npc_id, _npc_tags(npc_id)), npc_id)
+		hud.show_toast("%s: %s" % [_npc_display(npc_id), bye], "q_heart")
+		_end_dialogue()
+
+func buy_item(npc_id: String, item: String) -> bool:
+	var lo = float(Game.loyalty.get(npc_id, 0.0))
+	var price = Data.item_price(item, max(lo, 0.0))
+	if Game.money < price:
+		if hud:
+			_show_main_dialogue(npc_id, I18n.t("not_enough_money"))
+		return false
+	Game.add_money(-price)
+	Game.add_item(item, 1)
+	Game.practice("trading")
+	Game.change_loyalty(npc_id, 1.0)
+	if hud:
+		var thanks = _fill(pick_line(["подяка"], npc_id, _npc_tags(npc_id)), npc_id)
+		_show_main_dialogue(npc_id, "%s %s" % [I18n.t("bought") + ": " + Data.item_name(item) + ".", thanks])
+	return true
+
+func _end_dialogue() -> void:
+	if talking_npc != "" and npcs.has(talking_npc):
+		npcs[talking_npc].talking = false
+	talking_npc = ""
+	hud.hide_dialogue()
+
+# ---------------------------------------------------------------- приготування (аркуш Рецепти)
+func cooking_options() -> Array:
+	var out = []
+	for r in Data.canon.get("recipes", []):
+		if typeof(r) != TYPE_DICTIONARY:
+			continue
+		var id = str(r.get("id", ""))
+		if not Data.items.has(id):
+			continue
+		var ings = []
+		for s in str(r.get("інгредієнти", "")).split(","):
+			if s.strip_edges() != "":
+				ings.append(s.strip_edges())
+		var tool = str(r.get("обладнання", ""))
+		var skill = str(r.get("навичка", "cooking"))
+		var need_lvl = float(r.get("мін. рівень", 0))
+		var missing = []
+		for i in ings:
+			if not Game.has_item(i):
+				missing.append(Data.item_name(i) if Data.items.has(i) else str(Data.row("ingredients", i).get("назва", i)))
+		var tool_ok = tool == "" or Game.has_item(tool) or tool == "oven_stone"
+		var lvl_ok = float(Game.skills.get(skill, 0.0)) >= need_lvl
+		var needs = []
+		for i in ings:
+			needs.append(Data.item_name(i) if Data.items.has(i) else str(Data.row("ingredients", i).get("назва", i)))
+		var line = ", ".join(needs)
+		if missing.size() > 0:
+			line += "  —  %s: %s" % [I18n.t("missing"), ", ".join(missing)]
+		if not lvl_ok:
+			line += "  —  %s %s %d" % [I18n.t("need_level"), Data.skill_name(skill), int(need_lvl)]
+		if not tool_ok:
+			line += "  —  %s: %s" % [I18n.t("need_tool"), str(Data.row("equipment", tool).get("назва", tool))]
+		out.append({"id": id, "name": Data.item_name(id), "needs": line, "ok": missing.empty() and tool_ok and lvl_ok,
+			"ings": ings, "skill": skill})
+	return out
+
+func _open_cooking() -> void:
+	hud.show_cook(cooking_options())
+
+func cook(recipe_id: String) -> bool:
+	for o in cooking_options():
+		if o["id"] == recipe_id and o["ok"]:
+			for i in o["ings"]:
+				Game.remove_item(i, 1)
+			Game.add_item(recipe_id, 1)
+			Game.practice(o["skill"], 1.0)
+			Game.advance_minutes(30)
+			return true
+	return false
+
+func _on_cook(recipe_id) -> void:
+	if cook(recipe_id):
+		hud.show_toast("%s: %s" % [I18n.t("cooked"), Data.item_name(recipe_id)], "soup")
+	_open_cooking()
+
+# ---------------------------------------------------------------- сон і двері
+func _sleep() -> void:
+	busy = true
+	yield(hud.fade_to(1.0, 0.6), "completed")
+	var need: float = fmod(7 * 60 - Game.minutes + 1440.0, 1440.0)
+	if need < 60.0:
+		need += 1440.0
+	Game.advance_minutes(need)
+	Game.change_stat("stamina", 100)
+	Game.change_stat("health", 25)
+	_refresh_resources()
+	update_time()
+	yield(hud.fade_to(0.0, 0.6), "completed")
+	hud.show_toast(I18n.t("slept"), "moon")
+	busy = false
+
+func _go_interior(enter: bool) -> void:
+	busy = true
+	yield(hud.fade_to(1.0, 0.3), "completed")
+	player.position = info["interior_spawn"] if enter else info["spawn"]
+	_set_interior(enter)
+	camera.position = interior_rect.position + interior_rect.size / 2.0 if enter else player.position
+	camera.reset_smoothing()
+	yield(hud.fade_to(0.0, 0.3), "completed")
+	busy = false
+
+func _set_interior(on: bool) -> void:
+	in_interior = on
+	if on:
+		camera.limit_left = -10000000
+		camera.limit_top = -10000000
+		camera.limit_right = 10000000
+		camera.limit_bottom = 10000000
+	else:
+		camera.limit_left = 0
+		camera.limit_top = 0
+		camera.limit_right = int(map["size"][0])
+		camera.limit_bottom = int(map["size"][1])
+	for s in smokes:
+		s.visible = not on
+	update_time()
+	update_weather()
+
+# ---------------------------------------------------------------- події часу
+func _on_hour(h: int) -> void:
+	for id in npcs.keys():
+		if id != talking_npc:
+			npcs[id].on_hour(h)
+	_refresh_resources()
+
+func _on_tick() -> void:
+	update_time()
+
+func _on_season(_s) -> void:
+	update_season()
+
+func _on_weather(_w) -> void:
+	update_weather()
+	update_time()
+
+func _on_settings() -> void:
+	apply_quality()
+
+# ---------------------------------------------------------------- меню паузи
+func _on_pause_action(a: String) -> void:
+	match a:
+		"resume":
+			hud.close_panels()
+		"save":
+			Game.save_game()
+		"load":
+			_load_game()
+		"main_menu":
+			get_tree().paused = false
+			Game.time_running = false
+			get_tree().change_scene("res://scenes/main_menu.tscn")
+		"exit":
+			get_tree().quit()
+
+func _load_game() -> void:
+	if not Game.has_save():
+		hud.show_toast(I18n.t("no_save"), "q_exclaim")
+		return
+	get_tree().paused = false
+	if Game.load_game():
+		get_tree().reload_current_scene()

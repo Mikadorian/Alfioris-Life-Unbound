@@ -42,58 +42,52 @@ func _run() -> void:
 	check(Data.season_of_day(271) == 3 and Data.season_of_day(1) == 0, "calendar season edges")
 	check(Data.item_price("bread", 0) == 10 and Data.item_price("bread", 100) == 8, "price with max reputation discount (Константи)")
 
-	# 2. Світ
+	# 2. Світ (2D, вид згори 3/4)
 	Game.reset_new_game({"name": "Тест", "gender": "f"})
-	Game.player_pos = Vector3(-7, 0, -1.0)
-	var world = load("res://scenes/world.tscn").instance()
+	var world = load("res://scenes/world2d.tscn").instance()
 	root.add_child(world)
 	yield(frames(5), "completed")
+	Game.time_running = false
 	check(world.player != null, "player spawned")
-	check(world.info["mesh_instances"] > 20 and world.info["mesh_instances"] < 400, "world batched into chunk meshes", str(world.info["mesh_instances"]))
+	check(world.ground.texture != null and world.ground.texture.get_width() == 2560, "painted ground loaded (2560×1680)")
+	check(world.ysort.get_child_count() > 250, "objects placed in Y-sort", str(world.ysort.get_child_count()))
+	check(world.player.get_parent() == world.ysort, "player depth-sorted with objects")
 	check(world.npcs.size() == 3, "3 NPCs spawned (baker, farmer, trader)")
 	check(world.interactables.size() >= 30, "interactables placed", str(world.interactables.size()))
-	_log("      mesh instances: %d, interactables: %d" % [world.info["mesh_instances"], world.interactables.size()])
+	check(world.lit_sprites.size() >= 14 and world.smokes.size() >= 7, "window lights and chimney smoke", "%d/%d" % [world.lit_sprites.size(), world.smokes.size()])
+	_log("      objects: %d, interactables: %d, colliders: %d" % [world.ysort.get_child_count(), world.interactables.size(), world.colliders.get_child_count()])
 
-	# 3. Рух і колізія: камера тимчасово рівно (yaw 0), щоб вісі вводу збігались зі світом
-	world.camera.yaw_target = 0.0
-	world.camera.snap()
-	yield(frames(2), "completed")
+	# 3. Рух і колізія (пікселі карти)
 	var p = world.player
-	p.translation = Vector3(-7, 0, -1.0)
+	p.position = Vector2(1135, 830)
 	p.test_input = Vector2(0, -1)
-	yield(frames(150), "completed")
+	yield(frames(90), "completed")
 	p.test_input = Vector2.ZERO
-	var z: float = p.translation.z
-	check(z > -4.6 and z < -3.0, "player blocked by house wall", "z=%.2f" % z)
-	# рух по дорозі на схід
-	p.translation = Vector3(0, 0, 0)
+	check(p.position.y > 790 and p.position.y < 815, "player blocked by house wall", "y=%.1f" % p.position.y)
+	p.position = Vector2(1280, 840)
 	p.test_input = Vector2(1, 0)
 	yield(frames(60), "completed")
 	p.test_input = Vector2.ZERO
-	check(p.translation.x > 2.5, "player walks along road", "x=%.2f" % p.translation.x)
-	check(abs(p.translation.y) < 0.01, "player stays on ground (no falling)")
-	# річка: йдемо з дороги на захід через берег поза мостом — має зупинитись
-	p.translation = Vector3(-9, 0, 6.0)
+	check(p.position.x > 1360, "player walks along road", "x=%.1f" % p.position.x)
+	p.position = Vector2(1060, 1060)
 	p.test_input = Vector2(-1, 0)
-	yield(frames(150), "completed")
+	yield(frames(120), "completed")
 	p.test_input = Vector2.ZERO
-	check(p.translation.x > -12.0, "river bank blocks player", "x=%.2f" % p.translation.x)
-	# міст: по z=0 можна перейти річку
-	p.translation = Vector3(-9, 0, 0)
+	check(p.position.x > 975, "river bank blocks player", "x=%.1f" % p.position.x)
+	p.position = Vector2(1060, 840)
 	p.test_input = Vector2(-1, 0)
 	yield(frames(260), "completed")
 	p.test_input = Vector2.ZERO
-	check(p.translation.x < -17.0, "bridge lets player cross river", "x=%.2f" % p.translation.x)
-	# справжні дії з карти вводу (WASD) і клавіша дії E через InputEventAction
-	p.translation = Vector3(0, 0, 0)
+	check(p.position.x < 860, "bridge lets player cross river", "x=%.1f" % p.position.x)
+	p.position = Vector2(1280, 1000)
 	Input.action_press("move_down")
 	yield(frames(40), "completed")
 	Input.action_release("move_down")
-	check(p.translation.z > 1.0, "input map: move_down moves player south", "z=%.2f" % p.translation.z)
-	p.translation = Vector3(-3.0, 0, 3.9)  # біля колодязя
+	check(p.position.y > 1040, "input map: move_down moves player south", "y=%.1f" % p.position.y)
+	p.position = Vector2(1362, 978)
 	yield(frames(3), "completed")
 	world._process(0.016)
-	_log("      nearest: %s at %s" % [str(world.current_interactable.kind if world.current_interactable else null), str(p.translation)])
+	_log("      nearest: %s" % str(world.current_interactable.kind if world.current_interactable else null))
 	var w_before: int = Game.inventory.get("water_clean", 0)
 	var ev = InputEventAction.new()
 	ev.action = "interact"
@@ -102,34 +96,36 @@ func _run() -> void:
 	root.unhandled_input(ev)
 	yield(frames(3), "completed")
 	check(Game.inventory.get("water_clean", 0) == w_before + 1, "E at the well gives clean water", str(Game.inventory))
-	# біг витрачає витривалість
 	Game.stats["stamina"] = 100.0
-	p.translation = Vector3(0, 0, 10)
+	p.position = Vector2(1280, 1100)
 	p.test_input = Vector2(0, 1)
 	p.test_run = true
 	yield(frames(60), "completed")
 	p.test_input = Vector2.ZERO
 	p.test_run = false
 	check(Game.stats["stamina"] < 95.0, "running drains stamina", str(Game.stats["stamina"]))
-
-	# 3b. Система анімацій і шарів
+	# 3b. Анімації 2D-персонажа (JSON-метадані аркуша)
 	var act = p.actor
-	check(act.resolve_anim("sprint") == "walk" and act.resolve_anim("fishing_unknown") == "idle", "missing animations fall back (sprint→run→walk)")
-	act.play("walk")
-	act.anim_time = 0.3
-	act._update_frame()
-	var fr: int = act.sprite.frame
-	check(fr >= 1 and fr <= 4, "walk frames come from JSON metadata", str(fr))
-	var lay = act.add_layer("res://assets/sprites/npc_baker.png")
-	act.anim_time = 0.55
-	act._update_frame()
-	check(lay != null and lay.frame == act.sprite.frame, "modular layer follows body frame")
-	act.clear_layers()
-	act.directions = ["down", "down_left", "left", "up_left", "up", "up_right", "right", "down_right"]
-	act.face_world_dir(Vector3(-1, 0, 1), 0.0)
-	check(act.facing_name == "down_left", "8-direction facing (down-left)", act.facing_name)
-	act.directions = ["down", "left", "right", "up"]
-	act.face_world_dir(Vector3(0, 0, 1), 0.0)
+	act.face_vector(Vector2(-1, 0))
+	check(act.meta["directions"][act.facing] == "left", "facing left from input", str(act.facing))
+	act.face_vector(Vector2(0, 1))
+	act.animate(0.3, true)
+	var col: int = act.frame % act.hframes
+	check(col >= 1 and col <= 4 and act.frame / act.hframes == act.dir_index("down"), "walk frames come from JSON metadata", str(act.frame))
+	act.animate(0.1, false)
+	check(act.frame % act.hframes == 0, "idle frame when standing")
+	# 3c. Дерево перед гравцем стає напівпрозорим
+	var occ = world.occluders[0]
+	for o in world.occluders:
+		if o.get_meta("art").begins_with("tree_oak"):
+			occ = o
+			break
+	p.position = occ.position + Vector2(0, -30)
+	yield(frames(40), "completed")
+	check(occ.modulate.a < 0.8, "tree in front of player fades", str(occ.modulate.a))
+	p.position = Vector2(1280, 1000)
+	yield(frames(40), "completed")
+	check(occ.modulate.a > 0.95, "tree opaque again when player leaves", str(occ.modulate.a))
 	# 4. Збір ресурсу
 	var tree = _find(world, "apple_tree")
 	var before: int = Game.inventory.get("apple", 0)
@@ -178,14 +174,25 @@ func _run() -> void:
 	Game.set_season(3)
 	yield(frames(2), "completed")
 	check(Game.season_key() == "winter", "season switch to winter")
-	var mats: Dictionary = world.info["materials"]
-	check(world.get_node("Mat_snow_roof").visible and world.get_node("Mat_decor_winter").visible and not world.get_node("Mat_flowers_spring").visible, "winter visuals: snowy roofs and snowdrifts, no flowers")
-	check(world.atmosphere.water_frozen, "winter: river frozen")
-	check(mats["foliage_a"].albedo_color.b > 0.95, "winter: snow-covered tree crowns")
+	check(world.ground.texture.resource_path.find("winter") >= 0, "winter ground (snow, ice)")
+	var any_house = null
+	for o in world.occluders:
+		if o.get_meta("art").begins_with("house_"):
+			any_house = o
+			break
+	check(any_house != null and any_house.get_meta("art").ends_with("_winter"), "winter visuals: snowy roofs", str(any_house.get_meta("art") if any_house else ""))
+	var pumpkin_hidden = true
+	var snowman_on = false
+	for e in world.season_only:
+		if e[1] == "autumn" and e[0].visible:
+			pumpkin_hidden = false
+		if e[1] == "winter" and e[0].visible:
+			snowman_on = true
+	check(pumpkin_hidden and snowman_on, "winter: pumpkins gone, snowman appears")
+	check(not world.waterfalls[0].visible, "winter: waterfall frozen")
 	Game.set_season(0)
 	yield(frames(2), "completed")
-	check(world.get_node("Mat_flowers_spring").visible and not world.get_node("Mat_decor_winter").visible, "spring: tulips visible, snow gone")
-	check(not world.atmosphere.water_frozen, "spring: river flows again")
+	check(world.ground.texture.resource_path.find("spring") >= 0 and world.waterfalls[0].visible, "spring: river and waterfall flow again")
 	Game.set_season(2)
 	# 10. NPC розклад
 	Game.set_time(23.0)
@@ -199,26 +206,30 @@ func _run() -> void:
 	# 10b. Торговець на ринку
 	Game.set_time(10.0)
 	world._on_hour(10)
-	yield(frames(1500), "completed")
+	Engine.time_scale = 6.0
+	yield(frames(400), "completed")
+	Engine.time_scale = 1.0
 	var tr = world.npcs["trader_goran"]
-	check(tr.visible and tr.translation.distance_to(world.info["spots"]["market"]["pos"]) < 0.5, "trader stands at the market stall", str(tr.translation))
+	check(tr.visible and tr.position.distance_to(world.info["spots"]["market"]) < 4.0, "trader walks the roads to the market stall", str(tr.position))
 	check(world.buy_item("trader_goran", "honey") or Game.money < 20, "trader sells canon items")
-	# 10c. Ізометрична камера: введення «вгору» рухає вгору по екрану
-	world.camera.yaw_target = PI / 4
-	world.camera.snap()
-	p.translation = Vector3(0, 0, 0)
-	p.test_input = Vector2(0, -1)
-	yield(frames(30), "completed")
-	p.test_input = Vector2.ZERO
-	var moved: Vector3 = p.translation
-	check(moved.x < -0.5 and moved.z < -0.5, "iso camera: W moves diagonally up-screen", str(moved))
+	# 10c. Ніч: вікна й ліхтарі світяться, вдень — ні
+	Game.set_time(22.0)
+	world.update_time()
+	check(world.night > 0.8 and world.lit_sprites[0].modulate.a > 0.7, "night: windows lit", str(world.night))
+	Game.set_time(12.0)
+	world.update_time()
+	check(world.night < 0.1 and world.lit_sprites[0].modulate.a < 0.2, "day: lights off", str(world.night))
 	# 11. Інтер'єр
 	world._set_interior(true)
-	p.translation = world.info["interior_spawn"]
+	p.position = world.info["interior_spawn"]
 	yield(frames(10), "completed")
-	check(world.atmosphere.interior_mode, "interior mode on")
+	check(world.in_interior and world.interior_rect.has_point(p.position), "interior mode on")
 	var hearth = _find(world, "hearth")
-	check(hearth != null and hearth.global_transform.origin.distance_to(p.translation) < 6.0, "hearth inside the home")
+	check(hearth != null and hearth.global_position.distance_to(p.position) < 320.0, "hearth inside the home")
+	p.test_input = Vector2(0, -1)
+	yield(frames(120), "completed")
+	p.test_input = Vector2.ZERO
+	check(world.interior_rect.has_point(p.position), "interior walls hold the player")
 	world._set_interior(false)
 	# 12. Збереження/завантаження
 	Game.money = 123

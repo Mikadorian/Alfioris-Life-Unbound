@@ -1,0 +1,31 @@
+{
+ "_note": "v0.1: синтезована хода з концептів (4 напрямки). Замінити на аркуш із генератора — оновити лише цей JSON.",
+ "directions": [
+  "down",
+  "left",
+  "right",
+  "up"
+ ],
+ "hframes": 5,
+ "vframes": 4,
+ "animations": {
+  "idle": {
+   "block": 0,
+   "start": 0,
+   "frames": 1,
+   "fps": 4,
+   "loop": true
+  },
+  "walk": {
+   "block": 0,
+   "start": 1,
+   "frames": 4,
+   "fps": 8,
+   "loop": true
+  }
+ },
+ "anchor": [
+  11,
+  60
+ ]
+}

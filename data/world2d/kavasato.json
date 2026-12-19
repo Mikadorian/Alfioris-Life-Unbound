@@ -1,0 +1,1794 @@
+{
+ "size": [
+  2560,
+  1680
+ ],
+ "crossroad": [
+  1280,
+  840
+ ],
+ "road_ns": [
+  1240,
+  1320
+ ],
+ "road_ew": [
+  800,
+  880
+ ],
+ "rivers": [
+  [
+   880,
+   980
+  ],
+  [
+   1630,
+   1730
+  ]
+ ],
+ "waterfall_y": 470,
+ "objects": [
+  {
+   "kind": "house",
+   "x": 1135,
+   "y": 790,
+   "variant": "home",
+   "w": 150,
+   "collide": [
+    -80,
+    -105,
+    80,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "home"
+  },
+  {
+   "kind": "house",
+   "x": 1500,
+   "y": 790,
+   "variant": "bakery",
+   "w": 160,
+   "annex": true,
+   "collide": [
+    -86,
+    -105,
+    140,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "bakery"
+  },
+  {
+   "kind": "house",
+   "x": 1135,
+   "y": 1150,
+   "variant": "plain",
+   "w": 150,
+   "collide": [
+    -80,
+    -100,
+    80,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "livia"
+  },
+  {
+   "kind": "house",
+   "x": 1465,
+   "y": 1150,
+   "variant": "plain2",
+   "w": 150,
+   "collide": [
+    -80,
+    -100,
+    80,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "trader_home"
+  },
+  {
+   "kind": "house",
+   "x": 2190,
+   "y": 1230,
+   "variant": "far1",
+   "w": 140,
+   "collide": [
+    -75,
+    -95,
+    75,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "far"
+  },
+  {
+   "kind": "house",
+   "x": 400,
+   "y": 1250,
+   "variant": "far2",
+   "w": 140,
+   "collide": [
+    -75,
+    -95,
+    75,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "far"
+  },
+  {
+   "kind": "house",
+   "x": 2230,
+   "y": 560,
+   "variant": "far3",
+   "w": 130,
+   "collide": [
+    -70,
+    -95,
+    70,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "far"
+  },
+  {
+   "kind": "bridge",
+   "x": 930,
+   "y": 880,
+   "x0": 858,
+   "x1": 1002
+  },
+  {
+   "kind": "bridge",
+   "x": 1680,
+   "y": 880,
+   "x0": 1608,
+   "x1": 1752
+  },
+  {
+   "kind": "lamp",
+   "x": 850,
+   "y": 794
+  },
+  {
+   "kind": "lamp",
+   "x": 1010,
+   "y": 794
+  },
+  {
+   "kind": "lamp",
+   "x": 1600,
+   "y": 794
+  },
+  {
+   "kind": "lamp",
+   "x": 1760,
+   "y": 794
+  },
+  {
+   "kind": "lamp",
+   "x": 1226,
+   "y": 640
+  },
+  {
+   "kind": "lamp",
+   "x": 1334,
+   "y": 1040
+  },
+  {
+   "kind": "lamp",
+   "x": 1334,
+   "y": 420
+  },
+  {
+   "kind": "sign_bread",
+   "x": 1368,
+   "y": 760
+  },
+  {
+   "kind": "barrel",
+   "x": 1440,
+   "y": 816
+  },
+  {
+   "kind": "barrel",
+   "x": 1464,
+   "y": 824
+  },
+  {
+   "kind": "barrel",
+   "x": 1440,
+   "y": 842
+  },
+  {
+   "kind": "barrel",
+   "x": 1592,
+   "y": 812
+  },
+  {
+   "kind": "barrel",
+   "x": 1612,
+   "y": 830
+  },
+  {
+   "kind": "sack",
+   "x": 1612,
+   "y": 830
+  },
+  {
+   "kind": "crate",
+   "x": 1048,
+   "y": 822
+  },
+  {
+   "kind": "crate",
+   "x": 1050,
+   "y": 806
+  },
+  {
+   "kind": "barrel",
+   "x": 1222,
+   "y": 812
+  },
+  {
+   "kind": "well",
+   "x": 1362,
+   "y": 958,
+   "collide": [
+    -24,
+    -20,
+    24,
+    4
+   ]
+  },
+  {
+   "kind": "fence_rect",
+   "x": 0,
+   "y": 0,
+   "x0": 596,
+   "y0": 600,
+   "x1": 856,
+   "y1": 776,
+   "gate": [
+    "bottom",
+    700,
+    760
+   ]
+  },
+  {
+   "kind": "crop_bed",
+   "x": 630,
+   "y": 640,
+   "item": "cabbage"
+  },
+  {
+   "kind": "crop_bed",
+   "x": 690,
+   "y": 640,
+   "item": "carrot"
+  },
+  {
+   "kind": "crop_bed",
+   "x": 750,
+   "y": 640,
+   "item": "onion"
+  },
+  {
+   "kind": "crop_bed",
+   "x": 810,
+   "y": 640,
+   "item": "cabbage"
+  },
+  {
+   "kind": "crop_bed",
+   "x": 630,
+   "y": 686,
+   "item": "carrot"
+  },
+  {
+   "kind": "crop_bed",
+   "x": 690,
+   "y": 686,
+   "item": "onion"
+  },
+  {
+   "kind": "crop_bed",
+   "x": 750,
+   "y": 686,
+   "item": "cabbage"
+  },
+  {
+   "kind": "crop_bed",
+   "x": 810,
+   "y": 686,
+   "item": "carrot"
+  },
+  {
+   "kind": "crop_bed",
+   "x": 630,
+   "y": 732,
+   "item": "onion"
+  },
+  {
+   "kind": "crop_bed",
+   "x": 690,
+   "y": 732,
+   "item": "cabbage"
+  },
+  {
+   "kind": "crop_bed",
+   "x": 750,
+   "y": 732,
+   "item": "carrot"
+  },
+  {
+   "kind": "crop_bed",
+   "x": 810,
+   "y": 732,
+   "item": "onion"
+  },
+  {
+   "kind": "scarecrow",
+   "x": 820,
+   "y": 700
+  },
+  {
+   "kind": "fence_rect",
+   "x": 0,
+   "y": 0,
+   "x0": 596,
+   "y0": 930,
+   "x1": 856,
+   "y1": 1110,
+   "gate": [
+    "top",
+    700,
+    760
+   ]
+  },
+  {
+   "kind": "pumpkin",
+   "x": 759,
+   "y": 996,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 648,
+   "y": 1088,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 623,
+   "y": 1055,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 637,
+   "y": 1090,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 788,
+   "y": 973,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 669,
+   "y": 999,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 719,
+   "y": 1082,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 720,
+   "y": 1005,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 622,
+   "y": 972,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 769,
+   "y": 1060,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 787,
+   "y": 962,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 687,
+   "y": 1082,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 721,
+   "y": 997,
+   "season": "autumn"
+  },
+  {
+   "kind": "pumpkin",
+   "x": 671,
+   "y": 1086,
+   "season": "autumn"
+  },
+  {
+   "kind": "boat",
+   "x": 935,
+   "y": 770
+  },
+  {
+   "kind": "fence_rect",
+   "x": 0,
+   "y": 0,
+   "x0": 1776,
+   "y0": 600,
+   "x1": 2040,
+   "y1": 780,
+   "gate": [
+    "bottom",
+    1880,
+    1940
+   ]
+  },
+  {
+   "kind": "tomato",
+   "x": 1800,
+   "y": 640
+  },
+  {
+   "kind": "tomato",
+   "x": 1848,
+   "y": 640
+  },
+  {
+   "kind": "tomato",
+   "x": 1896,
+   "y": 640
+  },
+  {
+   "kind": "tomato",
+   "x": 1944,
+   "y": 640
+  },
+  {
+   "kind": "tomato",
+   "x": 1992,
+   "y": 640
+  },
+  {
+   "kind": "tomato",
+   "x": 1800,
+   "y": 686
+  },
+  {
+   "kind": "tomato",
+   "x": 1848,
+   "y": 686
+  },
+  {
+   "kind": "tomato",
+   "x": 1896,
+   "y": 686
+  },
+  {
+   "kind": "tomato",
+   "x": 1944,
+   "y": 686
+  },
+  {
+   "kind": "tomato",
+   "x": 1992,
+   "y": 686
+  },
+  {
+   "kind": "tomato",
+   "x": 1800,
+   "y": 732
+  },
+  {
+   "kind": "tomato",
+   "x": 1848,
+   "y": 732
+  },
+  {
+   "kind": "tomato",
+   "x": 1896,
+   "y": 732
+  },
+  {
+   "kind": "tomato",
+   "x": 1944,
+   "y": 732
+  },
+  {
+   "kind": "tomato",
+   "x": 1992,
+   "y": 732
+  },
+  {
+   "kind": "scarecrow",
+   "x": 2010,
+   "y": 690
+  },
+  {
+   "kind": "tree",
+   "x": 1820,
+   "y": 980,
+   "variant": "apple",
+   "resource": true
+  },
+  {
+   "kind": "tree",
+   "x": 1900,
+   "y": 1000,
+   "variant": "apple",
+   "resource": true
+  },
+  {
+   "kind": "tree",
+   "x": 1980,
+   "y": 975,
+   "variant": "apple",
+   "resource": true
+  },
+  {
+   "kind": "tree",
+   "x": 2060,
+   "y": 1000,
+   "variant": "apple",
+   "resource": true
+  },
+  {
+   "kind": "tree",
+   "x": 1850,
+   "y": 1080,
+   "variant": "apple",
+   "resource": true
+  },
+  {
+   "kind": "tree",
+   "x": 1940,
+   "y": 1095,
+   "variant": "apple",
+   "resource": true
+  },
+  {
+   "kind": "tree",
+   "x": 2030,
+   "y": 1080,
+   "variant": "apple",
+   "resource": true
+  },
+  {
+   "kind": "stall",
+   "x": 1995,
+   "y": 850,
+   "collide": [
+    -52,
+    -30,
+    52,
+    4
+   ]
+  },
+  {
+   "kind": "tree",
+   "x": 1200,
+   "y": 925,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1345,
+   "y": 925,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 1360,
+   "y": 590,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 1020,
+   "y": 600,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 1600,
+   "y": 980,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1050,
+   "y": 1010,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 850,
+   "y": 540,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1790,
+   "y": 540,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 1560,
+   "y": 560,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 560,
+   "y": 860,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 2100,
+   "y": 760,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 760,
+   "y": 1180,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 1250,
+   "y": 1260,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1700,
+   "y": 1250,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 2066,
+   "y": 321,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2129,
+   "y": 285,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 580,
+   "y": 173,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 2094,
+   "y": 75,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 158,
+   "y": 95,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2259,
+   "y": 103,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 1439,
+   "y": 129,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 818,
+   "y": 290,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2032,
+   "y": 321,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 647,
+   "y": 78,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 2470,
+   "y": 106,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 238,
+   "y": 320,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 558,
+   "y": 219,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 1097,
+   "y": 148,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 746,
+   "y": 208,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 141,
+   "y": 122,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 584,
+   "y": 111,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2320,
+   "y": 338,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 806,
+   "y": 114,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 1121,
+   "y": 147,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 633,
+   "y": 192,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 52,
+   "y": 164,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 2189,
+   "y": 185,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 2530,
+   "y": 272,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 362,
+   "y": 111,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1187,
+   "y": 376,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 94,
+   "y": 211,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 1915,
+   "y": 206,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 404,
+   "y": 84,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2387,
+   "y": 251,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 590,
+   "y": 361,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 2502,
+   "y": 218,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1471,
+   "y": 111,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 781,
+   "y": 316,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 651,
+   "y": 333,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2231,
+   "y": 333,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1127,
+   "y": 109,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2248,
+   "y": 378,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1078,
+   "y": 248,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 407,
+   "y": 86,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 572,
+   "y": 390,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 54,
+   "y": 383,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 2512,
+   "y": 303,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 749,
+   "y": 206,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 686,
+   "y": 315,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 2367,
+   "y": 382,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 1061,
+   "y": 85,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 1120,
+   "y": 197,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 601,
+   "y": 65,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 782,
+   "y": 120,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2120,
+   "y": 152,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1834,
+   "y": 119,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 506,
+   "y": 75,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 192,
+   "y": 163,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1428,
+   "y": 98,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1542,
+   "y": 356,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 1040,
+   "y": 359,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 273,
+   "y": 271,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 282,
+   "y": 1545,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 2194,
+   "y": 1563,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2063,
+   "y": 1574,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 661,
+   "y": 1514,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 191,
+   "y": 1474,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 39,
+   "y": 1443,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 395,
+   "y": 1593,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 70,
+   "y": 1642,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 323,
+   "y": 1601,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 1110,
+   "y": 1441,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 2443,
+   "y": 1652,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 155,
+   "y": 1564,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 1867,
+   "y": 1579,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 1024,
+   "y": 1612,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 615,
+   "y": 1493,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 188,
+   "y": 1448,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 1188,
+   "y": 1452,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 2240,
+   "y": 1655,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 635,
+   "y": 1560,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 1828,
+   "y": 1580,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1771,
+   "y": 1585,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1515,
+   "y": 1561,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1449,
+   "y": 1572,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 601,
+   "y": 1575,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 628,
+   "y": 1513,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2311,
+   "y": 1458,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 431,
+   "y": 1522,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1989,
+   "y": 1556,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 636,
+   "y": 1499,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1077,
+   "y": 1530,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 2446,
+   "y": 1457,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 1026,
+   "y": 1521,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 417,
+   "y": 644,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 219,
+   "y": 519,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 2091,
+   "y": 1381,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 2194,
+   "y": 983,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 102,
+   "y": 1338,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 2408,
+   "y": 527,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 330,
+   "y": 978,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2489,
+   "y": 1064,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 114,
+   "y": 505,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 515,
+   "y": 1394,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2240,
+   "y": 556,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 2190,
+   "y": 754,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 89,
+   "y": 1168,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 354,
+   "y": 451,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 2306,
+   "y": 1261,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 424,
+   "y": 1365,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 2319,
+   "y": 1351,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2090,
+   "y": 471,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 304,
+   "y": 471,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 359,
+   "y": 1353,
+   "variant": "pine"
+  },
+  {
+   "kind": "tree",
+   "x": 2443,
+   "y": 560,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 1010,
+   "y": 444,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 840,
+   "y": 540,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1016,
+   "y": 680,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1012,
+   "y": 1175,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 852,
+   "y": 1284,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1018,
+   "y": 1386,
+   "variant": "oak_c"
+  },
+  {
+   "kind": "tree",
+   "x": 1764,
+   "y": 427,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1596,
+   "y": 578,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1600,
+   "y": 1036,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 1768,
+   "y": 1177,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "tree",
+   "x": 1598,
+   "y": 1264,
+   "variant": "oak_b"
+  },
+  {
+   "kind": "tree",
+   "x": 1769,
+   "y": 1411,
+   "variant": "oak_a"
+  },
+  {
+   "kind": "flowerbush",
+   "x": 1040,
+   "y": 794
+  },
+  {
+   "kind": "flowerbush",
+   "x": 1230,
+   "y": 794
+  },
+  {
+   "kind": "flowerbush",
+   "x": 1400,
+   "y": 794
+  },
+  {
+   "kind": "flowerbush",
+   "x": 1040,
+   "y": 1154
+  },
+  {
+   "kind": "flowerbush",
+   "x": 1230,
+   "y": 1154
+  },
+  {
+   "kind": "flowerbush",
+   "x": 1370,
+   "y": 1154
+  },
+  {
+   "kind": "flowerbush",
+   "x": 1560,
+   "y": 1154
+  },
+  {
+   "kind": "flowerbush",
+   "x": 2100,
+   "y": 1234
+  },
+  {
+   "kind": "flowerbush",
+   "x": 2280,
+   "y": 1234
+  },
+  {
+   "kind": "flowerbush",
+   "x": 310,
+   "y": 1254
+  },
+  {
+   "kind": "flowerbush",
+   "x": 490,
+   "y": 1254
+  },
+  {
+   "kind": "flowerbush",
+   "x": 2145,
+   "y": 564
+  },
+  {
+   "kind": "flowerbush",
+   "x": 2315,
+   "y": 564
+  },
+  {
+   "kind": "leafpile",
+   "x": 1369,
+   "y": 611,
+   "season": "autumn"
+  },
+  {
+   "kind": "leafpile",
+   "x": 629,
+   "y": 988,
+   "season": "autumn"
+  },
+  {
+   "kind": "leafpile",
+   "x": 626,
+   "y": 1004,
+   "season": "autumn"
+  },
+  {
+   "kind": "leafpile",
+   "x": 770,
+   "y": 1002,
+   "season": "autumn"
+  },
+  {
+   "kind": "leafpile",
+   "x": 747,
+   "y": 1360,
+   "season": "autumn"
+  },
+  {
+   "kind": "leafpile",
+   "x": 1575,
+   "y": 1132,
+   "season": "autumn"
+  },
+  {
+   "kind": "leafpile",
+   "x": 762,
+   "y": 933,
+   "season": "autumn"
+  },
+  {
+   "kind": "leafpile",
+   "x": 1898,
+   "y": 565,
+   "season": "autumn"
+  },
+  {
+   "kind": "leafpile",
+   "x": 1116,
+   "y": 664,
+   "season": "autumn"
+  },
+  {
+   "kind": "leafpile",
+   "x": 1093,
+   "y": 1321,
+   "season": "autumn"
+  },
+  {
+   "kind": "leafpile",
+   "x": 1125,
+   "y": 1287,
+   "season": "autumn"
+  },
+  {
+   "kind": "bush",
+   "x": 1850,
+   "y": 462
+  },
+  {
+   "kind": "bush",
+   "x": 200,
+   "y": 1107
+  },
+  {
+   "kind": "bush",
+   "x": 593,
+   "y": 1051
+  },
+  {
+   "kind": "bush",
+   "x": 1410,
+   "y": 660
+  },
+  {
+   "kind": "bush",
+   "x": 1771,
+   "y": 1371
+  },
+  {
+   "kind": "bush",
+   "x": 2030,
+   "y": 1226
+  },
+  {
+   "kind": "bush",
+   "x": 2144,
+   "y": 1399
+  },
+  {
+   "kind": "bush",
+   "x": 51,
+   "y": 618
+  },
+  {
+   "kind": "bush",
+   "x": 2009,
+   "y": 741
+  },
+  {
+   "kind": "bush",
+   "x": 352,
+   "y": 714
+  },
+  {
+   "kind": "bush",
+   "x": 215,
+   "y": 1349
+  },
+  {
+   "kind": "bush",
+   "x": 1104,
+   "y": 534
+  },
+  {
+   "kind": "bush",
+   "x": 2198,
+   "y": 734
+  },
+  {
+   "kind": "bush",
+   "x": 1917,
+   "y": 734
+  },
+  {
+   "kind": "bush",
+   "x": 2393,
+   "y": 1420
+  },
+  {
+   "kind": "bush",
+   "x": 683,
+   "y": 1054
+  },
+  {
+   "kind": "bush",
+   "x": 2207,
+   "y": 1012
+  },
+  {
+   "kind": "bush",
+   "x": 834,
+   "y": 1134
+  },
+  {
+   "kind": "bush",
+   "x": 1974,
+   "y": 1173
+  },
+  {
+   "kind": "rock",
+   "x": 1640,
+   "y": 480,
+   "size": 2
+  },
+  {
+   "kind": "rock",
+   "x": 1720,
+   "y": 478,
+   "size": 2
+  },
+  {
+   "kind": "rock",
+   "x": 1600,
+   "y": 490,
+   "size": 2
+  },
+  {
+   "kind": "rock",
+   "x": 1752,
+   "y": 492,
+   "size": 2
+  },
+  {
+   "kind": "rock",
+   "x": 1150,
+   "y": 430,
+   "size": 1,
+   "resource": true
+  },
+  {
+   "kind": "rock",
+   "x": 1450,
+   "y": 400,
+   "size": 1,
+   "resource": true
+  },
+  {
+   "kind": "rock",
+   "x": 700,
+   "y": 420,
+   "size": 1,
+   "resource": true
+  },
+  {
+   "kind": "rock",
+   "x": 1900,
+   "y": 430,
+   "size": 1,
+   "resource": true
+  },
+  {
+   "kind": "herb",
+   "x": 1100,
+   "y": 450
+  },
+  {
+   "kind": "herb",
+   "x": 1480,
+   "y": 440
+  },
+  {
+   "kind": "herb",
+   "x": 760,
+   "y": 470
+  },
+  {
+   "kind": "herb",
+   "x": 1960,
+   "y": 470
+  }
+ ],
+ "spawn": [
+  1135,
+  830
+ ],
+ "interior_origin": [
+  3200,
+  400
+ ],
+ "spots": {
+  "bakery_door": [
+   1566,
+   812
+  ],
+  "baker_home": [
+   1500,
+   798
+  ],
+  "livia_home": [
+   1135,
+   1158
+  ],
+  "garden": [
+   760,
+   790
+  ],
+  "well": [
+   1366,
+   990
+  ],
+  "market": [
+   1995,
+   822
+  ],
+  "square": [
+   1360,
+   900
+  ],
+  "trader_home": [
+   1465,
+   1158
+  ],
+  "forest_edge": [
+   1280,
+   430
+  ]
+ },
+ "meadow": [
+  80,
+  1450,
+  2400,
+  200
+ ],
+ "forest": [
+  80,
+  120,
+  2400,
+  240
+ ]
+}

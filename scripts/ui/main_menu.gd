@@ -1,12 +1,12 @@
 extends Node
-# MainMenu — живий 3D-фон села (як на референсі автора), логотип і кнопки:
+# MainMenu — живий 2D-фон села (як на референсі автора), логотип і кнопки:
 # Продовжити / Нове життя / Налаштування / Автори / Вийти. Також екран створення персонажа.
 
 const UITheme = preload("res://scripts/ui/ui_theme.gd")
 const SettingsMenu = preload("res://scripts/ui/settings_menu.gd")
-const WorldScript = preload("res://scripts/world/world.gd")
+const WorldScript = preload("res://scripts/world2d/world2d.gd")
 
-var world: Spatial
+var world: Node2D
 var ui: Control
 var menu_box: VBoxContainer
 var buttons = {}
@@ -30,7 +30,7 @@ func _ready() -> void:
 	# фон: осіннє село о 14:43, як на референсі
 	Game.reset_new_game({})
 	Game.minutes = 14 * 60 + 43
-	world = Spatial.new()
+	world = Node2D.new()
 	world.set_script(WorldScript)
 	world.menu_mode = true
 	add_child(world)
@@ -104,7 +104,7 @@ func _build_buttons() -> void:
 	buttons["continue"].disabled = not Game.has_save()
 	var first: Button = buttons["continue"] if Game.has_save() else buttons["new_life"]
 	first.call_deferred("grab_focus")
-	var ver = UITheme.label("v0.2 — vertical slice • Godot 3.6 GLES2", 14, "body", Color(0.8, 0.75, 0.65, 0.7))
+	var ver = UITheme.label("v0.3 — 2D vertical slice • Godot 3.6 GLES2", 14, "body", Color(0.8, 0.75, 0.65, 0.7))
 	ver.anchor_top = 1
 	ver.anchor_bottom = 1
 	ver.rect_position = Vector2(16, -30)
@@ -150,7 +150,7 @@ func _on_btn(k: String) -> void:
 	match k:
 		"continue":
 			if Game.load_game():
-				get_tree().change_scene("res://scenes/world.tscn")
+				get_tree().change_scene("res://scenes/world2d.tscn")
 		"new_life":
 			menu_box.visible = false
 			_randomize_character()
@@ -363,7 +363,7 @@ func _start_life() -> void:
 		"age": 16,
 		"attributes": attrs.duplicate(),
 	})
-	get_tree().change_scene("res://scenes/world.tscn")
+	get_tree().change_scene("res://scenes/world2d.tscn")
 
 # ---------------------------------------------------------------- Автори
 func _build_credits() -> void:

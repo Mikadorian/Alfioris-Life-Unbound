@@ -1,0 +1,10 @@
+01_main_menu: 13 fps, 0 draw calls
+03_autumn_day: 23 fps, 0 draw calls
+04_dialogue_baker: 28 fps, 0 draw calls
+05_autumn_night: 24 fps, 0 draw calls
+06_winter_snow: 33 fps, 0 draw calls
+07_spring_rain_garden: 30 fps, 0 draw calls
+08_summer_market: 20 fps, 0 draw calls
+09_autumn_waterfall_morning: 21 fps, 0 draw calls
+10_interior_evening: 26 fps, 0 draw calls
+11_inventory: 26 fps, 0 draw calls

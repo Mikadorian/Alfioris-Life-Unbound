@@ -1,0 +1,131 @@
+extends Node2D
+# NPC2D — розклад із data/game/npcs.json, хода дорогами між точками (spots) 2D-карти.
+
+const Actor2D = preload("res://scripts/world2d/actor2d.gd")
+const Art2D = preload("res://scripts/world2d/art2d.gd")
+
+var npc_id = ""
+var data = {}
+var spots = {}
+var road_x = 1280.0
+var road_y = 840.0
+var actor
+var path = []
+var speed = 60.0
+var current_spot = ""
+var hidden_at_home = false
+var talking = false
+var body: StaticBody2D
+var interact_node
+
+func setup(id: String, d: Dictionary, spot_map: Dictionary, rx: float, ry: float) -> void:
+	npc_id = id
+	data = d
+	spots = spot_map
+	road_x = rx
+	road_y = ry
+	var sh_spr = Sprite.new()
+	sh_spr.texture = Art2D.sprite_tex("shadow_small")
+	sh_spr.modulate = Color(1, 1, 1, 0.5)
+	add_child(sh_spr)
+	actor = Sprite.new()
+	actor.set_script(Actor2D)
+	add_child(actor)
+	actor.setup(str(d.get("sprite", "human_m")))
+	body = StaticBody2D.new()
+	var cs = CollisionShape2D.new()
+	var c = CircleShape2D.new()
+	c.radius = 7
+	cs.shape = c
+	cs.position = Vector2(0, -3)
+	body.add_child(cs)
+	add_child(body)
+	teleport_to(_spot_key(_entry_for_hour(Game.hour())))
+
+func _spot_key(entry: Dictionary) -> String:
+	var s: String = entry.get("spot", "")
+	if s == "home":
+		return str(data.get("home_spot", "baker_home"))
+	return s
+
+func _entry_for_hour(h: int) -> Dictionary:
+	for e in data.get("schedule", []):
+		var a = int(e["from"])
+		var b = int(e["to"])
+		if a < b:
+			if h >= a and h < b:
+				return e
+		else:
+			if h >= a or h < b:
+				return e
+	return {}
+
+func teleport_to(spot: String) -> void:
+	if not spots.has(spot):
+		return
+	current_spot = spot
+	position = spots[spot]
+	path = []
+	_apply_hidden()
+
+func _apply_hidden() -> void:
+	var e = _entry_for_hour(Game.hour())
+	hidden_at_home = e.get("hidden", false) and path.empty() and current_spot == _spot_key(e)
+	visible = not hidden_at_home
+	body.get_child(0).disabled = hidden_at_home
+	if interact_node:
+		interact_node.enabled = not hidden_at_home
+
+func on_hour(h: int) -> void:
+	var target = _spot_key(_entry_for_hour(h))
+	if target == "" or target == current_spot or not spots.has(target):
+		_apply_hidden()
+		return
+	go_to(target)
+
+# Найближча точка на одній з двох доріг (вертикальна x=road_x або горизонтальна y=road_y)
+func _road_point(p: Vector2) -> Vector2:
+	if abs(p.x - road_x) < abs(p.y - road_y):
+		return Vector2(road_x + clamp(p.x - road_x, -18, 18), p.y)
+	return Vector2(p.x, road_y + clamp(p.y - road_y, -18, 18))
+
+func go_to(target: String) -> void:
+	var a: Vector2 = position
+	var b: Vector2 = spots[target]
+	var ra = _road_point(a)
+	var rb = _road_point(b)
+	path = [ra]
+	var a_ew = abs(ra.y - road_y) <= 18.5 and abs(ra.x - road_x) > 18.5
+	var b_ew = abs(rb.y - road_y) <= 18.5 and abs(rb.x - road_x) > 18.5
+	if a_ew != b_ew:
+		path.append(Vector2(road_x, road_y))
+	elif a_ew and b_ew == false:
+		pass
+	path.append(rb)
+	path.append(b)
+	current_spot = target
+	visible = true
+	body.get_child(0).disabled = false
+	if interact_node:
+		interact_node.enabled = true
+
+func _physics_process(delta: float) -> void:
+	if talking or path.empty():
+		actor.animate(delta, false)
+		return
+	var tgt: Vector2 = path[0]
+	var d = tgt - position
+	if d.length() < 2.0:
+		path.pop_front()
+		if path.empty():
+			_apply_hidden()
+			actor.set_facing_index(0)
+		return
+	var step: Vector2 = d.normalized() * min(speed * delta, d.length())
+	position += step
+	actor.face_vector(step)
+	actor.animate(delta, true)
+
+func face_towards(p: Vector2) -> void:
+	actor.face_vector(p - position)
+	actor.animate(0, false)
