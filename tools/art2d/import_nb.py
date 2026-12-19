@@ -576,5 +576,52 @@ def char_sheet(name, t, target_h, cols=5, rows=4, fw=40, fh=66, ay=63):
     report.append("char_" + name)
 
 
+def attack_sheet(name, t, target_h, fw=112, fh=86, ay=82):
+    """Аркуш атаки 4×4 (рядки down/left/right/up; кадри: замах, удар зі слідом, удар, повернення).
+    Масштаб — за висотою стійки (кадр 3 рядка down), опора — центр ніг (найнижчі пікселі)."""
+    im = load(t)
+    k = nbkey.key(im)
+    # фрагменти фігур: зливаємо палицю/слід з тілом, далі 16 найбільших, у рядки за y
+    bx = nbkey.objects(k, min_area=20000, merge=22)
+    bx = sorted(bx, key=lambda b: (b[2] - b[0]) * (b[3] - b[1]), reverse=True)[:16]
+    bx = sorted(bx, key=lambda b: b[3])
+    rows = [sorted(bx[i * 4:(i + 1) * 4], key=lambda b: b[0]) for i in range(4)]
+    ref = k.crop(rows[0][3])
+    rb = nbkey.bbox(ref)
+    scale = target_h / float(rb[3] - rb[1])
+    sheet = Image.new("RGBA", (fw * 4, fh * 4), (0, 0, 0, 0))
+    for r, row in enumerate(rows):
+        for c, b in enumerate(row):
+            cell = k.crop(b)
+            a = np.asarray(cell)[..., 3] > 0
+            ys = np.nonzero(a.any(1))[0]
+            bot = ys.max()
+            band = a[max(0, bot - int((bot - ys.min()) * 0.06)):bot + 1]
+            xs = np.nonzero(band.any(0))[0]
+            fx = (xs.min() + xs.max()) / 2.0
+            w = max(1, round(cell.width * scale))
+            h = max(1, round(cell.height * scale))
+            sm = nbkey.shrink(cell, (w, h))
+            px = c * fw + int(round(fw / 2.0 - fx * scale))
+            py = r * fh + ay - int(round(bot * scale))
+            tmp = Image.new("RGBA", sheet.size, (0, 0, 0, 0))
+            tmp.paste(sm, (px, py))
+            mask = Image.new("L", sheet.size, 0)
+            mask.paste(255, (c * fw, r * fh, (c + 1) * fw, (r + 1) * fh))
+            sheet.paste(tmp, (0, 0), Image.composite(tmp.getchannel("A"), Image.new("L", sheet.size, 0), mask))
+    sheet.save(os.path.join(OUT, "char_%s_attack.png" % name))
+    js = os.path.join(OUT, "char_%s.json" % name)
+    meta = json.load(open(js))
+    meta.setdefault("sheets", {})["attack"] = {"png": "char_%s_attack" % name, "hframes": 4, "vframes": 4,
+                                               "anchor": [fw // 2, ay]}
+    meta["animations"]["attack"] = {"sheet": "attack", "start": 0, "frames": 4, "fps": 13, "loop": False, "hit_frame": 1}
+    json.dump(meta, open(js, "w"), ensure_ascii=False, indent=1)
+    report.append("char_%s_attack" % name)
+
+
 if __name__ == "__main__":
-    run()
+    if len(sys.argv) > 2 and sys.argv[2] == "attack":
+        attack_sheet("human_f", "1797676773995", 53)
+    else:
+        run()
+        attack_sheet("human_f", "1797676773995", 53)

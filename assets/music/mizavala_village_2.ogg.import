@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/mizavala_village_2.ogg-e9dfc6193d90c2f6af0078281c85a804.oggstr"
+
+[deps]
+
+source_file="res://assets/music/mizavala_village_2.ogg"
+dest_files=[ "res://.import/mizavala_village_2.ogg-e9dfc6193d90c2f6af0078281c85a804.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

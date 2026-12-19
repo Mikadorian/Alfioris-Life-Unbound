@@ -9,6 +9,13 @@ var facing = 0          # індекс у meta.directions
 var anim = "idle"
 var frame_t = 0.0
 var cur_frame = 0
+var base = {}           # основний аркуш (texture/hframes/vframes/offset)
+var sheets = {}         # додаткові аркуші анімацій (attack…)
+var one_shot = ""       # анімація, що грає один раз (атака)
+var one_shot_done = true
+
+signal one_shot_frame(anim, frame)
+signal one_shot_finished(anim)
 
 func setup(char_name: String) -> void:
 	meta = Art2D.load_json("res://assets/art2d/sprites/char_%s.json" % char_name)
@@ -21,7 +28,30 @@ func setup(char_name: String) -> void:
 	centered = false
 	var a = meta.get("anchor", [11, 60])
 	offset = Vector2(-a[0], -a[1])
+	base = {"texture": texture, "hframes": hframes, "vframes": vframes, "offset": offset}
+	sheets = {}
+	for k in meta.get("sheets", {}).keys():
+		var sd: Dictionary = meta["sheets"][k]
+		var t = Art2D.tex("res://assets/art2d/sprites/%s.png" % sd["png"])
+		if t:
+			var an = sd.get("anchor", a)
+			sheets[k] = {"texture": t, "hframes": int(sd["hframes"]), "vframes": int(sd["vframes"]), "offset": Vector2(-an[0], -an[1])}
 	_apply()
+
+func has_anim(name: String) -> bool:
+	return meta.get("animations", {}).has(name) and (not meta["animations"][name].has("sheet") or sheets.has(meta["animations"][name]["sheet"]))
+
+func play_once(name: String) -> bool:
+	if not has_anim(name):
+		return false
+	anim = name
+	one_shot = name
+	one_shot_done = false
+	frame_t = 0.0
+	cur_frame = 0
+	_apply()
+	emit_signal("one_shot_frame", name, 0)
+	return true
 
 func dir_index(name: String) -> int:
 	return int(max(0, meta["directions"].find(name)))
@@ -41,6 +71,22 @@ func set_facing_index(i: int) -> void:
 	_apply()
 
 func animate(delta: float, moving: bool, speed_mul := 1.0) -> void:
+	if not one_shot_done:
+		var od: Dictionary = meta["animations"][one_shot]
+		var prev = cur_frame
+		frame_t += delta * float(od.get("fps", 12))
+		cur_frame = int(frame_t)
+		if cur_frame >= int(od.get("frames", 1)):
+			one_shot_done = true
+			var n = one_shot
+			one_shot = ""
+			anim = ""
+			emit_signal("one_shot_finished", n)
+		else:
+			if cur_frame != prev:
+				emit_signal("one_shot_frame", one_shot, cur_frame)
+			_apply()
+			return
 	var a = "walk" if moving else "idle"
 	if a != anim:
 		anim = a
@@ -55,6 +101,12 @@ func _apply() -> void:
 	if meta.empty():
 		return
 	var ad: Dictionary = meta["animations"].get(anim, {"start": 0, "frames": 1})
+	var sh: Dictionary = sheets.get(ad.get("sheet", ""), base)
+	if not sh.empty() and texture != sh["texture"]:
+		texture = sh["texture"]
+		hframes = sh["hframes"]
+		vframes = sh["vframes"]
+		offset = sh["offset"]
 	var row = facing + int(ad.get("block", 0)) * meta["directions"].size()
 	row = int(clamp(row, 0, vframes - 1))
 	frame = int(clamp(row * hframes + int(ad.get("start", 0)) + cur_frame, 0, hframes * vframes - 1))

@@ -49,6 +49,13 @@ func _run() -> void:
 	yield(frames(5), "completed")
 	Game.time_running = false
 	check(world.player != null, "player spawned")
+	var Music = root.get_node("Music")
+	Music.play("village")
+	check(Music.current_track().find("mizavala_village") >= 0, "village plays author's Mizavala tracks", Music.current_track())
+	check(Music.playlist.size() == 2, "two village tracks in playlist", str(Music.playlist.size()))
+	Music.stop()
+	Music.play("menu")
+	check(Music.current_track() != "", "menu music plays (menu theme or fallback)", Music.current_track())
 	check(world.ground.texture != null and world.ground.texture.get_width() == 2560, "painted ground loaded (2560×1680)")
 	check(world.ysort.get_child_count() > 250, "objects placed in Y-sort", str(world.ysort.get_child_count()))
 	check(world.player.get_parent() == world.ysort, "player depth-sorted with objects")
@@ -114,6 +121,23 @@ func _run() -> void:
 	check(col >= 1 and col <= 4 and act.frame / act.hframes == act.dir_index("down"), "walk frames come from JSON metadata", str(act.frame))
 	act.animate(0.1, false)
 	check(act.frame % act.hframes == 0, "idle frame when standing")
+	# 3b. Атака палицею (аркуш автора): анімація з окремого аркуша, витрата витривалості, тварина лякається
+	var cr = world.creatures[0]
+	cr.player = null
+	act.face_vector(Vector2(1, 0))
+	cr.position = p.position + Vector2(p.ATTACK_REACH, -12)
+	cr.target = cr.position
+	cr.wait = 5.0
+	Game.stats["stamina"] = 50.0
+	var base_tex = act.texture
+	p.test_attack = true
+	yield(frames(2), "completed")
+	check(p.attacking and act.texture != base_tex and act.hframes == 4, "attack plays its own sheet", "%s %d" % [str(p.attacking), act.hframes])
+	check(Game.stats["stamina"] < 50.0, "attack costs stamina", str(Game.stats["stamina"]))
+	yield(frames(40), "completed")
+	check(not p.attacking and act.texture == base_tex, "attack ends and walk sheet returns")
+	check(cr.scared > 0.0 and world.attack_hits >= 1, "staff hit scares the animal", "%f %d" % [cr.scared, world.attack_hits])
+	cr.player = p
 	# 3c. Дерево перед гравцем стає напівпрозорим
 	var occ = world.occluders[0]
 	for o in world.occluders:

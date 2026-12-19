@@ -4,6 +4,14 @@ extends KinematicBody2D
 const Actor2D = preload("res://scripts/world2d/actor2d.gd")
 
 signal moved
+signal attack_hit(point, dir)
+
+const ATTACK_COST = 4.0
+const ATTACK_REACH = 30.0
+var attacking = false
+var attack_cd = 0.0
+var test_attack = false     # для автотестів
+var swoosh: AudioStreamPlayer
 
 var actor
 var walk_speed = 110.0
@@ -34,6 +42,44 @@ func _ready() -> void:
 	sh_spr.modulate = Color(1, 1, 1, 0.5)
 	add_child(sh_spr)
 	move_child(sh_spr, 0)
+	actor.connect("one_shot_frame", self, "_on_attack_frame")
+	actor.connect("one_shot_finished", self, "_on_attack_done")
+	swoosh = AudioStreamPlayer.new()
+	swoosh.stream = load("res://assets/audio/sfx_swoosh.wav")
+	swoosh.volume_db = -6.0
+	add_child(swoosh)
+
+func facing_dir() -> Vector2:
+	match actor.meta["directions"][actor.facing]:
+		"left": return Vector2.LEFT
+		"right": return Vector2.RIGHT
+		"up": return Vector2.UP
+	return Vector2.DOWN
+
+func attack() -> bool:
+	if attacking or attack_cd > 0.0 or Game.stats.get("stamina", 0.0) < ATTACK_COST:
+		return false
+	attacking = true
+	attack_cd = 0.15
+	Game.stats["stamina"] = max(0.0, Game.stats["stamina"] - ATTACK_COST)
+	if swoosh and swoosh.stream:
+		swoosh.pitch_scale = rand_range(0.92, 1.08)
+		swoosh.play()
+	if not actor.play_once("attack"):
+		# персонаж без аркуша атаки: короткий удар без анімації
+		_on_attack_frame("attack", 1)
+		yield(get_tree().create_timer(0.3), "timeout")
+		_on_attack_done("attack")
+	return true
+
+func _on_attack_frame(name: String, f: int) -> void:
+	if name == "attack" and f == int(actor.meta.get("animations", {}).get("attack", {}).get("hit_frame", 1)):
+		var d = facing_dir()
+		emit_signal("attack_hit", position + Vector2(0, -12) + d * ATTACK_REACH, d)
+
+func _on_attack_done(name: String) -> void:
+	if name == "attack":
+		attacking = false
 
 func _physics_process(delta: float) -> void:
 	var inp = test_input
@@ -45,6 +91,14 @@ func _physics_process(delta: float) -> void:
 		inp = Vector2.ZERO
 	if inp.length() > 1.0:
 		inp = inp.normalized()
+	attack_cd = max(0.0, attack_cd - delta)
+	if test_attack:
+		test_attack = false
+		attack()
+	if input_enabled and Input.is_action_just_pressed("attack"):
+		attack()
+	if attacking:
+		inp = Vector2.ZERO
 	var running: bool = (test_run or (input_enabled and Input.is_action_pressed("run"))) and Game.stats.get("stamina", 0.0) > 1.0 and inp.length() > 0.1
 	var speed: float = run_speed if running else walk_speed
 	if Game.carried_weight() > Game.carry_capacity():

@@ -22,10 +22,29 @@
    "frames": 4,
    "fps": 8,
    "loop": true
+  },
+  "attack": {
+   "sheet": "attack",
+   "start": 0,
+   "frames": 4,
+   "fps": 13,
+   "loop": false,
+   "hit_frame": 1
   }
  },
  "anchor": [
   20,
   63
- ]
+ ],
+ "sheets": {
+  "attack": {
+   "png": "char_human_f_attack",
+   "hframes": 4,
+   "vframes": 4,
+   "anchor": [
+    56,
+    82
+   ]
+  }
+ }
 }

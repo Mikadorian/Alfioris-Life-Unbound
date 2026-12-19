@@ -29,6 +29,7 @@ var camera: Camera2D
 var hud
 var npcs = {}
 var creatures = []
+var attack_hits = 0
 var interactables = []
 var current_interactable = null
 var talking_npc = ""
@@ -88,6 +89,7 @@ func _ready() -> void:
 		player.set_script(Player2D)
 		player.name = "Player"
 		ysort.add_child(player)
+		player.connect("attack_hit", self, "_on_player_attack")
 		var p: Vector2 = Game.player_pos2d
 		if p.x < 0:
 			p = info["spawn"]
@@ -104,7 +106,7 @@ func _ready() -> void:
 		_set_interior(in_interior)
 		camera.position = player.position
 		Game.time_running = true
-		Music.play()
+		Music.play("village")
 	camera.reset_smoothing()
 	Game.connect("hour_changed", self, "_on_hour")
 	Game.connect("season_changed", self, "_on_season")
@@ -128,6 +130,7 @@ func _build_ground() -> void:
 	ground_mat = ShaderMaterial.new()
 	ground_mat.shader = GroundShader
 	ground_mat.set_shader_param("mask", Art2D.tex("res://assets/art2d/water_mask.png"))
+	ground_mat.set_shader_param("water", Art2D.tex("res://assets/art2d/water_tiles.png"))
 	ground_mat.set_shader_param("tex_size", Vector2(map["size"][0], map["size"][1]))
 	ground.material = ground_mat
 	add_child(ground)
@@ -435,6 +438,13 @@ func _spawn_npcs() -> void:
 		n._apply_hidden()
 		interactables.append(it)
 		npcs[id] = n
+
+func _on_player_attack(point: Vector2, dir: Vector2) -> void:
+	# удар палицею: тварини поруч із точкою удару лякаються й тікають
+	for c in creatures:
+		if c.is_inside_tree() and c.position.distance_to(point) < 34.0:
+			c.hit(player.position)
+			attack_hits += 1
 
 func _spawn_creatures() -> void:
 	var hares = 4 if Settings.preset != "low" else 2

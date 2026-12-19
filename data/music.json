@@ -1,0 +1,5 @@
+{
+ "_note": "Треки автора (Drive «Музика»). Кавасато — село Мізавали. Пісня меню: assets/music/menu_theme.ogg (Suno «Alfioiris menu») — додати файл, поки використовується fallback.",
+ "menu": {"tracks": ["res://assets/music/menu_theme.ogg"], "fallback": "village"},
+ "village": {"tracks": ["res://assets/music/mizavala_village_1.ogg", "res://assets/music/mizavala_village_2.ogg"]}
+}
