@@ -169,6 +169,16 @@ func _run() -> void:
 	check(thunder_played, "thunder follows the lightning")
 	Game.set_weather("clear")
 	world.update_weather()
+	# курсори і перепризначення клавіш
+	var Cur = root.get_node("Cursors")
+	check(Cur.tex("talk") != null and Cur.tex("arrow") != null and Cur.tex("pickaxe") != null, "author cursors load")
+	var S = root.get_node("Settings")
+	var kev_j = InputEventKey.new()
+	kev_j.scancode = KEY_J
+	S.rebind("interact", kev_j)
+	check(InputMap.action_has_event("interact", kev_j), "rebind interact to J")
+	S.reset_binds()
+	check(not InputMap.action_has_event("interact", kev_j) and InputMap.get_action_list("interact").size() > 0, "reset restores default keys")
 	# скрадання
 	var r0 = p.noise_radius()
 	p.set_sneak(true)

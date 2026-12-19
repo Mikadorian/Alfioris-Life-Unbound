@@ -958,6 +958,61 @@ func _update_ambience(delta: float) -> void:
 	flash_a = max(0.0, flash_a - delta * 2.6)
 	flash_rect.color.a = flash_a * (0.35 if in_interior else 1.0)
 
+# Курсор світу: що під мишею — те й показує (говорити, зібрати, замок, кайло, удар…)
+func _update_cursor() -> void:
+	if menu_mode or hud == null or player == null:
+		return
+	if busy:
+		Cursors.set_world("wait")
+		return
+	if hud.any_panel_open() or hud.dialogue_panel.visible:
+		Cursors.set_world("arrow")
+		return
+	var m = get_global_mouse_position()
+	var best = null
+	var bd = 34.0
+	for it in interactables:
+		if not is_instance_valid(it) or not it.is_inside_tree():
+			continue
+		var n = it
+		if it.kind == "npc" and npcs.has(it.params.get("npc_id", "")):
+			var np = npcs[it.params["npc_id"]]
+			if not np.visible:
+				continue
+			if m.distance_to(np.position + Vector2(0, -28)) < bd:
+				best = it
+				bd = m.distance_to(np.position + Vector2(0, -28))
+			continue
+		var d = m.distance_to(n.global_position + Vector2(0, -10))
+		if d < bd:
+			bd = d
+			best = it
+	var c = "arrow"
+	if best:
+		match best.kind:
+			"npc":
+				c = "talk"
+			"rock":
+				c = "pickaxe"
+			"well":
+				c = "water"
+			"garden_bed":
+				c = "scythe"
+			"door_in", "chest":
+				c = "lock" if int(best.params.get("locked", 0)) > 0 else "hand"
+			"bed_other":
+				c = "no"
+			_:
+				c = "hand"
+		if best.params.has("regrow_minutes") and not best.is_ready():
+			c = "wait"
+	else:
+		for cr in creatures:
+			if cr.is_inside_tree() and m.distance_to(cr.position + Vector2(0, -8)) < 22.0:
+				c = "staff" if Game.held_weapon() == "staff" else "fist"
+				break
+	Cursors.set_world(c)
+
 func amb_targets_for_test() -> Dictionary:
 	return _amb_targets()
 
@@ -1033,6 +1088,7 @@ func _process(delta: float) -> void:
 		wf.frame = int(wf_t) % 4
 	_update_sway(delta)
 	_update_ambience(delta)
+	_update_cursor()
 	if menu_mode:
 		menu_t += delta
 		camera.position = Vector2(1180 + sin(menu_t * 0.05) * 140.0, 700 + cos(menu_t * 0.04) * 60.0)

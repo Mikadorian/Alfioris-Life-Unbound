@@ -22,8 +22,17 @@ var show_fps = false
 var language = "uk"
 var music_volume = 0.6
 var ui_scale = 1.0
+var cursor_style = true      # курсори автора (false — системний)
+
+# Дії, які гравець може перепризначити (порядок — як у меню)
+const REBINDABLE = ["move_up", "move_down", "move_left", "move_right", "run", "sneak", "interact", "attack", "use_held",
+	"inventory", "skills", "map", "pause", "quicksave", "quickload", "hotbar_1", "hotbar_2", "hotbar_3", "hotbar_4", "hotbar_5"]
+var default_binds = {}       # дія -> [події] з project.godot (для «Скинути»)
 
 func _ready() -> void:
+	for a in REBINDABLE:
+		if InputMap.has_action(a):
+			default_binds[a] = InputMap.get_action_list(a).duplicate()
 	load_settings()
 	apply(false)
 
@@ -44,6 +53,10 @@ func load_settings() -> void:
 	language = cf.get_value("general", "language", language)
 	music_volume = cf.get_value("audio", "music_volume", music_volume)
 	ui_scale = cf.get_value("general", "ui_scale", ui_scale)
+	cursor_style = cf.get_value("general", "cursor_style", cursor_style)
+	for a in REBINDABLE:
+		if cf.has_section_key("controls", a):
+			_set_binds(a, cf.get_value("controls", a))
 
 func save_settings() -> void:
 	var cf = ConfigFile.new()
@@ -55,6 +68,10 @@ func save_settings() -> void:
 	cf.set_value("general", "language", language)
 	cf.set_value("general", "ui_scale", ui_scale)
 	cf.set_value("audio", "music_volume", music_volume)
+	cf.set_value("general", "cursor_style", cursor_style)
+	for a in REBINDABLE:
+		if InputMap.has_action(a):
+			cf.set_value("controls", a, _get_binds(a))
 	cf.save(PATH)
 
 func apply(save := true) -> void:
@@ -84,3 +101,71 @@ func apply(save := true) -> void:
 
 func _is_headless() -> bool:
 	return VisualServer.get_video_adapter_name() == "" or OS.has_feature("Server")
+
+
+# ---------------- Керування: збереження як рядки "key:<scancode>" / "mouse:<кнопка>"
+func _get_binds(a: String) -> Array:
+	var out = []
+	for e in InputMap.get_action_list(a):
+		if e is InputEventKey:
+			out.append("key:%d" % e.scancode)
+		elif e is InputEventMouseButton:
+			out.append("mouse:%d" % e.button_index)
+	return out
+
+func _set_binds(a: String, arr) -> void:
+	if not InputMap.has_action(a) or typeof(arr) != TYPE_ARRAY:
+		return
+	InputMap.action_erase_events(a)
+	for t in arr:
+		var parts = str(t).split(":")
+		if parts.size() != 2:
+			continue
+		if parts[0] == "key":
+			var k = InputEventKey.new()
+			k.scancode = int(parts[1])
+			InputMap.action_add_event(a, k)
+		elif parts[0] == "mouse":
+			var m = InputEventMouseButton.new()
+			m.button_index = int(parts[1])
+			InputMap.action_add_event(a, m)
+
+# Призначити нову клавішу дії (замінює основну); якщо клавіша зайнята іншою дією — забирає її звідти.
+func rebind(a: String, ev: InputEvent) -> String:
+	var taken = ""
+	for other in REBINDABLE:
+		if other != a and InputMap.has_action(other) and InputMap.action_has_event(other, ev):
+			InputMap.action_erase_event(other, ev)
+			taken = other
+	var keep = []
+	for e in InputMap.get_action_list(a):
+		# основна (перша клавіатурна) замінюється, додаткові (миша тощо) лишаються
+		if (ev is InputEventKey and e is InputEventKey) or (ev is InputEventMouseButton and e is InputEventMouseButton):
+			continue
+		keep.append(e)
+	InputMap.action_erase_events(a)
+	InputMap.action_add_event(a, ev)
+	for e in keep:
+		InputMap.action_add_event(a, e)
+	save_settings()
+	return taken
+
+func reset_binds() -> void:
+	for a in default_binds.keys():
+		InputMap.action_erase_events(a)
+		for e in default_binds[a]:
+			InputMap.action_add_event(a, e)
+	save_settings()
+
+static func event_text(e) -> String:
+	if e is InputEventKey:
+		return OS.get_scancode_string(e.scancode)
+	if e is InputEventMouseButton:
+		return {1: "ЛКМ", 2: "ПКМ", 3: "СКМ", 4: "Колесо↑", 5: "Колесо↓"}.get(e.button_index, "Миша %d" % e.button_index)
+	return "?"
+
+func binds_text(a: String) -> String:
+	var t = []
+	for e in InputMap.get_action_list(a):
+		t.append(event_text(e))
+	return PoolStringArray(t).join(" / ") if t.size() > 0 else "—"

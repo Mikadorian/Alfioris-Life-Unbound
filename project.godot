@@ -28,6 +28,7 @@ I18n="*res://scripts/autoload/i18n.gd"
 Settings="*res://scripts/autoload/settings.gd"
 Game="*res://scripts/autoload/game.gd"
 Music="*res://scripts/autoload/music.gd"
+Cursors="*res://scripts/autoload/cursors.gd"
 
 [debug]
 
