@@ -1493,6 +1493,58 @@
   ],
   "src": "nano_banana"
  },
+ "int_cottage": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   1288,
+   724
+  ],
+  "src": "nano_banana_cutaway"
+ },
+ "int_fisher": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   1288,
+   724
+  ],
+  "src": "nano_banana_cutaway"
+ },
+ "int_herbal": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   1288,
+   724
+  ],
+  "src": "nano_banana_cutaway"
+ },
+ "int_smithy": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   1288,
+   724
+  ],
+  "src": "nano_banana_cutaway"
+ },
  "interior_h0_f0": {
   "anchor": [
    0,

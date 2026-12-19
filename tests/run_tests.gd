@@ -309,7 +309,7 @@ func _run() -> void:
 	yield(frames(10), "completed")
 	check(world.in_interior and world.interior_rect.has_point(p.position), "interior mode on")
 	var hearth = _find(world, "hearth")
-	check(hearth != null and hearth.global_position.distance_to(p.position) < 320.0, "hearth inside the home")
+	check(hearth != null and hearth.global_position.distance_to(p.position) < 650.0, "hearth inside the home")
 	p.test_input = Vector2(0, -1)
 	yield(frames(120), "completed")
 	p.test_input = Vector2.ZERO

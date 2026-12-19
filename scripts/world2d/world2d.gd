@@ -385,19 +385,30 @@ func _build_interior() -> void:
 		return
 	for e in d["interiors"]:
 		var o = Vector2(e["origin"][0], e["origin"][1])
-		var room = Art2D.make_sprite(e["id"])
-		room.position = o
-		room.z_index = -9
-		add_child(room)
 		var sz = Vector2(e["size"][0], e["size"][1])
-		var l = Sprite.new()
-		l.centered = false
-		l.texture = Art2D.sprite_tex(e["id"] + "_lit")
-		l.position = o
-		l.material = _add_mat()
-		l.modulate = Color(1, 1, 1, 0.8)
-		glow_root.add_child(l)
-		l.set_meta("interior", true)
+		if e.get("draw", true):
+			var room = Art2D.make_sprite(e["id"])
+			room.position = o
+			room.z_index = -9
+			add_child(room)
+			var l = Sprite.new()
+			l.centered = false
+			l.texture = Art2D.sprite_tex(e["id"] + "_lit")
+			l.position = o
+			l.material = _add_mat()
+			l.modulate = Color(1, 1, 1, 0.8)
+			glow_root.add_child(l)
+			l.set_meta("interior", true)
+		if e.has("walk"):
+			# межа підлоги (розріз автора): гравець не виходить за контур
+			var cp = CollisionPolygon2D.new()
+			cp.build_mode = CollisionPolygon2D.BUILD_SEGMENTS
+			var pts = PoolVector2Array()
+			for q in e["walk"]:
+				pts.append(o + Vector2(q[0], q[1]))
+			pts.append(o + Vector2(e["walk"][0][0], e["walk"][0][1]))
+			cp.polygon = pts
+			colliders.add_child(cp)
 		for c in e["colliders"]:
 			_rect_shape(Rect2(o.x + c[0], o.y + c[1], c[2], c[3]))
 		var hi = int(e["house"])
@@ -473,8 +484,9 @@ func _enter_house(hi: int, floor_i := 0) -> void:
 	var e = it["e"]
 	if floor_i == 0 and not in_interior:
 		player.position = it["rect"].position + Vector2(e["spawn"][0], e["spawn"][1])
-	elif e.has("stairs"):
-		player.position = it["rect"].position + Vector2(e["stairs"][0], e["stairs"][1] + 18)
+	elif e.has("arrive") or e.has("stairs"):
+		var ar = e.get("arrive", e.get("stairs"))
+		player.position = it["rect"].position + Vector2(ar[0], ar[1])
 	else:
 		player.position = it["rect"].position + Vector2(e["spawn"][0], e["spawn"][1])
 	_set_interior(true)
@@ -823,7 +835,7 @@ func update_time() -> void:
 	col = Color(col.r * dim, col.g * dim, col.b * (dim * 0.5 + 0.5))
 	night = clamp((0.8 - (col.r + col.g + col.b) / 3.0) / 0.45, 0.0, 1.0)
 	if in_interior:
-		col = Color(0.86, 0.74, 0.62)
+		col = Color(1.0, 0.97, 0.92)
 		night = 1.0
 	ambient = col
 	darkness.color = col
