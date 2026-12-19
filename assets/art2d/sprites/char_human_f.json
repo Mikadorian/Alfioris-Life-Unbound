@@ -34,10 +34,10 @@
   "punch": {
    "sheet": "punch",
    "start": 0,
-   "frames": 3,
-   "fps": 12,
+   "frames": 4,
+   "fps": 14,
    "loop": false,
-   "hit_frame": 1
+   "hit_frame": 2
   }
  },
  "anchor": [
@@ -56,11 +56,11 @@
   },
   "punch": {
    "png": "char_human_f_punch",
-   "hframes": 3,
+   "hframes": 4,
    "vframes": 4,
    "anchor": [
-    26,
-    63
+    40,
+    82
    ]
   }
  }

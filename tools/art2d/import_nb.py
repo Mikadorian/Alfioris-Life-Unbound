@@ -627,7 +627,7 @@ def char_sheet(name, t, target_h, cols=5, rows=4, fw=40, fh=66, ay=63):
     report.append("char_" + name)
 
 
-def attack_sheet(name, t, target_h, fw=112, fh=86, ay=82):
+def attack_sheet(name, t, target_h, fw=112, fh=86, ay=82, anim="attack", fps=13):
     """Аркуш атаки 4×4 (рядки down/left/right/up; кадри: замах, удар зі слідом, удар, повернення).
     Масштаб — за висотою стійки (кадр 3 рядка down), опора — центр ніг (найнижчі пікселі)."""
     im = load(t)
@@ -660,14 +660,14 @@ def attack_sheet(name, t, target_h, fw=112, fh=86, ay=82):
             mask = Image.new("L", sheet.size, 0)
             mask.paste(255, (c * fw, r * fh, (c + 1) * fw, (r + 1) * fh))
             sheet.paste(tmp, (0, 0), Image.composite(tmp.getchannel("A"), Image.new("L", sheet.size, 0), mask))
-    sheet.save(os.path.join(OUT, "char_%s_attack.png" % name))
+    sheet.save(os.path.join(OUT, "char_%s_%s.png" % (name, anim)))
     js = os.path.join(OUT, "char_%s.json" % name)
     meta = json.load(open(js))
-    meta.setdefault("sheets", {})["attack"] = {"png": "char_%s_attack" % name, "hframes": 4, "vframes": 4,
-                                               "anchor": [fw // 2, ay]}
-    meta["animations"]["attack"] = {"sheet": "attack", "start": 0, "frames": 4, "fps": 13, "loop": False, "hit_frame": 1}
+    meta.setdefault("sheets", {})[anim] = {"png": "char_%s_%s" % (name, anim), "hframes": 4, "vframes": 4,
+                                           "anchor": [fw // 2, ay]}
+    meta["animations"][anim] = {"sheet": anim, "start": 0, "frames": 4, "fps": fps, "loop": False, "hit_frame": 1 if anim == "attack" else 2}
     json.dump(meta, open(js, "w"), ensure_ascii=False, indent=1)
-    report.append("char_%s_attack" % name)
+    report.append("char_%s_%s" % (name, anim))
 
 
 def punch_sheet(name, fw_src=40, fh=66, fw=52):
@@ -776,10 +776,10 @@ if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[2] == "attack":
         attack_sheet("human_f", "1797676773995", 53)
     elif len(sys.argv) > 2 and sys.argv[2] == "punch":
-        for n in ("human_m", "human_f"):
-            punch_sheet(n)
+        attack_sheet("human_f", "1797718088536", 53, fw=80, anim="punch", fps=14)
+        attack_sheet("human_m", "1797718153168", 55, fw=80, anim="punch", fps=14)
     else:
         run()
         attack_sheet("human_f", "1797676773995", 53)
-        for n in ("human_m", "human_f"):
-            punch_sheet(n)
+        attack_sheet("human_f", "1797718088536", 53, fw=80, anim="punch", fps=14)
+        attack_sheet("human_m", "1797718153168", 55, fw=80, anim="punch", fps=14)

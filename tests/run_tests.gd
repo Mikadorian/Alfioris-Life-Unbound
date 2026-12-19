@@ -147,7 +147,7 @@ func _run() -> void:
 	yield(frames(8), "completed")
 	p.test_attack = true
 	yield(frames(2), "completed")
-	check(p.attacking and p.attack_kind == "punch" and act.hframes == 3, "bare-hand punch animation", "%s %d" % [p.attack_kind, act.hframes])
+	check(p.attacking and p.attack_kind == "punch" and act.hframes == 4, "bare-hand punch animation (author sheet)", "%s %d" % [p.attack_kind, act.hframes])
 	yield(frames(40), "completed")
 	check(not p.attacking, "punch ends")
 	# звуки атмосфери і гроза
