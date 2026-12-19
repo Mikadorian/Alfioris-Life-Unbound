@@ -29,6 +29,8 @@ var camera: Camera2D
 var hud
 var npcs = {}
 var creatures = []
+var sway_t = 0.0
+const SWAY = [0, 1, 2, 3, 2, 1]
 var attack_hits = 0
 var interactables = []
 var current_interactable = null
@@ -82,6 +84,7 @@ func _ready() -> void:
 	add_child(camera)
 	_spawn_npcs()
 	_spawn_creatures()
+	_build_ambience()
 	if menu_mode:
 		camera.position = Vector2(1180, 700)
 	else:
@@ -90,12 +93,14 @@ func _ready() -> void:
 		player.name = "Player"
 		ysort.add_child(player)
 		player.connect("attack_hit", self, "_on_player_attack")
+		player.connect("sneak_changed", self, "_on_sneak")
 		var p: Vector2 = Game.player_pos2d
 		if p.x < 0:
 			p = info["spawn"]
 		player.position = p
 		for c in creatures:
 			c.player = player
+			c.add_collision_exception_with(player)
 		hud = HUD.new()
 		add_child(hud)
 		hud.connect("dialogue_choice", self, "_on_dialogue_choice")
@@ -162,6 +167,8 @@ func pattern_for(o: Dictionary) -> String:
 			return "pumpkin%d" % ((x + y) % 3)
 		"leafpile":
 			return "leafpile%d" % ((x + y) % 3)
+		"grass":
+			return "grass%d_{s}" % ((x * 3 + y) % 2)
 		"lamp", "barrel", "crate", "sack", "tomato", "scarecrow", "well", "stall", "herb", "boat", "sign_bread":
 			return k + "_{s}"
 	return ""
@@ -172,6 +179,7 @@ func _add_sprite(pattern: String, pos: Vector2, parent: Node = null) -> Sprite:
 		return null
 	var s = Art2D.make_sprite(name0)
 	s.position = pos
+	s.set_meta("phase", int(abs(pos.x * 0.37 + pos.y * 0.11)) % 6)
 	(parent if parent else ysort).add_child(s)
 	if pattern.find("{s}") >= 0:
 		seasonal.append([s, pattern])
@@ -229,6 +237,8 @@ func _build_objects() -> void:
 			continue
 		if o.has("season"):
 			season_only.append([s, o["season"]])
+		if k == "grass":
+			s.set_meta("seasonal_hide", true)
 		if k == "tree" or k == "house":
 			occluders.append(s)
 		# зіткнення
@@ -439,26 +449,36 @@ func _spawn_npcs() -> void:
 		interactables.append(it)
 		npcs[id] = n
 
-func _on_player_attack(point: Vector2, dir: Vector2) -> void:
-	# удар палицею: тварини поруч із точкою удару лякаються й тікають
+func _on_sneak(on: bool) -> void:
+	if hud:
+		hud.show_toast(I18n.t("sneak_on" if on else "sneak_off"))
+
+func _on_player_attack(point: Vector2, dir: Vector2, kind := "staff") -> void:
+	# удар: тварини поруч із точкою удару лякаються й тікають
+	var r = 34.0 if kind == "staff" else 24.0
 	for c in creatures:
-		if c.is_inside_tree() and c.position.distance_to(point) < 34.0:
+		if c.is_inside_tree() and c.position.distance_to(point) < r:
 			c.hit(player.position)
 			attack_hits += 1
 
 func _spawn_creatures() -> void:
 	var hares = 4 if Settings.preset != "low" else 2
 	for i in range(hares):
-		var c = Node2D.new()
+		var c = KinematicBody2D.new()
 		c.set_script(Creature2D)
 		ysort.add_child(c)
 		c.setup("hare", info["meadow"], 100 + i)
 		creatures.append(c)
-	var fox = Node2D.new()
+	var fox = KinematicBody2D.new()
 	fox.set_script(Creature2D)
 	ysort.add_child(fox)
 	fox.setup("fox", info["forest_edge"], 77)
 	creatures.append(fox)
+	call_deferred("_settle_creatures")
+
+func _settle_creatures() -> void:
+	for c in creatures:
+		c.settle()
 
 # ================================================================ АТМОСФЕРА
 func _soft_tex() -> Texture:
@@ -516,7 +536,7 @@ func _smoke_wanted() -> bool:
 	if Settings.preset == "low":
 		return false
 	var h = fmod(float(Game.minutes), 1440.0) / 60.0
-	if current_season == "winter" or Game.weather in ["rain", "snow", "fog"]:
+	if current_season == "winter" or Game.weather in ["rain", "storm", "snow", "fog"]:
 		return true
 	return (h >= 5.5 and h < 10.0) or (h >= 17.0 and h < 23.5)
 
@@ -657,7 +677,7 @@ func update_time() -> void:
 			break
 	var st: Color = SEASON_TINT.get(Game.season_key(), Color(1, 1, 1))
 	col = Color(min(col.r * st.r, 1.0), min(col.g * st.g, 1.0), min(col.b * st.b, 1.0))
-	var dim = {"rain": 0.72, "fog": 0.85, "snow": 0.9}.get(Game.weather, 1.0)
+	var dim = {"rain": 0.72, "storm": 0.58, "fog": 0.85, "snow": 0.9, "wind": 0.95}.get(Game.weather, 1.0)
 	col = Color(col.r * dim, col.g * dim, col.b * (dim * 0.5 + 0.5))
 	night = clamp((0.8 - (col.r + col.g + col.b) / 3.0) / 0.45, 0.0, 1.0)
 	if in_interior:
@@ -675,6 +695,137 @@ func update_time() -> void:
 		if c.has_meta("interior"):
 			c.visible = in_interior
 
+# ================================================================ ЗВУКИ АТМОСФЕРИ
+# Дощ, вітер, річка, вогонь — петлі, гучність за погодою і місцем; гроза — спалах і грім із затримкою.
+var amb = {}
+var amb_vol = {}
+var lightning_t = 8.0
+var thunder_queue = []        # [секунд до грому, гучність]
+var flash_rect: ColorRect
+var flash_a = 0.0
+var flash_seq = []
+
+func _build_ambience() -> void:
+	for k in ["rain", "wind", "river", "fire"]:
+		var p = AudioStreamPlayer.new()
+		p.stream = load("res://assets/audio/amb_%s.ogg" % k)
+		if p.stream and "loop" in p.stream:
+			p.stream.loop = true
+		p.volume_db = -80.0
+		add_child(p)
+		amb[k] = p
+		amb_vol[k] = 0.0
+	var t = AudioStreamPlayer.new()
+	t.name = "Thunder"
+	add_child(t)
+	amb["thunder"] = t
+	var cl = CanvasLayer.new()
+	cl.layer = 5
+	add_child(cl)
+	flash_rect = ColorRect.new()
+	flash_rect.color = Color(0.92, 0.95, 1.0, 0.0)
+	flash_rect.anchor_right = 1.0
+	flash_rect.anchor_bottom = 1.0
+	flash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cl.add_child(flash_rect)
+
+func _amb_targets() -> Dictionary:
+	var w = Game.weather
+	var tg = {"rain": 0.0, "wind": 0.07, "river": 0.0, "fire": 0.0}
+	if w == "rain":
+		tg["rain"] = 0.55
+	elif w == "storm":
+		tg["rain"] = 0.8
+	tg["wind"] = {"wind": 0.5, "storm": 0.6, "snow": 0.28, "rain": 0.18}.get(w, 0.07)
+	if current_season == "winter":
+		tg["wind"] += 0.06
+	if player == null or menu_mode:
+		return tg
+	var pp: Vector2 = player.position
+	if in_interior:
+		tg["rain"] *= 0.3
+		tg["wind"] *= 0.25
+		var h = Art2D.entry("interior_home").get("hearth", [433, 206])
+		var d = pp.distance_to(interior_rect.position + Vector2(h[0], h[1] - 40))
+		tg["fire"] = 0.55 * clamp(1.0 - d / 360.0, 0.15, 1.0)
+	elif current_season != "winter":
+		var dmin = 99999.0
+		for r in map["rivers"]:
+			var dx = 0.0
+			if pp.x < r[0]:
+				dx = r[0] - pp.x
+			elif pp.x > r[1]:
+				dx = pp.x - r[1]
+			dmin = min(dmin, dx)
+		var wfd = pp.distance_to(Vector2((map["rivers"][1][0] + map["rivers"][1][1]) / 2.0, map["waterfall_y"]))
+		var v = pow(clamp(1.0 - dmin / 340.0, 0.0, 1.0), 2) * 0.45
+		v = max(v, pow(clamp(1.0 - wfd / 420.0, 0.0, 1.0), 2) * 0.8)
+		tg["river"] = v
+	return tg
+
+func _update_ambience(delta: float) -> void:
+	if amb.empty():
+		return
+	var tg = _amb_targets()
+	for k in tg.keys():
+		amb_vol[k] = move_toward(amb_vol[k], tg[k], delta * 0.6)
+		var p: AudioStreamPlayer = amb[k]
+		var v = amb_vol[k]
+		if v > 0.005:
+			p.volume_db = linear2db(v)
+			if not p.playing:
+				p.play(randf() * 8.0)
+		elif p.playing:
+			p.stop()
+	# гроза: блискавка, потім грім (затримка = відстань)
+	if Game.weather == "storm" and not menu_mode:
+		lightning_t -= delta
+		if lightning_t <= 0.0:
+			lightning_t = rand_range(7.0, 18.0)
+			strike_lightning()
+	var i = thunder_queue.size() - 1
+	while i >= 0:
+		thunder_queue[i][0] -= delta
+		if thunder_queue[i][0] <= 0.0:
+			var th: AudioStreamPlayer = amb["thunder"]
+			th.stream = load("res://assets/audio/amb_thunder%d.ogg" % (1 + randi() % 2))
+			th.pitch_scale = rand_range(0.85, 1.08)
+			th.volume_db = linear2db(thunder_queue[i][1] * (0.4 if in_interior else 1.0))
+			th.play()
+			thunder_queue.remove(i)
+		i -= 1
+	# спалах: подвійне мерехтіння
+	if flash_seq.size() > 0:
+		flash_seq[0][0] -= delta
+		if flash_seq[0][0] <= 0.0:
+			flash_a = flash_seq[0][1]
+			flash_seq.pop_front()
+	flash_a = max(0.0, flash_a - delta * 2.6)
+	flash_rect.color.a = flash_a * (0.35 if in_interior else 1.0)
+
+func amb_targets_for_test() -> Dictionary:
+	return _amb_targets()
+
+func strike_lightning() -> void:
+	var dist = rand_range(0.3, 1.0)                  # 0.3 — близько, 1 — далеко
+	flash_seq = [[0.0, 0.75 * (1.2 - dist)], [0.09, 0.15], [0.16, 0.6 * (1.2 - dist)]]
+	thunder_queue.append([0.4 + dist * 2.8, clamp(1.15 - dist * 0.6, 0.3, 1.0)])
+
+# Гойдання від вітру: кадри з аркушів автора (0-1-2-3-2-1), кожен об'єкт зі своєю фазою.
+# У негоду вітер сильніший — кадри міняються швидше.
+func _update_sway(delta: float) -> void:
+	var fps = 2.2
+	if Game.weather in ["rain", "storm", "snow"]:
+		fps = 4.0
+	if Game.weather == "storm":
+		fps = 6.0
+	sway_t += delta * fps
+	var base = int(sway_t)
+	for e in seasonal:
+		var sp: Sprite = e[0]
+		if sp.hframes > 1 and sp.get_meta("sway"):
+			sp.frame = SWAY[(base + int(sp.get_meta("phase"))) % 6] % sp.hframes
+
 func update_season() -> void:
 	var key = Game.season_key()
 	if key != current_season:
@@ -684,6 +835,10 @@ func update_season() -> void:
 			var n = e[1].replace("{s}", key)
 			if Art2D.has(n):
 				Art2D.set_sprite(e[0], n)
+				if e[0].has_meta("seasonal_hide"):
+					e[0].visible = true
+			elif e[0].has_meta("seasonal_hide"):
+				e[0].visible = false
 		for e in seasonal_lit:
 			var n2 = e[1].replace("{s}", key)
 			e[0].texture = Art2D.sprite_tex(n2)
@@ -698,10 +853,10 @@ func update_season() -> void:
 func update_weather() -> void:
 	var w = Game.weather
 	var low = Settings.preset == "low"
-	particles["rain"].emitting = w == "rain"
-	particles["rain"].amount = 140 if low else 260
+	particles["rain"].emitting = w in ["rain", "storm"]
+	particles["rain"].amount = (140 if low else 260) * (2 if w == "storm" else 1)
 	particles["snow"].emitting = w == "snow" or (current_season == "winter" and w == "clear" and false)
-	particles["leaves"].emitting = current_season == "autumn" and w != "rain" and not low and not in_interior
+	particles["leaves"].emitting = current_season == "autumn" and not (w in ["rain", "storm"]) and not low and not in_interior
 	if in_interior:
 		particles["rain"].emitting = false
 		particles["snow"].emitting = false
@@ -721,6 +876,8 @@ func _process(delta: float) -> void:
 	wf_t += delta * 10.0
 	for wf in waterfalls:
 		wf.frame = int(wf_t) % 4
+	_update_sway(delta)
+	_update_ambience(delta)
 	if menu_mode:
 		menu_t += delta
 		camera.position = Vector2(1180 + sin(menu_t * 0.05) * 140.0, 700 + cos(menu_t * 0.04) * 60.0)
@@ -751,7 +908,8 @@ func _alpha_image(t: Texture) -> Image:
 
 # Чи перекриває непрозорий піксель спрайта тіло гравця (кілька точок від ніг до голови)
 func _covers_player(s: Sprite, pp: Vector2) -> bool:
-	var r = Rect2(s.position + s.offset, s.texture.get_size())
+	var fs = s.texture.get_size() / Vector2(s.hframes, s.vframes)
+	var r = Rect2(s.position + s.offset, fs)
 	if not r.intersects(Rect2(pp + Vector2(-10, -56), Vector2(20, 56))):
 		return false
 	var img = _alpha_image(s.texture)
@@ -759,6 +917,7 @@ func _covers_player(s: Sprite, pp: Vector2) -> bool:
 		var q = pp + o - r.position
 		if q.x < 0 or q.y < 0 or q.x >= r.size.x or q.y >= r.size.y:
 			continue
+		q.x += (s.frame % s.hframes) * fs.x
 		if img == null or img.get_pixel(int(q.x), int(q.y)).a > 0.5:
 			return true
 	return false
@@ -829,10 +988,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		Game.cycle_weather_debug()
 	elif event.is_action_pressed("debug_time"):
 		Game.set_time(fmod(Game.hour() + 3, 24))
+	elif event.is_action_pressed("use_held") and not hud.dialogue_panel.visible and not hud.any_panel_open():
+		var held = Game.held_item()
+		if held != "" and Game.use_item(held):
+			hud.refresh_inventory()
 	else:
-		for i in range(5):
+		for i in range(Game.HOTBAR_SIZE):
 			if event.is_action_pressed("hotbar_%d" % (i + 1)):
 				hud.select_hotbar(i)
+				var held2 = Game.held_item()
+				if held2 != "":
+					hud.show_toast(Data.item_name(held2), str(Data.items.get(held2, {}).get("icon", "")))
 
 # ================================================================ ВЗАЄМОДІЯ
 func interact(it) -> void:
@@ -922,7 +1088,7 @@ func pick_line(categories: Array, npc_id: String, extra_tags := []) -> String:
 func _npc_tags(npc_id: String) -> Array:
 	var d: Dictionary = Data.npcs[npc_id]
 	var tags = ["prof:" + str(d.get("profession", "")), "race:" + str(Game.profile.get("race", "human"))]
-	tags.append("weather:" + {"rain": "rain", "snow": "snow", "fog": "fog"}.get(Game.weather, "none"))
+	tags.append("weather:" + {"rain": "rain", "storm": "rain", "snow": "snow", "fog": "fog"}.get(Game.weather, "none"))
 	if Game.stats["cleanliness"] < float(Data.constant("hygiene_threshold", 30)):
 		tags.append("hygiene_low")
 	return tags

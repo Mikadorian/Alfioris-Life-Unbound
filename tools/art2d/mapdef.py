@@ -12,7 +12,51 @@ RIVERS = [(880, 980), (1630, 1730)]
 WATERFALL_Y = 470           # поріг водоспаду на східній річці
 
 objs = []
+
+# --- перевірка місця для рослин: лише трава (не вода, дорога, стежка, грядка, будинок)
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_A = os.path.join(_HERE, "..", "..", "assets", "art2d")
+try:
+    import numpy as _np
+    from PIL import Image as _Image
+    _g = _np.asarray(_Image.open(os.path.join(_A, "ground_summer.png")).convert("RGB")).astype(int)
+    _m = _np.asarray(_Image.open(os.path.join(_A, "water_mask.png")))
+    _m = (_m[..., 0] if _m.ndim == 3 else _m) > 127
+    _grass = (_g[..., 1] > _g[..., 0] + 4) & (_g[..., 1] > _g[..., 2] + 4) & ~_m
+except Exception as _e:          # перший запуск без картинок
+    _grass = None
+VEG = {"tree": 16, "bush": 9, "flowerbush": 8, "leafpile": 7, "grass": 5, "herb": 5}
+SPACING = {"tree": 34, "bush": 18, "flowerbush": 14, "grass": 12}
+_skipped = []
+
+def place_ok(kind, x, y):
+    if _grass is None or kind not in VEG:
+        return True
+    r = VEG[kind]
+    x0, x1 = max(0, x - r), min(W, x + r)
+    y0, y1 = max(0, y - r // 2 - 2), min(H, y + 3)
+    win = _grass[y0:y1, x0:x1]
+    if win.size == 0 or win.mean() < 0.9:
+        return False
+    # не впритул до будинків, огорож, інших дерев
+    for o in objs:
+        if o["kind"] == "house":
+            c = o.get("collide", [-80, -100, 80, 0])
+            if o["x"] + c[0] - 14 < x < o["x"] + c[2] + 14 and o["y"] + c[1] - 10 < y < o["y"] + 30:
+                return False
+        elif o["kind"] == "fence_rect":
+            if o["x0"] - 10 < x < o["x1"] + 10 and o["y0"] - 10 < y < o["y1"] + 10:
+                return False
+        elif kind in SPACING and o["kind"] in SPACING:
+            d = max(SPACING[kind], SPACING[o["kind"]])
+            if (o["x"] - x) ** 2 + (o["y"] - y) ** 2 < d * d:
+                return False
+    return True
+
 def add(kind, x, y, **kw):
+    if not kw.pop("force", False) and not place_ok(kind, int(x), int(y)):
+        _skipped.append((kind, int(x), int(y)))
+        return None
     o = {"kind": kind, "x": int(x), "y": int(y)}
     o.update(kw)
     objs.append(o)
@@ -129,7 +173,11 @@ for (x, y) in ((1150, 430), (1450, 400), (700, 420), (1900, 430)):
     add("rock", x, y, size=1, resource=True)
 for (x, y) in ((1100, 450), (1480, 440), (760, 470), (1960, 470)):
     add("herb", x, y)
+# кущики трави (гойдаються від вітру; взимку під снігом)
+for i in range(260):
+    add("grass", R.randint(40, W - 40), R.randint(420, H - 40))
 
+print("пропущено рослин (не трава / тісно):", len(_skipped))
 data = {"size": [W, H], "crossroad": [CX, CY], "road_ns": ROAD_NS, "road_ew": ROAD_EW,
         "rivers": RIVERS, "waterfall_y": WATERFALL_Y, "objects": objs,
         "spawn": [1135, 830], "interior_origin": [3200, 400],

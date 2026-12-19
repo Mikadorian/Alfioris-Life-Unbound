@@ -130,6 +130,10 @@ func _run() -> void:
 	cr.wait = 5.0
 	Game.stats["stamina"] = 50.0
 	var base_tex = act.texture
+	check(Game.hotbar.size() == 5 and Game.hotbar.count("") == 5, "hotbar starts empty")
+	Game.assign_hotbar(0, "staff_wood")
+	world.hud.select_hotbar(0)
+	check(Game.held_weapon() == "staff" and world.hud.hotbar_icons[0].texture != null, "staff put on hotbar and held")
 	p.test_attack = true
 	yield(frames(2), "completed")
 	check(p.attacking and act.texture != base_tex and act.hframes == 4, "attack plays its own sheet", "%s %d" % [str(p.attacking), act.hframes])
@@ -137,6 +141,36 @@ func _run() -> void:
 	yield(frames(40), "completed")
 	check(not p.attacking and act.texture == base_tex, "attack ends and walk sheet returns")
 	check(cr.scared > 0.0 and world.attack_hits >= 1, "staff hit scares the animal", "%f %d" % [cr.scared, world.attack_hits])
+	# удар кулаком (нічого в руці)
+	world.hud.select_hotbar(2)
+	check(Game.held_item() == "", "empty slot = bare hands")
+	yield(frames(8), "completed")
+	p.test_attack = true
+	yield(frames(2), "completed")
+	check(p.attacking and p.attack_kind == "punch" and act.hframes == 3, "bare-hand punch animation", "%s %d" % [p.attack_kind, act.hframes])
+	yield(frames(40), "completed")
+	check(not p.attacking, "punch ends")
+	# звуки атмосфери і гроза
+	Game.set_weather("storm")
+	world.update_weather()
+	world.strike_lightning()
+	yield(frames(6), "completed")
+	check(world.flash_a > 0.05 or world.flash_rect.color.a > 0.05, "lightning flash", str(world.flash_a))
+	check(world.amb_targets_for_test()["rain"] > 0.5, "storm rain sound target")
+	var thunder_played = false
+	for i in range(240):
+		yield(frames(1), "completed")
+		if world.amb["thunder"].playing:
+			thunder_played = true
+			break
+	check(thunder_played, "thunder follows the lightning")
+	Game.set_weather("clear")
+	world.update_weather()
+	# скрадання
+	var r0 = p.noise_radius()
+	p.set_sneak(true)
+	check(p.noise_radius() < r0 * 0.5, "sneaking shrinks detection radius", "%f -> %f" % [r0, p.noise_radius()])
+	p.set_sneak(false)
 	cr.player = p
 	# 3c. Дерево перед гравцем стає напівпрозорим
 	var occ = world.occluders[0]

@@ -52,5 +52,11 @@ static func make_sprite(name: String) -> Sprite:
 
 static func set_sprite(s: Sprite, name: String) -> void:
 	s.texture = sprite_tex(name)
+	var e: Dictionary = entry(name)
+	var hf = int(e.get("hframes", 1))
+	if s.hframes != hf:
+		s.frame = 0
+		s.hframes = hf
 	s.offset = -anchor(name)
 	s.set_meta("art", name)
+	s.set_meta("sway", hf > 1)

@@ -22,10 +22,29 @@
    "frames": 4,
    "fps": 8,
    "loop": true
+  },
+  "punch": {
+   "sheet": "punch",
+   "start": 0,
+   "frames": 3,
+   "fps": 12,
+   "loop": false,
+   "hit_frame": 1
   }
  },
  "anchor": [
   20,
   63
- ]
+ ],
+ "sheets": {
+  "punch": {
+   "png": "char_human_m_punch",
+   "hframes": 3,
+   "vframes": 4,
+   "anchor": [
+    26,
+    63
+   ]
+  }
+ }
 }

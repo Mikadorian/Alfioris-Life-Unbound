@@ -77,7 +77,7 @@ func item_name(id: String) -> String:
 		var r = row(src, id)
 		if not r.empty() and r.has("назва"):
 			return str(r["назва"])
-	return id
+	return str(it.get("uk", id))
 
 func item_icon(id: String) -> Texture:
 	var it: Dictionary = items.get(id, {})

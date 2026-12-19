@@ -30,6 +30,14 @@
    "fps": 13,
    "loop": false,
    "hit_frame": 1
+  },
+  "punch": {
+   "sheet": "punch",
+   "start": 0,
+   "frames": 3,
+   "fps": 12,
+   "loop": false,
+   "hit_frame": 1
   }
  },
  "anchor": [
@@ -44,6 +52,15 @@
    "anchor": [
     56,
     82
+   ]
+  },
+  "punch": {
+   "png": "char_human_f_punch",
+   "hframes": 3,
+   "vframes": 4,
+   "anchor": [
+    26,
+    63
    ]
   }
  }

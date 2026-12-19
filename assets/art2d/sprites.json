@@ -133,15 +133,17 @@
  },
  "bush0_winter": {
   "anchor": [
-   27,
+   30,
    48
   ],
+  "hframes": 4,
   "kind": "bush",
   "size": [
-   58,
-   51
+   61,
+   49
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "bush1_autumn": {
   "anchor": [
@@ -182,14 +184,16 @@
  "bush1_winter": {
   "anchor": [
    30,
-   43
+   48
   ],
+  "hframes": 4,
   "kind": "bush",
   "size": [
-   58,
-   46
+   60,
+   49
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "bush2_autumn": {
   "anchor": [
@@ -229,15 +233,17 @@
  },
  "bush2_winter": {
   "anchor": [
-   30,
-   41
+   28,
+   43
   ],
+  "hframes": 4,
   "kind": "bush",
   "size": [
-   58,
+   57,
    44
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "char_fox": {
   "anchor": [
@@ -598,96 +604,112 @@
    28,
    46
   ],
+  "hframes": 4,
   "kind": "bush",
   "size": [
-   58,
-   49
+   60,
+   47
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "flowerbush0_spring": {
   "anchor": [
    28,
    46
   ],
+  "hframes": 4,
   "kind": "bush",
   "size": [
-   58,
-   49
+   60,
+   47
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "flowerbush0_summer": {
   "anchor": [
    28,
    46
   ],
+  "hframes": 4,
   "kind": "bush",
   "size": [
-   58,
-   49
+   60,
+   47
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "flowerbush0_winter": {
   "anchor": [
    30,
    48
   ],
+  "hframes": 4,
   "kind": "bush",
   "size": [
-   58,
-   51
+   60,
+   49
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "flowerbush1_autumn": {
   "anchor": [
-   26,
-   44
+   31,
+   46
   ],
+  "hframes": 4,
   "kind": "bush",
   "size": [
-   58,
+   60,
    47
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "flowerbush1_spring": {
   "anchor": [
-   26,
-   44
+   31,
+   46
   ],
+  "hframes": 4,
   "kind": "bush",
   "size": [
-   58,
+   60,
    47
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "flowerbush1_summer": {
   "anchor": [
-   26,
-   44
+   31,
+   46
   ],
+  "hframes": 4,
   "kind": "bush",
   "size": [
-   58,
+   60,
    47
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "flowerbush1_winter": {
   "anchor": [
    30,
-   41
+   48
   ],
+  "hframes": 4,
   "kind": "bush",
   "size": [
-   58,
-   44
+   61,
+   49
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "glow": {
   "anchor": [
@@ -698,6 +720,90 @@
    128,
    128
   ]
+ },
+ "grass0_autumn": {
+  "anchor": [
+   18,
+   25
+  ],
+  "hframes": 4,
+  "kind": "grass",
+  "size": [
+   38,
+   26
+  ],
+  "src": "nano_banana",
+  "sway": true
+ },
+ "grass0_spring": {
+  "anchor": [
+   18,
+   25
+  ],
+  "hframes": 4,
+  "kind": "grass",
+  "size": [
+   38,
+   26
+  ],
+  "src": "nano_banana",
+  "sway": true
+ },
+ "grass0_summer": {
+  "anchor": [
+   18,
+   25
+  ],
+  "hframes": 4,
+  "kind": "grass",
+  "size": [
+   38,
+   26
+  ],
+  "src": "nano_banana",
+  "sway": true
+ },
+ "grass1_autumn": {
+  "anchor": [
+   16,
+   20
+  ],
+  "hframes": 4,
+  "kind": "grass",
+  "size": [
+   32,
+   21
+  ],
+  "src": "nano_banana",
+  "sway": true
+ },
+ "grass1_spring": {
+  "anchor": [
+   16,
+   20
+  ],
+  "hframes": 4,
+  "kind": "grass",
+  "size": [
+   32,
+   21
+  ],
+  "src": "nano_banana",
+  "sway": true
+ },
+ "grass1_summer": {
+  "anchor": [
+   16,
+   20
+  ],
+  "hframes": 4,
+  "kind": "grass",
+  "size": [
+   32,
+   21
+  ],
+  "src": "nano_banana",
+  "sway": true
  },
  "herb_autumn": {
   "anchor": [
@@ -2154,81 +2260,93 @@
  },
  "tree_apple0_spring": {
   "anchor": [
-   62,
+   64,
    138
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 9,
   "size": [
-   126,
-   141
+   132,
+   139
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_apple0_spring_picked": {
   "anchor": [
-   62,
+   64,
    138
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 9,
   "size": [
-   126,
-   141
+   132,
+   139
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_apple0_summer": {
   "anchor": [
    63,
-   125
+   126
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 9,
   "size": [
-   126,
-   128
+   130,
+   127
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_apple0_summer_picked": {
   "anchor": [
    63,
-   125
+   126
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 9,
   "size": [
-   126,
-   128
+   130,
+   127
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_apple0_winter": {
   "anchor": [
    63,
-   138
+   140
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 9,
   "size": [
    126,
    141
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_apple0_winter_picked": {
   "anchor": [
    63,
-   138
+   140
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 9,
   "size": [
    126,
    141
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_apple1_autumn": {
   "anchor": [
@@ -2258,393 +2376,453 @@
  },
  "tree_apple1_spring": {
   "anchor": [
-   58,
-   134
+   68,
+   138
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 9,
   "size": [
-   126,
-   137
+   133,
+   139
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_apple1_spring_picked": {
   "anchor": [
-   58,
-   134
+   68,
+   138
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 9,
   "size": [
-   126,
-   137
+   133,
+   139
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_apple1_summer": {
   "anchor": [
-   58,
-   127
+   66,
+   126
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 9,
   "size": [
-   126,
-   130
+   130,
+   127
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_apple1_summer_picked": {
   "anchor": [
-   58,
-   127
+   66,
+   126
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 9,
   "size": [
-   126,
-   130
+   130,
+   127
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_apple1_winter": {
   "anchor": [
-   60,
-   146
+   62,
+   140
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 9,
   "size": [
    126,
-   149
+   141
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_apple1_winter_picked": {
   "anchor": [
-   60,
-   146
+   62,
+   140
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 9,
   "size": [
    126,
-   149
+   141
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_oak0_autumn": {
   "anchor": [
    78,
    177
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 12,
   "size": [
-   154,
-   180
+   155,
+   178
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_oak0_spring": {
   "anchor": [
-   76,
-   169
+   78,
+   170
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 12,
   "size": [
-   154,
-   172
+   161,
+   171
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_oak0_summer": {
   "anchor": [
    78,
-   154
+   155
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 12,
   "size": [
-   154,
-   157
+   161,
+   156
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_oak0_winter": {
   "anchor": [
    76,
-   170
+   172
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 12,
   "size": [
    154,
    173
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_oak1_autumn": {
   "anchor": [
-   80,
-   181
+   76,
+   177
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 12,
   "size": [
-   158,
-   184
+   154,
+   178
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_oak1_spring": {
   "anchor": [
-   80,
-   174
+   82,
+   170
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 12,
   "size": [
-   158,
-   177
+   162,
+   171
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_oak1_summer": {
   "anchor": [
-   78,
-   158
+   82,
+   155
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 12,
   "size": [
-   158,
-   161
+   160,
+   156
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_oak1_winter": {
   "anchor": [
    76,
-   182
+   172
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 12,
   "size": [
-   158,
-   185
+   154,
+   173
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_oak2_autumn": {
   "anchor": [
-   82,
-   187
+   70,
+   159
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 12,
   "size": [
-   162,
-   190
+   139,
+   160
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_oak2_spring": {
   "anchor": [
-   75,
-   174
+   71,
+   153
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 12,
   "size": [
-   162,
-   177
+   146,
+   154
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_oak2_summer": {
   "anchor": [
-   74,
-   165
+   70,
+   139
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 12,
   "size": [
-   162,
-   168
+   144,
+   140
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_oak2_winter": {
   "anchor": [
-   78,
-   189
+   69,
+   155
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 12,
   "size": [
-   162,
-   192
+   139,
+   156
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_pine0_autumn": {
   "anchor": [
    47,
-   154
+   155
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 10,
   "size": [
    96,
-   157
+   156
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_pine0_spring": {
   "anchor": [
    47,
-   154
+   155
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 10,
   "size": [
    96,
-   157
+   156
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_pine0_summer": {
   "anchor": [
    47,
-   154
+   155
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 10,
   "size": [
    96,
-   157
+   156
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_pine0_winter": {
   "anchor": [
-   46,
+   47,
    176
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 10,
   "size": [
-   96,
-   179
+   97,
+   177
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_pine1_autumn": {
   "anchor": [
    48,
-   154
+   155
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 10,
   "size": [
    96,
-   157
+   156
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_pine1_spring": {
   "anchor": [
    48,
-   154
+   155
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 10,
   "size": [
    96,
-   157
+   156
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_pine1_summer": {
   "anchor": [
    48,
-   154
+   155
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 10,
   "size": [
    96,
-   157
+   156
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_pine1_winter": {
   "anchor": [
-   46,
+   48,
    176
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 10,
   "size": [
    96,
-   179
+   177
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_pine2_autumn": {
   "anchor": [
-   47,
-   155
+   42,
+   136
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 10,
   "size": [
-   96,
-   158
+   85,
+   137
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_pine2_spring": {
   "anchor": [
-   47,
-   155
+   42,
+   136
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 10,
   "size": [
-   96,
-   158
+   85,
+   137
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_pine2_summer": {
   "anchor": [
-   47,
-   155
+   42,
+   136
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 10,
   "size": [
-   96,
-   158
+   85,
+   137
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "tree_pine2_winter": {
   "anchor": [
-   47,
-   176
+   40,
+   155
   ],
+  "hframes": 4,
   "kind": "tree",
   "radius": 10,
   "size": [
-   96,
-   179
+   85,
+   156
   ],
-  "src": "nano_banana"
+  "src": "nano_banana",
+  "sway": true
  },
  "waterfall": {
   "anchor": [

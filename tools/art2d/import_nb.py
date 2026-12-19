@@ -89,6 +89,35 @@ def prop(name, img, box, width=None, height=None, post=None, **extra):
     return out
 
 
+def strip(name, img, boxes, width, flip=False, post=None, scale_mul=1.0, **extra):
+    """Кадри гойдання від вітру (аркуш автора: 4 кадри) → горизонтальна смуга з однаковим якорем."""
+    crops = [img.crop(b) for b in boxes]
+    crops = [c.crop(nbkey.bbox(c)) for c in crops]
+    if flip:
+        crops = [c.transpose(Image.FLIP_LEFT_RIGHT) for c in crops]
+    sc = width * scale_mul / crops[0].width
+    frames = []
+    for c in crops:
+        sm = nbkey.shrink(c, (max(1, round(c.width * sc)), max(1, round(c.height * sc))))
+        if post:
+            sm = post(sm)
+        frames.append((sm, base_x(sm)))
+    left = max(int(round(bx)) for _, bx in frames) + 2
+    right = max(f.width - int(round(bx)) for f, bx in frames) + 2
+    fh = max(f.height for f, _ in frames)
+    fw = left + right
+    out = Image.new("RGBA", (fw * len(frames), fh), (0, 0, 0, 0))
+    for i, (f, bx) in enumerate(frames):
+        out.alpha_composite(f, (i * fw + left - int(round(bx)), fh - f.height))
+    out.save(os.path.join(OUT, name + ".png"))
+    e = dict(man.get(name, {}))
+    e.update({"size": [fw, fh], "anchor": [left, fh - 1], "hframes": len(frames), "src": "nano_banana", "sway": True})
+    e.update(extra)
+    man[name] = e
+    report.append(name)
+    return out, fw
+
+
 def lit_mask(img):
     a = np.asarray(img).astype(int)
     r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
@@ -281,37 +310,50 @@ def run():
         return img, objs(img, 4, min_area=30000, merge=6)
     oak = {"autumn": four("1797686419107"), "winter": four(H + "487535"),
            "spring": four(H + "507082"), "summer": four(H + "515739")}
+    # дуби: 4 кадри гойдання; варіанти = той самий дуб, віддзеркалений / менший
     for s, (img, bx) in oak.items():
         for i in range(3):
-            prop("tree_oak%d_%s" % (i, s), img, bx[i], width=150 + i * 4, kind="tree", radius=12,
-                 post=fix_pink if s == "spring" else None)
+            strip("tree_oak%d_%s" % (i, s), img, bx, 150, flip=(i == 1), scale_mul=(0.9 if i == 2 else 1.0),
+                  post=fix_pink if s == "spring" else None, kind="tree", radius=12)
     pine_g = four(H + "523885")
     pine_w = four(H + "499029")
     for s in SEASONS:
         img, bx = pine_w if s == "winter" else pine_g
         for i in range(3):
-            prop("tree_pine%d_%s" % (i, s), img, bx[i + (1 if i == 2 else 0)], width=92, kind="tree", radius=10)
+            strip("tree_pine%d_%s" % (i, s), img, bx, 92, flip=(i == 1), scale_mul=(0.88 if i == 2 else 1.0),
+                  kind="tree", radius=10)
     # яблуні: осінь — згенеровані яблуні; весна/літо/зима — дуби відповідного сезону (квітуча весна)
     apples = ["1797676819431", H + "135864"]
     for i, t in enumerate(apples):
         img = keyed(t)
         bx = objs(img, 1, min_area=30000, merge=14)[0]
         out = prop("tree_apple%d_autumn" % i, img, bx, width=122, kind="tree", radius=9)
-        # «зібрана» версія: яблука перефарбовуються в листя
+        # «зібрана» версія: пікселі яблук замінюються найближчим листям (без чорних плям)
         a = np.asarray(out).astype(int)
         r, g, b = a[..., 0], a[..., 1], a[..., 2]
-        red = (a[..., 3] > 0) & (r > 140) & (r > g * 1.9) & (r > b * 1.9)
-        red = ndi.binary_dilation(red, iterations=1) & (a[..., 3] > 0)
-        leaf = ndi.median_filter(np.where(red[..., None], 0, a[..., :3]), size=5)
+        op = a[..., 3] > 0
+        red = op & (r > 120) & (r > g * 1.6) & (r > b * 1.6)
+        red = ndi.binary_dilation(red, iterations=1) & op
+        # блиски/обводка яблук (темно-червоні) теж
+        dark_red = op & (r > g * 1.35) & (r > b * 1.35) & (r > 60)
+        red |= ndi.binary_dilation(red, iterations=1) & dark_red
+        src_ok = op & ~red
+        _, (iy, ix) = ndi.distance_transform_edt(~src_ok, return_indices=True)
         a2 = a.copy()
-        a2[red, :3] = np.clip(leaf[red] * 0.95, 0, 255)
+        jit = np.random.RandomState(7).randint(-2, 3, size=(2,) + a.shape[:2])
+        yy = np.clip(iy + jit[0], 0, a.shape[0] - 1)
+        xx = np.clip(ix + jit[1], 0, a.shape[1] - 1)
+        fill = a[yy, xx]
+        ok = src_ok[yy, xx]
+        fill = np.where(ok[..., None], fill, a[iy, ix])
+        a2[red] = fill[red]
+        a2[red, 3] = 255
         e = man["tree_apple%d_autumn" % i]
         save("tree_apple%d_autumn_picked" % i, Image.fromarray(a2.astype(np.uint8), "RGBA"), e["anchor"], kind="tree", radius=9)
         for s in ("winter", "spring", "summer"):
             img2, bx2 = oak[s]
-            o2 = prop("tree_apple%d_%s" % (i, s), img2, bx2[3 - i], width=122, kind="tree", radius=9,
-                      post=fix_pink if s == "spring" else None)
-            save("tree_apple%d_%s_picked" % (i, s), o2, man["tree_apple%d_%s" % (i, s)]["anchor"], kind="tree", radius=9)
+            for nm in ("tree_apple%d_%s" % (i, s), "tree_apple%d_%s_picked" % (i, s)):
+                strip(nm, img2, bx2, 122, flip=(i == 1), post=fix_pink if s == "spring" else None, kind="tree", radius=9)
 
     # --- кущі
     img = keyed("1797684247921")
@@ -319,16 +361,25 @@ def run():
     wimg, wbx = four(H + "531304")
     for i in range(3):
         o = prop("bush%d_autumn" % i, img, bx[i], width=50, kind="bush")
-        prop("bush%d_winter" % i, wimg, wbx[i], width=54, kind="bush")
+        strip("bush%d_winter" % i, wimg, wbx, 54, flip=(i == 1), scale_mul=(0.9 if i == 2 else 1.0), kind="bush")
         for s in ("spring", "summer"):
             save("bush%d_%s" % (i, s), recolor_green(o, 1.0 if s == "summer" else 1.12), man["bush%d_autumn" % i]["anchor"], kind="bush")
     fimg, fbx = four(H + "403130")
     for i in range(2):
-        o = prop("flowerbush%d_autumn" % i, fimg, fbx[i * 2], width=54, kind="bush")
-        prop("flowerbush%d_winter" % i, wimg, wbx[3 - i], width=54, kind="bush")
+        strip("flowerbush%d_autumn" % i, fimg, fbx, 54, flip=(i == 1), kind="bush")
+        strip("flowerbush%d_winter" % i, wimg, wbx, 54, flip=(i == 0), kind="bush")
         for s in ("spring", "summer"):
-            save("flowerbush%d_%s" % (i, s), recolor_green(o, 1.0 if s == "summer" else 1.12, keep_flowers=True),
-                 man["flowerbush%d_autumn" % i]["anchor"], kind="bush")
+            lt = 1.0 if s == "summer" else 1.12
+            strip("flowerbush%d_%s" % (i, s), fimg, fbx, 54, flip=(i == 1), kind="bush",
+                  post=lambda im, lt=lt: recolor_green(im, lt, keep_flowers=True))
+    # трава (4 кадри гойдання): осінь — арт автора, весна/літо — перефарбована
+    gimg = keyed(H + "395492")
+    gbx = objs(gimg, 4, min_area=8000, merge=4)
+    for s in ("autumn", "spring", "summer"):
+        lt = {"autumn": None, "spring": 1.15, "summer": 1.0}[s]
+        for i in range(2):
+            strip("grass%d_%s" % (i, s), gimg, gbx, 34 if i == 0 else 28, flip=(i == 1), kind="grass",
+                  post=(None if lt is None else (lambda im, lt=lt: recolor_green(im, lt, keep_flowers=True))))
 
     # --- реквізит з 4 сезонами
     def seasonal4(name, t, width, split=True, crop=None, **ex):
@@ -619,9 +670,116 @@ def attack_sheet(name, t, target_h, fw=112, fh=86, ay=82):
     report.append("char_%s_attack" % name)
 
 
+def punch_sheet(name, fw_src=40, fh=66, fw=52):
+    """Удар голіруч (3 кадри × 4 напрямки), домальований з кадру спокою аркуша ходи:
+    замах (корпус назад, кулак біля грудей) → удар (рука витягнута, корпус вперед) → повернення."""
+    src = Image.open(os.path.join(OUT, "char_%s.png" % name)).convert("RGBA")
+    A = np.asarray(src).astype(int)
+    meta = json.load(open(os.path.join(OUT, "char_%s.json" % name)))
+    ay = meta["anchor"][1]
+    out = Image.new("RGBA", (fw * 3, fh * 4), (0, 0, 0, 0))
+    # кольори шкіри й рукава
+    f0 = A[0:fh, 0:fw_src]
+    op = f0[..., 3] > 0
+    ys = np.nonzero(op.any(1))[0]
+    top, bot = ys.min(), ys.max()
+    hh = bot - top
+    head = f0[top:top + int(hh * 0.25)]
+    hm = (head[..., 3] > 0) & (head[..., 0] > 150) & (head[..., 0] > head[..., 1]) & (head[..., 1] > head[..., 2]) & (head[..., 0] - head[..., 2] > 40)
+    skin = np.median(head[hm][:, :3], 0) if hm.sum() > 3 else np.array([225, 175, 140])
+    # рукав: крайні (бічні) пікселі фронтального кадру на висоті плечей — це руки/рукави
+    y0, y1 = top + int(hh * 0.30), top + int(hh * 0.40)
+    samp = []
+    for yy in range(y0, y1):
+        xs_ = np.nonzero(op[yy])[0]
+        if len(xs_):
+            samp += [f0[yy, xs_.min() + 1, :3], f0[yy, xs_.max() - 1, :3]]
+    sleeve = np.median(np.array(samp), 0) if samp else np.array([200, 190, 160])
+    dark = lambda c: tuple(int(v * 0.42) for v in c) + (255,)
+    col = lambda c: tuple(int(v) for v in c) + (255,)
+
+    def frame_img(r):
+        return Image.fromarray(A[r * fh:(r + 1) * fh, 0:fw_src].astype(np.uint8), "RGBA")
+
+    def arm(img, pts_sleeve, pts_fist):
+        a = np.asarray(img).copy()
+        h, w = a.shape[:2]
+        add = np.zeros((h, w), bool)
+        ys_s = [p[1] for p in pts_sleeve] or [0]
+        ys_f = [p[1] for p in pts_fist] or [0]
+        def shade(c, y, ylist):
+            lo, hi = min(ylist), max(ylist)
+            k = 1.12 if y == lo else (0.78 if y == hi else 1.0)
+            return tuple(int(min(255, v * k)) for v in c) + (255,)
+        for (x, y) in pts_sleeve:
+            if 0 <= x < w and 0 <= y < h:
+                a[y, x] = shade(sleeve, y, ys_s); add[y, x] = True
+        fx0, fx1 = min(p[0] for p in pts_fist), max(p[0] for p in pts_fist)
+        fy0, fy1 = min(ys_f), max(ys_f)
+        for (x, y) in pts_fist:
+            if (x in (fx0, fx1)) and (y in (fy0, fy1)):
+                continue        # закруглений кулак
+            if 0 <= x < w and 0 <= y < h:
+                a[y, x] = shade(skin, y, ys_f); add[y, x] = True
+        ring = ndi.binary_dilation(add) & ~add & (a[..., 3] == 0)
+        a[ring] = dark(sleeve)
+        return Image.fromarray(a, "RGBA")
+
+    dirs = meta.get("directions", ["down", "left", "right", "up"])
+    for r, d in enumerate(dirs):
+        base = frame_img(r)
+        ba = np.asarray(base)[..., 3] > 0
+        ys = np.nonzero(ba.any(1))[0]
+        t, b = ys.min(), ys.max()
+        h = b - t
+        xs = np.nonzero(ba[t + int(h * 0.3):t + int(h * 0.5)].any(0))[0]
+        cx = (xs.min() + xs.max()) / 2.0
+        sy = t + int(h * 0.36)          # висота плеча
+        sgn = {"left": -1, "right": 1}.get(d, 0)
+        for c in range(3):
+            fr = Image.new("RGBA", (fw, fh), (0, 0, 0, 0))
+            shift = [-sgn, 2 * sgn, 0][c]
+            dy = {"up": [1, -1, 0], "down": [-1, 1, 0]}.get(d, [0, 0, 0])[c]
+            fr.alpha_composite(base, ((fw - fw_src) // 2 + shift, dy))
+            ox = (fw - fw_src) // 2 + shift
+            if c in (0, 1):
+                if sgn != 0:
+                    L = 4 if c == 0 else 11
+                    x0 = int(cx) + ox + sgn * 3
+                    sl = [(x0 + sgn * i, sy + dy + j) for i in range(L - 3) for j in range(3)]
+                    fx = x0 + sgn * (L - 3)
+                    fi = [(fx + sgn * i, sy + dy - 1 + j) for i in range(4) for j in range(4)]
+                    fr = arm(fr, sl, fi)
+                elif d == "down":
+                    x0 = int(cx) + ox + 3
+                    yy = sy + dy + (2 if c == 0 else 6)
+                    sl = [(x0 + i, sy + dy + j) for i in range(3) for j in range(yy - sy - dy)]
+                    sz = 4 if c == 0 else 5
+                    fi = [(x0 - 1 + i, yy + j) for i in range(sz) for j in range(sz)]
+                    fr = arm(fr, sl, fi)
+                else:   # up — рука вгору-вперед, видно лише кулак над плечем
+                    x0 = int(cx) + ox + 5
+                    yy = sy + dy - (2 if c == 0 else 8)
+                    sl = [(x0 + i, yy + 3 + j) for i in range(3) for j in range(sy + dy - yy - 2)]
+                    fi = [(x0 - 1 + i, yy + j) for i in range(4) for j in range(4)]
+                    fr = arm(fr, sl, fi)
+            out.paste(fr, (c * fw, r * fh))
+    out.save(os.path.join(OUT, "char_%s_punch.png" % name))
+    meta.setdefault("sheets", {})["punch"] = {"png": "char_%s_punch" % name, "hframes": 3, "vframes": 4,
+                                              "anchor": [fw // 2, ay]}
+    meta["animations"]["punch"] = {"sheet": "punch", "start": 0, "frames": 3, "fps": 12, "loop": False, "hit_frame": 1}
+    json.dump(meta, open(os.path.join(OUT, "char_%s.json" % name), "w"), ensure_ascii=False, indent=1)
+    report.append("char_%s_punch" % name)
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[2] == "attack":
         attack_sheet("human_f", "1797676773995", 53)
+    elif len(sys.argv) > 2 and sys.argv[2] == "punch":
+        for n in ("human_m", "human_f"):
+            punch_sheet(n)
     else:
         run()
         attack_sheet("human_f", "1797676773995", 53)
+        for n in ("human_m", "human_f"):
+            punch_sheet(n)

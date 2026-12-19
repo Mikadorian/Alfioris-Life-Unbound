@@ -22,7 +22,7 @@ var game_minutes_per_second = 2.8
 var time_running = false
 
 const STAT_KEYS = ["health", "stamina", "mana", "hunger", "cleanliness"]
-const WEATHERS = ["clear", "rain", "fog", "snow"]
+const WEATHERS = ["clear", "rain", "storm", "wind", "fog", "snow"]
 
 var profile = {}
 var stats = {}
@@ -42,6 +42,8 @@ var player_pos = Vector3(0, 0, 6)
 var player_facing = 0
 var player_pos2d = Vector2(-1, -1)   # 2D-світ: позиція в пікселях карти (-1 — точка появи)
 var hotbar_selected = 0
+const HOTBAR_SIZE = 5
+var hotbar = []           # id предметів на панелі швидкого вибору ("" — порожньо)
 var new_game_pending = false
 var _acc_minutes = 0.0
 var _weather_timer = 360.0
@@ -74,6 +76,8 @@ func reset_new_game(p: Dictionary) -> void:
 	inventory_order = []
 	add_item("apple", 2, false)
 	add_item("pot_clay", 1, false)
+	add_item("staff_wood", 1, false)
+	add_item("lockpick", 3, false)
 	money = 40  # «Денний прибуток гравця» з Баланс_цін
 	loyalty = {}
 	talked_today = {}
@@ -88,6 +92,9 @@ func reset_new_game(p: Dictionary) -> void:
 	player_facing = 0
 	player_pos2d = Vector2(-1, -1)
 	hotbar_selected = 0
+	hotbar = []
+	for i in range(HOTBAR_SIZE):
+		hotbar.append("")
 
 # ---------------- Час ----------------
 func _process(delta: float) -> void:
@@ -187,7 +194,7 @@ func _roll_weather() -> void:
 	if s == 3:
 		w = "snow" if roll < 0.35 else ("fog" if roll < 0.45 else "clear")
 	else:
-		w = "rain" if roll < 0.2 else ("fog" if roll < 0.28 else "clear")
+		w = "storm" if roll < 0.06 and s != 0 else ("rain" if roll < 0.22 else ("fog" if roll < 0.30 else ("wind" if roll < 0.40 else "clear")))
 	set_weather(w)
 
 func set_weather(w: String) -> void:
@@ -232,8 +239,31 @@ func remove_item(id: String, count := 1) -> bool:
 	if inventory[id] <= 0:
 		inventory.erase(id)
 		inventory_order.erase(id)
+		for i in range(hotbar.size()):
+			if hotbar[i] == id:
+				hotbar[i] = ""
 	emit_signal("inventory_changed")
 	return true
+
+# ---- панель швидкого вибору
+func assign_hotbar(slot: int, id: String) -> void:
+	if slot < 0 or slot >= HOTBAR_SIZE:
+		return
+	for i in range(HOTBAR_SIZE):
+		if hotbar[i] == id:
+			hotbar[i] = ""
+	hotbar[slot] = id
+	emit_signal("inventory_changed")
+
+func held_item() -> String:
+	if hotbar.size() <= hotbar_selected:
+		return ""
+	var id = hotbar[hotbar_selected]
+	return id if inventory.has(id) else ""
+
+func held_weapon() -> String:
+	var id = held_item()
+	return str(Data.items.get(id, {}).get("weapon", "")) if id != "" else ""
 
 func has_item(id: String, count := 1) -> bool:
 	return inventory.get(id, 0) >= count
@@ -324,7 +354,7 @@ func to_dict() -> Dictionary:
 		"world_flags": world_flags,
 		"player_pos": [player_pos.x, player_pos.y, player_pos.z], "player_facing": player_facing,
 		"player_pos2d": [player_pos2d.x, player_pos2d.y],
-		"hotbar_selected": hotbar_selected,
+		"hotbar_selected": hotbar_selected, "hotbar": hotbar,
 	}
 
 func from_dict(d: Dictionary) -> bool:
@@ -344,6 +374,10 @@ func from_dict(d: Dictionary) -> bool:
 	var p2: Array = d.get("player_pos2d", [-1, -1])
 	player_pos2d = Vector2(p2[0], p2[1])
 	hotbar_selected = int(d.get("hotbar_selected", 0))
+	hotbar = []
+	var hb = d.get("hotbar", [])
+	for i in range(HOTBAR_SIZE):
+		hotbar.append(str(hb[i]) if i < hb.size() and inventory.has(str(hb[i])) else "")
 	return true
 
 func save_game() -> bool:

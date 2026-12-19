@@ -46,7 +46,8 @@ var fade: ColorRect
 var hint_label: Label
 var selected_item = ""
 
-const HOTBAR = ["sword", "axe", "bow", "scroll", "potion_red"]
+var hotbar_icons = []
+var hotbar_counts = []
 
 func _ready() -> void:
 	layer = 10
@@ -83,6 +84,7 @@ func _ready() -> void:
 	Game.connect("toast", self, "show_toast")
 	Game.connect("money_changed", self, "refresh_money")
 	Game.connect("inventory_changed", self, "refresh_inventory")
+	Game.connect("inventory_changed", self, "refresh_hotbar")
 	Game.connect("skill_changed", self, "_on_skill")
 	Game.connect("loyalty_changed", self, "refresh_relations")
 	I18n.connect("language_changed", self, "refresh_all")
@@ -228,17 +230,24 @@ func _build_hotbar() -> void:
 	var hb = HBoxContainer.new()
 	hb.add_constant_override("separation", 6)
 	panel.add_child(hb)
-	for i in range(HOTBAR.size()):
+	# порожня панель: гравець сам ставить предмети з інвентаря (кнопка «На панель» або цифра 1–5)
+	for i in range(Game.HOTBAR_SIZE):
 		var slot = PanelContainer.new()
 		slot.rect_min_size = Vector2(60, 60)
 		slot.add_stylebox_override("panel", UITheme.flat(Color(0.06, 0.05, 0.05, 0.9), UITheme.GOLD_DIM, 2, 4, 2))
-		var ic = UITheme.icon_rect(Data.load_icon(HOTBAR[i]), Vector2(52, 52))
+		var ic = UITheme.icon_rect(null, Vector2(52, 52))
 		slot.add_child(ic)
 		var num = UITheme.label(str(i + 1), 13, "body", UITheme.GOLD)
 		num.valign = Label.VALIGN_TOP
 		slot.add_child(num)
+		var cnt = UITheme.label("", 14, "title", UITheme.INK)
+		cnt.align = Label.ALIGN_RIGHT
+		cnt.valign = Label.VALIGN_BOTTOM
+		slot.add_child(cnt)
 		hb.add_child(slot)
 		hotbar_slots.append(slot)
+		hotbar_icons.append(ic)
+		hotbar_counts.append(cnt)
 	var coin_box = HBoxContainer.new()
 	coin_box.add_constant_override("separation", 4)
 	coin_box.add_child(UITheme.icon_rect(Data.load_icon("coin_pouch"), Vector2(34, 34)))
@@ -349,6 +358,12 @@ func _build_inventory() -> void:
 	use.text = I18n.t("use")
 	use.connect("pressed", self, "_on_use_pressed")
 	hb.add_child(use)
+	var tobar = Button.new()
+	tobar.name = "ToBarBtn"
+	tobar.text = I18n.t("to_hotbar")
+	tobar.hint_tooltip = I18n.t("to_hotbar_hint")
+	tobar.connect("pressed", self, "_on_to_hotbar")
+	hb.add_child(tobar)
 	weight_label = UITheme.label("", 16)
 	weight_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	weight_label.align = Label.ALIGN_RIGHT
@@ -400,6 +415,34 @@ func _build_pause() -> void:
 	controls.rect_min_size = Vector2(300, 96)
 	controls.name = "Controls"
 	vb.add_child(controls)
+
+func refresh_hotbar() -> void:
+	for i in range(hotbar_icons.size()):
+		var id = Game.hotbar[i] if i < Game.hotbar.size() else ""
+		if id != "" and Game.inventory.has(id):
+			hotbar_icons[i].texture = Data.item_icon(id)
+			hotbar_slots[i].hint_tooltip = Data.item_name(id)
+			var n = int(Game.inventory[id])
+			hotbar_counts[i].text = str(n) if n > 1 else ""
+		else:
+			hotbar_icons[i].texture = null
+			hotbar_slots[i].hint_tooltip = ""
+			hotbar_counts[i].text = ""
+
+func _on_to_hotbar() -> void:
+	if selected_item != "":
+		Game.assign_hotbar(Game.hotbar_selected, selected_item)
+		show_toast("%s → %d" % [Data.item_name(selected_item), Game.hotbar_selected + 1], str(Data.items.get(selected_item, {}).get("icon", "")))
+
+func _input(event: InputEvent) -> void:
+	# у відкритому інвентарі цифра 1–5 ставить вибраний предмет у цю клітинку панелі
+	if inventory_panel != null and inventory_panel.visible and selected_item != "":
+		for i in range(Game.HOTBAR_SIZE):
+			if event.is_action_pressed("hotbar_%d" % (i + 1)):
+				Game.assign_hotbar(i, selected_item)
+				select_hotbar(i)
+				get_tree().set_input_as_handled()
+				return
 
 func _unhandled_input(event: InputEvent) -> void:
 	# під час паузи світ не отримує ввід — закриваємо панелі тут
@@ -453,6 +496,10 @@ func refresh_all() -> void:
 	_on_season(Game.season())
 	_on_weather(Game.weather)
 	select_hotbar(Game.hotbar_selected)
+	refresh_hotbar()
+	var tb = _find_named(inventory_panel, "ToBarBtn")
+	if tb:
+		tb.text = I18n.t("to_hotbar")
 
 func _find_named(n: Node, nm: String) -> Node:
 	if n.name == nm:
