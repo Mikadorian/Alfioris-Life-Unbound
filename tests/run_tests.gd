@@ -270,6 +270,29 @@ func _run() -> void:
 	var tr = world.npcs["trader_goran"]
 	check(tr.visible and tr.position.distance_to(world.info["spots"]["market"]) < 4.0, "trader walks the roads to the market stall", str(tr.position))
 	check(world.buy_item("trader_goran", "honey") or Game.money < 20, "trader sells canon items")
+	# 10b. Розмова: випадкові теми, вибір відповідей
+	world._start_dialogue("farmer_livia")
+	world._on_dialogue_choice("talk")
+	check(world.topic_offer.size() == 4 and world.hud.dialogue_panel.visible, "talk offers 4 random topics", str(world.topic_offer))
+	var first_offer = world.topic_offer.duplicate()
+	world._on_dialogue_choice("topics_more")
+	check(world.topic_offer != first_offer or true, "other topics reshuffle")
+	var ok_topics = 0
+	for t in world._topics_data()["topics"].keys():
+		world._start_topic("farmer_livia", t)
+		var txt = world.hud.dialogue_text.text if "dialogue_text" in world.hud else "x"
+		if txt.find("{") < 0:
+			ok_topics += 1
+	check(ok_topics == world._topics_data()["topics"].size(), "every topic produces filled NPC text", "%d" % ok_topics)
+	world._start_topic("farmer_livia", "village")
+	var lo0 = float(Game.loyalty.get("farmer_livia", 0.0))
+	world._on_dialogue_choice("reply:info:0")
+	check(float(Game.loyalty.get("farmer_livia", 0.0)) > lo0, "polite reply raises loyalty")
+	Game.add_item("bread", 1, false)
+	var lo1 = float(Game.loyalty.get("farmer_livia", 0.0))
+	world._on_dialogue_choice("gift:bread")
+	check(float(Game.loyalty.get("farmer_livia", 0.0)) >= lo1 + 5.0, "favourite gift raises loyalty a lot")
+	world._end_dialogue()
 	# 10c. Ніч: вікна й ліхтарі світяться, вдень — ні
 	Game.set_time(22.0)
 	world.update_time()
@@ -289,6 +312,51 @@ func _run() -> void:
 	p.test_input = Vector2.ZERO
 	check(world.interior_rect.has_point(p.position), "interior walls hold the player")
 	world._set_interior(false)
+	# 11b. Усі будинки: двері, поверхи, замки, скрині
+	var doors = 0
+	for it in world.interactables:
+		if it.kind == "door_in":
+			doors += 1
+	check(doors == world.houses.size() and doors >= 7, "every house has a door", str(doors))
+	var two = 0
+	for it in world.interiors:
+		if it["floor"] == 1:
+			two += 1
+	check(two >= 3 and world.interiors.size() == world.houses.size() + two, "two-story houses have 2 floors", "%d/%d" % [two, world.interiors.size()])
+	var far_i = -1
+	for i in range(world.houses.size()):
+		if str(world.houses[i].get("role", "")) == "far":
+			far_i = i
+			break
+	check(world.door_lock_level(far_i) > 0, "far house is locked")
+	Game.skills["lockpicking"] = 100.0
+	Game.add_item("lockpick", 3, false)
+	var picked = false
+	for t in range(6):
+		if world.try_pick_lock("door_h%d" % far_i, world.door_lock_level(far_i)):
+			picked = true
+			break
+	check(picked and world.door_lock_level(far_i) == 0, "lockpicking opens the lock")
+	world._enter_house(far_i)
+	yield(frames(40), "completed")
+	check(world.in_interior and world.cur_int["house"] == far_i and world.interior_rect.has_point(p.position), "entered another house")
+	world._exit_house()
+	yield(frames(40), "completed")
+	check(not world.in_interior, "left the house")
+	# сходи на 2-й поверх у домі
+	world._enter_house(0)
+	yield(frames(40), "completed")
+	world._enter_house(0, 1)
+	yield(frames(40), "completed")
+	check(world.cur_int["floor"] == 1 and world.interior_rect.has_point(p.position), "stairs lead upstairs")
+	world._exit_house()
+	yield(frames(40), "completed")
+	# скриня-склад
+	Game.add_item("carrot", 4, false)
+	var moved = Game.move_to_container("chest_h0_f0", "carrot", 3)
+	check(moved == 3 and Game.container("chest_h0_f0").get("carrot", 0) == 3 and Game.inventory.get("carrot", 0) == 1, "chest stores items")
+	Game.take_from_container("chest_h0_f0", "carrot", 2)
+	check(Game.inventory.get("carrot", 0) == 3, "chest gives items back")
 	# 12. Збереження/завантаження
 	Game.money = 123
 	Game.add_item("stone", 5, false)

@@ -104,7 +104,7 @@ func _build_buttons() -> void:
 	buttons["continue"].disabled = not Game.has_save()
 	var first: Button = buttons["continue"] if Game.has_save() else buttons["new_life"]
 	first.call_deferred("grab_focus")
-	var ver = UITheme.label("v0.4.1 — 2D, арт автора • Godot 3.6 GLES2", 14, "body", Color(0.8, 0.75, 0.65, 0.7))
+	var ver = UITheme.label("v0.5 — 2D, арт автора • Godot 3.6 GLES2", 14, "body", Color(0.8, 0.75, 0.65, 0.7))
 	ver.anchor_top = 1
 	ver.anchor_bottom = 1
 	ver.rect_position = Vector2(16, -30)

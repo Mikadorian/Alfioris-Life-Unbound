@@ -43,6 +43,8 @@ var player_facing = 0
 var player_pos2d = Vector2(-1, -1)   # 2D-світ: позиція в пікселях карти (-1 — точка появи)
 var hotbar_selected = 0
 const HOTBAR_SIZE = 5
+var containers = {}       # id скрині -> {item: count}
+var unlocked = {}         # id дверей/скрині -> день, коли зламано (до кінця доби відчинено)
 var hotbar = []           # id предметів на панелі швидкого вибору ("" — порожньо)
 var new_game_pending = false
 var _acc_minutes = 0.0
@@ -72,6 +74,8 @@ func reset_new_game(p: Dictionary) -> void:
 	# DRAFT: стартові навички сільської дитини Мізавали
 	skills["cooking"] = 5.0
 	skills["farming"] = 2.0
+	skills["lockpicking"] = 3.0
+	skills["stealth"] = 2.0
 	inventory = {}
 	inventory_order = []
 	add_item("apple", 2, false)
@@ -95,6 +99,8 @@ func reset_new_game(p: Dictionary) -> void:
 	hotbar = []
 	for i in range(HOTBAR_SIZE):
 		hotbar.append("")
+	containers = {}
+	unlocked = {}
 
 # ---------------- Час ----------------
 func _process(delta: float) -> void:
@@ -245,6 +251,39 @@ func remove_item(id: String, count := 1) -> bool:
 	emit_signal("inventory_changed")
 	return true
 
+# ---- скрині (склад)
+const CHEST_SLOTS = 24
+
+func container(cid: String) -> Dictionary:
+	if not containers.has(cid):
+		containers[cid] = {}
+	return containers[cid]
+
+func move_to_container(cid: String, id: String, count: int) -> int:
+	var c = container(cid)
+	if not c.has(id) and c.size() >= CHEST_SLOTS:
+		return 0
+	var n = min(count, inventory.get(id, 0))
+	if n <= 0 or not remove_item(id, n):
+		return 0
+	c[id] = c.get(id, 0) + n
+	emit_signal("inventory_changed")
+	return n
+
+func take_from_container(cid: String, id: String, count: int) -> int:
+	var c = container(cid)
+	var n = min(count, c.get(id, 0))
+	if n <= 0:
+		return 0
+	c[id] -= n
+	if c[id] <= 0:
+		c.erase(id)
+	add_item(id, n, false)
+	return n
+
+func is_unlocked(lock_id: String) -> bool:
+	return int(unlocked.get(lock_id, -1)) == day_index()
+
 # ---- панель швидкого вибору
 func assign_hotbar(slot: int, id: String) -> void:
 	if slot < 0 or slot >= HOTBAR_SIZE:
@@ -354,7 +393,7 @@ func to_dict() -> Dictionary:
 		"world_flags": world_flags,
 		"player_pos": [player_pos.x, player_pos.y, player_pos.z], "player_facing": player_facing,
 		"player_pos2d": [player_pos2d.x, player_pos2d.y],
-		"hotbar_selected": hotbar_selected, "hotbar": hotbar,
+		"hotbar_selected": hotbar_selected, "hotbar": hotbar, "containers": containers, "unlocked": unlocked,
 	}
 
 func from_dict(d: Dictionary) -> bool:
@@ -362,6 +401,9 @@ func from_dict(d: Dictionary) -> bool:
 		return false
 	profile = d["profile"]; stats = d["stats"]; attributes = d["attributes"]
 	skills = d["skills"]; inventory = {}; inventory_order = []
+	for r in Data.canon.get("skills", []):
+		if typeof(r) == TYPE_DICTIONARY and not skills.has(str(r.get("id"))):
+			skills[str(r.get("id"))] = 0.0
 	for k in d.get("inventory_order", []):
 		if d["inventory"].has(k):
 			inventory[k] = int(d["inventory"][k]); inventory_order.append(k)
@@ -374,6 +416,13 @@ func from_dict(d: Dictionary) -> bool:
 	var p2: Array = d.get("player_pos2d", [-1, -1])
 	player_pos2d = Vector2(p2[0], p2[1])
 	hotbar_selected = int(d.get("hotbar_selected", 0))
+	containers = {}
+	var cs = d.get("containers", {})
+	for cid in cs.keys():
+		containers[cid] = {}
+		for it in cs[cid].keys():
+			containers[cid][it] = int(cs[cid][it])
+	unlocked = d.get("unlocked", {})
 	hotbar = []
 	var hb = d.get("hotbar", [])
 	for i in range(HOTBAR_SIZE):

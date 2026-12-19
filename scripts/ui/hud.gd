@@ -29,7 +29,7 @@ var dialogue_panel: PanelContainer
 var dialogue_portrait: TextureRect
 var dialogue_name: Label
 var dialogue_text: Label
-var dialogue_options: HBoxContainer
+var dialogue_options: GridContainer
 var inventory_panel: PanelContainer
 var inventory_grid: GridContainer
 var inventory_info: Label
@@ -66,6 +66,7 @@ func _ready() -> void:
 	_build_prompt()
 	_build_dialogue()
 	_build_inventory()
+	_build_chest()
 	_build_skills()
 	_build_map()
 	_build_cook()
@@ -287,8 +288,8 @@ func _build_prompt() -> void:
 func _build_dialogue() -> void:
 	var c = CenterContainer.new()
 	_anchor(c, 0, 1, 1, 1)
-	c.rect_position = Vector2(0, -230)
-	c.rect_size = Vector2(0, 220)
+	c.rect_position = Vector2(0, -330)
+	c.rect_size = Vector2(0, 320)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(c)
 	dialogue_panel = PanelContainer.new()
@@ -309,8 +310,10 @@ func _build_dialogue() -> void:
 	dialogue_text.autowrap = true
 	dialogue_text.rect_min_size = Vector2(560, 0)
 	vb.add_child(dialogue_text)
-	dialogue_options = HBoxContainer.new()
-	dialogue_options.add_constant_override("separation", 10)
+	dialogue_options = GridContainer.new()
+	dialogue_options.columns = 2
+	dialogue_options.add_constant_override("hseparation", 8)
+	dialogue_options.add_constant_override("vseparation", 6)
 	vb.add_child(dialogue_options)
 	dialogue_panel.visible = false
 
@@ -339,6 +342,86 @@ func _modal(title: String, size: Vector2) -> Array:
 	p.visible = false
 	p.set_meta("title_label", t)
 	return [p, vb]
+
+# ---------------------------------------------------------------- скриня (склад)
+var chest_panel: Control
+var chest_id = ""
+var chest_left: GridContainer
+var chest_right: GridContainer
+var chest_info: Label
+
+func _build_chest() -> void:
+	var r = _modal(I18n.t("chest_title"), Vector2(760, 440))
+	chest_panel = r[0]
+	var vb: VBoxContainer = r[1]
+	var hb = HBoxContainer.new()
+	hb.add_constant_override("separation", 24)
+	vb.add_child(hb)
+	for side in [0, 1]:
+		var col = VBoxContainer.new()
+		col.add_child(UITheme.label(I18n.t("your_items") if side == 0 else I18n.t("chest_title"), 18, "caps", UITheme.GOLD))
+		var g = GridContainer.new()
+		g.columns = 5
+		g.add_constant_override("hseparation", 5)
+		g.add_constant_override("vseparation", 5)
+		col.add_child(g)
+		hb.add_child(col)
+		if side == 0:
+			chest_left = g
+		else:
+			chest_right = g
+	chest_info = UITheme.label(I18n.t("chest_hint"), 15)
+	vb.add_child(chest_info)
+
+func show_chest(cid: String) -> void:
+	close_panels()
+	chest_id = cid
+	chest_panel.visible = true
+	refresh_chest()
+
+func _slot_btn(id: String, n: int, to_chest: bool) -> Button:
+	var b = Button.new()
+	b.rect_min_size = Vector2(62, 62)
+	b.icon = Data.item_icon(id)
+	b.expand_icon = true
+	b.hint_tooltip = Data.item_name(id)
+	b.add_stylebox_override("normal", UITheme.flat(Color(0.06, 0.05, 0.05, 0.9), UITheme.GOLD_DIM, 2, 4, 4))
+	b.connect("gui_input", self, "_on_chest_slot", [id, to_chest])
+	var cnt = UITheme.label(str(n), 14, "title", UITheme.INK)
+	cnt.rect_position = Vector2(42, 40)
+	b.add_child(cnt)
+	return b
+
+func refresh_chest() -> void:
+	if chest_panel == null or not chest_panel.visible:
+		return
+	for g in [chest_left, chest_right]:
+		for c in g.get_children():
+			c.queue_free()
+	for id in Game.inventory_order:
+		chest_left.add_child(_slot_btn(id, Game.inventory[id], true))
+	var cont = Game.container(chest_id)
+	for id in cont.keys():
+		chest_right.add_child(_slot_btn(id, cont[id], false))
+	for i in range(max(0, Game.CHEST_SLOTS - cont.size())):
+		var e = Panel.new()
+		e.rect_min_size = Vector2(62, 62)
+		e.add_stylebox_override("panel", UITheme.flat(Color(0.05, 0.045, 0.04, 0.7), Color(0.3, 0.25, 0.18), 1, 4, 2))
+		chest_right.add_child(e)
+	chest_info.text = "%s · %d / %d" % [I18n.t("chest_hint"), cont.size(), Game.CHEST_SLOTS]
+
+func _on_chest_slot(ev: InputEvent, id: String, to_chest: bool) -> void:
+	if not (ev is InputEventMouseButton and ev.pressed and ev.button_index == BUTTON_LEFT):
+		return
+	var all = ev.shift
+	if to_chest:
+		var n = Game.inventory.get(id, 0) if all else 1
+		if Game.move_to_container(chest_id, id, n) == 0:
+			show_toast(I18n.t("chest_full"), "q_exclaim")
+	else:
+		var n2 = Game.container(chest_id).get(id, 0) if all else 1
+		Game.take_from_container(chest_id, id, n2)
+	refresh_chest()
 
 func _build_inventory() -> void:
 	var r = _modal(I18n.t("inventory"), Vector2(560, 420))
@@ -481,7 +564,7 @@ func refresh_all() -> void:
 		var b = _find_named(pause_panel, a)
 		if b:
 			b.text = I18n.t(a)
-	for pair in [[inventory_panel, "inventory"], [skills_panel, "skills"], [map_panel, "map"], [cook_panel, "cook"], [pause_panel, "pause"]]:
+	for pair in [[inventory_panel, "inventory"], [skills_panel, "skills"], [map_panel, "map"], [cook_panel, "cook"], [pause_panel, "pause"], [chest_panel, "chest_title"]]:
 		pair[0].get_meta("title_label").text = I18n.t(pair[1])
 	var here = _find_named(map_panel, "Here")
 	if here:
@@ -591,7 +674,7 @@ func show_dialogue(speaker: String, portrait_name: String, text: String, options
 	dialogue_text.text = text
 	for c in dialogue_options.get_children():
 		c.queue_free()
-	var icons = {"buy": "bread", "rumors": "scroll", "leave": "q_exclaim", "shop": "coin_pouch"}
+	var icons = {"buy": "bread", "rumors": "scroll", "leave": "q_exclaim", "shop": "coin_pouch", "talk": "q_heart", "topic": "scroll", "gift": "q_heart", "work_yes": "coin", "learn_yes": "q_star"}
 	for o in options:
 		var b = Button.new()
 		b.text = o["text"]
@@ -599,7 +682,9 @@ func show_dialogue(speaker: String, portrait_name: String, text: String, options
 		if ic != "":
 			b.icon = Data.load_icon(ic)
 			b.expand_icon = false
-		b.add_font_override("font", UITheme.font("body", 19))
+		b.add_font_override("font", UITheme.font("body", 18))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.align = Button.ALIGN_LEFT
 		b.connect("pressed", self, "_on_dialogue_btn", [o["id"]])
 		dialogue_options.add_child(b)
 	dialogue_panel.visible = true
@@ -615,11 +700,12 @@ func _on_dialogue_btn(id) -> void:
 
 # ---------------------------------------------------------------- панелі
 func any_panel_open() -> bool:
-	return inventory_panel.visible or skills_panel.visible or map_panel.visible or pause_panel.visible or cook_panel.visible or (settings_panel != null and settings_panel.visible)
+	return inventory_panel.visible or skills_panel.visible or map_panel.visible or pause_panel.visible or cook_panel.visible or (chest_panel != null and chest_panel.visible) or (settings_panel != null and settings_panel.visible)
 
 func close_panels() -> void:
-	for p in [inventory_panel, skills_panel, map_panel, pause_panel, cook_panel]:
-		p.visible = false
+	for p in [inventory_panel, skills_panel, map_panel, pause_panel, cook_panel, chest_panel]:
+		if p:
+			p.visible = false
 	if settings_panel:
 		settings_panel.visible = false
 	get_tree().paused = false

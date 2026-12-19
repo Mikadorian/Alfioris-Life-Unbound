@@ -107,7 +107,11 @@ func _ready() -> void:
 		hud.connect("cook_choice", self, "_on_cook")
 		hud.connect("pause_action", self, "_on_pause_action")
 		hud.connect("item_used", self, "_on_item_used")
-		in_interior = interior_rect.has_point(p)
+		var ci = interior_at(p)
+		if ci != null:
+			cur_int = ci
+			interior_rect = ci["rect"]
+		in_interior = ci != null
 		_set_interior(in_interior)
 		camera.position = player.position
 		Game.time_running = true
@@ -220,7 +224,7 @@ func _circle_shape(p: Vector2, r: float) -> void:
 	colliders.add_child(cs)
 
 func _build_objects() -> void:
-	var idx = {"apple": 0, "bed": 0, "rock": 0, "herb": 0}
+	var idx = {"apple": 0, "bed": 0, "rock": 0, "herb": 0, "house": 0}
 	for o in map["objects"]:
 		var k: String = o["kind"]
 		var pos = Vector2(o["x"], o["y"])
@@ -269,8 +273,9 @@ func _build_objects() -> void:
 		# взаємодії
 		match k:
 			"house":
-				if o.get("role", "") == "home":
-					_interactable("door_in", "home_door", "home", pos + Vector2(0, 10), {}, null, 30.0)
+				_interactable("door_in", "door_h%d" % idx["house"], "home" if o.get("role", "") == "home" else "door",
+					pos + Vector2(0, 10), {"house": idx["house"], "locked": 0}, null, 30.0)
+				idx["house"] += 1
 			"well":
 				_interactable("well", "well_main", "well", pos + Vector2(0, 8), {}, null, 46.0)
 			"tree":
@@ -364,48 +369,185 @@ func _build_bounds() -> void:
 	_rect_shape(Rect2(-40, 0, 60, H))
 	_rect_shape(Rect2(W - 20, 0, 60, H))
 
+# ================================================================ БУДИНКИ ЗСЕРЕДИНИ
+# Кімнати генеруються (tools/art2d/interiors.py) для кожного будинку; двоповерхові мають 2 поверхи.
+var interiors = []            # [{rect, e, house}]
+var cur_int = null
+var houses = []               # об'єкти будинків з карти (індекс = номер будинку)
+
 func _build_interior() -> void:
-	var o = Vector2(map["interior_origin"][0], map["interior_origin"][1])
-	var room = Art2D.make_sprite("interior_home")
-	room.position = o
-	room.z_index = -9
-	add_child(room)
-	var e: Dictionary = Art2D.entry("interior_home")
-	var sz = Vector2(e["size"][0], e["size"][1])
-	interior_rect = Rect2(o, sz)
-	if e.get("lit", false):
+	houses = []
+	for o in map["objects"]:
+		if o["kind"] == "house":
+			houses.append(o)
+	var d = Art2D.load_json("res://data/world2d/interiors.json")
+	if d == null:
+		return
+	for e in d["interiors"]:
+		var o = Vector2(e["origin"][0], e["origin"][1])
+		var room = Art2D.make_sprite(e["id"])
+		room.position = o
+		room.z_index = -9
+		add_child(room)
+		var sz = Vector2(e["size"][0], e["size"][1])
 		var l = Sprite.new()
 		l.centered = false
-		l.texture = Art2D.sprite_tex("interior_home_lit")
+		l.texture = Art2D.sprite_tex(e["id"] + "_lit")
 		l.position = o
 		l.material = _add_mat()
 		l.modulate = Color(1, 1, 1, 0.8)
 		glow_root.add_child(l)
 		l.set_meta("interior", true)
-	var d = e["door"]
-	var b = e["bed"]
-	var h = e["hearth"]
-	if e.has("colliders"):
-		# стіни й меблі з маніфесту (кімната з арту автора)
 		for c in e["colliders"]:
 			_rect_shape(Rect2(o.x + c[0], o.y + c[1], c[2], c[3]))
-		_interactable("door_out", "home_exit", "home", o + Vector2(d[0], d[1]), {}, null, 34.0)
-		_interactable("bed", "bed", "bed", o + Vector2(b[0] + 44, b[1] + 10), {}, null, 44.0)
-		_interactable("hearth", "hearth", "hearth", o + Vector2(h[0], h[1]), {}, null, 44.0)
+		var hi = int(e["house"])
+		var f = int(e["floor"])
+		var home = str(e["role"]) == "home"
+		if e.has("door"):
+			_interactable("door_out", "exit_h%d" % hi, "door", o + Vector2(e["door"][0], e["door"][1]), {"house": hi}, null, 34.0)
+		if e.has("stairs"):
+			var to = 1 - f
+			_interactable("stairs", "stairs_h%d_f%d" % [hi, f], "stairs", o + Vector2(e["stairs"][0], e["stairs"][1]),
+				{"house": hi, "floor": f, "to_floor": to}, null, 34.0)
+		if e.has("bed"):
+			_interactable("bed" if home else "bed_other", "bed_h%d_f%d" % [hi, f], "bed", o + Vector2(e["bed"][0], e["bed"][1]), {}, null, 40.0)
+		if e.has("hearth") and home:
+			_interactable("hearth", "hearth_h%d" % hi, "hearth", o + Vector2(e["hearth"][0], e["hearth"][1]), {}, null, 44.0)
+		if e.has("chest"):
+			var cid = "chest_h%d_f%d" % [hi, f]
+			var lvl = 0 if home else 1 + (hi + f) % 2
+			_interactable("chest", cid, "chest", o + Vector2(e["chest"][0], e["chest"][1]),
+				{"chest_id": cid, "lock_level": lvl, "locked": lvl, "house": hi, "home": home}, null, 34.0)
+		interiors.append({"rect": Rect2(o, sz), "e": e, "house": hi, "floor": f})
+	# сумісність зі старим кодом/тестами: дім, 1-й поверх
+	for it in interiors:
+		if str(it["e"]["role"]) == "home" and it["floor"] == 0:
+			interior_rect = it["rect"]
+			info["interior_spawn"] = it["rect"].position + Vector2(it["e"]["spawn"][0], it["e"]["spawn"][1])
+			cur_int = it
+	_refresh_locks()
+
+func interior_at(p: Vector2):
+	for it in interiors:
+		if it["rect"].grow(8).has_point(p):
+			return it
+	return null
+
+func interior_of(house: int, floor_i: int):
+	for it in interiors:
+		if it["house"] == house and it["floor"] == floor_i:
+			return it
+	return null
+
+# Замки: дім — відчинено; пекарня й хати НПС — зачинено вночі; дальні хати — завжди (замок складніший).
+func door_lock_level(hi: int) -> int:
+	if Game.is_unlocked("door_h%d" % hi):
+		return 0
+	var role = str(houses[hi].get("role", "far"))
+	var h = Game.hour()
+	match role:
+		"home":
+			return 0
+		"bakery":
+			return 0 if h >= 7 and h < 20 else 1
+		"livia", "trader_home":
+			return 0 if h >= 8 and h < 20 else 1
+	return 2
+
+func _refresh_locks() -> void:
+	for it in interactables:
+		if it.kind == "door_in":
+			it.params["locked"] = door_lock_level(int(it.params["house"]))
+		elif it.kind == "chest":
+			it.params["locked"] = 0 if Game.is_unlocked(it.params["chest_id"]) else int(it.params["lock_level"])
+
+func _enter_house(hi: int, floor_i := 0) -> void:
+	var it = interior_of(hi, floor_i)
+	if it == null:
+		hud.show_toast(I18n.t("door_locked"), "q_exclaim")
+		return
+	busy = true
+	yield(hud.fade_to(1.0, 0.25), "completed")
+	cur_int = it
+	interior_rect = it["rect"]
+	var e = it["e"]
+	if floor_i == 0 and not in_interior:
+		player.position = it["rect"].position + Vector2(e["spawn"][0], e["spawn"][1])
+	elif e.has("stairs"):
+		player.position = it["rect"].position + Vector2(e["stairs"][0], e["stairs"][1] + 18)
 	else:
-		_rect_shape(Rect2(o.x - 20, o.y - 20, sz.x + 40, 130))
-		_rect_shape(Rect2(o.x - 20, o.y, 36, sz.y))
-		_rect_shape(Rect2(o.x + sz.x - 16, o.y, 36, sz.y))
-		_rect_shape(Rect2(o.x, o.y + sz.y - 18, sz.x / 2 - 24, 40))
-		_rect_shape(Rect2(o.x + sz.x / 2 + 24, o.y + sz.y - 18, sz.x / 2 - 24, 40))
-		_rect_shape(Rect2(o.x + sz.x / 2 - 40, o.y + sz.y + 6, 80, 20))
-		_rect_shape(Rect2(o.x + 30, o.y + 108, 100, 142))
-		_rect_shape(Rect2(o.x + 212, o.y + 196, 100, 54))
-		_rect_shape(Rect2(o.x + 396, o.y + 108, 108, 42))
-		_interactable("door_out", "home_exit", "home", o + Vector2(d[0], d[1]), {}, null, 34.0)
-		_interactable("bed", "bed", "bed", o + Vector2(b[0] + 56, b[1]), {}, null, 40.0)
-		_interactable("hearth", "hearth", "hearth", o + Vector2(h[0], h[1]), {}, null, 40.0)
-	info["interior_spawn"] = o + Vector2(e["spawn"][0], e["spawn"][1])
+		player.position = it["rect"].position + Vector2(e["spawn"][0], e["spawn"][1])
+	_set_interior(true)
+	camera.position = interior_rect.position + interior_rect.size / 2.0
+	camera.reset_smoothing()
+	yield(hud.fade_to(0.0, 0.25), "completed")
+	busy = false
+
+func _exit_house() -> void:
+	var hi = int(cur_int["house"]) if cur_int else 0
+	busy = true
+	yield(hud.fade_to(1.0, 0.25), "completed")
+	var h = houses[hi]
+	player.position = Vector2(h["x"], h["y"]) + Vector2(0, 26)
+	_set_interior(false)
+	camera.position = player.position
+	camera.reset_smoothing()
+	yield(hud.fade_to(0.0, 0.25), "completed")
+	busy = false
+
+# Злам замка: шанс від навички, спритності, скрадання і складності; відмичка може зламатися;
+# якщо поруч НПС не спить — він бачить (стосунки падають).
+func try_pick_lock(lock_id: String, level: int) -> bool:
+	if not Game.has_item("lockpick"):
+		hud.show_toast(I18n.t("no_lockpick"), "q_exclaim")
+		return false
+	var sk = float(Game.skills.get("lockpicking", 0.0))
+	var chance = 0.30 + sk * 0.012 + float(Game.attributes.get("agility", 5)) * 0.01 - float(level - 1) * 0.18
+	if player.sneaking:
+		chance += 0.08
+	chance = clamp(chance, 0.05, 0.95)
+	Game.advance_minutes(5)
+	var witness = _witness()
+	if witness != "":
+		var nm = Data.npcs.get(witness, {}).get("name", witness)
+		hud.show_toast(I18n.t("seen_picking") % nm, "q_exclaim")
+		Game.change_loyalty(witness, -6.0)
+	var ok = Game.rng.randf() < chance
+	if ok:
+		Game.unlocked[lock_id] = Game.day_index()
+		Game.practice("lockpicking", 1.0 + level * 0.5)
+		hud.show_toast(I18n.t("lock_opened"), "q_star")
+	else:
+		Game.practice("lockpicking", 0.4)
+		if Game.rng.randf() < 0.45:
+			Game.remove_item("lockpick", 1)
+			hud.show_toast(I18n.t("lockpick_broke"), "q_exclaim")
+		else:
+			hud.show_toast(I18n.t("lock_failed"), "q_exclaim")
+	_refresh_locks()
+	return ok
+
+func _witness() -> String:
+	if in_interior:
+		return ""
+	for id in npcs.keys():
+		var n = npcs[id]
+		if n.visible and n.position.distance_to(player.position) < (90.0 if player.sneaking else 200.0):
+			return id
+	return ""
+
+# Скриня: дім — склад гравця; чужі — з випадковим вмістом (раз, зерно = id).
+func _open_chest(it) -> void:
+	var cid = it.params["chest_id"]
+	if not Game.containers.has(cid) and not it.params.get("home", false):
+		var r = RandomNumberGenerator.new()
+		r.seed = hash(cid)
+		var loot = Game.container(cid)
+		var pool = ["apple", "bread", "carrot", "onion", "mint", "flour", "honey", "lockpick", "salt_i", "stone"]
+		for i in range(r.randi_range(1, 4)):
+			var id = pool[r.randi() % pool.size()]
+			loot[id] = loot.get(id, 0) + r.randi_range(1, 3)
+	hud.show_chest(cid)
 
 func _build_spots() -> void:
 	info["spawn"] = Vector2(map["spawn"][0], map["spawn"][1])
@@ -745,9 +887,10 @@ func _amb_targets() -> Dictionary:
 	if in_interior:
 		tg["rain"] *= 0.3
 		tg["wind"] *= 0.25
-		var h = Art2D.entry("interior_home").get("hearth", [433, 206])
-		var d = pp.distance_to(interior_rect.position + Vector2(h[0], h[1] - 40))
-		tg["fire"] = 0.55 * clamp(1.0 - d / 360.0, 0.15, 1.0)
+		if cur_int and cur_int["e"].has("hearth"):
+			var h = cur_int["e"]["hearth"]
+			var d = pp.distance_to(interior_rect.position + Vector2(h[0], h[1] - 40))
+			tg["fire"] = 0.55 * clamp(1.0 - d / 360.0, 0.15, 1.0)
 	elif current_season != "winter":
 		var dmin = 99999.0
 		for r in map["rivers"]:
@@ -1010,9 +1153,25 @@ func interact(it) -> void:
 			Game.change_stat("cleanliness", 100.0)
 			hud.show_toast(I18n.t("washed"), "water_bucket")
 		"door_in":
-			_go_interior(true)
+			var hi = int(it.params["house"])
+			var lvl = door_lock_level(hi)
+			if lvl > 0:
+				try_pick_lock("door_h%d" % hi, lvl)
+			else:
+				_enter_house(hi)
 		"door_out":
-			_go_interior(false)
+			_exit_house()
+		"stairs":
+			_enter_house(int(it.params["house"]), int(it.params["to_floor"]))
+		"chest":
+			var cl = int(it.params.get("locked", 0))
+			if cl > 0:
+				if try_pick_lock(it.params["chest_id"], cl):
+					_open_chest(it)
+			else:
+				_open_chest(it)
+		"bed_other":
+			hud.show_toast(I18n.t("not_your_bed"), "q_exclaim")
 		"bed":
 			_sleep()
 		"hearth":
@@ -1129,9 +1288,248 @@ func _show_main_dialogue(npc_id: String, text: String) -> void:
 			opts.append({"id": "buy:" + it, "text": "%s %s (%d)" % [I18n.t("buy"), Data.item_name(it).to_lower(), price]})
 			if opts.size() >= 2:
 				break
-	opts.append({"id": "rumors", "text": I18n.t("rumors")})
+	opts.append({"id": "talk", "text": str(_topics_data().get("talk", "Поговорити"))})
 	opts.append({"id": "leave", "text": I18n.t("leave")})
 	hud.show_dialogue(_npc_display(npc_id), d.get("portrait", "portrait_m"), text, opts)
+
+# ================================================================ РОЗМОВИ: випадкові теми й вибір відповідей
+# Тексти НПС — з аркушів автора; теми/реакції — data/game/topics.json. Характер НПС (привітний,
+# буркотливий, балакучий) — випадковий, але сталий (зерно = id НПС): впливає на реакції.
+var _topics = null
+var topic_offer = []
+var topic_shuffle = 0
+var last_topic = ""
+
+func _topics_data() -> Dictionary:
+	if _topics == null:
+		_topics = Art2D.load_json("res://data/game/topics.json")
+		if _topics == null:
+			_topics = {}
+	return _topics
+
+func npc_temperament(npc_id: String) -> String:
+	var t = ["friendly", "grumpy", "talkative"]
+	return t[int(abs(hash(npc_id))) % 3]
+
+func _pick(arr: Array) -> String:
+	return str(arr[Game.rng.randi() % arr.size()]) if arr.size() > 0 else "…"
+
+func _show_topics(npc_id: String, text := "") -> void:
+	var td = _topics_data()
+	var all = td.get("topics", {}).keys()
+	var r = RandomNumberGenerator.new()
+	r.seed = hash(npc_id) + Game.day_index() * 31 + topic_shuffle * 977
+	var pool = all.duplicate()
+	topic_offer = []
+	while topic_offer.size() < 4 and pool.size() > 0:
+		var i = r.randi() % pool.size()
+		topic_offer.append(pool[i])
+		pool.remove(i)
+	var opts = []
+	for t in topic_offer:
+		opts.append({"id": "topic:" + t, "text": str(td["topics"][t]["ask"])})
+	opts.append({"id": "topics_more", "text": str(td.get("other_topics", "Інші теми"))})
+	opts.append({"id": "back", "text": str(td.get("back", "Назад"))})
+	if text == "":
+		text = "…" if npc_temperament(npc_id) == "grumpy" else "Слухаю."
+	var d: Dictionary = Data.npcs[npc_id]
+	hud.show_dialogue(_npc_display(npc_id), d.get("portrait", "portrait_m"), text, opts)
+
+func _fill_npc(text: String, npc_id: String) -> String:
+	var d: Dictionary = Data.npcs[npc_id]
+	var prof = Data.row("professions", str(d.get("profession", "")))
+	var race = Data.row("races", str(d.get("race", "human")))
+	var k = Data.row("kingdoms", "mizavala")
+	var td = _topics_data()
+	var female = str(d.get("gender", "m")) == "f"
+	text = text.replace("{race}", str(race.get("назва", "людина")).to_lower())
+	text = text.replace("{profession_l}", str(prof.get("назва", "")).to_lower())
+	text = text.replace("{profession_c}", str(prof.get("назва", "")))
+	text = text.replace("{prof_note}", str(prof.get("примітки", "")))
+	text = text.replace("{village}", "Кавасато")
+	text = text.replace("{capital}", str(k.get("столиця", "")))
+	text = text.replace("{famous}", str(k.get("славиться", "")).to_lower())
+	text = text.replace("{terrain}", str(k.get("місцевість", "")).to_lower())
+	text = text.replace("{race_main}", str(k.get("основна раса", "люди")).to_lower() + "и" if str(k.get("основна раса", "")) == "Людина" else str(k.get("основна раса", "")))
+	text = text.replace("{currency}", str(k.get("валюта (чернетка)", "")))
+	text = text.replace("{religion}", str(k.get("основна релігія", "")))
+	var likes: Dictionary = td.get("likes", {})
+	text = text.replace("{likes}", str(likes.get(str(d.get("profession", "")), likes.get("_", ""))))
+	text = text.replace("{suffix}", "")
+	text = text.replace("{k}", "ця" if str(Game.profile.get("gender", "m")) == "f" else "к")
+	text = text.replace("{k_past}", "а" if str(Game.profile.get("gender", "m")) == "f" else "")
+	return _fill(text, npc_id)
+
+func _topic_text(npc_id: String, t: String, more := false) -> String:
+	var td = _topics_data()
+	var src = str(td["topics"][t]["source"])
+	match src:
+		"dialogues:чутки":
+			return _fill(pick_line(["чутки"], npc_id, _npc_tags(npc_id)), npc_id)
+		"dialogues:погода":
+			return _fill(pick_line(["погода"], npc_id, _npc_tags(npc_id)), npc_id)
+		"dialogues:сезон":
+			return _fill(pick_line(["сезон"], npc_id, _npc_tags(npc_id)), npc_id)
+		"self":
+			return _fill_npc(_pick(td["self_more"] if more else td["self_lines"]), npc_id)
+		"kingdom":
+			return _fill_npc(_pick(td["kingdom_lines"]), npc_id)
+		"faith":
+			var line = _pick(td["faith_lines"])
+			var rel = {}
+			for r in Data.canon.get("religions", []):
+				if str(r.get("назва", "")) == str(Data.row("kingdoms", "mizavala").get("основна релігія", "")):
+					rel = r
+			var gods = Data.canon.get("gods", [])
+			var g = gods[Game.rng.randi() % gods.size()] if gods.size() > 0 else {}
+			line = line.replace("{first_god}", str(rel.get("шанує першим", "")))
+			line = line.replace("{god}", str(g.get("назва", "")))
+			line = line.replace("{god_spheres}", str(g.get("сфери", "")))
+			return _fill_npc(line, npc_id)
+		"holiday":
+			var best = null
+			var bd = 999
+			for h in Data.canon.get("holidays", []):
+				var dd = int(h.get("день року", 0)) - Game.day_of_year
+				if dd < 0:
+					dd += 360
+				if dd < bd:
+					bd = dd
+					best = h
+			if best == null:
+				return "…"
+			var hl = _pick(td["holiday_lines"])
+			hl = hl.replace("{holiday}", str(best.get("назва", ""))).replace("{holiday_desc}", str(best.get("опис", "")))
+			hl = hl.replace("{days}", str(bd))
+			return _fill_npc(hl, npc_id)
+		"event":
+			var season_uk: String = Data.SEASON_UK[Game.season()]
+			var ev = []
+			for e in Data.canon.get("events", []):
+				var kk = str(e.get("королівство", ""))
+				if str(e.get("сезон", "")) in [season_uk, "будь-який", "усі"] and (kk.find("Мізавала") >= 0 or kk == "усі"):
+					ev.append(e)
+			if ev.empty():
+				return "Тихо в нас. Нічого особливого."
+			var e2 = ev[Game.rng.randi() % ev.size()]
+			var el = _pick(td["event_lines"])
+			el = el.replace("{event_name}", str(e2.get("назва", ""))).replace("{event_name_l}", str(e2.get("назва", "")).to_lower())
+			el = el.replace("{event_desc}", str(e2.get("опис", ""))).replace("{event_desc_l}", str(e2.get("опис", "")).to_lower())
+			el = el.replace("{event_effect}", str(e2.get("наслідки", "")))
+			return _fill_npc(el, npc_id)
+	return "…"
+
+func _start_topic(npc_id: String, t: String) -> void:
+	var td = _topics_data()
+	var d: Dictionary = Data.npcs[npc_id]
+	var port = d.get("portrait", "portrait_m")
+	var src = str(td["topics"][t]["source"])
+	last_topic = t
+	var temper = td.get("temperaments", {}).get(npc_temperament(npc_id), {})
+	match src:
+		"work":
+			var w = td["work"]
+			hud.show_dialogue(_npc_display(npc_id), port, _fill_npc(_pick(w["offer"]), npc_id),
+				[{"id": "work_yes", "text": w["yes"]}, {"id": "topics", "text": w["no"]}])
+		"learn":
+			var l = td["learn"]
+			if float(Game.loyalty.get(npc_id, 0.0)) < 12.0:
+				_show_topics(npc_id, _fill_npc(_pick(l["low"]), npc_id))
+			else:
+				hud.show_dialogue(_npc_display(npc_id), port, _fill_npc(_pick(l["offer"]), npc_id),
+					[{"id": "learn_yes", "text": l["yes"]}, {"id": "topics", "text": l["no"]}])
+		"gift":
+			var g = td["gift"]
+			var opts = []
+			for id in Game.inventory_order:
+				var it: Dictionary = Data.items.get(id, {})
+				if it.has("food") or it.has("stamina"):
+					opts.append({"id": "gift:" + id, "text": Data.item_name(id)})
+				if opts.size() >= 4:
+					break
+			if opts.empty():
+				_show_topics(npc_id, str(g["none"]))
+				return
+			opts.append({"id": "topics", "text": g["back"]})
+			hud.show_dialogue(_npc_display(npc_id), port, "?", opts)
+		"joke":
+			var line = _fill_npc(_pick(temper.get("joke", ["Ха."])), npc_id)
+			Game.change_loyalty(npc_id, float(temper.get("joke_loyalty", 0)))
+			_reply_menu(npc_id, line, "joke")
+		_:
+			var kind = "self" if src == "self" else "info"
+			_reply_menu(npc_id, _topic_text(npc_id, t), kind)
+
+func _reply_menu(npc_id: String, text: String, kind: String) -> void:
+	var td = _topics_data()
+	var opts = []
+	var reps = td.get("replies", {}).get(kind, [])
+	for i in range(reps.size()):
+		opts.append({"id": "reply:%s:%d" % [kind, i], "text": str(reps[i][0])})
+	var d: Dictionary = Data.npcs[npc_id]
+	hud.show_dialogue(_npc_display(npc_id), d.get("portrait", "portrait_m"), text, opts)
+
+func _on_reply(npc_id: String, kind: String, i: int) -> void:
+	var td = _topics_data()
+	var rep = td["replies"][kind][i]
+	if float(rep[1]) != 0.0:
+		Game.change_loyalty(npc_id, float(rep[1]), false)
+	var temper = td.get("temperaments", {}).get(npc_temperament(npc_id), {})
+	match str(rep[2]):
+		"more":
+			_reply_menu(npc_id, _topic_text(npc_id, last_topic, true), kind)
+		"rude":
+			Game.change_loyalty(npc_id, float(temper.get("rude_loyalty", -1)), false)
+			_show_topics(npc_id, _fill_npc(_pick(temper.get("rude", ["…"])), npc_id))
+		"joke":
+			_start_topic(npc_id, "joke")
+		_:
+			Game.practice("persuasion", 0.3)
+			_show_topics(npc_id)
+
+func _do_work(npc_id: String) -> void:
+	var w = _topics_data()["work"]
+	if Game.stats["stamina"] < 20.0:
+		_show_topics(npc_id, str(w["tired"]))
+		return
+	Game.advance_minutes(60)
+	Game.change_stat("stamina", -18.0)
+	var pay = 8 + Game.rng.randi() % 7
+	Game.add_money(pay)
+	Game.change_loyalty(npc_id, 3.0)
+	var prof = Data.row("professions", str(Data.npcs[npc_id].get("profession", "")))
+	var keys = str(prof.get("ключові навички", "")).split(",")
+	if keys.size() > 0 and Game.skills.has(keys[0].strip_edges()):
+		Game.practice(keys[0].strip_edges(), 1.5)
+	_show_topics(npc_id, "%s (+%d)" % [_fill_npc(_pick(w["done"]), npc_id), pay])
+
+func _do_learn(npc_id: String) -> void:
+	var l = _topics_data()["learn"]
+	if Game.money < 10:
+		_show_topics(npc_id, str(l["poor"]))
+		return
+	Game.add_money(-10)
+	Game.advance_minutes(60)
+	var prof = Data.row("professions", str(Data.npcs[npc_id].get("profession", "")))
+	for sk in str(prof.get("ключові навички", "")).split(","):
+		var k = sk.strip_edges()
+		if Game.skills.has(k):
+			Game.practice(k, 3.0)
+	Game.change_loyalty(npc_id, 1.0)
+	_show_topics(npc_id, _fill_npc(_pick(l["done"]), npc_id))
+
+func _do_gift(npc_id: String, item: String) -> void:
+	var g = _topics_data()["gift"]
+	if not Game.remove_item(item, 1):
+		_show_topics(npc_id)
+		return
+	var fav = _topics_data().get("favorites", {}).get(npc_id, [])
+	if fav.has(item):
+		Game.change_loyalty(npc_id, 6.0)
+		_show_topics(npc_id, _fill_npc(_pick(g["love"]), npc_id))
+	else:
+		Game.change_loyalty(npc_id, 3.0)
+		_show_topics(npc_id, _fill_npc(_pick(g["thanks"]), npc_id))
 
 func _on_dialogue_choice(id: String) -> void:
 	var npc_id = talking_npc
@@ -1142,6 +1540,24 @@ func _on_dialogue_choice(id: String) -> void:
 		buy_item(npc_id, id.substr(4))
 	elif id == "rumors":
 		_show_main_dialogue(npc_id, _fill(pick_line(["чутки"], npc_id, _npc_tags(npc_id)), npc_id))
+	elif id == "talk" or id == "topics":
+		_show_topics(npc_id)
+	elif id == "topics_more":
+		topic_shuffle += 1
+		_show_topics(npc_id)
+	elif id == "back":
+		_show_main_dialogue(npc_id, "…")
+	elif id.begins_with("topic:"):
+		_start_topic(npc_id, id.substr(6))
+	elif id.begins_with("reply:"):
+		var parts = id.split(":")
+		_on_reply(npc_id, parts[1], int(parts[2]))
+	elif id == "work_yes":
+		_do_work(npc_id)
+	elif id == "learn_yes":
+		_do_learn(npc_id)
+	elif id.begins_with("gift:"):
+		_do_gift(npc_id, id.substr(5))
 	elif id == "leave":
 		var bye = _fill(pick_line(["прощання"], npc_id, _npc_tags(npc_id)), npc_id)
 		hud.show_toast("%s: %s" % [_npc_display(npc_id), bye], "q_heart")
@@ -1241,14 +1657,10 @@ func _sleep() -> void:
 	busy = false
 
 func _go_interior(enter: bool) -> void:
-	busy = true
-	yield(hud.fade_to(1.0, 0.3), "completed")
-	player.position = info["interior_spawn"] if enter else info["spawn"]
-	_set_interior(enter)
-	camera.position = interior_rect.position + interior_rect.size / 2.0 if enter else player.position
-	camera.reset_smoothing()
-	yield(hud.fade_to(0.0, 0.3), "completed")
-	busy = false
+	if enter:
+		_enter_house(0)
+	else:
+		_exit_house()
 
 func _set_interior(on: bool) -> void:
 	in_interior = on
@@ -1270,6 +1682,7 @@ func _set_interior(on: bool) -> void:
 # ---------------------------------------------------------------- події часу
 func _on_hour(h: int) -> void:
 	_update_smoke()
+	_refresh_locks()
 	for id in npcs.keys():
 		if id != talking_npc:
 			npcs[id].on_hour(h)

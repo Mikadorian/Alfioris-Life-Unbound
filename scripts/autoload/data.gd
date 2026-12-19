@@ -35,6 +35,13 @@ func load_all() -> void:
 				if typeof(r) == TYPE_DICTIONARY and r.has("id") and str(r["id"]) != "":
 					m[str(r["id"])] = r
 			by_id[sheet] = m
+	# додаткові навички гри (не з аркуша автора) — DRAFT
+	var extra = _read_json(GAME_DIR + "skills_extra.json")
+	if typeof(extra) == TYPE_DICTIONARY and canon.has("skills"):
+		for r in extra.get("rows", []):
+			if not by_id.get("skills", {}).has(str(r["id"])):
+				canon["skills"].append(r)
+				by_id["skills"][str(r["id"])] = r
 	items = _strip_meta(_read_json(GAME_DIR + "items.json"))
 	npcs = _strip_meta(_read_json(GAME_DIR + "npcs.json"))
 

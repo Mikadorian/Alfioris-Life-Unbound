@@ -34,6 +34,16 @@ func prompt() -> String:
 			verb = I18n.t("draw_water") + " / " + I18n.t("wash")
 		"door_in":
 			verb = I18n.t("enter_home")
+			if int(params.get("locked", 0)) > 0:
+				return "%s — %s" % [I18n.t("door_locked"), I18n.t("pick_lock") % Game.inventory.get("lockpick", 0)]
+		"stairs":
+			verb = I18n.t("stairs_up") if int(params.get("to_floor", 0)) > int(params.get("floor", 0)) else I18n.t("stairs_down")
+		"chest":
+			verb = I18n.t("open_chest")
+			if int(params.get("locked", 0)) > 0:
+				return "%s — %s" % [I18n.t("chest_locked"), I18n.t("pick_lock") % Game.inventory.get("lockpick", 0)]
+		"bed_other":
+			verb = I18n.t("not_your_bed")
 		"door_out":
 			verb = I18n.t("exit_home")
 		"bed":

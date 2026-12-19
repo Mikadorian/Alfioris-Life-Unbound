@@ -1493,6 +1493,136 @@
   ],
   "src": "nano_banana"
  },
+ "interior_h0_f0": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   498,
+   337
+  ],
+  "src": "generated_from_author_room"
+ },
+ "interior_h0_f1": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   342,
+   354
+  ],
+  "src": "generated_from_author_room"
+ },
+ "interior_h1_f0": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   342,
+   405
+  ],
+  "src": "generated_from_author_room"
+ },
+ "interior_h1_f1": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   344,
+   321
+  ],
+  "src": "generated_from_author_room"
+ },
+ "interior_h2_f0": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   498,
+   390
+  ],
+  "src": "generated_from_author_room"
+ },
+ "interior_h2_f1": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   502,
+   355
+  ],
+  "src": "generated_from_author_room"
+ },
+ "interior_h3_f0": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   346,
+   378
+  ],
+  "src": "generated_from_author_room"
+ },
+ "interior_h4_f0": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   344,
+   379
+  ],
+  "src": "generated_from_author_room"
+ },
+ "interior_h5_f0": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   342,
+   374
+  ],
+  "src": "generated_from_author_room"
+ },
+ "interior_h6_f0": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   342,
+   387
+  ],
+  "src": "generated_from_author_room"
+ },
  "interior_home": {
   "anchor": [
    0,
