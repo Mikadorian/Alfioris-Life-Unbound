@@ -253,6 +253,37 @@ func _run() -> void:
 	check(I18n.t("continue") == "Continue" and Data.item_name("bread") == "Bread", "english UI strings")
 	I18n.set_lang("uk")
 	check(Data.item_name("bread") == "Хліб", "ukrainian item names from canon")
+	# 13b. Заставка Mikadorian
+	var intro = load("res://scenes/intro.tscn").instance()
+	intro.auto_next = false
+	root.add_child(intro)
+	yield(frames(2), "completed")
+	check(intro.logo.texture != null and intro.logo.texture.get_width() > 1000, "intro: Mikadorian logo loaded")
+	check(ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/intro.tscn", "game starts with the intro")
+	intro.set_process(false)
+	for i in range(80):
+		intro._process(1.0 / 30.0)
+	check(not intro.finished and intro.caption.modulate.a > 0.5, "intro: logo shown with caption")
+	for i in range(90):
+		intro._process(1.0 / 30.0)
+	check(intro.finished, "intro ends by itself (~5 s)")
+	intro.queue_free()
+	var intro2 = load("res://scenes/intro.tscn").instance()
+	intro2.auto_next = false
+	root.add_child(intro2)
+	yield(frames(2), "completed")
+	intro2.set_process(false)
+	for i in range(20):
+		intro2._process(1.0 / 30.0)
+	var kev = InputEventKey.new()
+	kev.pressed = true
+	kev.scancode = KEY_SPACE
+	intro2._input(kev)
+	for i in range(25):
+		intro2._process(1.0 / 30.0)
+	check(intro2.finished, "any key skips the intro")
+	intro2.queue_free()
+	yield(frames(2), "completed")
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")
