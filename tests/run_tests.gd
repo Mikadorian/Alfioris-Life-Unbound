@@ -154,8 +154,11 @@ func _run() -> void:
 	Game.set_weather("storm")
 	world.update_weather()
 	world.strike_lightning()
-	yield(frames(6), "completed")
-	check(world.flash_a > 0.05 or world.flash_rect.color.a > 0.05, "lightning flash", str(world.flash_a))
+	var max_flash = 0.0
+	for i in range(30):
+		yield(frames(1), "completed")
+		max_flash = max(max_flash, world.flash_rect.color.a)
+	check(max_flash > 0.1, "lightning flash", str(max_flash))
 	check(world.amb_targets_for_test()["rain"] > 0.5, "storm rain sound target")
 	var thunder_played = false
 	for i in range(240):

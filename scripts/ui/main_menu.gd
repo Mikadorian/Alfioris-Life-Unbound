@@ -5,6 +5,7 @@ extends Node
 const UITheme = preload("res://scripts/ui/ui_theme.gd")
 const SettingsMenu = preload("res://scripts/ui/settings_menu.gd")
 const WorldScript = preload("res://scripts/world2d/world2d.gd")
+const Loading = preload("res://scripts/ui/loading.gd")
 
 var world: Node2D
 var ui: Control
@@ -150,7 +151,7 @@ func _on_btn(k: String) -> void:
 	match k:
 		"continue":
 			if Game.load_game():
-				get_tree().change_scene("res://scenes/world2d.tscn")
+				Loading.go("res://scenes/world2d.tscn")
 		"new_life":
 			menu_box.visible = false
 			_randomize_character()
@@ -363,7 +364,7 @@ func _start_life() -> void:
 		"age": 16,
 		"attributes": attrs.duplicate(),
 	})
-	get_tree().change_scene("res://scenes/world2d.tscn")
+	Loading.go("res://scenes/world2d.tscn")
 
 # ---------------------------------------------------------------- Автори
 func _build_credits() -> void:
