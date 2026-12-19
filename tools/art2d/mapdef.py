@@ -20,7 +20,7 @@ def add(kind, x, y, **kw):
 
 # ---------------- будинки (x,y — середина фасаду внизу)
 add("house", 1135, 790, variant="home", w=150, collide=[-80, -105, 80, 0], door=[0, 6], role="home")
-add("house", 1500, 790, variant="bakery", w=160, annex=True, collide=[-86, -105, 140, 0], door=[0, 6], role="bakery")
+add("house", 1500, 790, variant="bakery", w=160, annex=True, collide=[-74, -100, 150, 0], door=[0, 6], role="bakery")
 add("house", 1135, 1150, variant="plain", w=150, collide=[-80, -100, 80, 0], door=[0, 6], role="livia")
 add("house", 1465, 1150, variant="plain2", w=150, collide=[-80, -100, 80, 0], door=[0, 6], role="trader_home")
 add("house", 2190, 1230, variant="far1", w=140, collide=[-75, -95, 75, 0], door=[0, 6], role="far")

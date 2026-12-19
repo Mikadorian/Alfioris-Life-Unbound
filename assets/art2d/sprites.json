@@ -1,2438 +1,693 @@
 {
- "house_home_150_spring": {
+ "barrel_autumn": {
   "anchor": [
-   103,
-   274
-  ],
-  "size": [
-   210,
-   284
-  ],
-  "smoke": [
-   [
-    45.24,
-    -209.2
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_home_150_summer": {
-  "anchor": [
-   103,
-   274
-  ],
-  "size": [
-   210,
-   284
-  ],
-  "smoke": [
-   [
-    45.24,
-    -209.2
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_home_150_autumn": {
-  "anchor": [
-   103,
-   274
-  ],
-  "size": [
-   210,
-   284
-  ],
-  "smoke": [
-   [
-    45.24,
-    -209.2
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_home_150_winter": {
-  "anchor": [
-   103,
-   274
-  ],
-  "size": [
-   210,
-   284
-  ],
-  "smoke": [
-   [
-    45.24,
-    -209.2
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_bakery_160_spring": {
-  "anchor": [
-   108,
-   278
-  ],
-  "size": [
-   294,
-   288
-  ],
-  "smoke": [
-   [
-    47.84,
-    -211.4
-   ],
-   [
-    138.0,
-    -112
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_bakery_160_summer": {
-  "anchor": [
-   108,
-   278
-  ],
-  "size": [
-   294,
-   288
-  ],
-  "smoke": [
-   [
-    47.84,
-    -211.4
-   ],
-   [
-    138.0,
-    -112
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_bakery_160_autumn": {
-  "anchor": [
-   108,
-   278
-  ],
-  "size": [
-   294,
-   288
-  ],
-  "smoke": [
-   [
-    47.84,
-    -211.4
-   ],
-   [
-    138.0,
-    -112
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_bakery_160_winter": {
-  "anchor": [
-   108,
-   278
-  ],
-  "size": [
-   294,
-   288
-  ],
-  "smoke": [
-   [
-    47.84,
-    -211.4
-   ],
-   [
-    138.0,
-    -112
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_plain_150_spring": {
-  "anchor": [
-   103,
-   274
-  ],
-  "size": [
-   210,
-   284
-  ],
-  "smoke": [
-   [
-    45.24,
-    -209.2
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_plain_150_summer": {
-  "anchor": [
-   103,
-   274
-  ],
-  "size": [
-   210,
-   284
-  ],
-  "smoke": [
-   [
-    45.24,
-    -209.2
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_plain_150_autumn": {
-  "anchor": [
-   103,
-   274
-  ],
-  "size": [
-   210,
-   284
-  ],
-  "smoke": [
-   [
-    45.24,
-    -209.2
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_plain_150_winter": {
-  "anchor": [
-   103,
-   274
-  ],
-  "size": [
-   210,
-   284
-  ],
-  "smoke": [
-   [
-    45.24,
-    -209.2
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_plain2_150_spring": {
-  "anchor": [
-   103,
-   274
-  ],
-  "size": [
-   210,
-   284
-  ],
-  "smoke": [
-   [
-    45.24,
-    -209.2
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_plain2_150_summer": {
-  "anchor": [
-   103,
-   274
-  ],
-  "size": [
-   210,
-   284
-  ],
-  "smoke": [
-   [
-    45.24,
-    -209.2
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_plain2_150_autumn": {
-  "anchor": [
-   103,
-   274
-  ],
-  "size": [
-   210,
-   284
-  ],
-  "smoke": [
-   [
-    45.24,
-    -209.2
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_plain2_150_winter": {
-  "anchor": [
-   103,
-   274
-  ],
-  "size": [
-   210,
-   284
-  ],
-  "smoke": [
-   [
-    45.24,
-    -209.2
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_far1_140_spring": {
-  "anchor": [
-   98,
-   269
-  ],
-  "size": [
-   200,
-   279
-  ],
-  "smoke": [
-   [
-    42.64,
-    -207.0
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_far1_140_summer": {
-  "anchor": [
-   98,
-   269
-  ],
-  "size": [
-   200,
-   279
-  ],
-  "smoke": [
-   [
-    42.64,
-    -207.0
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_far1_140_autumn": {
-  "anchor": [
-   98,
-   269
-  ],
-  "size": [
-   200,
-   279
-  ],
-  "smoke": [
-   [
-    42.64,
-    -207.0
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_far1_140_winter": {
-  "anchor": [
-   98,
-   269
-  ],
-  "size": [
-   200,
-   279
-  ],
-  "smoke": [
-   [
-    42.64,
-    -207.0
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_far2_140_spring": {
-  "anchor": [
-   98,
-   269
-  ],
-  "size": [
-   200,
-   279
-  ],
-  "smoke": [
-   [
-    42.64,
-    -207.0
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_far2_140_summer": {
-  "anchor": [
-   98,
-   269
-  ],
-  "size": [
-   200,
-   279
-  ],
-  "smoke": [
-   [
-    42.64,
-    -207.0
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_far2_140_autumn": {
-  "anchor": [
-   98,
-   269
-  ],
-  "size": [
-   200,
-   279
-  ],
-  "smoke": [
-   [
-    42.64,
-    -207.0
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_far2_140_winter": {
-  "anchor": [
-   98,
-   269
-  ],
-  "size": [
-   200,
-   279
-  ],
-  "smoke": [
-   [
-    42.64,
-    -207.0
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_far3_130_spring": {
-  "anchor": [
-   93,
-   265
-  ],
-  "size": [
-   190,
-   275
-  ],
-  "smoke": [
-   [
-    40.04,
-    -204.8
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_far3_130_summer": {
-  "anchor": [
-   93,
-   265
-  ],
-  "size": [
-   190,
-   275
-  ],
-  "smoke": [
-   [
-    40.04,
-    -204.8
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_far3_130_autumn": {
-  "anchor": [
-   93,
-   265
-  ],
-  "size": [
-   190,
-   275
-  ],
-  "smoke": [
-   [
-    40.04,
-    -204.8
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "house_far3_130_winter": {
-  "anchor": [
-   93,
-   265
-  ],
-  "size": [
-   190,
-   275
-  ],
-  "smoke": [
-   [
-    40.04,
-    -204.8
-   ]
-  ],
-  "lamp": [
-   -24.0,
-   -23
-  ],
-  "kind": "house",
-  "lit": true
- },
- "tree_oak0_spring": {
-  "anchor": [
-   74,
-   147
-  ],
-  "size": [
-   148,
-   155
-  ],
-  "kind": "tree",
-  "radius": 12
- },
- "tree_oak1_spring": {
-  "anchor": [
-   77,
-   152
-  ],
-  "size": [
-   154,
-   160
-  ],
-  "kind": "tree",
-  "radius": 12
- },
- "tree_oak2_spring": {
-  "anchor": [
-   77,
-   153
-  ],
-  "size": [
-   155,
-   161
-  ],
-  "kind": "tree",
-  "radius": 12
- },
- "tree_apple0_spring": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_apple0_spring_picked": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_apple1_spring": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_apple1_spring_picked": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_pine0_spring": {
-  "anchor": [
-   45,
-   140
-  ],
-  "size": [
-   90,
-   150
-  ],
-  "kind": "tree",
-  "radius": 10
- },
- "tree_pine1_spring": {
-  "anchor": [
-   45,
-   140
-  ],
-  "size": [
-   90,
-   150
-  ],
-  "kind": "tree",
-  "radius": 10
- },
- "tree_pine2_spring": {
-  "anchor": [
-   45,
-   140
-  ],
-  "size": [
-   90,
-   150
-  ],
-  "kind": "tree",
-  "radius": 10
- },
- "bush0_spring": {
-  "anchor": [
-   24,
-   34
-  ],
-  "size": [
-   48,
-   40
-  ],
-  "kind": "bush"
- },
- "bush1_spring": {
-  "anchor": [
-   24,
-   34
-  ],
-  "size": [
-   48,
-   40
-  ],
-  "kind": "bush"
- },
- "bush2_spring": {
-  "anchor": [
-   24,
-   34
-  ],
-  "size": [
-   48,
-   40
-  ],
-  "kind": "bush"
- },
- "flowerbush0_spring": {
-  "anchor": [
-   26,
-   44
-  ],
-  "size": [
-   52,
-   50
-  ],
-  "kind": "bush"
- },
- "flowerbush1_spring": {
-  "anchor": [
-   26,
-   44
-  ],
-  "size": [
-   52,
-   50
-  ],
-  "kind": "bush"
- },
- "lamp_spring": {
-  "anchor": [
-   15,
-   86
-  ],
-  "size": [
    30,
-   92
+   43
   ],
-  "kind": "lamp",
-  "light": [
-   0,
-   -75
+  "kind": "prop",
+  "size": [
+   54,
+   46
   ],
-  "lit": true
+  "src": "nano_banana"
  },
  "barrel_spring": {
   "anchor": [
-   15,
-   32
-  ],
-  "size": [
    30,
-   36
+   41
   ],
-  "kind": "prop"
- },
- "crate_spring": {
-  "anchor": [
-   16,
-   30
-  ],
+  "kind": "prop",
   "size": [
-   32,
-   34
+   54,
+   44
   ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
- "sack_spring": {
+ "barrel_summer": {
   "anchor": [
-   13,
-   27
-  ],
-  "size": [
-   26,
-   30
-  ],
-  "kind": "prop"
- },
- "tomato_spring": {
-  "anchor": [
-   11,
-   36
-  ],
-  "size": [
-   22,
+   31,
    40
   ],
-  "kind": "prop"
- },
- "scarecrow_spring": {
-  "anchor": [
-   22,
-   62
-  ],
+  "kind": "prop",
   "size": [
-   44,
-   66
+   54,
+   43
   ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
- "well_spring": {
+ "barrel_winter": {
   "anchor": [
-   35,
-   70
+   30,
+   41
   ],
+  "kind": "prop",
   "size": [
-   70,
-   80
+   54,
+   44
   ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
- "stall_spring": {
+ "boat_autumn": {
   "anchor": [
-   60,
-   80
+   20,
+   37
   ],
+  "kind": "prop",
   "size": [
-   120,
-   90
+   66,
+   40
   ],
-  "kind": "prop"
- },
- "herb_spring": {
-  "anchor": [
-   12,
-   17
-  ],
-  "size": [
-   24,
-   20
-  ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
  "boat_spring": {
   "anchor": [
    20,
-   70
+   37
   ],
+  "kind": "prop",
   "size": [
-   40,
-   80
-  ],
-  "kind": "prop"
- },
- "sign_bread_spring": {
-  "anchor": [
-   20,
-   64
-  ],
-  "size": [
-   40,
-   70
-  ],
-  "kind": "prop"
- },
- "fence_h_spring": {
-  "anchor": [
-   0,
-   26
-  ],
-  "size": [
-   30,
-   30
-  ],
-  "kind": "fence"
- },
- "fence_v_spring": {
-  "anchor": [
-   6,
+   66,
    40
   ],
-  "size": [
-   12,
-   46
-  ],
-  "kind": "fence"
- },
- "crop_cabbage_spring": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "crop_carrot_spring": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "crop_onion_spring": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "crop_sprout_spring": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "rock1_0_spring": {
-  "anchor": [
-   25,
-   30
-  ],
-  "size": [
-   50,
-   36
-  ],
-  "kind": "prop"
- },
- "rock1_1_spring": {
-  "anchor": [
-   25,
-   30
-  ],
-  "size": [
-   50,
-   36
-  ],
-  "kind": "prop"
- },
- "rock1_2_spring": {
-  "anchor": [
-   25,
-   30
-  ],
-  "size": [
-   50,
-   36
-  ],
-  "kind": "prop"
- },
- "rock2_0_spring": {
-  "anchor": [
-   45,
-   54
-  ],
-  "size": [
-   90,
-   64
-  ],
-  "kind": "prop"
- },
- "ledge_spring": {
-  "anchor": [
-   85,
-   40
-  ],
-  "size": [
-   170,
-   70
-  ],
-  "kind": "prop"
- },
- "tree_oak0_summer": {
-  "anchor": [
-   74,
-   147
-  ],
-  "size": [
-   148,
-   155
-  ],
-  "kind": "tree",
-  "radius": 12
- },
- "tree_oak1_summer": {
-  "anchor": [
-   77,
-   152
-  ],
-  "size": [
-   154,
-   160
-  ],
-  "kind": "tree",
-  "radius": 12
- },
- "tree_oak2_summer": {
-  "anchor": [
-   77,
-   153
-  ],
-  "size": [
-   155,
-   161
-  ],
-  "kind": "tree",
-  "radius": 12
- },
- "tree_apple0_summer": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_apple0_summer_picked": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_apple1_summer": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_apple1_summer_picked": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_pine0_summer": {
-  "anchor": [
-   45,
-   140
-  ],
-  "size": [
-   90,
-   150
-  ],
-  "kind": "tree",
-  "radius": 10
- },
- "tree_pine1_summer": {
-  "anchor": [
-   45,
-   140
-  ],
-  "size": [
-   90,
-   150
-  ],
-  "kind": "tree",
-  "radius": 10
- },
- "tree_pine2_summer": {
-  "anchor": [
-   45,
-   140
-  ],
-  "size": [
-   90,
-   150
-  ],
-  "kind": "tree",
-  "radius": 10
- },
- "bush0_summer": {
-  "anchor": [
-   24,
-   34
-  ],
-  "size": [
-   48,
-   40
-  ],
-  "kind": "bush"
- },
- "bush1_summer": {
-  "anchor": [
-   24,
-   34
-  ],
-  "size": [
-   48,
-   40
-  ],
-  "kind": "bush"
- },
- "bush2_summer": {
-  "anchor": [
-   24,
-   34
-  ],
-  "size": [
-   48,
-   40
-  ],
-  "kind": "bush"
- },
- "flowerbush0_summer": {
-  "anchor": [
-   26,
-   44
-  ],
-  "size": [
-   52,
-   50
-  ],
-  "kind": "bush"
- },
- "flowerbush1_summer": {
-  "anchor": [
-   26,
-   44
-  ],
-  "size": [
-   52,
-   50
-  ],
-  "kind": "bush"
- },
- "lamp_summer": {
-  "anchor": [
-   15,
-   86
-  ],
-  "size": [
-   30,
-   92
-  ],
-  "kind": "lamp",
-  "light": [
-   0,
-   -75
-  ],
-  "lit": true
- },
- "barrel_summer": {
-  "anchor": [
-   15,
-   32
-  ],
-  "size": [
-   30,
-   36
-  ],
-  "kind": "prop"
- },
- "crate_summer": {
-  "anchor": [
-   16,
-   30
-  ],
-  "size": [
-   32,
-   34
-  ],
-  "kind": "prop"
- },
- "sack_summer": {
-  "anchor": [
-   13,
-   27
-  ],
-  "size": [
-   26,
-   30
-  ],
-  "kind": "prop"
- },
- "tomato_summer": {
-  "anchor": [
-   11,
-   36
-  ],
-  "size": [
-   22,
-   40
-  ],
-  "kind": "prop"
- },
- "scarecrow_summer": {
-  "anchor": [
-   22,
-   62
-  ],
-  "size": [
-   44,
-   66
-  ],
-  "kind": "prop"
- },
- "well_summer": {
-  "anchor": [
-   35,
-   70
-  ],
-  "size": [
-   70,
-   80
-  ],
-  "kind": "prop"
- },
- "stall_summer": {
-  "anchor": [
-   60,
-   80
-  ],
-  "size": [
-   120,
-   90
-  ],
-  "kind": "prop"
- },
- "herb_summer": {
-  "anchor": [
-   12,
-   17
-  ],
-  "size": [
-   24,
-   20
-  ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
  "boat_summer": {
   "anchor": [
    20,
-   70
+   37
   ],
+  "kind": "prop",
   "size": [
-   40,
-   80
+   66,
+   40
   ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
- "sign_bread_summer": {
+ "boat_winter": {
   "anchor": [
    20,
-   64
+   37
   ],
+  "kind": "prop",
   "size": [
-   40,
-   70
-  ],
-  "kind": "prop"
- },
- "fence_h_summer": {
-  "anchor": [
-   0,
-   26
-  ],
-  "size": [
-   30,
-   30
-  ],
-  "kind": "fence"
- },
- "fence_v_summer": {
-  "anchor": [
-   6,
+   66,
    40
   ],
-  "size": [
-   12,
-   46
-  ],
-  "kind": "fence"
- },
- "crop_cabbage_summer": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "crop_carrot_summer": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "crop_onion_summer": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "crop_sprout_summer": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "rock1_0_summer": {
-  "anchor": [
-   25,
-   30
-  ],
-  "size": [
-   50,
-   36
-  ],
-  "kind": "prop"
- },
- "rock1_1_summer": {
-  "anchor": [
-   25,
-   30
-  ],
-  "size": [
-   50,
-   36
-  ],
-  "kind": "prop"
- },
- "rock1_2_summer": {
-  "anchor": [
-   25,
-   30
-  ],
-  "size": [
-   50,
-   36
-  ],
-  "kind": "prop"
- },
- "rock2_0_summer": {
-  "anchor": [
-   45,
-   54
-  ],
-  "size": [
-   90,
-   64
-  ],
-  "kind": "prop"
- },
- "ledge_summer": {
-  "anchor": [
-   85,
-   40
-  ],
-  "size": [
-   170,
-   70
-  ],
-  "kind": "prop"
- },
- "tree_oak0_autumn": {
-  "anchor": [
-   74,
-   147
-  ],
-  "size": [
-   148,
-   155
-  ],
-  "kind": "tree",
-  "radius": 12
- },
- "tree_oak1_autumn": {
-  "anchor": [
-   77,
-   152
-  ],
-  "size": [
-   154,
-   160
-  ],
-  "kind": "tree",
-  "radius": 12
- },
- "tree_oak2_autumn": {
-  "anchor": [
-   77,
-   153
-  ],
-  "size": [
-   155,
-   161
-  ],
-  "kind": "tree",
-  "radius": 12
- },
- "tree_apple0_autumn": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_apple0_autumn_picked": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_apple1_autumn": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_apple1_autumn_picked": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_pine0_autumn": {
-  "anchor": [
-   45,
-   140
-  ],
-  "size": [
-   90,
-   150
-  ],
-  "kind": "tree",
-  "radius": 10
- },
- "tree_pine1_autumn": {
-  "anchor": [
-   45,
-   140
-  ],
-  "size": [
-   90,
-   150
-  ],
-  "kind": "tree",
-  "radius": 10
- },
- "tree_pine2_autumn": {
-  "anchor": [
-   45,
-   140
-  ],
-  "size": [
-   90,
-   150
-  ],
-  "kind": "tree",
-  "radius": 10
+  "src": "nano_banana"
  },
  "bush0_autumn": {
   "anchor": [
-   24,
-   34
+   28,
+   43
   ],
+  "kind": "bush",
   "size": [
-   48,
-   40
+   54,
+   46
   ],
-  "kind": "bush"
+  "src": "nano_banana"
+ },
+ "bush0_spring": {
+  "anchor": [
+   28,
+   43
+  ],
+  "kind": "bush",
+  "size": [
+   54,
+   46
+  ],
+  "src": "nano_banana"
+ },
+ "bush0_summer": {
+  "anchor": [
+   28,
+   43
+  ],
+  "kind": "bush",
+  "size": [
+   54,
+   46
+  ],
+  "src": "nano_banana"
+ },
+ "bush0_winter": {
+  "anchor": [
+   27,
+   48
+  ],
+  "kind": "bush",
+  "size": [
+   58,
+   51
+  ],
+  "src": "nano_banana"
  },
  "bush1_autumn": {
   "anchor": [
-   24,
-   34
+   28,
+   32
   ],
+  "kind": "bush",
   "size": [
-   48,
-   40
+   54,
+   35
   ],
-  "kind": "bush"
+  "src": "nano_banana"
+ },
+ "bush1_spring": {
+  "anchor": [
+   28,
+   32
+  ],
+  "kind": "bush",
+  "size": [
+   54,
+   35
+  ],
+  "src": "nano_banana"
+ },
+ "bush1_summer": {
+  "anchor": [
+   28,
+   32
+  ],
+  "kind": "bush",
+  "size": [
+   54,
+   35
+  ],
+  "src": "nano_banana"
+ },
+ "bush1_winter": {
+  "anchor": [
+   30,
+   43
+  ],
+  "kind": "bush",
+  "size": [
+   58,
+   46
+  ],
+  "src": "nano_banana"
  },
  "bush2_autumn": {
   "anchor": [
-   24,
-   34
+   26,
+   39
   ],
+  "kind": "bush",
   "size": [
-   48,
-   40
+   54,
+   42
   ],
-  "kind": "bush"
+  "src": "nano_banana"
  },
- "flowerbush0_autumn": {
+ "bush2_spring": {
   "anchor": [
    26,
-   44
+   39
   ],
+  "kind": "bush",
   "size": [
-   52,
-   50
+   54,
+   42
   ],
-  "kind": "bush"
+  "src": "nano_banana"
  },
- "flowerbush1_autumn": {
+ "bush2_summer": {
   "anchor": [
    26,
+   39
+  ],
+  "kind": "bush",
+  "size": [
+   54,
+   42
+  ],
+  "src": "nano_banana"
+ },
+ "bush2_winter": {
+  "anchor": [
+   30,
+   41
+  ],
+  "kind": "bush",
+  "size": [
+   58,
    44
   ],
-  "size": [
-   52,
-   50
-  ],
-  "kind": "bush"
+  "src": "nano_banana"
  },
- "lamp_autumn": {
+ "char_fox": {
   "anchor": [
-   15,
-   86
+   18,
+   24
   ],
   "size": [
-   30,
-   92
+   40,
+   27
   ],
-  "kind": "lamp",
-  "light": [
-   0,
-   -75
-  ],
-  "lit": true
+  "src": "nano_banana"
  },
- "barrel_autumn": {
+ "char_hare": {
   "anchor": [
-   15,
-   32
+   12,
+   23
   ],
   "size": [
-   30,
-   36
+   23,
+   26
   ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
  "crate_autumn": {
   "anchor": [
    16,
    30
   ],
+  "kind": "prop",
   "size": [
    32,
    34
-  ],
-  "kind": "prop"
+  ]
  },
- "sack_autumn": {
+ "crate_spring": {
   "anchor": [
-   13,
-   27
-  ],
-  "size": [
-   26,
+   16,
    30
   ],
-  "kind": "prop"
- },
- "tomato_autumn": {
-  "anchor": [
-   11,
-   36
-  ],
+  "kind": "prop",
   "size": [
-   22,
-   40
-  ],
-  "kind": "prop"
- },
- "scarecrow_autumn": {
-  "anchor": [
-   22,
-   62
-  ],
-  "size": [
-   44,
-   66
-  ],
-  "kind": "prop"
- },
- "well_autumn": {
-  "anchor": [
-   35,
-   70
-  ],
-  "size": [
-   70,
-   80
-  ],
-  "kind": "prop"
- },
- "stall_autumn": {
-  "anchor": [
-   60,
-   80
-  ],
-  "size": [
-   120,
-   90
-  ],
-  "kind": "prop"
- },
- "herb_autumn": {
-  "anchor": [
-   12,
-   17
-  ],
-  "size": [
-   24,
-   20
-  ],
-  "kind": "prop"
- },
- "boat_autumn": {
-  "anchor": [
-   20,
-   70
-  ],
-  "size": [
-   40,
-   80
-  ],
-  "kind": "prop"
- },
- "sign_bread_autumn": {
-  "anchor": [
-   20,
-   64
-  ],
-  "size": [
-   40,
-   70
-  ],
-  "kind": "prop"
- },
- "fence_h_autumn": {
-  "anchor": [
-   0,
-   26
-  ],
-  "size": [
-   30,
-   30
-  ],
-  "kind": "fence"
- },
- "fence_v_autumn": {
-  "anchor": [
-   6,
-   40
-  ],
-  "size": [
-   12,
-   46
-  ],
-  "kind": "fence"
- },
- "crop_cabbage_autumn": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "crop_carrot_autumn": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "crop_onion_autumn": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "crop_sprout_autumn": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "rock1_0_autumn": {
-  "anchor": [
-   25,
-   30
-  ],
-  "size": [
-   50,
-   36
-  ],
-  "kind": "prop"
- },
- "rock1_1_autumn": {
-  "anchor": [
-   25,
-   30
-  ],
-  "size": [
-   50,
-   36
-  ],
-  "kind": "prop"
- },
- "rock1_2_autumn": {
-  "anchor": [
-   25,
-   30
-  ],
-  "size": [
-   50,
-   36
-  ],
-  "kind": "prop"
- },
- "rock2_0_autumn": {
-  "anchor": [
-   45,
-   54
-  ],
-  "size": [
-   90,
-   64
-  ],
-  "kind": "prop"
- },
- "ledge_autumn": {
-  "anchor": [
-   85,
-   40
-  ],
-  "size": [
-   170,
-   70
-  ],
-  "kind": "prop"
- },
- "tree_oak0_winter": {
-  "anchor": [
-   74,
-   147
-  ],
-  "size": [
-   148,
-   155
-  ],
-  "kind": "tree",
-  "radius": 12
- },
- "tree_oak1_winter": {
-  "anchor": [
-   77,
-   152
-  ],
-  "size": [
-   154,
-   160
-  ],
-  "kind": "tree",
-  "radius": 12
- },
- "tree_oak2_winter": {
-  "anchor": [
-   77,
-   153
-  ],
-  "size": [
-   155,
-   161
-  ],
-  "kind": "tree",
-  "radius": 12
- },
- "tree_apple0_winter": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_apple0_winter_picked": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_apple1_winter": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_apple1_winter_picked": {
-  "anchor": [
-   59,
-   114
-  ],
-  "size": [
-   118,
-   122
-  ],
-  "kind": "tree",
-  "radius": 9
- },
- "tree_pine0_winter": {
-  "anchor": [
-   45,
-   140
-  ],
-  "size": [
-   90,
-   150
-  ],
-  "kind": "tree",
-  "radius": 10
- },
- "tree_pine1_winter": {
-  "anchor": [
-   45,
-   140
-  ],
-  "size": [
-   90,
-   150
-  ],
-  "kind": "tree",
-  "radius": 10
- },
- "tree_pine2_winter": {
-  "anchor": [
-   45,
-   140
-  ],
-  "size": [
-   90,
-   150
-  ],
-  "kind": "tree",
-  "radius": 10
- },
- "bush0_winter": {
-  "anchor": [
-   24,
+   32,
    34
-  ],
-  "size": [
-   48,
-   40
-  ],
-  "kind": "bush"
+  ]
  },
- "bush1_winter": {
+ "crate_summer": {
   "anchor": [
-   24,
+   16,
+   30
+  ],
+  "kind": "prop",
+  "size": [
+   32,
    34
-  ],
-  "size": [
-   48,
-   40
-  ],
-  "kind": "bush"
- },
- "bush2_winter": {
-  "anchor": [
-   24,
-   34
-  ],
-  "size": [
-   48,
-   40
-  ],
-  "kind": "bush"
- },
- "flowerbush0_winter": {
-  "anchor": [
-   26,
-   44
-  ],
-  "size": [
-   52,
-   50
-  ],
-  "kind": "bush"
- },
- "flowerbush1_winter": {
-  "anchor": [
-   26,
-   44
-  ],
-  "size": [
-   52,
-   50
-  ],
-  "kind": "bush"
- },
- "lamp_winter": {
-  "anchor": [
-   15,
-   86
-  ],
-  "size": [
-   30,
-   92
-  ],
-  "kind": "lamp",
-  "light": [
-   0,
-   -75
-  ],
-  "lit": true
- },
- "barrel_winter": {
-  "anchor": [
-   15,
-   32
-  ],
-  "size": [
-   30,
-   36
-  ],
-  "kind": "prop"
+  ]
  },
  "crate_winter": {
   "anchor": [
    16,
    30
   ],
+  "kind": "prop",
   "size": [
    32,
    34
-  ],
-  "kind": "prop"
+  ]
  },
- "sack_winter": {
+ "crop_cabbage_autumn": {
   "anchor": [
-   13,
-   27
+   18,
+   29
   ],
+  "kind": "crop",
   "size": [
-   26,
-   30
+   36,
+   32
   ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
- "tomato_winter": {
+ "crop_cabbage_spring": {
   "anchor": [
-   11,
-   36
+   18,
+   29
   ],
+  "kind": "crop",
   "size": [
-   22,
-   40
+   36,
+   32
   ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
- "scarecrow_winter": {
+ "crop_cabbage_summer": {
   "anchor": [
-   22,
-   62
+   18,
+   29
   ],
+  "kind": "crop",
   "size": [
-   44,
-   66
+   36,
+   32
   ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
- "well_winter": {
+ "crop_cabbage_winter": {
   "anchor": [
-   35,
-   70
-  ],
-  "size": [
-   70,
-   80
-  ],
-  "kind": "prop"
- },
- "stall_winter": {
-  "anchor": [
-   60,
-   80
-  ],
-  "size": [
-   120,
-   90
-  ],
-  "kind": "prop"
- },
- "herb_winter": {
-  "anchor": [
-   12,
+   18,
    17
   ],
+  "kind": "crop",
   "size": [
-   24,
+   36,
    20
   ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
- "boat_winter": {
+ "crop_carrot_autumn": {
   "anchor": [
-   20,
-   70
+   18,
+   40
   ],
+  "kind": "crop",
   "size": [
-   40,
-   80
+   36,
+   43
   ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
- "sign_bread_winter": {
+ "crop_carrot_spring": {
   "anchor": [
-   20,
-   64
+   18,
+   40
   ],
+  "kind": "crop",
   "size": [
-   40,
-   70
+   36,
+   43
   ],
-  "kind": "prop"
+  "src": "nano_banana"
+ },
+ "crop_carrot_summer": {
+  "anchor": [
+   18,
+   40
+  ],
+  "kind": "crop",
+  "size": [
+   36,
+   43
+  ],
+  "src": "nano_banana"
+ },
+ "crop_carrot_winter": {
+  "anchor": [
+   18,
+   17
+  ],
+  "kind": "crop",
+  "size": [
+   36,
+   20
+  ],
+  "src": "nano_banana"
+ },
+ "crop_onion_autumn": {
+  "anchor": [
+   18,
+   41
+  ],
+  "kind": "crop",
+  "size": [
+   36,
+   44
+  ],
+  "src": "nano_banana"
+ },
+ "crop_onion_spring": {
+  "anchor": [
+   18,
+   41
+  ],
+  "kind": "crop",
+  "size": [
+   36,
+   44
+  ],
+  "src": "nano_banana"
+ },
+ "crop_onion_summer": {
+  "anchor": [
+   18,
+   41
+  ],
+  "kind": "crop",
+  "size": [
+   36,
+   44
+  ],
+  "src": "nano_banana"
+ },
+ "crop_onion_winter": {
+  "anchor": [
+   18,
+   17
+  ],
+  "kind": "crop",
+  "size": [
+   36,
+   20
+  ],
+  "src": "nano_banana"
+ },
+ "crop_sprout_autumn": {
+  "anchor": [
+   17,
+   29
+  ],
+  "kind": "crop",
+  "size": [
+   36,
+   32
+  ],
+  "src": "nano_banana"
+ },
+ "crop_sprout_spring": {
+  "anchor": [
+   17,
+   29
+  ],
+  "kind": "crop",
+  "size": [
+   36,
+   32
+  ],
+  "src": "nano_banana"
+ },
+ "crop_sprout_summer": {
+  "anchor": [
+   17,
+   29
+  ],
+  "kind": "crop",
+  "size": [
+   36,
+   32
+  ],
+  "src": "nano_banana"
+ },
+ "crop_sprout_winter": {
+  "anchor": [
+   18,
+   17
+  ],
+  "kind": "crop",
+  "size": [
+   36,
+   20
+  ],
+  "src": "nano_banana"
+ },
+ "fence_h_autumn": {
+  "anchor": [
+   0,
+   44
+  ],
+  "kind": "fence",
+  "size": [
+   30,
+   48
+  ],
+  "src": "nano_banana"
+ },
+ "fence_h_spring": {
+  "anchor": [
+   0,
+   44
+  ],
+  "kind": "fence",
+  "size": [
+   30,
+   48
+  ],
+  "src": "nano_banana"
+ },
+ "fence_h_summer": {
+  "anchor": [
+   0,
+   44
+  ],
+  "kind": "fence",
+  "size": [
+   30,
+   48
+  ],
+  "src": "nano_banana"
  },
  "fence_h_winter": {
   "anchor": [
    0,
-   26
+   44
   ],
+  "kind": "fence",
   "size": [
    30,
-   30
+   48
   ],
-  "kind": "fence"
+  "src": "nano_banana"
+ },
+ "fence_v_autumn": {
+  "anchor": [
+   10,
+   45
+  ],
+  "kind": "fence",
+  "size": [
+   22,
+   48
+  ],
+  "src": "nano_banana"
+ },
+ "fence_v_spring": {
+  "anchor": [
+   10,
+   45
+  ],
+  "kind": "fence",
+  "size": [
+   22,
+   48
+  ],
+  "src": "nano_banana"
+ },
+ "fence_v_summer": {
+  "anchor": [
+   10,
+   45
+  ],
+  "kind": "fence",
+  "size": [
+   22,
+   48
+  ],
+  "src": "nano_banana"
  },
  "fence_v_winter": {
   "anchor": [
-   6,
-   40
+   10,
+   45
   ],
-  "size": [
-   12,
-   46
-  ],
-  "kind": "fence"
- },
- "crop_cabbage_winter": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "crop_carrot_winter": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "crop_onion_winter": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "crop_sprout_winter": {
-  "anchor": [
-   15,
-   20
-  ],
-  "size": [
-   30,
-   24
-  ],
-  "kind": "crop"
- },
- "rock1_0_winter": {
-  "anchor": [
-   25,
-   30
-  ],
-  "size": [
-   50,
-   36
-  ],
-  "kind": "prop"
- },
- "rock1_1_winter": {
-  "anchor": [
-   25,
-   30
-  ],
-  "size": [
-   50,
-   36
-  ],
-  "kind": "prop"
- },
- "rock1_2_winter": {
-  "anchor": [
-   25,
-   30
-  ],
-  "size": [
-   50,
-   36
-  ],
-  "kind": "prop"
- },
- "rock2_0_winter": {
-  "anchor": [
-   45,
-   54
-  ],
-  "size": [
-   90,
-   64
-  ],
-  "kind": "prop"
- },
- "ledge_winter": {
-  "anchor": [
-   85,
-   40
-  ],
-  "size": [
-   170,
-   70
-  ],
-  "kind": "prop"
- },
- "pumpkin0": {
-  "anchor": [
-   11,
-   15
-  ],
+  "kind": "fence",
   "size": [
    22,
-   18
-  ],
-  "kind": "prop"
- },
- "leafpile0": {
-  "anchor": [
-   20,
-   16
-  ],
-  "size": [
-   40,
-   20
-  ],
-  "kind": "prop"
- },
- "pumpkin1": {
-  "anchor": [
-   11,
-   15
-  ],
-  "size": [
-   22,
-   18
-  ],
-  "kind": "prop"
- },
- "leafpile1": {
-  "anchor": [
-   20,
-   16
-  ],
-  "size": [
-   40,
-   20
-  ],
-  "kind": "prop"
- },
- "pumpkin2": {
-  "anchor": [
-   11,
-   15
-  ],
-  "size": [
-   22,
-   18
-  ],
-  "kind": "prop"
- },
- "leafpile2": {
-  "anchor": [
-   20,
-   16
-  ],
-  "size": [
-   40,
-   20
-  ],
-  "kind": "prop"
- },
- "snowman": {
-  "anchor": [
-   18,
    48
   ],
-  "size": [
-   36,
-   54
-  ],
-  "kind": "prop"
+  "src": "nano_banana"
  },
- "interior_home": {
+ "flowerbush0_autumn": {
   "anchor": [
-   0,
-   0
+   28,
+   46
   ],
+  "kind": "bush",
   "size": [
-   520,
-   380
+   58,
+   49
   ],
-  "kind": "interior",
-  "door": [
-   260.0,
-   350
-  ],
-  "bed": [
-   80,
-   200
-  ],
-  "hearth": [
-   450,
-   165
-  ],
-  "spawn": [
-   260.0,
-   320
-  ],
-  "lit": true
+  "src": "nano_banana"
  },
- "shadow_small": {
+ "flowerbush0_spring": {
   "anchor": [
-   13,
-   6
+   28,
+   46
   ],
+  "kind": "bush",
   "size": [
+   58,
+   49
+  ],
+  "src": "nano_banana"
+ },
+ "flowerbush0_summer": {
+  "anchor": [
+   28,
+   46
+  ],
+  "kind": "bush",
+  "size": [
+   58,
+   49
+  ],
+  "src": "nano_banana"
+ },
+ "flowerbush0_winter": {
+  "anchor": [
+   30,
+   48
+  ],
+  "kind": "bush",
+  "size": [
+   58,
+   51
+  ],
+  "src": "nano_banana"
+ },
+ "flowerbush1_autumn": {
+  "anchor": [
    26,
-   12
-  ]
+   44
+  ],
+  "kind": "bush",
+  "size": [
+   58,
+   47
+  ],
+  "src": "nano_banana"
+ },
+ "flowerbush1_spring": {
+  "anchor": [
+   26,
+   44
+  ],
+  "kind": "bush",
+  "size": [
+   58,
+   47
+  ],
+  "src": "nano_banana"
+ },
+ "flowerbush1_summer": {
+  "anchor": [
+   26,
+   44
+  ],
+  "kind": "bush",
+  "size": [
+   58,
+   47
+  ],
+  "src": "nano_banana"
+ },
+ "flowerbush1_winter": {
+  "anchor": [
+   30,
+   41
+  ],
+  "kind": "bush",
+  "size": [
+   58,
+   44
+  ],
+  "src": "nano_banana"
  },
  "glow": {
   "anchor": [
@@ -2444,16 +699,2012 @@
    128
   ]
  },
- "waterfall": {
+ "herb_autumn": {
   "anchor": [
-   60,
-   70
+   12,
+   17
   ],
+  "kind": "prop",
   "size": [
-   120,
+   24,
+   20
+  ]
+ },
+ "herb_spring": {
+  "anchor": [
+   12,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   24,
+   20
+  ]
+ },
+ "herb_summer": {
+  "anchor": [
+   12,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   24,
+   20
+  ]
+ },
+ "herb_winter": {
+  "anchor": [
+   12,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   24,
+   20
+  ]
+ },
+ "house_bakery_160_autumn": {
+  "anchor": [
+   84,
+   307
+  ],
+  "kind": "house",
+  "lamp": [
+   39.8,
+   -40.9
+  ],
+  "lit": true,
+  "size": [
+   239,
+   310
+  ],
+  "smoke": [
+   [
+    116.9,
+    -160.2
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_bakery_160_spring": {
+  "anchor": [
+   83,
+   306
+  ],
+  "kind": "house",
+  "lamp": [
+   39.8,
+   -40.9
+  ],
+  "lit": true,
+  "size": [
+   240,
+   316
+  ],
+  "smoke": [
+   [
+    116.9,
+    -160.2
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_bakery_160_summer": {
+  "anchor": [
+   83,
+   306
+  ],
+  "kind": "house",
+  "lamp": [
+   39.8,
+   -40.9
+  ],
+  "lit": true,
+  "size": [
+   240,
+   316
+  ],
+  "smoke": [
+   [
+    116.9,
+    -160.2
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_bakery_160_winter": {
+  "anchor": [
+   82,
+   307
+  ],
+  "kind": "house",
+  "lamp": [
+   39.8,
+   -40.9
+  ],
+  "lit": true,
+  "size": [
+   241,
+   318
+  ],
+  "smoke": [
+   [
+    116.9,
+    -160.2
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_far1_140_autumn": {
+  "anchor": [
+   93,
+   231
+  ],
+  "kind": "house",
+  "lamp": [
+   -24,
+   -23
+  ],
+  "lit": true,
+  "size": [
+   187,
+   234
+  ],
+  "smoke": [
+   [
+    33.8,
+    -210.0
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_far1_140_spring": {
+  "anchor": [
+   93,
+   231
+  ],
+  "kind": "house",
+  "lamp": [
+   -24,
+   -23
+  ],
+  "lit": true,
+  "size": [
+   188,
+   240
+  ],
+  "smoke": [
+   [
+    33.8,
+    -210.0
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_far1_140_summer": {
+  "anchor": [
+   93,
+   231
+  ],
+  "kind": "house",
+  "lamp": [
+   -24,
+   -23
+  ],
+  "lit": true,
+  "size": [
+   188,
+   240
+  ],
+  "smoke": [
+   [
+    33.8,
+    -210.0
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_far1_140_winter": {
+  "anchor": [
+   92,
+   233
+  ],
+  "kind": "house",
+  "lamp": [
+   -24,
+   -23
+  ],
+  "lit": true,
+  "size": [
+   188,
+   243
+  ],
+  "smoke": [
+   [
+    33.8,
+    -210.0
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_far2_140_autumn": {
+  "anchor": [
+   90,
+   251
+  ],
+  "kind": "house",
+  "lamp": [
+   28.2,
+   -39.2
+  ],
+  "lit": true,
+  "size": [
+   181,
+   254
+  ],
+  "smoke": [
+   [
+    -44.7,
+    -222.8
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_far2_140_spring": {
+  "anchor": [
+   90,
+   251
+  ],
+  "kind": "house",
+  "lamp": [
+   28.2,
+   -39.2
+  ],
+  "lit": true,
+  "size": [
+   182,
+   260
+  ],
+  "smoke": [
+   [
+    -44.7,
+    -222.8
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_far2_140_summer": {
+  "anchor": [
+   90,
+   251
+  ],
+  "kind": "house",
+  "lamp": [
+   28.2,
+   -39.2
+  ],
+  "lit": true,
+  "size": [
+   182,
+   260
+  ],
+  "smoke": [
+   [
+    -44.7,
+    -222.8
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_far2_140_winter": {
+  "anchor": [
+   88,
+   251
+  ],
+  "kind": "house",
+  "lamp": [
+   28.2,
+   -39.2
+  ],
+  "lit": true,
+  "size": [
+   185,
+   258
+  ],
+  "smoke": [
+   [
+    -44.7,
+    -222.8
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_far3_130_autumn": {
+  "anchor": [
+   83,
+   211
+  ],
+  "kind": "house",
+  "lamp": [
+   -24,
+   -23
+  ],
+  "lit": true,
+  "size": [
+   166,
+   214
+  ],
+  "smoke": [
+   [
+    -26.8,
+    -189.0
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_far3_130_spring": {
+  "anchor": [
+   83,
+   210
+  ],
+  "kind": "house",
+  "lamp": [
+   -24,
+   -23
+  ],
+  "lit": true,
+  "size": [
+   167,
+   220
+  ],
+  "smoke": [
+   [
+    -26.8,
+    -189.0
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_far3_130_summer": {
+  "anchor": [
+   83,
+   210
+  ],
+  "kind": "house",
+  "lamp": [
+   -24,
+   -23
+  ],
+  "lit": true,
+  "size": [
+   167,
+   220
+  ],
+  "smoke": [
+   [
+    -26.8,
+    -189.0
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_far3_130_winter": {
+  "anchor": [
+   82,
+   211
+  ],
+  "kind": "house",
+  "lamp": [
+   -24,
+   -23
+  ],
+  "lit": true,
+  "size": [
+   168,
+   221
+  ],
+  "smoke": [
+   [
+    -26.8,
+    -189.0
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_home_150_autumn": {
+  "anchor": [
+   96,
+   269
+  ],
+  "kind": "house",
+  "lamp": [
+   -28.5,
+   -31.0
+  ],
+  "lit": true,
+  "size": [
+   193,
+   272
+  ],
+  "smoke": [
+   [
+    47.2,
+    -228.6
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_home_150_spring": {
+  "anchor": [
+   96,
+   269
+  ],
+  "kind": "house",
+  "lamp": [
+   -28.5,
+   -31.0
+  ],
+  "lit": true,
+  "size": [
+   193,
+   276
+  ],
+  "smoke": [
+   [
+    47.2,
+    -228.6
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_home_150_summer": {
+  "anchor": [
+   96,
+   269
+  ],
+  "kind": "house",
+  "lamp": [
+   -28.5,
+   -31.0
+  ],
+  "lit": true,
+  "size": [
+   193,
+   275
+  ],
+  "smoke": [
+   [
+    47.2,
+    -228.6
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_home_150_winter": {
+  "anchor": [
+   94,
+   269
+  ],
+  "kind": "house",
+  "lamp": [
+   -28.5,
+   -31.0
+  ],
+  "lit": true,
+  "size": [
+   196,
+   272
+  ],
+  "smoke": [
+   [
+    47.2,
+    -228.6
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_plain2_150_autumn": {
+  "anchor": [
+   94,
+   241
+  ],
+  "kind": "house",
+  "lamp": [
+   -24,
+   -23
+  ],
+  "lit": true,
+  "size": [
+   189,
+   244
+  ],
+  "smoke": [
+   [
+    30.9,
+    -215.7
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_plain2_150_spring": {
+  "anchor": [
+   94,
+   240
+  ],
+  "kind": "house",
+  "lamp": [
+   -24,
+   -23
+  ],
+  "lit": true,
+  "size": [
+   190,
+   251
+  ],
+  "smoke": [
+   [
+    30.9,
+    -215.7
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_plain2_150_summer": {
+  "anchor": [
+   93,
+   240
+  ],
+  "kind": "house",
+  "lamp": [
+   -24,
+   -23
+  ],
+  "lit": true,
+  "size": [
+   190,
+   251
+  ],
+  "smoke": [
+   [
+    30.9,
+    -215.7
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_plain2_150_winter": {
+  "anchor": [
+   93,
+   241
+  ],
+  "kind": "house",
+  "lamp": [
+   -24,
+   -23
+  ],
+  "lit": true,
+  "size": [
+   191,
+   252
+  ],
+  "smoke": [
+   [
+    30.9,
+    -215.7
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_plain_150_autumn": {
+  "anchor": [
+   97,
+   268
+  ],
+  "kind": "house",
+  "lamp": [
+   -17.8,
+   -31.8
+  ],
+  "lit": true,
+  "size": [
+   193,
+   271
+  ],
+  "smoke": [
+   [
+    48.0,
+    -237.7
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_plain_150_spring": {
+  "anchor": [
+   96,
+   268
+  ],
+  "kind": "house",
+  "lamp": [
+   -17.8,
+   -31.8
+  ],
+  "lit": true,
+  "size": [
+   194,
+   277
+  ],
+  "smoke": [
+   [
+    48.0,
+    -237.7
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_plain_150_summer": {
+  "anchor": [
+   96,
+   268
+  ],
+  "kind": "house",
+  "lamp": [
+   -17.8,
+   -31.8
+  ],
+  "lit": true,
+  "size": [
+   194,
+   277
+  ],
+  "smoke": [
+   [
+    48.0,
+    -237.7
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_plain_150_winter": {
+  "anchor": [
+   95,
+   268
+  ],
+  "kind": "house",
+  "lamp": [
+   -17.8,
+   -31.8
+  ],
+  "lit": true,
+  "size": [
+   197,
+   275
+  ],
+  "smoke": [
+   [
+    48.0,
+    -237.7
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "interior_home": {
+  "anchor": [
+   0,
+   0
+  ],
+  "bed": [
+   68,
+   194
+  ],
+  "colliders": [
+   [
+    0,
+    0,
+    520,
+    160
+   ],
+   [
+    0,
+    0,
+    27,
+    390
+   ],
+   [
+    497,
+    0,
+    23,
+    390
+   ],
+   [
+    0,
+    352,
+    206,
+    38
+   ],
+   [
+    301,
+    352,
+    219,
+    38
+   ],
+   [
+    206,
+    386,
+    95,
+    20
+   ],
+   [
+    27,
+    128,
+    82,
+    128
+   ],
+   [
+    112,
+    148,
+    32,
+    36
+   ],
+   [
+    196,
+    196,
+    128,
+    60
+   ],
+   [
+    338,
+    140,
+    160,
+    62
+   ],
+   [
+    440,
+    180,
+    54,
+    56
+   ]
+  ],
+  "door": [
+   258,
+   370
+  ],
+  "hearth": [
+   433,
+   206
+  ],
+  "kind": "interior",
+  "lit": true,
+  "size": [
+   520,
+   390
+  ],
+  "spawn": [
+   258,
+   334
+  ],
+  "src": "nano_banana"
+ },
+ "lamp_autumn": {
+  "anchor": [
+   12,
+   91
+  ],
+  "kind": "lamp",
+  "light": [
+   0,
+   -75
+  ],
+  "lit": true,
+  "size": [
+   24,
    94
   ],
+  "src": "nano_banana"
+ },
+ "lamp_spring": {
+  "anchor": [
+   12,
+   91
+  ],
+  "kind": "lamp",
+  "light": [
+   0,
+   -75
+  ],
+  "lit": true,
+  "size": [
+   24,
+   94
+  ],
+  "src": "nano_banana"
+ },
+ "lamp_summer": {
+  "anchor": [
+   12,
+   91
+  ],
+  "kind": "lamp",
+  "light": [
+   0,
+   -75
+  ],
+  "lit": true,
+  "size": [
+   24,
+   94
+  ],
+  "src": "nano_banana"
+ },
+ "lamp_winter": {
+  "anchor": [
+   12,
+   91
+  ],
+  "kind": "lamp",
+  "light": [
+   0,
+   -75
+  ],
+  "lit": true,
+  "size": [
+   24,
+   94
+  ],
+  "src": "nano_banana"
+ },
+ "leafpile0": {
+  "anchor": [
+   22,
+   20
+  ],
+  "kind": "prop",
+  "size": [
+   46,
+   23
+  ],
+  "src": "nano_banana"
+ },
+ "leafpile1": {
+  "anchor": [
+   19,
+   20
+  ],
+  "kind": "prop",
+  "size": [
+   46,
+   23
+  ],
+  "src": "nano_banana"
+ },
+ "leafpile2": {
+  "anchor": [
+   22,
+   20
+  ],
+  "kind": "prop",
+  "size": [
+   46,
+   23
+  ],
+  "src": "nano_banana"
+ },
+ "ledge_autumn": {
+  "anchor": [
+   90,
+   39
+  ],
+  "kind": "prop",
+  "size": [
+   180,
+   42
+  ],
+  "src": "nano_banana"
+ },
+ "ledge_spring": {
+  "anchor": [
+   90,
+   39
+  ],
+  "kind": "prop",
+  "size": [
+   180,
+   42
+  ],
+  "src": "nano_banana"
+ },
+ "ledge_summer": {
+  "anchor": [
+   90,
+   39
+  ],
+  "kind": "prop",
+  "size": [
+   180,
+   42
+  ],
+  "src": "nano_banana"
+ },
+ "ledge_winter": {
+  "anchor": [
+   90,
+   39
+  ],
+  "kind": "prop",
+  "size": [
+   180,
+   42
+  ],
+  "src": "nano_banana"
+ },
+ "pumpkin0": {
+  "anchor": [
+   12,
+   26
+  ],
+  "kind": "prop",
+  "size": [
+   26,
+   29
+  ],
+  "src": "nano_banana"
+ },
+ "pumpkin1": {
+  "anchor": [
+   13,
+   24
+  ],
+  "kind": "prop",
+  "size": [
+   28,
+   27
+  ],
+  "src": "nano_banana"
+ },
+ "pumpkin2": {
+  "anchor": [
+   14,
+   22
+  ],
+  "kind": "prop",
+  "size": [
+   30,
+   25
+  ],
+  "src": "nano_banana"
+ },
+ "rock1_0_autumn": {
+  "anchor": [
+   24,
+   31
+  ],
+  "kind": "prop",
+  "size": [
+   50,
+   34
+  ],
+  "src": "nano_banana"
+ },
+ "rock1_0_spring": {
+  "anchor": [
+   24,
+   31
+  ],
+  "kind": "prop",
+  "size": [
+   50,
+   34
+  ],
+  "src": "nano_banana"
+ },
+ "rock1_0_summer": {
+  "anchor": [
+   24,
+   31
+  ],
+  "kind": "prop",
+  "size": [
+   50,
+   34
+  ],
+  "src": "nano_banana"
+ },
+ "rock1_0_winter": {
+  "anchor": [
+   24,
+   31
+  ],
+  "kind": "prop",
+  "size": [
+   50,
+   34
+  ],
+  "src": "nano_banana"
+ },
+ "rock1_1_autumn": {
+  "anchor": [
+   26,
+   33
+  ],
+  "kind": "prop",
+  "size": [
+   53,
+   36
+  ],
+  "src": "nano_banana"
+ },
+ "rock1_1_spring": {
+  "anchor": [
+   26,
+   33
+  ],
+  "kind": "prop",
+  "size": [
+   53,
+   36
+  ],
+  "src": "nano_banana"
+ },
+ "rock1_1_summer": {
+  "anchor": [
+   26,
+   33
+  ],
+  "kind": "prop",
+  "size": [
+   53,
+   36
+  ],
+  "src": "nano_banana"
+ },
+ "rock1_1_winter": {
+  "anchor": [
+   26,
+   33
+  ],
+  "kind": "prop",
+  "size": [
+   53,
+   36
+  ],
+  "src": "nano_banana"
+ },
+ "rock1_2_autumn": {
+  "anchor": [
+   28,
+   35
+  ],
+  "kind": "prop",
+  "size": [
+   56,
+   38
+  ],
+  "src": "nano_banana"
+ },
+ "rock1_2_spring": {
+  "anchor": [
+   28,
+   35
+  ],
+  "kind": "prop",
+  "size": [
+   56,
+   38
+  ],
+  "src": "nano_banana"
+ },
+ "rock1_2_summer": {
+  "anchor": [
+   28,
+   35
+  ],
+  "kind": "prop",
+  "size": [
+   56,
+   38
+  ],
+  "src": "nano_banana"
+ },
+ "rock1_2_winter": {
+  "anchor": [
+   28,
+   35
+  ],
+  "kind": "prop",
+  "size": [
+   56,
+   38
+  ],
+  "src": "nano_banana"
+ },
+ "rock2_0_autumn": {
+  "anchor": [
+   48,
+   60
+  ],
+  "kind": "prop",
+  "size": [
+   94,
+   63
+  ],
+  "src": "nano_banana"
+ },
+ "rock2_0_spring": {
+  "anchor": [
+   48,
+   60
+  ],
+  "kind": "prop",
+  "size": [
+   94,
+   63
+  ],
+  "src": "nano_banana"
+ },
+ "rock2_0_summer": {
+  "anchor": [
+   48,
+   60
+  ],
+  "kind": "prop",
+  "size": [
+   94,
+   63
+  ],
+  "src": "nano_banana"
+ },
+ "rock2_0_winter": {
+  "anchor": [
+   48,
+   60
+  ],
+  "kind": "prop",
+  "size": [
+   94,
+   63
+  ],
+  "src": "nano_banana"
+ },
+ "sack_autumn": {
+  "anchor": [
+   16,
+   33
+  ],
+  "kind": "prop",
+  "size": [
+   32,
+   36
+  ],
+  "src": "nano_banana"
+ },
+ "sack_spring": {
+  "anchor": [
+   16,
+   33
+  ],
+  "kind": "prop",
+  "size": [
+   32,
+   36
+  ],
+  "src": "nano_banana"
+ },
+ "sack_summer": {
+  "anchor": [
+   16,
+   33
+  ],
+  "kind": "prop",
+  "size": [
+   32,
+   36
+  ],
+  "src": "nano_banana"
+ },
+ "sack_winter": {
+  "anchor": [
+   16,
+   33
+  ],
+  "kind": "prop",
+  "size": [
+   32,
+   36
+  ],
+  "src": "nano_banana"
+ },
+ "scarecrow_autumn": {
+  "anchor": [
+   25,
+   67
+  ],
+  "kind": "prop",
+  "size": [
+   52,
+   70
+  ],
+  "src": "nano_banana"
+ },
+ "scarecrow_spring": {
+  "anchor": [
+   25,
+   67
+  ],
+  "kind": "prop",
+  "size": [
+   52,
+   70
+  ],
+  "src": "nano_banana"
+ },
+ "scarecrow_summer": {
+  "anchor": [
+   25,
+   67
+  ],
+  "kind": "prop",
+  "size": [
+   52,
+   70
+  ],
+  "src": "nano_banana"
+ },
+ "scarecrow_winter": {
+  "anchor": [
+   25,
+   67
+  ],
+  "kind": "prop",
+  "size": [
+   52,
+   70
+  ],
+  "src": "nano_banana"
+ },
+ "shadow_small": {
+  "anchor": [
+   13,
+   6
+  ],
+  "size": [
+   26,
+   12
+  ]
+ },
+ "sign_bread_autumn": {
+  "anchor": [
+   18,
+   102
+  ],
+  "kind": "prop",
+  "size": [
+   58,
+   105
+  ],
+  "src": "nano_banana"
+ },
+ "sign_bread_spring": {
+  "anchor": [
+   20,
+   102
+  ],
+  "kind": "prop",
+  "size": [
+   58,
+   105
+  ],
+  "src": "nano_banana"
+ },
+ "sign_bread_summer": {
+  "anchor": [
+   19,
+   102
+  ],
+  "kind": "prop",
+  "size": [
+   58,
+   105
+  ],
+  "src": "nano_banana"
+ },
+ "sign_bread_winter": {
+  "anchor": [
+   20,
+   102
+  ],
+  "kind": "prop",
+  "size": [
+   58,
+   105
+  ],
+  "src": "nano_banana"
+ },
+ "snowman": {
+  "anchor": [
+   26,
+   53
+  ],
+  "kind": "prop",
+  "size": [
+   52,
+   56
+  ],
+  "src": "nano_banana"
+ },
+ "stall_autumn": {
+  "anchor": [
+   92,
+   125
+  ],
+  "kind": "prop",
+  "size": [
+   128,
+   128
+  ],
+  "src": "nano_banana"
+ },
+ "stall_spring": {
+  "anchor": [
+   92,
+   124
+  ],
+  "kind": "prop",
+  "size": [
+   128,
+   127
+  ],
+  "src": "nano_banana"
+ },
+ "stall_summer": {
+  "anchor": [
+   92,
+   125
+  ],
+  "kind": "prop",
+  "size": [
+   128,
+   128
+  ],
+  "src": "nano_banana"
+ },
+ "stall_winter": {
+  "anchor": [
+   87,
+   117
+  ],
+  "kind": "prop",
+  "size": [
+   128,
+   120
+  ],
+  "src": "nano_banana"
+ },
+ "tomato_autumn": {
+  "anchor": [
+   12,
+   39
+  ],
+  "kind": "prop",
+  "size": [
+   26,
+   42
+  ],
+  "src": "nano_banana"
+ },
+ "tomato_spring": {
+  "anchor": [
+   12,
+   39
+  ],
+  "kind": "prop",
+  "size": [
+   26,
+   42
+  ],
+  "src": "nano_banana"
+ },
+ "tomato_summer": {
+  "anchor": [
+   12,
+   39
+  ],
+  "kind": "prop",
+  "size": [
+   26,
+   42
+  ],
+  "src": "nano_banana"
+ },
+ "tomato_winter": {
+  "anchor": [
+   12,
+   39
+  ],
+  "kind": "prop",
+  "size": [
+   26,
+   42
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple0_autumn": {
+  "anchor": [
+   61,
+   143
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   146
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple0_autumn_picked": {
+  "anchor": [
+   61,
+   143
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   146
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple0_spring": {
+  "anchor": [
+   62,
+   138
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   141
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple0_spring_picked": {
+  "anchor": [
+   62,
+   138
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   141
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple0_summer": {
+  "anchor": [
+   63,
+   125
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   128
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple0_summer_picked": {
+  "anchor": [
+   63,
+   125
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   128
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple0_winter": {
+  "anchor": [
+   63,
+   138
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   141
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple0_winter_picked": {
+  "anchor": [
+   63,
+   138
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   141
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple1_autumn": {
+  "anchor": [
+   62,
+   160
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   163
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple1_autumn_picked": {
+  "anchor": [
+   62,
+   160
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   163
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple1_spring": {
+  "anchor": [
+   58,
+   134
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   137
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple1_spring_picked": {
+  "anchor": [
+   58,
+   134
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   137
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple1_summer": {
+  "anchor": [
+   58,
+   127
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   130
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple1_summer_picked": {
+  "anchor": [
+   58,
+   127
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   130
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple1_winter": {
+  "anchor": [
+   60,
+   146
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   149
+  ],
+  "src": "nano_banana"
+ },
+ "tree_apple1_winter_picked": {
+  "anchor": [
+   60,
+   146
+  ],
+  "kind": "tree",
+  "radius": 9,
+  "size": [
+   126,
+   149
+  ],
+  "src": "nano_banana"
+ },
+ "tree_oak0_autumn": {
+  "anchor": [
+   78,
+   177
+  ],
+  "kind": "tree",
+  "radius": 12,
+  "size": [
+   154,
+   180
+  ],
+  "src": "nano_banana"
+ },
+ "tree_oak0_spring": {
+  "anchor": [
+   76,
+   169
+  ],
+  "kind": "tree",
+  "radius": 12,
+  "size": [
+   154,
+   172
+  ],
+  "src": "nano_banana"
+ },
+ "tree_oak0_summer": {
+  "anchor": [
+   78,
+   154
+  ],
+  "kind": "tree",
+  "radius": 12,
+  "size": [
+   154,
+   157
+  ],
+  "src": "nano_banana"
+ },
+ "tree_oak0_winter": {
+  "anchor": [
+   76,
+   170
+  ],
+  "kind": "tree",
+  "radius": 12,
+  "size": [
+   154,
+   173
+  ],
+  "src": "nano_banana"
+ },
+ "tree_oak1_autumn": {
+  "anchor": [
+   80,
+   181
+  ],
+  "kind": "tree",
+  "radius": 12,
+  "size": [
+   158,
+   184
+  ],
+  "src": "nano_banana"
+ },
+ "tree_oak1_spring": {
+  "anchor": [
+   80,
+   174
+  ],
+  "kind": "tree",
+  "radius": 12,
+  "size": [
+   158,
+   177
+  ],
+  "src": "nano_banana"
+ },
+ "tree_oak1_summer": {
+  "anchor": [
+   78,
+   158
+  ],
+  "kind": "tree",
+  "radius": 12,
+  "size": [
+   158,
+   161
+  ],
+  "src": "nano_banana"
+ },
+ "tree_oak1_winter": {
+  "anchor": [
+   76,
+   182
+  ],
+  "kind": "tree",
+  "radius": 12,
+  "size": [
+   158,
+   185
+  ],
+  "src": "nano_banana"
+ },
+ "tree_oak2_autumn": {
+  "anchor": [
+   82,
+   187
+  ],
+  "kind": "tree",
+  "radius": 12,
+  "size": [
+   162,
+   190
+  ],
+  "src": "nano_banana"
+ },
+ "tree_oak2_spring": {
+  "anchor": [
+   75,
+   174
+  ],
+  "kind": "tree",
+  "radius": 12,
+  "size": [
+   162,
+   177
+  ],
+  "src": "nano_banana"
+ },
+ "tree_oak2_summer": {
+  "anchor": [
+   74,
+   165
+  ],
+  "kind": "tree",
+  "radius": 12,
+  "size": [
+   162,
+   168
+  ],
+  "src": "nano_banana"
+ },
+ "tree_oak2_winter": {
+  "anchor": [
+   78,
+   189
+  ],
+  "kind": "tree",
+  "radius": 12,
+  "size": [
+   162,
+   192
+  ],
+  "src": "nano_banana"
+ },
+ "tree_pine0_autumn": {
+  "anchor": [
+   47,
+   154
+  ],
+  "kind": "tree",
+  "radius": 10,
+  "size": [
+   96,
+   157
+  ],
+  "src": "nano_banana"
+ },
+ "tree_pine0_spring": {
+  "anchor": [
+   47,
+   154
+  ],
+  "kind": "tree",
+  "radius": 10,
+  "size": [
+   96,
+   157
+  ],
+  "src": "nano_banana"
+ },
+ "tree_pine0_summer": {
+  "anchor": [
+   47,
+   154
+  ],
+  "kind": "tree",
+  "radius": 10,
+  "size": [
+   96,
+   157
+  ],
+  "src": "nano_banana"
+ },
+ "tree_pine0_winter": {
+  "anchor": [
+   46,
+   176
+  ],
+  "kind": "tree",
+  "radius": 10,
+  "size": [
+   96,
+   179
+  ],
+  "src": "nano_banana"
+ },
+ "tree_pine1_autumn": {
+  "anchor": [
+   48,
+   154
+  ],
+  "kind": "tree",
+  "radius": 10,
+  "size": [
+   96,
+   157
+  ],
+  "src": "nano_banana"
+ },
+ "tree_pine1_spring": {
+  "anchor": [
+   48,
+   154
+  ],
+  "kind": "tree",
+  "radius": 10,
+  "size": [
+   96,
+   157
+  ],
+  "src": "nano_banana"
+ },
+ "tree_pine1_summer": {
+  "anchor": [
+   48,
+   154
+  ],
+  "kind": "tree",
+  "radius": 10,
+  "size": [
+   96,
+   157
+  ],
+  "src": "nano_banana"
+ },
+ "tree_pine1_winter": {
+  "anchor": [
+   46,
+   176
+  ],
+  "kind": "tree",
+  "radius": 10,
+  "size": [
+   96,
+   179
+  ],
+  "src": "nano_banana"
+ },
+ "tree_pine2_autumn": {
+  "anchor": [
+   47,
+   155
+  ],
+  "kind": "tree",
+  "radius": 10,
+  "size": [
+   96,
+   158
+  ],
+  "src": "nano_banana"
+ },
+ "tree_pine2_spring": {
+  "anchor": [
+   47,
+   155
+  ],
+  "kind": "tree",
+  "radius": 10,
+  "size": [
+   96,
+   158
+  ],
+  "src": "nano_banana"
+ },
+ "tree_pine2_summer": {
+  "anchor": [
+   47,
+   155
+  ],
+  "kind": "tree",
+  "radius": 10,
+  "size": [
+   96,
+   158
+  ],
+  "src": "nano_banana"
+ },
+ "tree_pine2_winter": {
+  "anchor": [
+   47,
+   176
+  ],
+  "kind": "tree",
+  "radius": 10,
+  "size": [
+   96,
+   179
+  ],
+  "src": "nano_banana"
+ },
+ "waterfall": {
+  "anchor": [
+   62,
+   146
+  ],
   "hframes": 4,
-  "kind": "fx"
+  "kind": "fx",
+  "size": [
+   124,
+   164
+  ],
+  "src": "nano_banana"
+ },
+ "well_autumn": {
+  "anchor": [
+   39,
+   113
+  ],
+  "kind": "prop",
+  "size": [
+   78,
+   116
+  ],
+  "src": "nano_banana"
+ },
+ "well_spring": {
+  "anchor": [
+   39,
+   113
+  ],
+  "kind": "prop",
+  "size": [
+   78,
+   116
+  ],
+  "src": "nano_banana"
+ },
+ "well_summer": {
+  "anchor": [
+   39,
+   114
+  ],
+  "kind": "prop",
+  "size": [
+   78,
+   117
+  ],
+  "src": "nano_banana"
+ },
+ "well_winter": {
+  "anchor": [
+   38,
+   115
+  ],
+  "kind": "prop",
+  "size": [
+   78,
+   118
+  ],
+  "src": "nano_banana"
  }
 }

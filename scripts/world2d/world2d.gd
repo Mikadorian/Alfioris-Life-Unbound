@@ -369,22 +369,29 @@ func _build_interior() -> void:
 		l.modulate = Color(1, 1, 1, 0.8)
 		glow_root.add_child(l)
 		l.set_meta("interior", true)
-	# стіни
-	_rect_shape(Rect2(o.x - 20, o.y - 20, sz.x + 40, 130))                 # задня стіна (з меблями біля неї)
-	_rect_shape(Rect2(o.x - 20, o.y, 36, sz.y))
-	_rect_shape(Rect2(o.x + sz.x - 16, o.y, 36, sz.y))
-	_rect_shape(Rect2(o.x, o.y + sz.y - 18, sz.x / 2 - 24, 40))
-	_rect_shape(Rect2(o.x + sz.x / 2 + 24, o.y + sz.y - 18, sz.x / 2 - 24, 40))
-	_rect_shape(Rect2(o.x + sz.x / 2 - 40, o.y + sz.y + 6, 80, 20))
-	_rect_shape(Rect2(o.x + 30, o.y + 108, 100, 142))                       # ліжко
-	_rect_shape(Rect2(o.x + 212, o.y + 196, 100, 54))                       # стіл
-	_rect_shape(Rect2(o.x + 396, o.y + 108, 108, 42))                       # піч
 	var d = e["door"]
 	var b = e["bed"]
 	var h = e["hearth"]
-	_interactable("door_out", "home_exit", "home", o + Vector2(d[0], d[1]), {}, null, 34.0)
-	_interactable("bed", "bed", "bed", o + Vector2(b[0] + 56, b[1]), {}, null, 40.0)
-	_interactable("hearth", "hearth", "hearth", o + Vector2(h[0], h[1]), {}, null, 40.0)
+	if e.has("colliders"):
+		# стіни й меблі з маніфесту (кімната з арту автора)
+		for c in e["colliders"]:
+			_rect_shape(Rect2(o.x + c[0], o.y + c[1], c[2], c[3]))
+		_interactable("door_out", "home_exit", "home", o + Vector2(d[0], d[1]), {}, null, 34.0)
+		_interactable("bed", "bed", "bed", o + Vector2(b[0] + 44, b[1] + 10), {}, null, 44.0)
+		_interactable("hearth", "hearth", "hearth", o + Vector2(h[0], h[1]), {}, null, 44.0)
+	else:
+		_rect_shape(Rect2(o.x - 20, o.y - 20, sz.x + 40, 130))
+		_rect_shape(Rect2(o.x - 20, o.y, 36, sz.y))
+		_rect_shape(Rect2(o.x + sz.x - 16, o.y, 36, sz.y))
+		_rect_shape(Rect2(o.x, o.y + sz.y - 18, sz.x / 2 - 24, 40))
+		_rect_shape(Rect2(o.x + sz.x / 2 + 24, o.y + sz.y - 18, sz.x / 2 - 24, 40))
+		_rect_shape(Rect2(o.x + sz.x / 2 - 40, o.y + sz.y + 6, 80, 20))
+		_rect_shape(Rect2(o.x + 30, o.y + 108, 100, 142))
+		_rect_shape(Rect2(o.x + 212, o.y + 196, 100, 54))
+		_rect_shape(Rect2(o.x + 396, o.y + 108, 108, 42))
+		_interactable("door_out", "home_exit", "home", o + Vector2(d[0], d[1]), {}, null, 34.0)
+		_interactable("bed", "bed", "bed", o + Vector2(b[0] + 56, b[1]), {}, null, 40.0)
+		_interactable("hearth", "hearth", "hearth", o + Vector2(h[0], h[1]), {}, null, 40.0)
 	info["interior_spawn"] = o + Vector2(e["spawn"][0], e["spawn"][1])
 
 func _build_spots() -> void:
@@ -458,29 +465,56 @@ func _make_glow(p: Vector2, sc: float, alpha := 1.0) -> Sprite:
 	return g
 
 func _make_smoke(p: Vector2) -> CPUParticles2D:
+	# Дим з димаря: клуби з'являються, ростуть, зносяться вітром і самі розчиняються.
 	var s = CPUParticles2D.new()
 	s.position = p
 	s.texture = _soft_tex()
-	s.amount = 10
-	s.lifetime = 3.2
-	s.direction = Vector2(0.3, -1)
-	s.spread = 12
-	s.gravity = Vector2(6, -4)
-	s.initial_velocity = 18
-	s.scale_amount = 0.12
-	s.scale_amount_random = 0.4
-	s.color = Color(0.85, 0.85, 0.88, 0.35)
+	s.amount = 14
+	s.lifetime = 4.5
+	s.lifetime_randomness = 0.3
+	s.preprocess = 4.5
+	s.randomness = 0.5
+	s.direction = Vector2(0.15, -1)
+	s.spread = 10
+	s.gravity = Vector2(7, -3)
+	s.initial_velocity = 16
+	s.initial_velocity_random = 0.35
+	s.damping = 2.0
+	s.angular_velocity = 20
+	s.angular_velocity_random = 1.0
+	s.scale_amount = 0.15
+	s.scale_amount_random = 0.35
 	var grad = Gradient.new()
-	grad.set_color(0, Color(0.8, 0.8, 0.84, 0.45))
-	grad.set_color(1, Color(0.8, 0.8, 0.84, 0.0))
+	grad.set_color(0, Color(0.78, 0.77, 0.80, 0.0))
+	grad.set_color(1, Color(0.86, 0.86, 0.90, 0.0))
+	grad.add_point(0.12, Color(0.70, 0.69, 0.72, 0.72))
+	grad.add_point(0.55, Color(0.80, 0.80, 0.84, 0.36))
 	s.color_ramp = grad
 	var curve = Curve.new()
-	curve.add_point(Vector2(0, 0.5))
-	curve.add_point(Vector2(1, 2.2))
+	curve.add_point(Vector2(0, 0.35))
+	curve.add_point(Vector2(0.5, 1.3))
+	curve.add_point(Vector2(1, 2.6))
 	s.scale_amount_curve = curve
+	s.local_coords = false
 	s.z_index = 50
 	add_child(s)
 	return s
+
+# Піч топлять зранку, ввечері, взимку та в негоду — тоді є дим; коли перестають,
+# нові клуби не з'являються, а наявні самі розтають (emitting=false не обриває частинки).
+func _smoke_wanted() -> bool:
+	if Settings.preset == "low":
+		return false
+	var h = fmod(float(Game.minutes), 1440.0) / 60.0
+	if current_season == "winter" or Game.weather in ["rain", "snow", "fog"]:
+		return true
+	return (h >= 5.5 and h < 10.0) or (h >= 17.0 and h < 23.5)
+
+func _update_smoke() -> void:
+	var on = _smoke_wanted()
+	for s in smokes:
+		if s.emitting != on:
+			s.emitting = on
 
 func _line_tex(w: int, h: int, col: Color) -> ImageTexture:
 	var img = Image.new()
@@ -664,8 +698,7 @@ func update_weather() -> void:
 	for k in particles.keys():
 		particles[k].visible = particles[k].emitting
 	fog_rect.color.a = 0.32 if w == "fog" and not in_interior else 0.0
-	for s in smokes:
-		s.emitting = not low
+	_update_smoke()
 
 func apply_quality() -> void:
 	update_weather()
@@ -1060,6 +1093,7 @@ func _set_interior(on: bool) -> void:
 
 # ---------------------------------------------------------------- події часу
 func _on_hour(h: int) -> void:
+	_update_smoke()
 	for id in npcs.keys():
 		if id != talking_npc:
 			npcs[id].on_hour(h)
