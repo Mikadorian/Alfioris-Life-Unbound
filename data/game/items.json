@@ -343,5 +343,14 @@
   "weapon": "mace",
   "uk": "Булава",
   "en": "Flanged mace"
+ },
+ "spear_iron": {
+  "icon": "spear_iron",
+  "rarity": "common",
+  "price": 35,
+  "weight": 2.2,
+  "weapon": "spear",
+  "uk": "Спис",
+  "en": "Iron spear"
  }
 }

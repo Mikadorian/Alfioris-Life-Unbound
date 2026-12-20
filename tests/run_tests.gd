@@ -457,6 +457,23 @@ func _run() -> void:
 	check(n_furn > 100, "most furniture is interactive", str(n_furn))
 	world._exit_house()
 	yield(frames(40), "completed")
+	# v0.9: пози, стріли, ефекти
+	p.set_lying(true)
+	yield(frames(3), "completed")
+	check(p.actor.anim == "pose_lie", "lying uses the author's pose", p.actor.anim)
+	p.set_lying(false)
+	Game.add_item("bow_simple", 1, false)
+	Game.assign_hotbar(2, "bow_simple")
+	Game.hotbar_selected = 2
+	p.actor.face_vector(Vector2.RIGHT)
+	yield(frames(3), "completed")
+	p.attack()
+	yield(frames(20), "completed")
+	check(world.arrows.size() > 0 or p.cur_anim == "atk_bow", "bow shoots an arrow")
+	world.play_fx("splash_anim", p.position, 10.0)
+	check(world.fx_list.size() > 0, "splash effect plays")
+	Game.hotbar_selected = 4
+	yield(frames(40), "completed")
 	# анти-застрягання
 	p.position = Vector2(1280, 600)
 	var t0 = p.global_transform

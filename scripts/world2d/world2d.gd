@@ -709,6 +709,7 @@ func _read_book(it) -> void:
 	for i in range(3):
 		shelf.append((seed_ + i * 7) % bs.size())
 	reading = {"shelf": shelf, "i": 0, "page": 0}
+	player.reading_pose = true
 	_show_book()
 
 func _show_book() -> void:
@@ -737,6 +738,7 @@ func _on_book_choice(id: String) -> void:
 			_show_book()
 		_:
 			reading = {}
+			player.reading_pose = false
 			hud.hide_dialogue()
 
 func _use_furniture(it) -> void:
@@ -822,9 +824,14 @@ func _on_sneak(on: bool) -> void:
 		hud.show_toast(I18n.t("sneak_on" if on else "sneak_off"))
 
 func _on_player_attack(point: Vector2, dir: Vector2, kind := "staff") -> void:
+	if kind == "bow":
+		_shoot_arrow(player.position + Vector2(0, -16), dir)
+		return
 	if kind == "axe" and _chop(point):
+		play_fx("chips_wood", point, 12.0)
 		return
 	if kind == "pickaxe" and _mine(point):
+		play_fx("chips_stone", point, 12.0)
 		return
 	# удар: тварини поруч із точкою удару лякаються й тікають
 	var r = 34.0 if kind == "staff" else 24.0
@@ -1311,6 +1318,7 @@ func _process(delta: float) -> void:
 	_update_sway(delta)
 	_update_ambience(delta)
 	_update_fishing(delta)
+	_update_fx(delta)
 	_update_cursor()
 	if menu_mode:
 		menu_t += delta
@@ -1614,6 +1622,7 @@ func _on_use_tool(tl: String) -> void:
 	add_child(b)
 	var sk = float(Game.skills.get("fishing", 0.0))
 	fishing = {"phase": "wait", "t": rand_range(2.5, 7.0) * (1.0 - sk * 0.004), "b": b, "base": target, "tt": 0.0}
+	play_fx("splash_anim", target + Vector2(0, 2), 9.0)
 	hud.show_toast(I18n.t("cast_line"), "fish")
 
 func _update_fishing(delta: float) -> void:
@@ -1628,6 +1637,7 @@ func _update_fishing(delta: float) -> void:
 			fishing["phase"] = "bite"
 			fishing["t"] = 0.9 + float(Game.skills.get("fishing", 0.0)) * 0.012
 			hud.show_toast(I18n.t("fish_bite"), "q_exclaim")
+			play_fx("splash_anim", fishing["base"] + Vector2(0, 3), 12.0)
 	elif fishing["phase"] == "bite":
 		b.position = fishing["base"] + Vector2(0, 4 + sin(fishing["tt"] * 30.0) * 1.5)
 		if fishing["t"] <= 0.0:
@@ -1657,6 +1667,7 @@ func _reel() -> void:
 				fish = e[0]
 				break
 		Game.add_item(fish, 1)
+		play_fx("splash_anim", fishing["base"], 10.0)
 		Game.practice("fishing", 1.5)
 		last_catch = fish
 	else:
@@ -1669,6 +1680,57 @@ func _end_fishing() -> void:
 	fishing = {}
 	if player:
 		player.busy_tool = false
+
+# ---- ефекти й стріли
+var fx_list = []
+var arrows = []
+
+func play_fx(name: String, pos: Vector2, fps := 10.0) -> void:
+	if not Art2D.has(name):
+		return
+	var f = Art2D.make_sprite(name)
+	f.position = pos
+	f.z_index = 45
+	add_child(f)
+	fx_list.append({"s": f, "t": 0.0, "fps": fps, "n": f.hframes})
+
+func _shoot_arrow(from: Vector2, dir: Vector2) -> void:
+	var d = "right"
+	if abs(dir.y) > abs(dir.x):
+		d = "down" if dir.y > 0 else "up"
+	elif dir.x < 0:
+		d = "left"
+	var a = Art2D.make_sprite("arrow_" + d)
+	a.position = from
+	a.z_index = 44
+	add_child(a)
+	arrows.append({"s": a, "dir": dir.normalized(), "left": 230.0})
+
+func _update_fx(delta: float) -> void:
+	for e in fx_list.duplicate():
+		e["t"] += delta * e["fps"]
+		if int(e["t"]) >= e["n"]:
+			e["s"].queue_free()
+			fx_list.erase(e)
+		else:
+			e["s"].frame = int(e["t"])
+	for a in arrows.duplicate():
+		var step = 340.0 * delta
+		a["s"].position += a["dir"] * step
+		a["left"] -= step
+		var hit = false
+		for cr in creatures:
+			if cr.is_inside_tree() and cr.position.distance_to(a["s"].position + Vector2(0, 8)) < 14.0:
+				if cr.has_method("hit"):
+					cr.hit(a["s"].position - a["dir"] * 20.0)
+				hit = true
+				break
+		if is_water(a["s"].position) and a["left"] < 120.0:
+			play_fx("splash_anim", a["s"].position, 9.0)
+			hit = true
+		if hit or a["left"] <= 0.0:
+			a["s"].queue_free()
+			arrows.erase(a)
 
 func _on_lie(on: bool) -> void:
 	if hud:

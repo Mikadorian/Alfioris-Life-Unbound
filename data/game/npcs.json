@@ -250,7 +250,8 @@
    "meat",
    "leather",
    "knife_hunting",
-   "bow_simple"
+   "bow_simple",
+   "spear_iron"
   ],
   "schedule": [
    {

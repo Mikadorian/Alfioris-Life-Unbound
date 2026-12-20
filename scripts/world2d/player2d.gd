@@ -16,6 +16,7 @@ var busy_tool = false
 var attack_t = 0.0
 var staff_sheet = false
 var cur_anim = ""
+var reading_pose = false
 var stuck_t = 0.0
 var sitting = false
 var stand_pos = Vector2.ZERO        # рибалить тощо — рух заблоковано
@@ -105,8 +106,8 @@ func set_sitting(on: bool, seat := Vector2.ZERO) -> void:
 		stand_pos = position
 		position = seat + Vector2(0, 3)      # трохи перед сидінням, щоб фігура була поверх стільця
 		actor.face_vector(Vector2.DOWN)
-		actor.position = Vector2(0, -4) if actor.has_anim("sit") else Vector2(0, -10)
-		actor.hold_anim = "sit"
+		actor.position = Vector2(0, 2) if actor.has_anim("pose_sit") else Vector2(0, -10)
+		actor.hold_anim = "pose_sit"
 		collision_layer = 0
 		collision_mask = 0
 	else:
@@ -120,8 +121,12 @@ func set_lying(on: bool) -> void:
 	if on == lying or (on and (attacking or busy_tool)):
 		return
 	lying = on
-	actor.rotation_degrees = -90.0 if on else 0.0
-	actor.position = Vector2(-14, -4) if on else Vector2.ZERO
+	if actor.has_anim("pose_lie"):
+		actor.hold_anim = "pose_lie" if on else ""
+		actor.position = Vector2(0, -6) if on else Vector2.ZERO
+	else:
+		actor.rotation_degrees = -90.0 if on else 0.0
+		actor.position = Vector2(-14, -4) if on else Vector2.ZERO
 	held.visible = not on and held.texture != null
 	emit_signal("lie_changed", on)
 
@@ -162,9 +167,11 @@ func attack() -> bool:
 	staff_sheet = staff
 	if tl in ["axe", "pickaxe", "hammer"]:
 		attack_kind = tl
-		staff = false
-		staff_sheet = false
-		wanim = ""
+		wanim = {"axe": "atk_axe", "pickaxe": "use_mine", "hammer": "atk_club"}[tl]
+		staff = actor.has_anim(wanim)
+		staff_sheet = staff
+		if not staff:
+			wanim = ""
 	if not staff and attack_kind != "punch":
 		held.start_swing()          # немає окремої анімації — махаємо предметом у руці
 	attack_cd = 0.15
@@ -205,7 +212,7 @@ func unstick() -> bool:
 	return false
 
 func _on_attack_frame(name: String, f: int) -> void:
-	if not (name in ["attack", "punch"] or name.begins_with("atk_")):
+	if not (name in ["attack", "punch", "use_mine"] or name.begins_with("atk_")):
 		return
 	var hf = int(actor.meta.get("animations", {}).get(name, {}).get("hit_frame", 1))
 	if f == hf:
@@ -253,6 +260,16 @@ func _physics_process(delta: float) -> void:
 		attack_t += delta
 		if attack_t > 1.2:
 			attacking = false
+	var hold = actor.hold_anim
+	if not sitting and not lying:
+		hold = ""
+		if busy_tool and actor.has_anim("pose_fish"):
+			hold = "pose_fish"
+		elif reading_pose and actor.has_anim("pose_read"):
+			hold = "pose_read"
+		actor.hold_anim = hold
+	if hold != "":
+		held.visible = false
 	held.tick(delta, facing_name())
 	if lying or busy_tool:
 		inp = Vector2.ZERO

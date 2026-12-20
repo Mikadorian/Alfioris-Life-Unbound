@@ -12,6 +12,50 @@
   ],
   "src": "nano_banana"
  },
+ "arrow_down": {
+  "anchor": [
+   2,
+   11
+  ],
+  "kind": "fx",
+  "size": [
+   5,
+   22
+  ]
+ },
+ "arrow_left": {
+  "anchor": [
+   11,
+   3
+  ],
+  "kind": "fx",
+  "size": [
+   22,
+   6
+  ]
+ },
+ "arrow_right": {
+  "anchor": [
+   11,
+   2
+  ],
+  "kind": "fx",
+  "size": [
+   22,
+   5
+  ]
+ },
+ "arrow_up": {
+  "anchor": [
+   3,
+   11
+  ],
+  "kind": "fx",
+  "size": [
+   6,
+   22
+  ]
+ },
  "barrel_autumn": {
   "anchor": [
    30,
@@ -369,6 +413,32 @@
    26
   ],
   "src": "nano_banana"
+ },
+ "chips_stone": {
+  "anchor": [
+   18,
+   15
+  ],
+  "hframes": 2,
+  "kind": "fx",
+  "size": [
+   37,
+   30
+  ],
+  "src": "author_fx"
+ },
+ "chips_wood": {
+  "anchor": [
+   18,
+   15
+  ],
+  "hframes": 2,
+  "kind": "fx",
+  "size": [
+   36,
+   30
+  ],
+  "src": "author_fx"
  },
  "cloth_rack": {
   "anchor": [
@@ -3969,6 +4039,19 @@
    28
   ],
   "src": "nano_banana"
+ },
+ "splash_anim": {
+  "anchor": [
+   26,
+   13
+  ],
+  "hframes": 4,
+  "kind": "fx",
+  "size": [
+   52,
+   26
+  ],
+  "src": "author_fx"
  },
  "stall_autumn": {
   "anchor": [
