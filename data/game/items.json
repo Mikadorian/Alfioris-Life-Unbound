@@ -1,19 +1,329 @@
 {
  "_note": "Ігрові предмети тестової зони. id збігаються з аркушами Інгредієнти/Ресурси/Рецепти/Посуд_і_обладнання у alfioris_data.xlsx. price = база 10 × множник рідкості (Баланс_цін). Поля food/stamina/clean — DRAFT значення для тестів.",
- "apple":       {"source":"ingredients","icon":"apple","rarity":"common","price":10,"food":12,"stamina":4,"weight":0.2,"en":"Apple"},
- "carrot":      {"source":"ingredients","icon":"carrot","rarity":"common","price":10,"food":6,"weight":0.1,"en":"Carrot"},
- "cabbage":     {"source":"ingredients","icon":"cabbage","rarity":"common","price":10,"food":6,"weight":0.8,"en":"Cabbage"},
- "onion":       {"source":"ingredients","icon":"onion","rarity":"common","price":10,"food":3,"weight":0.1,"en":"Onion"},
- "mint":        {"source":"ingredients","icon":"herb","rarity":"common","price":10,"weight":0.05,"en":"Mint"},
- "honey":       {"source":"ingredients","icon":"potion_orange","rarity":"uncommon","price":20,"food":8,"weight":0.3,"en":"Honey"},
- "water_clean": {"source":"ingredients","icon":"water_bucket","rarity":"common","price":10,"weight":1.0,"en":"Clean water"},
- "flour":       {"source":"ingredients","icon":"flour","rarity":"common","price":10,"weight":1.0,"en":"Flour"},
- "salt_i":      {"source":"ingredients","icon":"sack","rarity":"uncommon","price":20,"weight":0.2,"en":"Salt"},
- "stone":       {"source":"resources","icon":"stone","rarity":"common","price":10,"weight":2.0,"en":"Stone"},
- "bread":       {"source":"recipes","icon":"bread","rarity":"common","price":10,"food":35,"stamina":10,"weight":0.4,"en":"Bread"},
- "veg_soup":    {"source":"recipes","icon":"soup","rarity":"common","price":10,"food":45,"stamina":20,"weight":0.6,"en":"Vegetable soup"},
- "herb_tea":    {"source":"recipes","icon":"potion_red","rarity":"common","price":10,"food":4,"stamina":30,"weight":0.3,"en":"Herbal tea"},
- "pot_clay":    {"source":"equipment","icon":"pot_clay","rarity":"common","price":10,"weight":1.5,"tool":true,"en":"Clay pot"},
- "staff_wood":  {"icon":"staff","rarity":"common","price":20,"weight":1.5,"weapon":"staff","damage":4,"uk":"Дерев'яна палиця","en":"Wooden staff"},
- "lockpick":    {"icon":"gear","rarity":"uncommon","price":15,"weight":0.05,"tool":true,"uk":"Відмичка","en":"Lockpick"}
+ "apple": {
+  "source": "ingredients",
+  "icon": "apple",
+  "rarity": "common",
+  "price": 10,
+  "food": 12,
+  "stamina": 4,
+  "weight": 0.2,
+  "en": "Apple"
+ },
+ "carrot": {
+  "source": "ingredients",
+  "icon": "carrot",
+  "rarity": "common",
+  "price": 10,
+  "food": 6,
+  "weight": 0.1,
+  "en": "Carrot"
+ },
+ "cabbage": {
+  "source": "ingredients",
+  "icon": "cabbage",
+  "rarity": "common",
+  "price": 10,
+  "food": 6,
+  "weight": 0.8,
+  "en": "Cabbage"
+ },
+ "onion": {
+  "source": "ingredients",
+  "icon": "onion",
+  "rarity": "common",
+  "price": 10,
+  "food": 3,
+  "weight": 0.1,
+  "en": "Onion"
+ },
+ "mint": {
+  "source": "ingredients",
+  "icon": "herb",
+  "rarity": "common",
+  "price": 10,
+  "weight": 0.05,
+  "en": "Mint"
+ },
+ "honey": {
+  "source": "ingredients",
+  "icon": "potion_orange",
+  "rarity": "uncommon",
+  "price": 20,
+  "food": 8,
+  "weight": 0.3,
+  "en": "Honey"
+ },
+ "water_clean": {
+  "source": "ingredients",
+  "icon": "water_bucket",
+  "rarity": "common",
+  "price": 10,
+  "weight": 1.0,
+  "en": "Clean water"
+ },
+ "flour": {
+  "source": "ingredients",
+  "icon": "flour",
+  "rarity": "common",
+  "price": 10,
+  "weight": 1.0,
+  "en": "Flour"
+ },
+ "salt_i": {
+  "source": "ingredients",
+  "icon": "sack",
+  "rarity": "uncommon",
+  "price": 20,
+  "weight": 0.2,
+  "en": "Salt"
+ },
+ "stone": {
+  "source": "resources",
+  "icon": "stone",
+  "rarity": "common",
+  "price": 10,
+  "weight": 2.0,
+  "en": "Stone"
+ },
+ "bread": {
+  "source": "recipes",
+  "icon": "bread",
+  "rarity": "common",
+  "price": 10,
+  "food": 35,
+  "stamina": 10,
+  "weight": 0.4,
+  "en": "Bread"
+ },
+ "veg_soup": {
+  "source": "recipes",
+  "icon": "soup",
+  "rarity": "common",
+  "price": 10,
+  "food": 45,
+  "stamina": 20,
+  "weight": 0.6,
+  "en": "Vegetable soup"
+ },
+ "herb_tea": {
+  "source": "recipes",
+  "icon": "potion_red",
+  "rarity": "common",
+  "price": 10,
+  "food": 4,
+  "stamina": 30,
+  "weight": 0.3,
+  "en": "Herbal tea"
+ },
+ "pot_clay": {
+  "source": "equipment",
+  "icon": "pot_clay",
+  "rarity": "common",
+  "price": 10,
+  "weight": 1.5,
+  "tool": true,
+  "en": "Clay pot"
+ },
+ "staff_wood": {
+  "icon": "staff_wood",
+  "rarity": "common",
+  "price": 20,
+  "weight": 1.5,
+  "weapon": "staff",
+  "damage": 4,
+  "uk": "Дерев'яна палиця",
+  "en": "Wooden staff"
+ },
+ "lockpick": {
+  "icon": "gear",
+  "rarity": "uncommon",
+  "price": 15,
+  "weight": 0.05,
+  "tool": true,
+  "uk": "Відмичка",
+  "en": "Lockpick"
+ },
+ "axe": {
+  "icon": "axe",
+  "rarity": "common",
+  "price": 30,
+  "weight": 1.8,
+  "tool": "axe",
+  "uk": "Сокира",
+  "en": "Axe"
+ },
+ "pickaxe": {
+  "icon": "pickaxe",
+  "rarity": "common",
+  "price": 35,
+  "weight": 2.2,
+  "tool": "pickaxe",
+  "uk": "Кайло",
+  "en": "Pickaxe"
+ },
+ "fishing_rod": {
+  "icon": "fishing_rod",
+  "rarity": "common",
+  "price": 25,
+  "weight": 0.8,
+  "tool": "rod",
+  "uk": "Вудка",
+  "en": "Fishing rod"
+ },
+ "smith_hammer": {
+  "icon": "smith_hammer",
+  "rarity": "common",
+  "price": 25,
+  "weight": 1.5,
+  "tool": "hammer",
+  "uk": "Ковальський молот",
+  "en": "Smith's hammer"
+ },
+ "wood": {
+  "icon": "wood",
+  "rarity": "common",
+  "price": 4,
+  "weight": 1.0,
+  "uk": "Дрова",
+  "en": "Firewood"
+ },
+ "fish_carp": {
+  "icon": "fish_carp",
+  "rarity": "common",
+  "price": 12,
+  "food": 14,
+  "weight": 0.8,
+  "uk": "Короп",
+  "en": "Carp"
+ },
+ "fish_perch": {
+  "icon": "fish_perch",
+  "rarity": "common",
+  "price": 10,
+  "food": 10,
+  "weight": 0.4,
+  "uk": "Окунь",
+  "en": "Perch"
+ },
+ "fish_trout": {
+  "icon": "fish_trout",
+  "rarity": "uncommon",
+  "price": 18,
+  "food": 16,
+  "weight": 0.6,
+  "uk": "Форель",
+  "en": "Trout"
+ },
+ "fish_pike": {
+  "icon": "fish_pike",
+  "rarity": "uncommon",
+  "price": 20,
+  "food": 18,
+  "weight": 1.2,
+  "uk": "Щука",
+  "en": "Pike"
+ },
+ "fish_catfish": {
+  "icon": "fish_catfish",
+  "rarity": "uncommon",
+  "price": 24,
+  "food": 22,
+  "weight": 2.0,
+  "uk": "Сом",
+  "en": "Catfish"
+ },
+ "fish_eel": {
+  "icon": "fish_eel",
+  "rarity": "rare",
+  "price": 35,
+  "food": 20,
+  "weight": 0.7,
+  "uk": "Вугор",
+  "en": "Eel"
+ },
+ "fish_gold": {
+  "icon": "fish_gold",
+  "rarity": "legendary",
+  "price": 150,
+  "weight": 0.3,
+  "uk": "Золота рибка",
+  "en": "Golden fish"
+ },
+ "meat": {
+  "icon": "steak",
+  "rarity": "common",
+  "price": 15,
+  "food": 25,
+  "weight": 0.8,
+  "uk": "М'ясо",
+  "en": "Meat"
+ },
+ "leather": {
+  "icon": "leather",
+  "rarity": "common",
+  "price": 16,
+  "weight": 0.6,
+  "uk": "Шкіра",
+  "en": "Leather"
+ },
+ "cloth": {
+  "icon": "cloth",
+  "rarity": "common",
+  "price": 18,
+  "weight": 0.4,
+  "uk": "Полотно",
+  "en": "Cloth"
+ },
+ "ingot_iron": {
+  "icon": "ingot_iron",
+  "rarity": "uncommon",
+  "price": 25,
+  "weight": 1.5,
+  "uk": "Залізний злиток",
+  "en": "Iron ingot"
+ },
+ "coal": {
+  "icon": "coal",
+  "rarity": "common",
+  "price": 6,
+  "weight": 1.0,
+  "uk": "Вугілля",
+  "en": "Coal"
+ },
+ "nails": {
+  "icon": "nails",
+  "rarity": "common",
+  "price": 8,
+  "weight": 0.3,
+  "uk": "Цвяхи",
+  "en": "Nails"
+ },
+ "knife_hunting": {
+  "icon": "knife_hunting",
+  "rarity": "common",
+  "price": 20,
+  "weight": 0.4,
+  "weapon": "knife",
+  "uk": "Мисливський ніж",
+  "en": "Hunting knife"
+ },
+ "bow_simple": {
+  "icon": "bow_simple",
+  "rarity": "common",
+  "price": 40,
+  "weight": 1.0,
+  "weapon": "bow",
+  "uk": "Простий лук",
+  "en": "Simple bow"
+ },
+ "sword_iron": {
+  "icon": "sword_iron",
+  "rarity": "uncommon",
+  "price": 60,
+  "weight": 2.0,
+  "weapon": "sword",
+  "uk": "Залізний меч",
+  "en": "Iron sword"
+ }
 }

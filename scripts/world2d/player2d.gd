@@ -6,6 +6,13 @@ const Actor2D = preload("res://scripts/world2d/actor2d.gd")
 signal moved
 signal attack_hit(point, dir, kind)
 signal sneak_changed(on)
+signal use_tool(tl)
+signal lie_changed(on)
+
+const Held2D = preload("res://scripts/world2d/held2d.gd")
+var held: Sprite
+var lying = false
+var busy_tool = false        # рибалить тощо — рух заблоковано
 
 const ATTACK_COST = 4.0
 const ATTACK_REACH = 30.0
@@ -65,6 +72,9 @@ func _ready() -> void:
 	move_child(sh_spr, 0)
 	actor.connect("one_shot_frame", self, "_on_attack_frame")
 	actor.connect("one_shot_finished", self, "_on_attack_done")
+	held = Sprite.new()
+	held.set_script(Held2D)
+	actor.add_child(held)
 	swoosh = AudioStreamPlayer.new()
 	swoosh.stream = load("res://assets/audio/sfx_swoosh.wav")
 	swoosh.volume_db = -6.0
@@ -77,14 +87,40 @@ func facing_dir() -> Vector2:
 		"up": return Vector2.UP
 	return Vector2.DOWN
 
-# Атака: палиця в руці (панель швидкого вибору) — удар палицею; інакше — кулаком.
+func facing_name() -> String:
+	return str(actor.meta["directions"][actor.facing])
+
+func set_lying(on: bool) -> void:
+	if on == lying or (on and (attacking or busy_tool)):
+		return
+	lying = on
+	actor.rotation_degrees = -90.0 if on else 0.0
+	actor.position = Vector2(-14, -4) if on else Vector2.ZERO
+	held.visible = not on and held.texture != null
+	emit_signal("lie_changed", on)
+
+# Атака: палиця в руці — удар палицею; інструмент (сокира, кайло, молот) — помах ним;
+# вудка — закинути; інакше — кулак.
 func attack() -> bool:
+	if lying:
+		set_lying(false)
+		return false
+	var tl = str(Data.items.get(Game.held_item(), {}).get("tool", ""))
+	if tl == "rod":
+		emit_signal("use_tool", "rod")
+		return true
 	var staff = Game.held_weapon() == "staff" and actor.has_anim("attack")
 	var cost = ATTACK_COST if staff else PUNCH_COST
 	if attacking or attack_cd > 0.0 or Game.stats.get("stamina", 0.0) < cost:
 		return false
 	attacking = true
 	attack_kind = "staff" if staff else "punch"
+	if tl in ["axe", "pickaxe", "hammer"]:
+		attack_kind = tl
+	elif Game.held_weapon() in ["sword", "knife"]:
+		attack_kind = "blade"
+	if attack_kind != "punch" and attack_kind != "staff":
+		held.start_swing()
 	attack_cd = 0.15
 	Game.stats["stamina"] = max(0.0, Game.stats["stamina"] - cost)
 	if swoosh and swoosh.stream:
@@ -103,7 +139,7 @@ func _on_attack_frame(name: String, f: int) -> void:
 	var hf = int(actor.meta.get("animations", {}).get(name, {}).get("hit_frame", 1))
 	if f == hf:
 		var d = facing_dir()
-		var reach = ATTACK_REACH if attack_kind == "staff" else PUNCH_REACH
+		var reach = PUNCH_REACH if attack_kind == "punch" else ATTACK_REACH
 		emit_signal("attack_hit", position + Vector2(0, -12) + d * reach, d, attack_kind)
 
 func _on_attack_done(name: String) -> void:
@@ -128,6 +164,18 @@ func _physics_process(delta: float) -> void:
 		attack()
 	if input_enabled and Input.is_action_just_pressed("sneak"):
 		set_sneak(not sneaking)
+	if input_enabled and Input.is_action_just_pressed("lie"):
+		set_lying(not lying)
+	if lying and inp.length() > 0.1 and input_enabled:
+		set_lying(false)
+	# предмет у руці
+	var hid = Game.held_item()
+	if held.item != hid:
+		held.set_item(hid)
+	held.visible = held.texture != null and not lying and not (attacking and attack_kind == "staff")
+	held.tick(delta, facing_name())
+	if lying or busy_tool:
+		inp = Vector2.ZERO
 	if attacking:
 		inp = Vector2.ZERO
 	var running: bool = (test_run or (input_enabled and Input.is_action_pressed("run"))) and Game.stats.get("stamina", 0.0) > 1.0 and inp.length() > 0.1
@@ -146,6 +194,8 @@ func _physics_process(delta: float) -> void:
 	is_running = running and moving
 	if running and moving:
 		Game.stats["stamina"] = max(0.0, Game.stats["stamina"] - 9.0 * delta)
+	elif lying:
+		Game.stats["stamina"] = min(100.0, Game.stats["stamina"] + 14.0 * delta)
 	elif not moving:
 		Game.stats["stamina"] = min(100.0, Game.stats["stamina"] + 4.0 * delta)
 	else:

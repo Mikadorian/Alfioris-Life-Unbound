@@ -101,5 +101,259 @@
     "hidden": true
    }
   ]
+ },
+ "smith_ormond": {
+  "name": "Ормонд",
+  "name_en": "Ormond",
+  "profession": "blacksmith",
+  "race": "human",
+  "gender": "m",
+  "sprite": "npc_smith",
+  "portrait": "portrait_m",
+  "home_spot": "smith_home",
+  "held": "smith_hammer",
+  "shop": [
+   "axe",
+   "pickaxe",
+   "smith_hammer",
+   "nails",
+   "sword_iron"
+  ],
+  "schedule": [
+   {
+    "from": 7,
+    "to": 18,
+    "spot": "smith_yard",
+    "work": "hammer",
+    "face": [
+     1,
+     0
+    ]
+   },
+   {
+    "from": 18,
+    "to": 21,
+    "spot": "square"
+   },
+   {
+    "from": 21,
+    "to": 7,
+    "spot": "home",
+    "hidden": true
+   }
+  ]
+ },
+ "tailor_adelin": {
+  "name": "Аделін",
+  "name_en": "Adelin",
+  "profession": "tailor",
+  "race": "human",
+  "gender": "f",
+  "sprite": "npc_tailor",
+  "portrait": "portrait_f",
+  "home_spot": "tailor_home",
+  "shop": [
+   "cloth",
+   "leather"
+  ],
+  "schedule": [
+   {
+    "from": 8,
+    "to": 18,
+    "spot": "tailor_shop",
+    "face": [
+     1,
+     0
+    ]
+   },
+   {
+    "from": 18,
+    "to": 21,
+    "spot": "well"
+   },
+   {
+    "from": 21,
+    "to": 8,
+    "spot": "home",
+    "hidden": true
+   }
+  ]
+ },
+ "fisher_ravenar": {
+  "name": "Равенар",
+  "name_en": "Ravenar",
+  "profession": "fisher",
+  "race": "human",
+  "gender": "m",
+  "sprite": "npc_fisher",
+  "portrait": "portrait_m",
+  "home_spot": "fisher_home",
+  "held": "fishing_rod",
+  "shop": [
+   "fishing_rod",
+   "fish_carp",
+   "fish_perch",
+   "fish_trout"
+  ],
+  "schedule": [
+   {
+    "from": 5,
+    "to": 12,
+    "spot": "fishing_spot",
+    "work": "fish",
+    "face": [
+     1,
+     0
+    ]
+   },
+   {
+    "from": 12,
+    "to": 14,
+    "spot": "market"
+   },
+   {
+    "from": 14,
+    "to": 19,
+    "spot": "fishing_spot",
+    "work": "fish",
+    "face": [
+     1,
+     0
+    ]
+   },
+   {
+    "from": 19,
+    "to": 21,
+    "spot": "square"
+   },
+   {
+    "from": 21,
+    "to": 5,
+    "spot": "home",
+    "hidden": true
+   }
+  ]
+ },
+ "hunter_orvelin": {
+  "name": "Орвелін",
+  "name_en": "Orvelin",
+  "profession": "hunter",
+  "race": "human",
+  "gender": "m",
+  "sprite": "npc_hunter",
+  "portrait": "portrait_m",
+  "home_spot": "hunter_home",
+  "held": "bow_simple",
+  "shop": [
+   "meat",
+   "leather",
+   "knife_hunting",
+   "bow_simple"
+  ],
+  "schedule": [
+   {
+    "from": 6,
+    "to": 15,
+    "spot": "hunt_spot",
+    "face": [
+     0,
+     -1
+    ]
+   },
+   {
+    "from": 15,
+    "to": 19,
+    "spot": "market"
+   },
+   {
+    "from": 19,
+    "to": 21,
+    "spot": "square"
+   },
+   {
+    "from": 21,
+    "to": 6,
+    "spot": "home",
+    "hidden": true
+   }
+  ]
+ },
+ "alchemist_mirana": {
+  "name": "Мірана",
+  "name_en": "Mirana",
+  "profession": "alchemist",
+  "race": "human",
+  "gender": "f",
+  "sprite": "npc_alchemist",
+  "portrait": "portrait_f",
+  "home_spot": "alchemist_home",
+  "held": "sickle",
+  "shop": [
+   "herb_tea",
+   "mint",
+   "honey"
+  ],
+  "schedule": [
+   {
+    "from": 8,
+    "to": 13,
+    "spot": "herb_spot",
+    "work": "gather",
+    "face": [
+     0,
+     -1
+    ]
+   },
+   {
+    "from": 13,
+    "to": 20,
+    "spot": "alchemist_home"
+   },
+   {
+    "from": 20,
+    "to": 8,
+    "spot": "home",
+    "hidden": true
+   }
+  ]
+ },
+ "miner_lavren": {
+  "name": "Лаврен",
+  "name_en": "Lavren",
+  "profession": "miner",
+  "race": "human",
+  "gender": "m",
+  "sprite": "npc_miner",
+  "portrait": "portrait_m",
+  "home_spot": "miner_home",
+  "held": "pickaxe",
+  "shop": [
+   "stone",
+   "coal",
+   "ingot_iron"
+  ],
+  "schedule": [
+   {
+    "from": 6,
+    "to": 17,
+    "spot": "quarry",
+    "work": "hammer",
+    "face": [
+     0,
+     -1
+    ]
+   },
+   {
+    "from": 17,
+    "to": 21,
+    "spot": "square"
+   },
+   {
+    "from": 21,
+    "to": 6,
+    "spot": "home",
+    "hidden": true
+   }
+  ]
  }
 }

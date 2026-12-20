@@ -99,7 +99,7 @@ func reset_new_game(p: Dictionary) -> void:
 	hotbar = []
 	for i in range(HOTBAR_SIZE):
 		hotbar.append("")
-	containers = {}
+	containers = {"chest_h0_f0": {"axe": 1, "fishing_rod": 1}}   # старі інструменти вдома
 	unlocked = {}
 
 # ---------------- Час ----------------

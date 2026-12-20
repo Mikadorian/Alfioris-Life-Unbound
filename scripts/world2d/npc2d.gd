@@ -3,6 +3,11 @@ extends Node2D
 
 const Actor2D = preload("res://scripts/world2d/actor2d.gd")
 const Art2D = preload("res://scripts/world2d/art2d.gd")
+const Held2D = preload("res://scripts/world2d/held2d.gd")
+var held: Sprite
+var jitter = Vector2.ZERO
+var bobber: Sprite
+var bob_t = 0.0
 
 var npc_id = ""
 var data = {}
@@ -32,6 +37,16 @@ func setup(id: String, d: Dictionary, spot_map: Dictionary, rx: float, ry: float
 	actor.set_script(Actor2D)
 	add_child(actor)
 	actor.setup(str(d.get("sprite", "human_m")))
+	held = Sprite.new()
+	held.set_script(Held2D)
+	actor.add_child(held)
+	held.set_item(str(d.get("held", "")))
+	var hh = abs(hash(id))
+	jitter = Vector2(int(hh % 29) - 14, int(hh / 29 % 17) - 8)
+	bobber = Sprite.new()
+	bobber.texture = Art2D.sprite_tex("bobber")
+	bobber.visible = false
+	add_child(bobber)
 	body = StaticBody2D.new()
 	var cs = CollisionShape2D.new()
 	var c = CircleShape2D.new()
@@ -64,7 +79,7 @@ func teleport_to(spot: String) -> void:
 	if not spots.has(spot):
 		return
 	current_spot = spot
-	position = spots[spot]
+	position = spots[spot] + jitter
 	path = []
 	_apply_hidden()
 
@@ -102,14 +117,30 @@ func go_to(target: String) -> void:
 	elif a_ew and b_ew == false:
 		pass
 	path.append(rb)
-	path.append(b)
+	path.append(b + jitter)
 	current_spot = target
 	visible = true
 	body.get_child(0).disabled = false
 	if interact_node:
 		interact_node.enabled = true
 
+func _work_entry() -> Dictionary:
+	var e = _entry_for_hour(Game.hour())
+	if path.empty() and current_spot == _spot_key(e):
+		return e
+	return {}
+
 func _physics_process(delta: float) -> void:
+	var we = _work_entry() if not talking else {}
+	held.working = we.get("work", "") in ["hammer", "gather"]
+	if we.has("face") and not talking:
+		actor.face_vector(Vector2(we["face"][0], we["face"][1]))
+	# рибалка: поплавок у воді перед ним
+	bobber.visible = we.get("work", "") == "fish" and visible and Game.season() != 3
+	if bobber.visible:
+		bob_t += delta
+		bobber.position = Vector2(44, -2 + (3.0 if fmod(bob_t, 6.0) > 5.2 else sin(bob_t * 2.0)))
+	held.tick(delta, str(actor.meta["directions"][actor.facing]))
 	if talking or path.empty():
 		actor.animate(delta, false)
 		return

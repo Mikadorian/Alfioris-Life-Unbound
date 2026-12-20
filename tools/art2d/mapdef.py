@@ -70,6 +70,32 @@ add("house", 1465, 1150, variant="plain2", w=150, collide=[-80, -100, 80, 0], do
 add("house", 2190, 1230, variant="far1", w=140, collide=[-75, -95, 75, 0], door=[0, 6], role="far")
 add("house", 400, 1250, variant="far2", w=140, collide=[-75, -95, 75, 0], door=[0, 6], role="far")
 add("house", 2230, 560, variant="far3", w=130, collide=[-70, -95, 70, 0], door=[0, 6], role="far")
+# ---------------- розширення села: нові жителі (ремесла з аркуша «Професії»)
+add("house", 300, 700, variant="far2", w=140, collide=[-75, -95, 75, 0], door=[0, 6], role="smith", force=True)
+add("house", 475, 700, variant="plain2", w=150, collide=[-80, -100, 80, 0], door=[0, 6], role="tailor", force=True)
+add("house", 720, 1300, variant="far1", w=140, collide=[-75, -95, 75, 0], door=[0, 6], role="fisher", force=True)
+add("house", 2365, 1080, variant="far3", w=130, collide=[-70, -95, 70, 0], door=[0, 6], role="hunter", force=True)
+add("house", 2400, 760, variant="plain", w=150, collide=[-80, -100, 80, 0], door=[0, 6], role="alchemist", force=True)
+add("house", 185, 1060, variant="far1", w=140, collide=[-75, -95, 75, 0], door=[0, 6], role="miner", force=True)
+# двір коваля
+add("forge", 215, 770, collide=[-28, -22, 28, 0], force=True)
+add("anvil", 300, 775, force=True)
+add("quench", 340, 772, force=True)
+add("weapon_rack", 395, 760, collide=[-24, -10, 24, 0], force=True)
+add("coal_crate", 175, 790, force=True)
+# кравчиня
+add("cloth_rack", 545, 765, collide=[-22, -10, 22, 0], force=True)
+# рибалка
+add("fish_dryer", 800, 1345, collide=[-24, -8, 24, 0], force=True)
+add("rod_rack", 640, 1335, force=True)
+add("fish_crates", 790, 1395, collide=[-24, -14, 24, 0], force=True)
+add("fish_traps", 650, 1385, collide=[-22, -14, 22, 0], force=True)
+# мисливець
+add("sawhorse", 2290, 1110, collide=[-24, -10, 24, 0], force=True)
+# алхімік
+add("spice_barrels", 2475, 790, collide=[-22, -12, 22, 0], force=True)
+# шахтар
+add("lumber_rack", 260, 1080, collide=[-24, -12, 24, 0], force=True)
 
 # ---------------- мости (малюються в землі; тут — колізія парапетів)
 for (x0, x1) in RIVERS:
@@ -184,7 +210,10 @@ data = {"size": [W, H], "crossroad": [CX, CY], "road_ns": ROAD_NS, "road_ew": RO
         "spots": {
             "bakery_door": [1566, 812], "baker_home": [1500, 798], "livia_home": [1135, 1158],
             "garden": [760, 790], "well": [1366, 990], "market": [1995, 822], "square": [1360, 900],
-            "trader_home": [1465, 1158], "forest_edge": [1280, 430]},
+            "trader_home": [1465, 1158], "forest_edge": [1280, 430],
+            "smith_home": [300, 712], "smith_yard": [262, 790], "tailor_home": [475, 712], "tailor_shop": [520, 790],
+            "fisher_home": [720, 1312], "fishing_spot": [862, 1345], "hunter_home": [2365, 1092], "hunt_spot": [2330, 450],
+            "alchemist_home": [2400, 772], "herb_spot": [1110, 470], "miner_home": [185, 1072], "quarry": [1690, 515]},
         "meadow": [80, 1450, 2400, 200], "forest": [80, 120, 2400, 240]}
 out = os.path.join(os.path.dirname(__file__), "..", "..", "data", "world2d", "kavasato.json")
 json.dump(data, open(out, "w"), ensure_ascii=False, indent=1)

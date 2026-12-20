@@ -11,7 +11,8 @@ OUT = os.path.join(ROOT, "assets", "art2d", "sprites")
 MAN = os.path.join(ROOT, "assets", "art2d", "sprites.json")
 W, H = 1288, 724
 # який розріз у якому будинку (індекс = порядок будинків на карті)
-ASSIGN = {"home": "cottage", "bakery": "smithy", "livia": "herbal", "trader_home": "fisher", "far": ["smithy", "fisher", "herbal"]}
+ASSIGN = {"home": "cottage", "bakery": "smithy", "livia": "herbal", "trader_home": "fisher", "smith": "smithy", "fisher": "fisher",
+          "alchemist": "herbal", "tailor": "cottage", "hunter": "fisher", "miner": "smithy", "far": ["smithy", "fisher", "herbal"]}
 
 def lit(img):
     a = np.asarray(img).astype(np.float32)

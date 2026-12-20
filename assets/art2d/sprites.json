@@ -1,4 +1,17 @@
 {
+ "anvil": {
+  "anchor": [
+   18,
+   34
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   34,
+   35
+  ],
+  "src": "nano_banana"
+ },
  "barrel_autumn": {
   "anchor": [
    30,
@@ -47,6 +60,19 @@
   ],
   "src": "nano_banana"
  },
+ "bellows": {
+  "anchor": [
+   24,
+   51
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   56,
+   52
+  ],
+  "src": "nano_banana"
+ },
  "boat_autumn": {
   "anchor": [
    20,
@@ -92,6 +118,44 @@
   "size": [
    66,
    40
+  ],
+  "src": "nano_banana"
+ },
+ "bobber": {
+  "anchor": [
+   13,
+   12
+  ],
+  "kind": "fx",
+  "size": [
+   30,
+   13
+  ],
+  "src": "nano_banana"
+ },
+ "bread_basket": {
+  "anchor": [
+   20,
+   50
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   38,
+   51
+  ],
+  "src": "nano_banana"
+ },
+ "bread_shelf": {
+  "anchor": [
+   26,
+   49
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   54,
+   50
   ],
   "src": "nano_banana"
  },
@@ -245,6 +309,45 @@
   "src": "nano_banana",
   "sway": true
  },
+ "cake_display": {
+  "anchor": [
+   31,
+   56
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   62,
+   57
+  ],
+  "src": "nano_banana"
+ },
+ "carp_bench": {
+  "anchor": [
+   32,
+   34
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   66,
+   35
+  ],
+  "src": "nano_banana"
+ },
+ "chairs_barrel": {
+  "anchor": [
+   28,
+   49
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   54,
+   50
+  ],
+  "src": "nano_banana"
+ },
  "char_fox": {
   "anchor": [
    18,
@@ -264,6 +367,32 @@
   "size": [
    23,
    26
+  ],
+  "src": "nano_banana"
+ },
+ "cloth_rack": {
+  "anchor": [
+   30,
+   46
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   56,
+   47
+  ],
+  "src": "nano_banana"
+ },
+ "coal_crate": {
+  "anchor": [
+   16,
+   30
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   34,
+   31
   ],
   "src": "nano_banana"
  },
@@ -503,6 +632,19 @@
   ],
   "src": "nano_banana"
  },
+ "dough_table": {
+  "anchor": [
+   32,
+   39
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   62,
+   40
+  ],
+  "src": "nano_banana"
+ },
  "fence_h_autumn": {
   "anchor": [
    0,
@@ -596,6 +738,71 @@
   "size": [
    22,
    48
+  ],
+  "src": "nano_banana"
+ },
+ "fish_crates": {
+  "anchor": [
+   34,
+   49
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   58,
+   50
+  ],
+  "src": "nano_banana"
+ },
+ "fish_dryer": {
+  "anchor": [
+   22,
+   47
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   60,
+   48
+  ],
+  "src": "nano_banana"
+ },
+ "fish_table": {
+  "anchor": [
+   32,
+   34
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   64,
+   35
+  ],
+  "src": "nano_banana"
+ },
+ "fish_traps": {
+  "anchor": [
+   30,
+   44
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   54,
+   45
+  ],
+  "src": "nano_banana"
+ },
+ "flour_sacks": {
+  "anchor": [
+   24,
+   45
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   48,
+   46
   ],
   "src": "nano_banana"
  },
@@ -710,6 +917,19 @@
   ],
   "src": "nano_banana",
   "sway": true
+ },
+ "forge": {
+  "anchor": [
+   30,
+   87
+  ],
+  "kind": "prop",
+  "lit": true,
+  "size": [
+   66,
+   88
+  ],
+  "src": "nano_banana"
  },
  "glow": {
   "anchor": [
@@ -1493,6 +1713,19 @@
   ],
   "src": "nano_banana"
  },
+ "ingot_shelf": {
+  "anchor": [
+   22,
+   40
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   44,
+   41
+  ],
+  "src": "nano_banana"
+ },
  "int_cottage": {
   "anchor": [
    0,
@@ -1772,6 +2005,19 @@
   ],
   "src": "nano_banana"
  },
+ "jar_shelf": {
+  "anchor": [
+   27,
+   46
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   54,
+   47
+  ],
+  "src": "nano_banana"
+ },
  "lamp_autumn": {
   "anchor": [
    12,
@@ -1837,6 +2083,19 @@
   "size": [
    24,
    94
+  ],
+  "src": "nano_banana"
+ },
+ "lathe": {
+  "anchor": [
+   34,
+   41
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   64,
+   42
   ],
   "src": "nano_banana"
  },
@@ -1924,6 +2183,45 @@
   ],
   "src": "nano_banana"
  },
+ "lumber_rack": {
+  "anchor": [
+   30,
+   42
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   60,
+   43
+  ],
+  "src": "nano_banana"
+ },
+ "net_rack": {
+  "anchor": [
+   30,
+   65
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   58,
+   66
+  ],
+  "src": "nano_banana"
+ },
+ "oven_brick": {
+  "anchor": [
+   34,
+   44
+  ],
+  "kind": "prop",
+  "lit": true,
+  "size": [
+   66,
+   45
+  ],
+  "src": "nano_banana"
+ },
  "pumpkin0": {
   "anchor": [
    12,
@@ -1957,6 +2255,19 @@
   "size": [
    30,
    25
+  ],
+  "src": "nano_banana"
+ },
+ "quench": {
+  "anchor": [
+   14,
+   33
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   30,
+   34
   ],
   "src": "nano_banana"
  },
@@ -2152,6 +2463,19 @@
   ],
   "src": "nano_banana"
  },
+ "rod_rack": {
+  "anchor": [
+   22,
+   48
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   44,
+   49
+  ],
+  "src": "nano_banana"
+ },
  "sack_autumn": {
   "anchor": [
    16,
@@ -2197,6 +2521,19 @@
   "size": [
    32,
    36
+  ],
+  "src": "nano_banana"
+ },
+ "sawhorse": {
+  "anchor": [
+   28,
+   65
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   60,
+   66
   ],
   "src": "nano_banana"
  },
@@ -2258,6 +2595,32 @@
    12
   ]
  },
+ "shop_counter": {
+  "anchor": [
+   32,
+   38
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   64,
+   39
+  ],
+  "src": "nano_banana"
+ },
+ "shop_sign": {
+  "anchor": [
+   6,
+   56
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   38,
+   57
+  ],
+  "src": "nano_banana"
+ },
  "sign_bread_autumn": {
   "anchor": [
    18,
@@ -2306,6 +2669,19 @@
   ],
   "src": "nano_banana"
  },
+ "smith_bench": {
+  "anchor": [
+   33,
+   40
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   66,
+   41
+  ],
+  "src": "nano_banana"
+ },
  "snowman": {
   "anchor": [
    26,
@@ -2315,6 +2691,31 @@
   "size": [
    52,
    56
+  ],
+  "src": "nano_banana"
+ },
+ "spice_barrels": {
+  "anchor": [
+   28,
+   48
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   54,
+   49
+  ],
+  "src": "nano_banana"
+ },
+ "splash": {
+  "anchor": [
+   14,
+   27
+  ],
+  "kind": "fx",
+  "size": [
+   34,
+   28
   ],
   "src": "nano_banana"
  },
@@ -2366,6 +2767,403 @@
   ],
   "src": "nano_banana"
  },
+ "stool": {
+  "anchor": [
+   12,
+   26
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   26,
+   27
+  ],
+  "src": "nano_banana"
+ },
+ "stump_apple0_autumn": {
+  "anchor": [
+   61,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   126,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_apple0_spring": {
+  "anchor": [
+   64,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   132,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_apple0_summer": {
+  "anchor": [
+   63,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   130,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_apple0_winter": {
+  "anchor": [
+   63,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   126,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_apple1_autumn": {
+  "anchor": [
+   62,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   126,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_apple1_spring": {
+  "anchor": [
+   68,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   133,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_apple1_summer": {
+  "anchor": [
+   66,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   130,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_apple1_winter": {
+  "anchor": [
+   62,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   126,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_oak0_autumn": {
+  "anchor": [
+   78,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   155,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_oak0_spring": {
+  "anchor": [
+   78,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   161,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_oak0_summer": {
+  "anchor": [
+   78,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   161,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_oak0_winter": {
+  "anchor": [
+   76,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   154,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_oak1_autumn": {
+  "anchor": [
+   76,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   154,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_oak1_spring": {
+  "anchor": [
+   82,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   162,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_oak1_summer": {
+  "anchor": [
+   82,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   160,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_oak1_winter": {
+  "anchor": [
+   76,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   154,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_oak2_autumn": {
+  "anchor": [
+   70,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   139,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_oak2_spring": {
+  "anchor": [
+   71,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   146,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_oak2_summer": {
+  "anchor": [
+   70,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   144,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_oak2_winter": {
+  "anchor": [
+   69,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   139,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_pine0_autumn": {
+  "anchor": [
+   47,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   96,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_pine0_spring": {
+  "anchor": [
+   47,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   96,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_pine0_summer": {
+  "anchor": [
+   47,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   96,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_pine0_winter": {
+  "anchor": [
+   47,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   97,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_pine1_autumn": {
+  "anchor": [
+   48,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   96,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_pine1_spring": {
+  "anchor": [
+   48,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   96,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_pine1_summer": {
+  "anchor": [
+   48,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   96,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_pine1_winter": {
+  "anchor": [
+   48,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   96,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_pine2_autumn": {
+  "anchor": [
+   42,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   85,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_pine2_spring": {
+  "anchor": [
+   42,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   85,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_pine2_summer": {
+  "anchor": [
+   42,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   85,
+   18
+  ],
+  "src": "derived"
+ },
+ "stump_pine2_winter": {
+  "anchor": [
+   40,
+   17
+  ],
+  "kind": "prop",
+  "size": [
+   85,
+   18
+  ],
+  "src": "derived"
+ },
  "tomato_autumn": {
   "anchor": [
    12,
@@ -2411,6 +3209,32 @@
   "size": [
    26,
    42
+  ],
+  "src": "nano_banana"
+ },
+ "tool_board": {
+  "anchor": [
+   21,
+   49
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   46,
+   50
+  ],
+  "src": "nano_banana"
+ },
+ "tool_cabinet": {
+  "anchor": [
+   33,
+   44
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   56,
+   45
   ],
   "src": "nano_banana"
  },
@@ -3006,6 +3830,19 @@
   "src": "nano_banana",
   "sway": true
  },
+ "veg_crates": {
+  "anchor": [
+   32,
+   43
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   64,
+   44
+  ],
+  "src": "nano_banana"
+ },
  "waterfall": {
   "anchor": [
    62,
@@ -3016,6 +3853,19 @@
   "size": [
    124,
    164
+  ],
+  "src": "nano_banana"
+ },
+ "weapon_rack": {
+  "anchor": [
+   27,
+   60
+  ],
+  "kind": "prop",
+  "lit": false,
+  "size": [
+   58,
+   61
   ],
   "src": "nano_banana"
  },

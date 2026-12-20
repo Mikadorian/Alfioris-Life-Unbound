@@ -29,6 +29,12 @@ var camera: Camera2D
 var hud
 var npcs = {}
 var creatures = []
+var trees = []
+var rocks = []
+var tree_hp = {}
+var rock_hp = {}
+var fishing = {}
+var last_catch = ""
 var sway_t = 0.0
 const SWAY = [0, 1, 2, 3, 2, 1]
 var attack_hits = 0
@@ -94,6 +100,8 @@ func _ready() -> void:
 		ysort.add_child(player)
 		player.connect("attack_hit", self, "_on_player_attack")
 		player.connect("sneak_changed", self, "_on_sneak")
+		player.connect("use_tool", self, "_on_use_tool")
+		player.connect("lie_changed", self, "_on_lie")
 		var p: Vector2 = Game.player_pos2d
 		if p.x < 0:
 			p = info["spawn"]
@@ -175,6 +183,8 @@ func pattern_for(o: Dictionary) -> String:
 			return "grass%d_{s}" % ((x * 3 + y) % 2)
 		"lamp", "barrel", "crate", "sack", "tomato", "scarecrow", "well", "stall", "herb", "boat", "sign_bread":
 			return k + "_{s}"
+		"forge", "anvil", "quench", "weapon_rack", "coal_crate", "cloth_rack", "fish_dryer", "rod_rack", "fish_crates", "fish_traps", "sawhorse", "spice_barrels", "lumber_rack":
+			return k
 	return ""
 
 func _add_sprite(pattern: String, pos: Vector2, parent: Node = null) -> Sprite:
@@ -245,6 +255,10 @@ func _build_objects() -> void:
 			s.set_meta("seasonal_hide", true)
 		if k == "tree" or k == "house":
 			occluders.append(s)
+		if k == "tree" and not o.get("resource", false) and pat.find("{s}") >= 0:
+			trees.append({"s": s, "pat": pat, "id": "tree_%d" % trees.size(), "pos": pos, "entry": seasonal[seasonal.size() - 1]})
+		if k == "rock":
+			rocks.append({"s": s, "id": "rockhit_%d" % rocks.size(), "pos": pos, "big": int(o.get("size", 1)) == 2})
 		# зіткнення
 		match k:
 			"house", "well", "stall":
@@ -259,6 +273,11 @@ func _build_objects() -> void:
 				_circle_shape(pos + Vector2(0, -4), 9.0)
 			"lamp", "scarecrow", "sign_bread":
 				_circle_shape(pos + Vector2(0, -2), 4.0)
+			"forge", "weapon_rack", "cloth_rack", "fish_dryer", "fish_crates", "fish_traps", "sawhorse", "spice_barrels", "lumber_rack":
+				var c2 = o.get("collide", [-14, -8, 14, 0])
+				_rect_shape(Rect2(pos + Vector2(c2[0], c2[1]), Vector2(c2[2] - c2[0], c2[3] - c2[1])))
+			"anvil", "quench", "coal_crate", "rod_rack":
+				_circle_shape(pos + Vector2(0, -4), 9.0)
 		# вогні/дим
 		var e: Dictionary = Art2D.entry(pat.replace("{s}", "autumn"))
 		if e.has("smoke"):
@@ -608,6 +627,10 @@ func _on_sneak(on: bool) -> void:
 		hud.show_toast(I18n.t("sneak_on" if on else "sneak_off"))
 
 func _on_player_attack(point: Vector2, dir: Vector2, kind := "staff") -> void:
+	if kind == "axe" and _chop(point):
+		return
+	if kind == "pickaxe" and _mine(point):
+		return
 	# удар: тварини поруч із точкою удару лякаються й тікають
 	var r = 34.0 if kind == "staff" else 24.0
 	for c in creatures:
@@ -1088,6 +1111,7 @@ func _process(delta: float) -> void:
 		wf.frame = int(wf_t) % 4
 	_update_sway(delta)
 	_update_ambience(delta)
+	_update_fishing(delta)
 	_update_cursor()
 	if menu_mode:
 		menu_t += delta
@@ -1201,7 +1225,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		Game.set_time(fmod(Game.hour() + 3, 24))
 	elif event.is_action_pressed("use_held") and not hud.dialogue_panel.visible and not hud.any_panel_open():
 		var held = Game.held_item()
-		if held != "" and Game.use_item(held):
+		if str(Data.items.get(held, {}).get("tool", "")) == "rod":
+			_on_use_tool("rod")
+		elif held != "" and Game.use_item(held):
 			hud.refresh_inventory()
 	else:
 		for i in range(Game.HOTBAR_SIZE):
@@ -1270,6 +1296,182 @@ func _refresh_resources() -> void:
 	for it in interactables:
 		if is_instance_valid(it) and it.has_method("refresh_visual"):
 			it.refresh_visual()
+	_refresh_trees()
+
+# ================================================================ РУБАННЯ, КАМІНЬ, РИБАЛЬСТВО
+func _refresh_trees() -> void:
+	for t in trees:
+		var stump = not Game.node_ready(t["id"])
+		var want = ("stump_" + t["pat"].substr(5)) if stump else t["pat"]
+		if t["entry"][1] != want:
+			t["entry"][1] = want
+			var n = want.replace("{s}", current_season if current_season != "" else Game.season_key())
+			if Art2D.has(n):
+				Art2D.set_sprite(t["s"], n)
+			if stump:
+				occluders.erase(t["s"])
+				t["s"].modulate.a = 1.0
+			elif not occluders.has(t["s"]):
+				occluders.append(t["s"])
+			if not stump:
+				tree_hp.erase(t["id"])
+
+func _shake(s: Sprite) -> void:
+	var tw = Tween.new()
+	add_child(tw)
+	var x0 = s.position.x
+	tw.interpolate_property(s, "position:x", x0 + 3, x0, 0.25, Tween.TRANS_ELASTIC, Tween.EASE_OUT)
+	tw.start()
+	yield(tw, "tween_all_completed")
+	tw.queue_free()
+
+func _chop(point: Vector2) -> bool:
+	var best = null
+	var bd = 30.0
+	for t in trees:
+		var d = point.distance_to(t["pos"] + Vector2(0, -10))
+		if d < bd and Game.node_ready(t["id"]):
+			bd = d
+			best = t
+	if best == null:
+		return false
+	_shake(best["s"])
+	var hp = int(tree_hp.get(best["id"], 3 + (1 if best["pat"].find("pine") < 0 else 0))) - 1
+	Game.practice("woodcutting", 0.4)
+	if hp > 0:
+		tree_hp[best["id"]] = hp
+		return true
+	var n = 2 + Game.rng.randi() % 2 + int(float(Game.skills.get("woodcutting", 0.0)) / 25.0)
+	Game.add_item("wood", n)
+	Game.practice("woodcutting", 1.5)
+	Game.node_harvested(best["id"], 1440 * 4)
+	_refresh_trees()
+	return true
+
+func _mine(point: Vector2) -> bool:
+	var best = null
+	var bd = 34.0
+	for r in rocks:
+		var d = point.distance_to(r["pos"] + Vector2(0, -8))
+		if d < bd:
+			bd = d
+			best = r
+	if best == null:
+		return false
+	if not Game.node_ready(best["id"]):
+		hud.show_toast(I18n.t("rock_spent"), "hourglass")
+		return true
+	_shake(best["s"])
+	var hp = int(rock_hp.get(best["id"], 3 if best["big"] else 2)) - 1
+	Game.practice("mining", 0.4)
+	if hp > 0:
+		rock_hp[best["id"]] = hp
+		return true
+	rock_hp.erase(best["id"])
+	Game.add_item("stone", 1 + Game.rng.randi() % (3 if best["big"] else 2))
+	if Game.rng.randf() < 0.18:
+		Game.add_item("coal", 1)
+	Game.practice("mining", 1.2)
+	Game.node_harvested(best["id"], 720)
+	return true
+
+func is_water(p: Vector2) -> bool:
+	if current_season == "winter" or in_interior:
+		return false
+	if p.y >= map["road_ew"][0] - 6 and p.y <= map["road_ew"][1] + 6:
+		return false
+	for r in map["rivers"]:
+		if p.x > r[0] + 4 and p.x < r[1] - 4:
+			return true
+	return false
+
+func _on_use_tool(tl: String) -> void:
+	if tl != "rod":
+		return
+	if not fishing.empty():
+		_reel()
+		return
+	if current_season == "winter" and not in_interior:
+		hud.show_toast(I18n.t("river_frozen"), "snowflake")
+		return
+	var d = player.facing_dir()
+	var target = Vector2.ZERO
+	for dist in [56, 80, 40, 100]:
+		var q = player.position + d * dist + Vector2(0, -4)
+		if is_water(q):
+			target = q
+			break
+	if target == Vector2.ZERO:
+		hud.show_toast(I18n.t("need_water"), "q_exclaim")
+		return
+	player.busy_tool = true
+	player.held.start_swing()
+	var b = Sprite.new()
+	b.texture = Art2D.sprite_tex("bobber")
+	b.position = target
+	b.z_index = 40
+	add_child(b)
+	var sk = float(Game.skills.get("fishing", 0.0))
+	fishing = {"phase": "wait", "t": rand_range(2.5, 7.0) * (1.0 - sk * 0.004), "b": b, "base": target, "tt": 0.0}
+	hud.show_toast(I18n.t("cast_line"), "fish")
+
+func _update_fishing(delta: float) -> void:
+	if fishing.empty():
+		return
+	fishing["t"] -= delta
+	fishing["tt"] += delta
+	var b: Sprite = fishing["b"]
+	if fishing["phase"] == "wait":
+		b.position = fishing["base"] + Vector2(0, sin(fishing["tt"] * 2.2) * 1.2)
+		if fishing["t"] <= 0.0:
+			fishing["phase"] = "bite"
+			fishing["t"] = 0.9 + float(Game.skills.get("fishing", 0.0)) * 0.012
+			hud.show_toast(I18n.t("fish_bite"), "q_exclaim")
+	elif fishing["phase"] == "bite":
+		b.position = fishing["base"] + Vector2(0, 4 + sin(fishing["tt"] * 30.0) * 1.5)
+		if fishing["t"] <= 0.0:
+			hud.show_toast(I18n.t("fish_escaped"), "fish")
+			_end_fishing()
+	if player.position.distance_to(fishing["base"]) > 130.0:
+		_end_fishing()
+
+func force_bite() -> void:
+	if not fishing.empty():
+		fishing["phase"] = "bite"
+		fishing["t"] = 1.0
+
+func _reel() -> void:
+	if fishing["phase"] == "bite":
+		var sk = float(Game.skills.get("fishing", 0.0))
+		var table = [["fish_carp", 30.0], ["fish_perch", 30.0], ["fish_trout", 15.0 + sk * 0.1], ["fish_pike", 12.0 + sk * 0.1],
+			["fish_catfish", 8.0 + sk * 0.1], ["fish_eel", 4.0 + sk * 0.08], ["fish_gold", 0.5 + sk * 0.02]]
+		var tot = 0.0
+		for e in table:
+			tot += e[1]
+		var r = Game.rng.randf() * tot
+		var fish = "fish_carp"
+		for e in table:
+			r -= e[1]
+			if r <= 0.0:
+				fish = e[0]
+				break
+		Game.add_item(fish, 1)
+		Game.practice("fishing", 1.5)
+		last_catch = fish
+	else:
+		hud.show_toast(I18n.t("empty_hook"), "fish")
+	_end_fishing()
+
+func _end_fishing() -> void:
+	if not fishing.empty():
+		fishing["b"].queue_free()
+	fishing = {}
+	if player:
+		player.busy_tool = false
+
+func _on_lie(on: bool) -> void:
+	if hud:
+		hud.show_toast(I18n.t("lie_on" if on else "lie_off"), "moon" if on else "")
 
 func _on_item_used(id: String) -> void:
 	if Game.use_item(id):
@@ -1666,14 +1868,14 @@ func cooking_options() -> Array:
 		for s in str(r.get("інгредієнти", "")).split(","):
 			if s.strip_edges() != "":
 				ings.append(s.strip_edges())
-		var tool = str(r.get("обладнання", ""))
+		var tl = str(r.get("обладнання", ""))
 		var skill = str(r.get("навичка", "cooking"))
 		var need_lvl = float(r.get("мін. рівень", 0))
 		var missing = []
 		for i in ings:
 			if not Game.has_item(i):
 				missing.append(Data.item_name(i) if Data.items.has(i) else str(Data.row("ingredients", i).get("назва", i)))
-		var tool_ok = tool == "" or Game.has_item(tool) or tool == "oven_stone"
+		var tool_ok = tl == "" or Game.has_item(tl) or tl == "oven_stone"
 		var lvl_ok = float(Game.skills.get(skill, 0.0)) >= need_lvl
 		var needs = []
 		for i in ings:
@@ -1684,7 +1886,7 @@ func cooking_options() -> Array:
 		if not lvl_ok:
 			line += "  —  %s %s %d" % [I18n.t("need_level"), Data.skill_name(skill), int(need_lvl)]
 		if not tool_ok:
-			line += "  —  %s: %s" % [I18n.t("need_tool"), str(Data.row("equipment", tool).get("назва", tool))]
+			line += "  —  %s: %s" % [I18n.t("need_tool"), str(Data.row("equipment", tl).get("назва", tl))]
 		out.append({"id": id, "name": Data.item_name(id), "needs": line, "ok": missing.empty() and tool_ok and lvl_ok,
 			"ings": ings, "skill": skill})
 	return out

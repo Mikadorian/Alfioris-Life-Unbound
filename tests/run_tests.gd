@@ -59,7 +59,7 @@ func _run() -> void:
 	check(world.ground.texture != null and world.ground.texture.get_width() == 2560, "painted ground loaded (2560×1680)")
 	check(world.ysort.get_child_count() > 250, "objects placed in Y-sort", str(world.ysort.get_child_count()))
 	check(world.player.get_parent() == world.ysort, "player depth-sorted with objects")
-	check(world.npcs.size() == 3, "3 NPCs spawned (baker, farmer, trader)")
+	check(world.npcs.size() == 9, "9 NPCs spawned (baker, farmer, trader + 6 crafts)", str(world.npcs.size()))
 	check(world.interactables.size() >= 30, "interactables placed", str(world.interactables.size()))
 	check(world.lit_sprites.size() >= 14 and world.smokes.size() >= 7, "window lights and chimney smoke", "%d/%d" % [world.lit_sprites.size(), world.smokes.size()])
 	_log("      objects: %d, interactables: %d, colliders: %d" % [world.ysort.get_child_count(), world.interactables.size(), world.colliders.get_child_count()])
@@ -281,7 +281,7 @@ func _run() -> void:
 	yield(frames(400), "completed")
 	Engine.time_scale = 1.0
 	var tr = world.npcs["trader_goran"]
-	check(tr.visible and tr.position.distance_to(world.info["spots"]["market"]) < 4.0, "trader walks the roads to the market stall", str(tr.position))
+	check(tr.visible and tr.position.distance_to(world.info["spots"]["market"]) < 24.0, "trader walks the roads to the market stall", str(tr.position))
 	check(world.buy_item("trader_goran", "honey") or Game.money < 20, "trader sells canon items")
 	# 10b. Розмова: випадкові теми, вибір відповідей
 	world._start_dialogue("farmer_livia")
@@ -370,6 +370,56 @@ func _run() -> void:
 	check(moved == 3 and Game.container("chest_h0_f0").get("carrot", 0) == 3 and Game.inventory.get("carrot", 0) == 1, "chest stores items")
 	Game.take_from_container("chest_h0_f0", "carrot", 2)
 	check(Game.inventory.get("carrot", 0) == 3, "chest gives items back")
+	# 11b. Інструменти: старі сокира й вудка в скрині вдома
+	check(Game.container("chest_h0_f0").get("axe", 0) == 1 and Game.container("chest_h0_f0").get("fishing_rod", 0) == 1, "old axe and rod start in home chest")
+	# рубання дерева
+	Game.add_item("axe", 1, false)
+	Game.assign_hotbar(0, "axe")
+	Game.hotbar_selected = 0
+	yield(frames(5), "completed")
+	check(p.held.visible and p.held.item == "axe", "axe visible in hand")
+	var tree_t = null
+	for t in world.trees:
+		if Game.node_ready(t["id"]):
+			tree_t = t
+			break
+	check(tree_t != null and world.trees.size() > 20, "trees choppable", str(world.trees.size()))
+	var wood0 = int(Game.inventory.get("wood", 0))
+	for i in range(6):
+		world._on_player_attack(tree_t["pos"] + Vector2(0, -10), Vector2.RIGHT, "axe")
+		if not Game.node_ready(tree_t["id"]):
+			break
+	check(not Game.node_ready(tree_t["id"]) and int(Game.inventory.get("wood", 0)) >= wood0 + 2, "tree chopped -> wood", str(Game.inventory.get("wood", 0)))
+	check(tree_t["entry"][1].begins_with("stump_"), "tree became a stump", tree_t["entry"][1])
+	# камінь кайлом
+	var st0 = int(Game.inventory.get("stone", 0))
+	var rk = world.rocks[0]
+	for i in range(4):
+		world._on_player_attack(rk["pos"] + Vector2(0, -8), Vector2.RIGHT, "pickaxe")
+	check(int(Game.inventory.get("stone", 0)) > st0, "pickaxe mines stone")
+	# рибальство
+	var rv = world.map["rivers"][0]
+	p.position = Vector2(rv[0] - 50, 500)
+	p.actor.face_vector(Vector2.RIGHT)
+	Game.add_item("fishing_rod", 1, false)
+	Game.assign_hotbar(1, "fishing_rod")
+	Game.hotbar_selected = 1
+	yield(frames(3), "completed")
+	world._on_use_tool("rod")
+	check(not world.fishing.empty() and p.busy_tool, "rod cast into water")
+	world.force_bite()
+	world._on_use_tool("rod")
+	check(world.fishing.empty() and world.last_catch.begins_with("fish_") and Game.has_item(world.last_catch), "fish caught", world.last_catch)
+	# лягти
+	Game.hotbar_selected = 4
+	p.set_lying(true)
+	var stm = Game.stats["stamina"]
+	Game.stats["stamina"] = 20.0
+	yield(frames(30), "completed")
+	check(p.lying and Game.stats["stamina"] > 22.0, "lying regenerates stamina fast")
+	p.set_lying(false)
+	Game.stats["stamina"] = stm
+	check(InputMap.has_action("lie") and Settings.REBINDABLE.has("lie"), "lie action rebindable")
 	# 12. Збереження/завантаження
 	Game.money = 123
 	Game.add_item("stone", 5, false)

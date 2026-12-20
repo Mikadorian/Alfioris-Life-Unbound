@@ -155,6 +155,233 @@
    "role": "far"
   },
   {
+   "kind": "house",
+   "x": 300,
+   "y": 700,
+   "variant": "far2",
+   "w": 140,
+   "collide": [
+    -75,
+    -95,
+    75,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "smith"
+  },
+  {
+   "kind": "house",
+   "x": 475,
+   "y": 700,
+   "variant": "plain2",
+   "w": 150,
+   "collide": [
+    -80,
+    -100,
+    80,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "tailor"
+  },
+  {
+   "kind": "house",
+   "x": 720,
+   "y": 1300,
+   "variant": "far1",
+   "w": 140,
+   "collide": [
+    -75,
+    -95,
+    75,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "fisher"
+  },
+  {
+   "kind": "house",
+   "x": 2365,
+   "y": 1080,
+   "variant": "far3",
+   "w": 130,
+   "collide": [
+    -70,
+    -95,
+    70,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "hunter"
+  },
+  {
+   "kind": "house",
+   "x": 2400,
+   "y": 760,
+   "variant": "plain",
+   "w": 150,
+   "collide": [
+    -80,
+    -100,
+    80,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "alchemist"
+  },
+  {
+   "kind": "house",
+   "x": 185,
+   "y": 1060,
+   "variant": "far1",
+   "w": 140,
+   "collide": [
+    -75,
+    -95,
+    75,
+    0
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "miner"
+  },
+  {
+   "kind": "forge",
+   "x": 215,
+   "y": 770,
+   "collide": [
+    -28,
+    -22,
+    28,
+    0
+   ]
+  },
+  {
+   "kind": "anvil",
+   "x": 300,
+   "y": 775
+  },
+  {
+   "kind": "quench",
+   "x": 340,
+   "y": 772
+  },
+  {
+   "kind": "weapon_rack",
+   "x": 395,
+   "y": 760,
+   "collide": [
+    -24,
+    -10,
+    24,
+    0
+   ]
+  },
+  {
+   "kind": "coal_crate",
+   "x": 175,
+   "y": 790
+  },
+  {
+   "kind": "cloth_rack",
+   "x": 545,
+   "y": 765,
+   "collide": [
+    -22,
+    -10,
+    22,
+    0
+   ]
+  },
+  {
+   "kind": "fish_dryer",
+   "x": 800,
+   "y": 1345,
+   "collide": [
+    -24,
+    -8,
+    24,
+    0
+   ]
+  },
+  {
+   "kind": "rod_rack",
+   "x": 640,
+   "y": 1335
+  },
+  {
+   "kind": "fish_crates",
+   "x": 790,
+   "y": 1395,
+   "collide": [
+    -24,
+    -14,
+    24,
+    0
+   ]
+  },
+  {
+   "kind": "fish_traps",
+   "x": 650,
+   "y": 1385,
+   "collide": [
+    -22,
+    -14,
+    22,
+    0
+   ]
+  },
+  {
+   "kind": "sawhorse",
+   "x": 2290,
+   "y": 1110,
+   "collide": [
+    -24,
+    -10,
+    24,
+    0
+   ]
+  },
+  {
+   "kind": "spice_barrels",
+   "x": 2475,
+   "y": 790,
+   "collide": [
+    -22,
+    -12,
+    22,
+    0
+   ]
+  },
+  {
+   "kind": "lumber_rack",
+   "x": 260,
+   "y": 1080,
+   "collide": [
+    -24,
+    -12,
+    24,
+    0
+   ]
+  },
+  {
    "kind": "bridge",
    "x": 930,
    "y": 880,
@@ -1166,12 +1393,6 @@
   },
   {
    "kind": "tree",
-   "x": 417,
-   "y": 644,
-   "variant": "oak_c"
-  },
-  {
-   "kind": "tree",
    "x": 219,
    "y": 519,
    "variant": "oak_a"
@@ -1416,6 +1637,56 @@
    "y": 564
   },
   {
+   "kind": "flowerbush",
+   "x": 210,
+   "y": 704
+  },
+  {
+   "kind": "flowerbush",
+   "x": 570,
+   "y": 704
+  },
+  {
+   "kind": "flowerbush",
+   "x": 630,
+   "y": 1304
+  },
+  {
+   "kind": "flowerbush",
+   "x": 810,
+   "y": 1304
+  },
+  {
+   "kind": "flowerbush",
+   "x": 2280,
+   "y": 1084
+  },
+  {
+   "kind": "flowerbush",
+   "x": 2450,
+   "y": 1084
+  },
+  {
+   "kind": "flowerbush",
+   "x": 2305,
+   "y": 764
+  },
+  {
+   "kind": "flowerbush",
+   "x": 2495,
+   "y": 764
+  },
+  {
+   "kind": "flowerbush",
+   "x": 95,
+   "y": 1064
+  },
+  {
+   "kind": "flowerbush",
+   "x": 275,
+   "y": 1064
+  },
+  {
    "kind": "leafpile",
    "x": 1369,
    "y": 611,
@@ -1491,11 +1762,6 @@
    "kind": "bush",
    "x": 51,
    "y": 618
-  },
-  {
-   "kind": "bush",
-   "x": 352,
-   "y": 714
   },
   {
    "kind": "bush",
@@ -1656,11 +1922,6 @@
   },
   {
    "kind": "grass",
-   "x": 516,
-   "y": 677
-  },
-  {
-   "kind": "grass",
    "x": 818,
    "y": 555
   },
@@ -1741,16 +2002,6 @@
   },
   {
    "kind": "grass",
-   "x": 291,
-   "y": 646
-  },
-  {
-   "kind": "grass",
-   "x": 2385,
-   "y": 989
-  },
-  {
-   "kind": "grass",
    "x": 2260,
    "y": 1051
   },
@@ -1803,11 +2054,6 @@
    "kind": "grass",
    "x": 1000,
    "y": 1312
-  },
-  {
-   "kind": "grass",
-   "x": 401,
-   "y": 677
   },
   {
    "kind": "grass",
@@ -1961,11 +2207,6 @@
   },
   {
    "kind": "grass",
-   "x": 2399,
-   "y": 991
-  },
-  {
-   "kind": "grass",
    "x": 558,
    "y": 1533
   },
@@ -2076,18 +2317,8 @@
   },
   {
    "kind": "grass",
-   "x": 237,
-   "y": 1045
-  },
-  {
-   "kind": "grass",
    "x": 73,
    "y": 1268
-  },
-  {
-   "kind": "grass",
-   "x": 2313,
-   "y": 775
   },
   {
    "kind": "grass",
@@ -2261,11 +2492,6 @@
   },
   {
    "kind": "grass",
-   "x": 2480,
-   "y": 767
-  },
-  {
-   "kind": "grass",
    "x": 1974,
    "y": 539
   },
@@ -2389,6 +2615,54 @@
   "forest_edge": [
    1280,
    430
+  ],
+  "smith_home": [
+   300,
+   712
+  ],
+  "smith_yard": [
+   262,
+   790
+  ],
+  "tailor_home": [
+   475,
+   712
+  ],
+  "tailor_shop": [
+   520,
+   790
+  ],
+  "fisher_home": [
+   720,
+   1312
+  ],
+  "fishing_spot": [
+   862,
+   1345
+  ],
+  "hunter_home": [
+   2365,
+   1092
+  ],
+  "hunt_spot": [
+   2330,
+   450
+  ],
+  "alchemist_home": [
+   2400,
+   772
+  ],
+  "herb_spot": [
+   1110,
+   470
+  ],
+  "miner_home": [
+   185,
+   1072
+  ],
+  "quarry": [
+   1690,
+   515
   ]
  },
  "meadow": [
