@@ -174,8 +174,8 @@ func _build_relations() -> void:
 	var p = PanelContainer.new()
 	p.anchor_left = 1
 	p.anchor_right = 1
-	p.rect_position = Vector2(-250, 12)
-	p.rect_min_size = Vector2(238, 0)
+	p.rect_position = Vector2(-292, 12)
+	p.rect_min_size = Vector2(280, 0)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(p)
 	relations_box = VBoxContainer.new()
@@ -198,7 +198,7 @@ func refresh_relations(_a = null, _b = null) -> void:
 		row.add_constant_override("separation", 6)
 		row.add_child(UITheme.icon_rect(Data.load_icon("q_heart"), Vector2(16, 16)))
 		var nm = UITheme.label(str(d.get("name_en", "") if I18n.lang == "en" else d.get("name", "")), 15)
-		nm.rect_min_size = Vector2(82, 0)
+		nm.rect_min_size = Vector2(76, 0)
 		row.add_child(nm)
 		var lo = float(Game.loyalty.get(nid, 0.0))
 		nm.hint_tooltip = Society.tier_name(nid)
@@ -330,9 +330,13 @@ func _modal(title: String, size: Vector2) -> Array:
 	var p = PanelContainer.new()
 	p.rect_min_size = size
 	c.add_child(p)
+	var mc = MarginContainer.new()
+	for side in ["left", "right", "bottom"]:
+		mc.add_constant_override("margin_" + side, 10)
+	p.add_child(mc)
 	var vb = VBoxContainer.new()
 	vb.add_constant_override("separation", 8)
-	p.add_child(vb)
+	mc.add_child(vb)
 	var head = HBoxContainer.new()
 	var t = UITheme.label(title, 26, "title", UITheme.GOLD)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -479,7 +483,7 @@ var shop_money: Label
 signal shop_closed
 
 func _build_shop() -> void:
-	var r = _modal(I18n.t("shop_title"), Vector2(820, 470))
+	var r = _modal(I18n.t("shop_title"), Vector2(820, 440))
 	shop_panel = r[0]
 	var vb: VBoxContainer = r[1]
 	shop_money = UITheme.label("", 18, "body", UITheme.GOLD)
@@ -685,9 +689,9 @@ func _build_pause() -> void:
 		b.rect_min_size = Vector2(300, 46)
 		b.connect("pressed", self, "_on_pause_btn", [a])
 		vb.add_child(b)
-	var controls = UITheme.label(I18n.t("controls"), 14, "body", Color(0.8, 0.78, 0.72))
+	var controls = UITheme.label(I18n.t("controls"), 12, "body", Color(0.8, 0.78, 0.72))
 	controls.autowrap = true
-	controls.rect_min_size = Vector2(300, 96)
+	controls.rect_min_size = Vector2(300, 0)
 	controls.name = "Controls"
 	vb.add_child(controls)
 
@@ -985,7 +989,7 @@ func refresh_skills() -> void:
 			continue
 		if str(r.get("група", "")) != group:
 			group = str(r.get("група", ""))
-			skills_list.add_child(UITheme.label(group, 19, "caps", UITheme.GOLD))
+			skills_list.add_child(UITheme.label(I18n.t("group_" + group) if I18n.has("group_" + group) else group, 19, "caps", UITheme.GOLD))
 		var id = str(r.get("id", ""))
 		var v = float(Game.skills.get(id, 0.0))
 		var row = HBoxContainer.new()

@@ -293,6 +293,55 @@ const S = {
 	"creature_hare": ["заєць", "hare"], "creature_fox": ["лисиця", "fox"],
 	"bitten": ["Лисиця вкусила!", "The fox bit you!"],
 	"fainted": ["Ти знепритомніла і прокинулася вдома. Загублено монет: %d", "You fainted and woke up at home. Coins lost: %d"],
+	"v_travel": ["у дорогу", "travel"],
+	"road_closed": ["%s — ця дорога ще не відкрита. Інші землі з'являться в наступних версіях.", "%s — this road isn't open yet. Other lands come in later versions."],
+	"version_line": ["v1.0 — 2D, арт автора • Godot 3.6 GLES2", "v1.0 — 2D, author's art • Godot 3.6 GLES2"],
+	"preset_note": ["Low — кадр 1280×720, 30 FPS, без диму й згладжування. Medium — 45 FPS. High — 60 FPS.", "Low — 1280×720 frame, 30 FPS, no smoke or smoothing. Medium — 45 FPS. High — 60 FPS."],
+	"npc_listening": ["Слухаю.", "I'm listening."],
+	"nothing_new": ["Тихо в нас. Нічого особливого.", "All quiet here. Nothing special."],
+	"skill_sword": ["", "Sword"],
+	"skill_spear": ["", "Spear"],
+	"skill_dagger": ["", "Dagger"],
+	"skill_bow": ["", "Bow"],
+	"skill_mace": ["", "Mace / hammer"],
+	"skill_shield": ["", "Shield"],
+	"skill_fists": ["", "Brawling"],
+	"skill_smithing": ["", "Smithing"],
+	"skill_tailoring": ["", "Tailoring"],
+	"skill_carpentry": ["", "Carpentry"],
+	"skill_pottery": ["", "Pottery"],
+	"skill_cobbling": ["", "Cobbling"],
+	"skill_jewelry": ["", "Jewelcraft"],
+	"skill_brewing": ["", "Brewing"],
+	"skill_fishing": ["", "Fishing"],
+	"skill_hunting": ["", "Hunting"],
+	"skill_butchering": ["", "Butchering"],
+	"skill_alchemy": ["", "Alchemy"],
+	"skill_healing": ["", "Healing"],
+	"skill_literacy": ["", "Literacy"],
+	"skill_appraisal": ["", "Appraisal (rare, innate)"],
+	"skill_cartography": ["", "Cartography"],
+	"skill_leadership": ["", "Leadership"],
+	"skill_barbering": ["", "Barbering"],
+	"skill_magic_fire": ["", "Fire magic"],
+	"skill_magic_water": ["", "Water magic"],
+	"skill_magic_earth": ["", "Earth magic"],
+	"skill_magic_air": ["", "Air magic"],
+	"skill_magic_light": ["", "Light magic"],
+	"skill_magic_dark": ["", "Dark magic"],
+	"skill_woodcutting": ["", "Woodcutting"],
+	"skill_lockpicking": ["", "Lockpicking"],
+	"skill_stealth": ["", "Stealth"],
+	"group_Бій": ["Бій", "Combat"],
+	"group_Ремесла": ["Ремесла", "Crafts"],
+	"group_Їжа": ["Їжа", "Food"],
+	"group_Знання": ["Знання", "Knowledge"],
+	"group_Люди": ["Люди", "People"],
+	"group_Магія": ["Магія", "Magic"],
+	"group_Ремесло": ["Ремесло", "Crafts"],
+	"group_Особливі": ["Особливі", "Special"],
+	"group_Інше": ["Інше", "Other"],
+	"talk_topic": ["Поговорити", "Chat"],
 	"act_lie": ["Лягти / встати", "Lie down / get up"],
 	"rock_spent": ["Тут уже нічого не відколеш — завтра", "Nothing more to chip off — tomorrow"],
 	"river_frozen": ["Річка замерзла", "The river is frozen"],
@@ -385,10 +434,27 @@ const S = {
 	"kingdom_sabarema": ["Сабарема", "Sabarema"],
 }
 
+# Рід героя: українські рядки написані в жіночому роді; для героя-чоловіка — заміна дієслів.
+const MASC_WORDS = {
+	"Вполювала": "Вполював", "Встала": "Встав", "Сіла": "Сів", "Закинула": "Закинув", "Погасила": "Погасив",
+	"Погрілася": "Погрівся", "Полила": "Полив", "виручила": "виручив", "дарувала": "дарував",
+	"знепритомніла": "знепритомнів", "поїла": "поїв", "прокинулася": "прокинувся", "Смачно поїла": "Смачно поїв",
+}
+
 func t(key: String) -> String:
 	if S.has(key):
-		return S[key][1] if lang == "en" else S[key][0]
+		if lang == "en":
+			return S[key][1]
+		return gender_text(S[key][0])
 	return key
+
+func gender_text(txt: String) -> String:
+	var g = Engine.get_main_loop().root.get_node_or_null("Game") if Engine.get_main_loop() else null
+	if g == null or str(g.profile.get("gender", "f")) != "m":
+		return txt
+	for w in MASC_WORDS.keys():
+		txt = txt.replace(w, MASC_WORDS[w])
+	return txt
 
 func has(key: String) -> bool:
 	return S.has(key)

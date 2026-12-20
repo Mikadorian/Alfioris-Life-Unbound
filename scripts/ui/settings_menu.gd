@@ -59,7 +59,7 @@ func _init() -> void:
 	vol.rect_min_size = Vector2(220, 24)
 	grid.add_child(vol)
 	cursor_chk = _chk(grid, "cursor_style")
-	var note = UITheme.label("Low ≈ 1280×720 / 30 FPS, без тіней. Medium ≈ 45 FPS. High ≈ 60 FPS.", 14, "body", Color(0.75, 0.72, 0.66))
+	var note = UITheme.label(I18n.t("preset_note"), 14, "body", Color(0.75, 0.72, 0.66))
 	note.autowrap = true
 	vb.add_child(note)
 	var hb = HBoxContainer.new()

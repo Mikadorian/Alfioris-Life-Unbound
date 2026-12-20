@@ -1,0 +1,28 @@
+{
+ "_note": "Реєстр локацій. Назви — з канону (Королівства). Повністю зроблено лише Кавасато; інші записи — каркас: коли з'явиться карта (map), локація стає доступною без змін у коді. exits — точки виходу з карти: куди веде дорога і чи вона вже відкрита.",
+ "start": "kavasato",
+ "locations": {
+  "kavasato": {
+   "uk": "Кавасато", "en": "Kavasato", "kingdom": "mizavala", "type": "village",
+   "map": "res://data/world2d/kavasato.json", "music": "village", "npcs": "*",
+   "weather": {"storm": 0.06, "rain": 0.16, "fog": 0.08, "wind": 0.10, "snow_winter": 0.35},
+   "exits": [
+    {"id": "road_north", "pos": [1280, 70], "to": "satoprat", "uk": "Дорога до Сатопрату", "en": "Road to Satoprat"},
+    {"id": "road_east", "pos": [2500, 840], "to": "vitaura", "uk": "Дорога до Вітаури", "en": "Road to Vitaura"}
+   ]
+  },
+  "satoprat": {"uk": "Сатопрат", "en": "Satoprat", "kingdom": "mizavala", "type": "village", "map": "", "music": "village"},
+  "vitaura": {"uk": "Вітаура", "en": "Vitaura", "kingdom": "mizavala", "type": "city", "map": "", "music": "village"},
+  "pirogava": {"uk": "Пірогава", "en": "Pirogava", "kingdom": "mizavala", "type": "city", "map": ""},
+  "geomiyako": {"uk": "Геоміяко", "en": "Geomiyako", "kingdom": "mizavala", "type": "capital", "map": ""},
+  "petramura": {"uk": "Петрамура", "en": "Petramura", "kingdom": "feriyama", "type": "capital", "map": ""},
+  "lumenara": {"uk": "Люменара", "en": "Lumenara", "kingdom": "silvamori", "type": "capital", "map": ""},
+  "uminavis": {"uk": "Умінавіс", "en": "Uminavis", "kingdom": "talassumi", "type": "capital", "map": ""},
+  "harenashi": {"uk": "Харенаші", "en": "Harenashi", "kingdom": "sabarema", "type": "capital", "map": ""}
+ },
+ "kingdoms": {
+  "mizavala": {"uk": "Мізавала", "en": "Mizavala"}, "feriyama": {"uk": "Феріяма", "en": "Feriyama"},
+  "silvamori": {"uk": "Сілвамори", "en": "Silvamori"}, "talassumi": {"uk": "Талассумі", "en": "Talassumi"},
+  "sabarema": {"uk": "Сабарема", "en": "Sabarema"}
+ }
+}

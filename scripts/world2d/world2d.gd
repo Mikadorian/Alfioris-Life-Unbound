@@ -14,7 +14,10 @@ const Creature2D = preload("res://scripts/world2d/creature2d.gd")
 const Interactable2D = preload("res://scripts/world2d/interactable2d.gd")
 const HUD = preload("res://scripts/ui/hud.gd")
 const GroundShader = preload("res://shaders/ground2d.shader")
-const MAP = "res://data/world2d/kavasato.json"
+const MAP = "res://data/world2d/kavasato.json"      # запасна карта, якщо локація без своєї
+const Regions = preload("res://scripts/systems/regions.gd")
+const Loading = preload("res://scripts/ui/loading.gd")
+var regions = {}
 
 export var menu_mode := false
 
@@ -72,7 +75,12 @@ var interior_rect = Rect2()
 
 func _ready() -> void:
 	VisualServer.set_default_clear_color(Color(0.04, 0.03, 0.03))
-	map = Art2D.load_json(MAP)
+	regions = Regions.data()
+	var loc = Regions.location(regions, Game.location)
+	if not Regions.is_open(regions, Game.location):
+		Game.location = str(regions.get("start", "kavasato"))
+		loc = Regions.location(regions, Game.location)
+	map = Art2D.load_json(str(loc.get("map", MAP)))
 	road_x = (map["road_ns"][0] + map["road_ns"][1]) / 2.0
 	road_y = (map["road_ew"][0] + map["road_ew"][1]) / 2.0
 	_build_ground()
@@ -99,6 +107,7 @@ func _ready() -> void:
 	add_child(camera)
 	_spawn_npcs()
 	_spawn_creatures()
+	_build_exits()
 	_build_ambience()
 	if menu_mode:
 		camera.position = Vector2(1180, 700)
@@ -135,7 +144,7 @@ func _ready() -> void:
 		_set_interior(in_interior)
 		camera.position = player.position
 		Game.time_running = true
-		Music.play("village")
+		Music.play(str(Regions.location(regions, Game.location).get("music", "village")))
 	camera.reset_smoothing()
 	Game.connect("hour_changed", self, "_on_hour")
 	Game.connect("season_changed", self, "_on_season")
@@ -916,6 +925,21 @@ func _on_player_attack(point: Vector2, dir: Vector2, kind := "staff") -> void:
 			_damage_creature(c, player.position, float(w.get("knock", 10)))
 			attack_hits += 1
 
+# Виходи з локації (кінці доріг). Відкрита локація — перехід із завантаженням; ще не створена — повідомлення.
+func _build_exits() -> void:
+	for ex in Regions.location(regions, Game.location).get("exits", []):
+		var pos = Vector2(ex["pos"][0], ex["pos"][1])
+		_interactable("travel", "exit_" + str(ex["id"]), "", pos, {"to": str(ex["to"]), "label": str(ex["en"] if I18n.lang == "en" else ex["uk"])}, null, 60.0)
+
+func travel(to: String) -> bool:
+	if not Regions.is_open(regions, to):
+		hud.show_toast(I18n.t("road_closed") % Regions.name_of(regions, to), "q_exclaim")
+		return false
+	Game.location = to
+	Game.save_game()
+	Loading.go("res://scenes/world2d.tscn")
+	return true
+
 func _cdata() -> Dictionary:
 	if combat_d == null:
 		combat_d = Combat.data()
@@ -1631,6 +1655,8 @@ func interact(it) -> void:
 			_sleep()
 		"hearth":
 			_open_cooking()
+		"travel":
+			travel(str(it.params["to"]))
 		"sit", "read", "drink", "wash", "lamp", "clock", "mirror", "look", "table", "map_table", "craft", "plant", "woodpile", "feast", "warm", "cook_other":
 			_use_furniture(it)
 		"npc":
@@ -2112,7 +2138,7 @@ func _show_main_dialogue(npc_id: String, text: String) -> void:
 	var lo = float(Game.loyalty.get(npc_id, 0.0))
 	if lo >= -39 and d.has("shop"):
 		opts.append({"id": "trade", "text": I18n.t("trade")})
-	opts.append({"id": "talk", "text": str(_topics_data().get("talk", "Поговорити"))})
+	opts.append({"id": "talk", "text": I18n.t("talk_topic")})
 	for qid in Quests.active_for(npc_id):
 		if Quests.ready(qid):
 			opts.push_front({"id": "qdone:" + qid, "text": "%s: %s" % [I18n.t("quest_turn_in"), Quests.t(Quests.defs[qid], "title")]})
@@ -2168,7 +2194,7 @@ func _show_topics(npc_id: String, text := "") -> void:
 	opts.append({"id": "topics_more", "text": str(td.get("other_topics", "Інші теми"))})
 	opts.append({"id": "back", "text": str(td.get("back", "Назад"))})
 	if text == "":
-		text = "…" if npc_temperament(npc_id) == "grumpy" else "Слухаю."
+		text = "…" if npc_temperament(npc_id) == "grumpy" else I18n.t("npc_listening")
 	var d: Dictionary = Data.npcs[npc_id]
 	hud.show_dialogue(_npc_display(npc_id), d.get("portrait", "portrait_m"), text, opts)
 
@@ -2183,7 +2209,7 @@ func _fill_npc(text: String, npc_id: String) -> String:
 	text = text.replace("{profession_l}", str(prof.get("назва", "")).to_lower())
 	text = text.replace("{profession_c}", str(prof.get("назва", "")))
 	text = text.replace("{prof_note}", str(prof.get("примітки", "")))
-	text = text.replace("{village}", "Кавасато")
+	text = text.replace("{village}", Regions.name_of(regions, Game.location))
 	text = text.replace("{capital}", str(k.get("столиця", "")))
 	text = text.replace("{famous}", str(k.get("славиться", "")).to_lower())
 	text = text.replace("{terrain}", str(k.get("місцевість", "")).to_lower())
@@ -2247,7 +2273,7 @@ func _topic_text(npc_id: String, t: String, more := false) -> String:
 				if str(e.get("сезон", "")) in [season_uk, "будь-який", "усі"] and (kk.find("Мізавала") >= 0 or kk == "усі"):
 					ev.append(e)
 			if ev.empty():
-				return "Тихо в нас. Нічого особливого."
+				return I18n.t("nothing_new")
 			var e2 = ev[Game.rng.randi() % ev.size()]
 			var el = _pick(td["event_lines"])
 			el = el.replace("{event_name}", str(e2.get("назва", ""))).replace("{event_name_l}", str(e2.get("назва", "")).to_lower())

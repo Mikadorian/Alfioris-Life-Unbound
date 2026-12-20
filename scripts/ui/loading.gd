@@ -7,19 +7,19 @@ const UITheme = preload("res://scripts/ui/ui_theme.gd")
 const DIR = "res://assets/ui/loading/"
 const MIN_TIME = 1.6
 const TIPS = [
-	"C або Ctrl — скрадатися: зайці й лисиці не помітять тебе здалеку.",
-	"Постав палицю на панель (Інвентар → «На панель») — і б'єш палицею, а не кулаком.",
-	"Q або права кнопка миші — з'їсти чи використати предмет у руці.",
-	"Скриня вдома — твій склад. Shift+клік перекладає все одразу.",
-	"Уночі хати зачинені. Відмичка відчинить замок, але сусіди можуть побачити.",
-	"Розмова з НПС відкриває випадкові теми — питай про свята, віру й новини.",
-	"Улюблений подарунок дає більше прихильності, ніж звичайний.",
-	"У грозу спершу блискавка, а грім — через кілька секунд.",
-	"F5 — швидке збереження, F9 — завантаження.",
-	"Стара сокира й вудка лежать у скрині вдома. Кайло продає коваль Ормонд.",
-	"Сокира в руці — бий по дереву. Вудка — стань лицем до річки й закинь (удар), а коли клюне — ще раз.",
-	"L — лягти просто на землю: витривалість відновлюється швидше.",
-	"Біля річки чути воду, а вдома — потріскування вогню.",
+	["C або Ctrl — скрадатися: зайці й лисиці не помітять тебе здалеку.", "C or Ctrl — sneak: hares and foxes won't notice you from afar."],
+	["J — журнал завдань. Над жителем зі справою для тебе — «!».", "J — quest journal. Villagers with a task for you show a «!»."],
+	["«Торгувати» в розмові відкриває крамницю: можна і купити, і продати.", "«Trade» in a conversation opens the shop: buy and sell."],
+	["Скриня вдома — твій склад. Shift+клік перекладає все одразу.", "The chest at home is your storage. Shift+click moves everything."],
+	["Уночі хати зачинені. Відмичка відчинить замок, але сусіди можуть побачити.", "Houses are locked at night. A lockpick opens them, but neighbours may see."],
+	["Кожен житель любить свої подарунки. Спитай «Розкажи про себе».", "Each villager has favourite gifts. Ask «Tell me about yourself»."],
+	["Книги на полицях вчать рецептів — дочитай до кінця.", "Books on the shelves teach recipes — read to the last page."],
+	["Узимку надворі холодно: зігрійся біля вогню або вдома.", "Winter is cold outside: warm up by a fire or indoors."],
+	["F5 — швидке збереження, F9 — завантаження.", "F5 — quick save, F9 — quick load."],
+	["Стара сокира й вудка лежать у скрині вдома. Кайло продає коваль Ормонд.", "An old axe and rod are in your chest at home. Ormond the smith sells pickaxes."],
+	["Ковадло, верстак і прядка — для ремесла. Рецепти відкриваються з рівнем.", "Anvil, workbench and spinning wheel are for crafting. Recipes unlock with skill."],
+	["L — лягти просто на землю: витривалість відновлюється швидше.", "L — lie down on the ground: stamina recovers faster."],
+	["Кожна навичка відкриває переваги — подивися у вікні навичок (K).", "Every skill unlocks perks — see the skills window (K)."],
 ]
 
 var target = ""
@@ -153,7 +153,8 @@ func _ready() -> void:
 	tip.add_constant_override("shadow_offset_x", 2)
 	tip.add_constant_override("shadow_offset_y", 2)
 	randomize()
-	tip.text = TIPS[randi() % TIPS.size()]
+	var tp = TIPS[randi() % TIPS.size()]
+	tip.text = tp[1] if I18n.lang == "en" else I18n.gender_text(tp[0])
 	root_c.add_child(tip)
 	_layout()
 	loader = ResourceLoader.load_interactive(target)

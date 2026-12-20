@@ -50,6 +50,8 @@ func prompt() -> String:
 			verb = I18n.t("sleep")
 		"hearth":
 			verb = I18n.t("cook")
+		"travel":
+			return "%s — %s" % [I18n.t("v_travel"), str(params.get("label", ""))]
 		"sit", "read", "drink", "wash", "lamp", "clock", "mirror", "look", "table", "map_table", "craft", "plant", "woodpile", "feast", "warm", "cook_other":
 			verb = I18n.t("v_" + kind)
 		_:

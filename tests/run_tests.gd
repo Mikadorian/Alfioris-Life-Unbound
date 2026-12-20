@@ -742,6 +742,25 @@ func _run() -> void:
 	Settings.preset = "medium"
 	Settings.apply(false)
 	check(world._sway_list.size() > 0 or world.seasonal.size() > 0, "sway list built lazily")
+	# 21. Регіони, рід героя, локалізація
+	var RG = load("res://scripts/systems/regions.gd")
+	var rd = RG.data()
+	check(RG.is_open(rd, "kavasato") and not RG.is_open(rd, "vitaura"), "only Kavasato is open; other lands are registered")
+	check(rd["kingdoms"].size() == 5, "five canon kingdoms registered")
+	var exits = 0
+	for it in world.interactables:
+		if is_instance_valid(it) and it.kind == "travel":
+			exits += 1
+	check(exits == 2, "village has two road exits")
+	check(not world.travel("vitaura") and Game.location == "kavasato", "closed road does not move the player")
+	check(Game.to_dict()["location"] == "kavasato", "location is saved")
+	Game.profile["gender"] = "m"
+	check(I18n.t("sit_on").begins_with("Сів"), "male hero gets masculine verbs", I18n.t("sit_on"))
+	Game.profile["gender"] = "f"
+	check(I18n.t("sit_on").begins_with("Сіла"), "female hero keeps feminine verbs")
+	I18n.set_lang("en")
+	check(I18n.t("road_closed").find("road") >= 0 and I18n.t("quest_ask") == "Can I help with anything?", "English strings exist")
+	I18n.set_lang("uk")
 	# 12a. Безпечне збереження: резервна копія, пошкоджений файл, міграція v1
 	Game.money = 77
 	check(Game.save_game(), "save ok")

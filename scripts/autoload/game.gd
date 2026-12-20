@@ -18,7 +18,8 @@ const SAVE_PATH = "user://saves/slot1.json"
 const SAVE_VERSION = 2          # 1 → 2: додано розділ "ext" (модулі: суспільство, економіка, квести…); v1 читається з міграцією
 const SAVE_BAK = "user://saves/slot1.bak.json"
 const SAVE_TMP = "user://saves/slot1.tmp.json"
-var savers = {}                 # ім'я → вузол із save_state() / load_state(d) / reset_state()
+var savers = {}
+var location = "kavasato"       # поточна локація (data/world2d/regions.json)                 # ім'я → вузол із save_state() / load_state(d) / reset_state()
 var last_load_error = ""
 
 # Константи часу: «Константи» → time_scale_hours_per_week = 1 (1 реальна година = 1 ігровий тиждень)
@@ -104,6 +105,7 @@ func reset_new_game(p: Dictionary) -> void:
 	for i in range(HOTBAR_SIZE):
 		hotbar.append("")
 	containers = {"chest_h0_f0": {"axe": 1, "fishing_rod": 1}}   # старі інструменти вдома
+	location = "kavasato"
 	for k in savers.keys():
 		if is_instance_valid(savers[k]):
 			savers[k].reset_state()
@@ -418,6 +420,7 @@ func to_dict() -> Dictionary:
 		"player_pos2d": [player_pos2d.x, player_pos2d.y],
 		"hotbar_selected": hotbar_selected, "hotbar": hotbar, "containers": containers, "unlocked": unlocked,
 		"ext": _ext_state(),
+		"location": location,
 	}
 
 # ---------------- Модулі, що зберігають свій стан ----------------
@@ -487,6 +490,7 @@ func from_dict(d: Dictionary) -> bool:
 	var hb = d.get("hotbar", [])
 	for i in range(HOTBAR_SIZE):
 		hotbar.append(str(hb[i]) if i < hb.size() and inventory.has(str(hb[i])) else "")
+	location = str(d.get("location", "kavasato"))
 	_ext_load(d.get("ext", {}))
 	return true
 
