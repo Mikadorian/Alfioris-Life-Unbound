@@ -325,5 +325,23 @@
   "weapon": "sword",
   "uk": "Залізний меч",
   "en": "Iron sword"
+ },
+ "club_stone": {
+  "icon": "club_stone",
+  "rarity": "common",
+  "price": 15,
+  "weight": 2.0,
+  "weapon": "club",
+  "uk": "Кийок",
+  "en": "Club"
+ },
+ "mace_flanged": {
+  "icon": "mace_flanged",
+  "rarity": "uncommon",
+  "price": 55,
+  "weight": 2.4,
+  "weapon": "mace",
+  "uk": "Булава",
+  "en": "Flanged mace"
  }
 }

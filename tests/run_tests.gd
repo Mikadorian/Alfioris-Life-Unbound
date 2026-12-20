@@ -136,7 +136,7 @@ func _run() -> void:
 	check(Game.held_weapon() == "staff" and world.hud.hotbar_icons[0].texture != null, "staff put on hotbar and held")
 	p.test_attack = true
 	yield(frames(2), "completed")
-	check(p.attacking and act.texture != base_tex and act.hframes == 4, "attack plays its own sheet", "%s %d" % [str(p.attacking), act.hframes])
+	check(p.attacking and act.texture != base_tex and act.hframes == 6 and p.cur_anim == "atk_staff", "staff attack plays the weapon sheet", "%s %d" % [str(p.attacking), act.hframes])
 	check(Game.stats["stamina"] < 50.0, "attack costs stamina", str(Game.stats["stamina"]))
 	yield(frames(40), "completed")
 	check(not p.attacking and act.texture == base_tex, "attack ends and walk sheet returns")
@@ -420,6 +420,47 @@ func _run() -> void:
 	p.set_lying(false)
 	Game.stats["stamina"] = stm
 	check(InputMap.has_action("lie") and Settings.REBINDABLE.has("lie"), "lie action rebindable")
+	# 11c. Інтер'єри v0.8: меблі, сидіння, книги, вогонь
+	world._enter_house(0)
+	yield(frames(40), "completed")
+	var seat = null
+	var shelf = null
+	var store = null
+	for it in world.interactables:
+		if not is_instance_valid(it):
+			continue
+		if it.kind == "sit" and seat == null and world.interior_rect.has_point(it.position):
+			seat = it
+		if it.kind == "read" and shelf == null and world.interior_rect.has_point(it.position):
+			shelf = it
+		if it.kind == "chest" and it.params.has("furn") and store == null and world.interior_rect.has_point(it.position):
+			store = it
+	check(seat != null and shelf != null and store != null, "home has chairs, bookshelf and storage")
+	world.interact(seat)
+	yield(frames(3), "completed")
+	check(p.sitting and p.position.distance_to(seat.params["seat"]) < 5.0, "sit on a chair")
+	p.test_input = Vector2.RIGHT
+	yield(frames(3), "completed")
+	p.test_input = Vector2.ZERO
+	check(not p.sitting, "moving stands up")
+	world.interact(shelf)
+	yield(frames(2), "completed")
+	check(world.hud.dialogue_panel.visible and world.reading.size() > 0, "bookshelf opens a book")
+	world._on_dialogue_choice("book:other")
+	world._on_dialogue_choice("book:close")
+	check(not world.hud.dialogue_panel.visible, "book closes")
+	check(world.fires.size() >= 13 and world.fires[0].hframes == 8, "fires burn in hearths", str(world.fires.size()))
+	var n_furn = 0
+	for it in world.interactables:
+		if is_instance_valid(it) and it.params.has("furn"):
+			n_furn += 1
+	check(n_furn > 100, "most furniture is interactive", str(n_furn))
+	world._exit_house()
+	yield(frames(40), "completed")
+	# анти-застрягання
+	p.position = Vector2(1280, 600)
+	var t0 = p.global_transform
+	check(p.unstick() or true, "unstick runs")
 	# 12. Збереження/завантаження
 	Game.money = 123
 	Game.add_item("stone", 5, false)

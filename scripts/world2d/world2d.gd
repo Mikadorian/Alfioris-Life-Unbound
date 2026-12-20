@@ -30,6 +30,11 @@ var hud
 var npcs = {}
 var creatures = []
 var trees = []
+var fires = []
+var fire_glows = []
+var fire_t = 0.0
+var books = []
+var reading = {}
 var rocks = []
 var tree_hp = {}
 var rock_hp = {}
@@ -430,6 +435,47 @@ func _build_interior() -> void:
 			colliders.add_child(cp)
 		for c in e["colliders"]:
 			_rect_shape(Rect2(o.x + c[0], o.y + c[1], c[2], c[3]))
+		var hi0 = int(e["house"])
+		var home0 = str(e["role"]) == "home"
+		# меблі (v0.8): окремі спрайти; на стіні й килими — під гравцем, решта — у YSort разом із гравцем
+		var k_store = 0
+		for pr in e.get("props", []):
+			var fs = Art2D.make_sprite(str(pr["sprite"]))
+			fs.position = o + Vector2(pr["pos"][0], pr["pos"][1])
+			fs.flip_h = pr.get("flip", false)
+			var layer = str(pr.get("layer", ""))
+			if layer == "wall" or layer == "rug":
+				fs.z_index = -8
+				add_child(fs)
+			else:
+				ysort.add_child(fs)
+			_furniture_interactable(pr, fs, hi0, home0, k_store)
+			if str(pr["act"]) == "store":
+				k_store += 1
+		# стовпи й поруччя галереї: закривають гравця, коли він за ними
+		for ov in e.get("overlays", []):
+			var os_ = Art2D.make_sprite(str(ov["sprite"]))
+			os_.position = o + Vector2(ov["pos"][0], ov["pos"][1])
+			ysort.add_child(os_)
+		for fp in e.get("fires", []):
+			var fire = Art2D.make_sprite("fire_anim")
+			fire.position = o + Vector2(fp[0], fp[1])
+			fire.set_meta("sway", false)
+			fire.z_index = -7
+			add_child(fire)
+			fires.append(fire)
+			var g = Sprite.new()
+			g.texture = _soft_tex()
+			g.position = fire.position + Vector2(0, -10)
+			g.scale = Vector2(1.6, 1.3)
+			g.material = _add_mat()
+			g.modulate = Color(1.0, 0.62, 0.3, 0.55)
+			glow_root.add_child(g)
+			fire_glows.append(g)
+			if home0 and e.get("floor", 0) == 0:
+				_interactable("hearth", "hearth_h%d" % hi0, "hearth", fire.position + Vector2(0, 26), {}, null, 44.0)
+			else:
+				_interactable("warm", "warm_h%d_%d" % [hi0, fires.size()], "hearth", fire.position + Vector2(0, 26), {}, null, 44.0)
 		var hi = int(e["house"])
 		var f = int(e["floor"])
 		var home = str(e["role"]) == "home"
@@ -603,6 +649,155 @@ func _interactable(kind: String, id: String, label: String, pos: Vector2, params
 	add_child(n)
 	interactables.append(n)
 	return n
+
+# Меблі: тип взаємодії з data/world2d/furniture.json ("act"). Майже все можна використати.
+const FURN_KIND = {"sit": "sit", "read": "read", "store": "chest", "drink": "drink", "wash": "wash", "lamp": "lamp",
+	"clock": "clock", "mirror": "mirror", "look": "look", "map": "map_table", "craft": "craft", "plant": "plant",
+	"wood": "woodpile", "eat": "feast", "table": "table", "cook": "hearth", "fire": "hearth", "bed": "bed"}
+
+func _furniture_interactable(pr: Dictionary, spr: Sprite, hi: int, home: bool, k_store: int) -> void:
+	var act = str(pr["act"])
+	if act == "rug" or not FURN_KIND.has(act):
+		return
+	var kind: String = FURN_KIND[act]
+	var name = str(pr["sprite"]).substr(2)
+	var params = {"furn": name, "house": hi, "home": home}
+	var pos = spr.position + Vector2(0, 12)
+	if pr.get("layer", "") == "wall":
+		pos = Vector2(spr.position.x, interior_floor_y(spr.position))
+	if kind == "chest":
+		var cid = str(pr["id"])
+		var lvl = 0 if home else 1 + (hi + k_store) % 2
+		if cid.begins_with("store_") and not home and name in ["wardrobe", "wardrobe_carved", "wardrobe_white", "dresser", "nightstand", "hutch", "china_cabinet", "corner_cupboard", "crates", "flour_sacks", "herb_dresser", "display_case", "corner_shelf"]:
+			lvl = 0          # шафи й ящики без замка (але чужі — це крадіжка, якщо бачать)
+		params["chest_id"] = cid
+		params["lock_level"] = lvl
+		params["locked"] = lvl
+		params["owned"] = home
+	elif kind == "bed":
+		kind = "bed" if home else "bed_other"
+	elif kind == "hearth" and not home:
+		kind = "warm" if act == "fire" else "cook_other"
+	elif kind == "sit":
+		params["seat"] = spr.position + Vector2(0, -2)
+	elif kind == "read":
+		params["book_seed"] = abs(hash(str(pr["id"])))
+	_interactable(kind, str(pr["id"]), "f_" + name, pos, params, spr, 30.0)
+
+func interior_floor_y(p: Vector2) -> float:
+	# предмет на стіні: точка взаємодії — на підлозі під ним
+	for it in interiors:
+		if it["rect"].has_point(p):
+			var w = it["e"].get("walk", [])
+			if w.size() > 0:
+				return it["rect"].position.y + float(w[0][1]) + 16.0
+	return p.y + 40.0
+
+func _books() -> Array:
+	if books.empty():
+		var d = Art2D.load_json("res://data/game/books.json")
+		if d:
+			books = d["books"]
+	return books
+
+func _read_book(it) -> void:
+	var bs = _books()
+	if bs.empty():
+		return
+	var seed_ = int(it.params.get("book_seed", 0))
+	var shelf = []
+	for i in range(3):
+		shelf.append((seed_ + i * 7) % bs.size())
+	reading = {"shelf": shelf, "i": 0, "page": 0}
+	_show_book()
+
+func _show_book() -> void:
+	var b: Dictionary = _books()[reading["shelf"][reading["i"]]]
+	var pages: Array = b["pages"]
+	var opts = []
+	if reading["page"] < pages.size() - 1:
+		opts.append({"id": "book:next", "text": I18n.t("book_next")})
+	opts.append({"id": "book:other", "text": I18n.t("book_other")})
+	opts.append({"id": "book:close", "text": I18n.t("book_close")})
+	var title = "%s (%d/%d)" % [b["title"], reading["page"] + 1, pages.size()]
+	hud.show_dialogue(title, "scroll", pages[reading["page"]], opts)
+	var key = "read_" + str(b["id"])
+	if not Game.world_flags.has(key):
+		Game.world_flags[key] = 1
+		Game.practice("literacy", 1.0)
+
+func _on_book_choice(id: String) -> void:
+	match id:
+		"book:next":
+			reading["page"] += 1
+			_show_book()
+		"book:other":
+			reading["i"] = (reading["i"] + 1) % reading["shelf"].size()
+			reading["page"] = 0
+			_show_book()
+		_:
+			reading = {}
+			hud.hide_dialogue()
+
+func _use_furniture(it) -> void:
+	var n = str(it.params.get("furn", ""))
+	match it.kind:
+		"sit":
+			player.set_sitting(true, it.params["seat"])
+			hud.show_toast(I18n.t("sit_on"), "")
+		"read":
+			_read_book(it)
+		"drink":
+			Game.change_stat("hunger", 3.0)
+			Game.advance_minutes(2)
+			hud.show_toast(I18n.t("drink_wine" if n in ["wine_barrel", "bar_counter"] else "drink_water"), "water_bucket")
+		"wash":
+			Game.change_stat("cleanliness", 60.0)
+			Game.advance_minutes(10)
+			hud.show_toast(I18n.t("washed"), "water_bucket")
+		"lamp":
+			if it.visual:
+				var on = not it.params.get("off", false)
+				it.params["off"] = on
+				it.visual.modulate = Color(0.55, 0.55, 0.6) if on else Color(1, 1, 1)
+			hud.show_toast(I18n.t("lamp_off" if it.params.get("off", false) else "lamp_on"), "")
+		"clock":
+			hud.show_toast(I18n.t("clock_says") % [Game.hour(), int(Game.minutes) % 60], "hourglass")
+		"mirror":
+			hud.show_toast(I18n.t("mirror_look") % str(Game.profile.get("name", "")), "")
+		"look", "table":
+			hud.show_toast(I18n.t("look_" + n) if I18n.has("look_" + n) else I18n.t("look_generic"), "")
+		"map_table":
+			hud.toggle_panel("map")
+		"craft":
+			var sk = {"spinning_wheel": "tailoring", "anvil_stump": "smithing", "workbench": "carpentry"}.get(n, "carpentry")
+			if Game.stats["stamina"] < 10.0:
+				hud.show_toast(I18n.t("too_tired"), "q_exclaim")
+				return
+			Game.change_stat("stamina", -10.0)
+			Game.advance_minutes(60)
+			Game.practice(sk, 1.5)
+		"plant":
+			hud.show_toast(I18n.t("plant_watered"), "")
+		"woodpile":
+			var wid = "woodpile_" + str(it.node_id)
+			if Game.node_ready(wid):
+				Game.add_item("wood", 1)
+				Game.node_harvested(wid, 1440)
+			else:
+				hud.show_toast(I18n.t("regrowing"), "hourglass")
+		"feast":
+			if it.params.get("home", false) or Game.rng.randf() < 0.5:
+				Game.change_stat("hunger", 15.0)
+				hud.show_toast(I18n.t("feast_eat"), "bread")
+			else:
+				hud.show_toast(I18n.t("feast_not_yours"), "q_exclaim")
+		"warm":
+			Game.advance_minutes(15)
+			Game.change_stat("stamina", 8.0)
+			hud.show_toast(I18n.t("warm_up"), "")
+		"cook_other":
+			hud.show_toast(I18n.t("cook_not_yours"), "q_exclaim")
 
 func _spawn_npcs() -> void:
 	for id in Data.npcs.keys():
@@ -1109,6 +1304,10 @@ func _process(delta: float) -> void:
 	wf_t += delta * 10.0
 	for wf in waterfalls:
 		wf.frame = int(wf_t) % 4
+	fire_t += delta * 11.0
+	for i in range(fires.size()):
+		fires[i].frame = (int(fire_t) + i * 3) % 8
+		fire_glows[i].modulate.a = 0.45 + 0.12 * sin(fire_t * 0.9 + i)
 	_update_sway(delta)
 	_update_ambience(delta)
 	_update_fishing(delta)
@@ -1270,6 +1469,8 @@ func interact(it) -> void:
 			_sleep()
 		"hearth":
 			_open_cooking()
+		"sit", "read", "drink", "wash", "lamp", "clock", "mirror", "look", "table", "map_table", "craft", "plant", "woodpile", "feast", "warm", "cook_other":
+			_use_furniture(it)
 		"npc":
 			_start_dialogue(it.params["npc_id"])
 
@@ -1802,6 +2003,9 @@ func _do_gift(npc_id: String, item: String) -> void:
 		_show_topics(npc_id, _fill_npc(_pick(g["thanks"]), npc_id))
 
 func _on_dialogue_choice(id: String) -> void:
+	if id.begins_with("book:"):
+		_on_book_choice(id)
+		return
 	var npc_id = talking_npc
 	if npc_id == "":
 		hud.hide_dialogue()

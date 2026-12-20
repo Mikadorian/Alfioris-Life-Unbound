@@ -39,7 +39,7 @@ func prompt() -> String:
 		"stairs":
 			verb = I18n.t("stairs_up") if int(params.get("to_floor", 0)) > int(params.get("floor", 0)) else I18n.t("stairs_down")
 		"chest":
-			verb = I18n.t("open_chest")
+			verb = I18n.t("open_chest") if not params.has("furn") or params["furn"].begins_with("chest") or params["furn"].begins_with("trunk") else I18n.t("v_open")
 			if int(params.get("locked", 0)) > 0:
 				return "%s — %s" % [I18n.t("chest_locked"), I18n.t("pick_lock") % Game.inventory.get("lockpick", 0)]
 		"bed_other":
@@ -50,6 +50,8 @@ func prompt() -> String:
 			verb = I18n.t("sleep")
 		"hearth":
 			verb = I18n.t("cook")
+		"sit", "read", "drink", "wash", "lamp", "clock", "mirror", "look", "table", "map_table", "craft", "plant", "woodpile", "feast", "warm", "cook_other":
+			verb = I18n.t("v_" + kind)
 		_:
 			verb = I18n.t("interact")
 	var title = I18n.t(label_key) if label_key != "" else ""

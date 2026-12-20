@@ -1,0 +1,497 @@
+{
+ "f_bed_simple": {
+  "act": "bed",
+  "w": 89,
+  "h": 70
+ },
+ "f_bed_quilt": {
+  "act": "bed",
+  "w": 89,
+  "h": 77
+ },
+ "f_bed_red": {
+  "act": "bed",
+  "w": 93,
+  "h": 77
+ },
+ "f_bed_canopy": {
+  "act": "bed",
+  "w": 106,
+  "h": 108
+ },
+ "f_bed_ornate": {
+  "act": "bed",
+  "w": 95,
+  "h": 84
+ },
+ "f_bed_canopy_red": {
+  "act": "bed",
+  "w": 105,
+  "h": 112
+ },
+ "f_bunk_bed": {
+  "act": "bed",
+  "w": 95,
+  "h": 105
+ },
+ "f_bed_green": {
+  "act": "bed",
+  "w": 90,
+  "h": 77
+ },
+ "f_hammock": {
+  "act": "bed",
+  "w": 71,
+  "h": 60
+ },
+ "f_cradle": {
+  "act": "look",
+  "w": 44,
+  "h": 38
+ },
+ "f_wardrobe": {
+  "act": "store",
+  "w": 61,
+  "h": 90
+ },
+ "f_wardrobe_carved": {
+  "act": "store",
+  "w": 63,
+  "h": 92
+ },
+ "f_dresser": {
+  "act": "store",
+  "w": 50,
+  "h": 52
+ },
+ "f_wardrobe_white": {
+  "act": "store",
+  "w": 59,
+  "h": 90
+ },
+ "f_china_cabinet": {
+  "act": "store",
+  "w": 62,
+  "h": 90
+ },
+ "f_corner_cupboard": {
+  "act": "store",
+  "w": 60,
+  "h": 88
+ },
+ "f_hutch": {
+  "act": "store",
+  "w": 53,
+  "h": 82
+ },
+ "f_herb_dresser": {
+  "act": "store",
+  "w": 49,
+  "h": 58
+ },
+ "f_nightstand": {
+  "act": "store",
+  "w": 29,
+  "h": 35
+ },
+ "f_coat_rack": {
+  "act": "look",
+  "w": 33,
+  "h": 70
+ },
+ "f_table_round": {
+  "act": "table",
+  "w": 45,
+  "h": 43
+ },
+ "f_table_small": {
+  "act": "table",
+  "w": 50,
+  "h": 43
+ },
+ "f_table_long": {
+  "act": "table",
+  "w": 64,
+  "h": 46
+ },
+ "f_desk": {
+  "act": "read",
+  "w": 51,
+  "h": 48
+ },
+ "f_desk_scroll": {
+  "act": "read",
+  "w": 68,
+  "h": 48
+ },
+ "f_secretary": {
+  "act": "read",
+  "w": 62,
+  "h": 68
+ },
+ "f_table_low": {
+  "act": "table",
+  "w": 48,
+  "h": 35
+ },
+ "f_table_stone": {
+  "act": "table",
+  "w": 65,
+  "h": 49
+ },
+ "f_table_feast": {
+  "act": "eat",
+  "w": 75,
+  "h": 54
+ },
+ "f_side_table": {
+  "act": "lamp",
+  "w": 29,
+  "h": 42
+ },
+ "f_chair": {
+  "act": "sit",
+  "w": 33,
+  "h": 52
+ },
+ "f_chair_tall": {
+  "act": "sit",
+  "w": 37,
+  "h": 60
+ },
+ "f_stool": {
+  "act": "sit",
+  "w": 24,
+  "h": 31
+ },
+ "f_armchair": {
+  "act": "sit",
+  "w": 48,
+  "h": 55
+ },
+ "f_throne": {
+  "act": "sit",
+  "w": 48,
+  "h": 68
+ },
+ "f_bench": {
+  "act": "sit",
+  "w": 42,
+  "h": 39
+ },
+ "f_sofa": {
+  "act": "sit",
+  "w": 64,
+  "h": 52
+ },
+ "f_rocking_chair": {
+  "act": "sit",
+  "w": 45,
+  "h": 55
+ },
+ "f_bar_stool": {
+  "act": "sit",
+  "w": 28,
+  "h": 42
+ },
+ "f_stone_bench": {
+  "act": "sit",
+  "w": 41,
+  "h": 36
+ },
+ "f_chest_iron": {
+  "act": "store",
+  "w": 44,
+  "h": 40
+ },
+ "f_chest_gold": {
+  "act": "store",
+  "w": 45,
+  "h": 42
+ },
+ "f_trunk": {
+  "act": "store",
+  "w": 42,
+  "h": 38
+ },
+ "f_crates": {
+  "act": "store",
+  "w": 61,
+  "h": 52
+ },
+ "f_barrel": {
+  "act": "drink",
+  "w": 33,
+  "h": 45
+ },
+ "f_wine_barrel": {
+  "act": "drink",
+  "w": 50,
+  "h": 50
+ },
+ "f_flour_sacks": {
+  "act": "store",
+  "w": 43,
+  "h": 42
+ },
+ "f_trunk_long": {
+  "act": "store",
+  "w": 45,
+  "h": 38
+ },
+ "f_laundry": {
+  "act": "wash",
+  "w": 34,
+  "h": 38
+ },
+ "f_chest_strong": {
+  "act": "store",
+  "w": 44,
+  "h": 40
+ },
+ "f_bookshelf": {
+  "act": "read",
+  "w": 51,
+  "h": 65
+ },
+ "f_bookshelf_tall": {
+  "act": "read",
+  "w": 60,
+  "h": 92
+ },
+ "f_book_ledge": {
+  "act": "read",
+  "w": 46,
+  "h": 35
+ },
+ "f_map_easel": {
+  "act": "map",
+  "w": 56,
+  "h": 68
+ },
+ "f_sword_rack": {
+  "act": "look",
+  "w": 52,
+  "h": 55
+ },
+ "f_dish_rack": {
+  "act": "look",
+  "w": 50,
+  "h": 50
+ },
+ "f_hat_stand": {
+  "act": "look",
+  "w": 36,
+  "h": 68
+ },
+ "f_display_case": {
+  "act": "store",
+  "w": 57,
+  "h": 80
+ },
+ "f_plant_stand": {
+  "act": "plant",
+  "w": 41,
+  "h": 58
+ },
+ "f_pot_rack": {
+  "act": "cook",
+  "w": 53,
+  "h": 50
+ },
+ "f_fireplace": {
+  "act": "fire",
+  "w": 58,
+  "h": 70
+ },
+ "f_stove": {
+  "act": "cook",
+  "w": 46,
+  "h": 60
+ },
+ "f_bread_oven": {
+  "act": "cook",
+  "w": 70,
+  "h": 65
+ },
+ "f_brazier": {
+  "act": "fire",
+  "w": 44,
+  "h": 42
+ },
+ "f_sink": {
+  "act": "wash",
+  "w": 68,
+  "h": 55
+ },
+ "f_kitchen_counter": {
+  "act": "cook",
+  "w": 61,
+  "h": 50
+ },
+ "f_bar_counter": {
+  "act": "drink",
+  "w": 65,
+  "h": 55
+ },
+ "f_camp_pot": {
+  "act": "cook",
+  "w": 53,
+  "h": 60
+ },
+ "f_corner_shelf": {
+  "act": "store",
+  "w": 64,
+  "h": 78
+ },
+ "f_fireplace_brick": {
+  "act": "fire",
+  "w": 64,
+  "h": 72
+ },
+ "f_candelabra": {
+  "act": "lamp",
+  "w": 29,
+  "h": 60
+ },
+ "f_chandelier": {
+  "act": "lamp",
+  "w": 76,
+  "h": 50
+ },
+ "f_wall_lantern": {
+  "act": "lamp",
+  "w": 26,
+  "h": 38
+ },
+ "f_oil_lamp": {
+  "act": "lamp",
+  "w": 25,
+  "h": 32
+ },
+ "f_grandfather_clock": {
+  "act": "clock",
+  "w": 41,
+  "h": 95
+ },
+ "f_mantel_clock": {
+  "act": "clock",
+  "w": 30,
+  "h": 38
+ },
+ "f_painting": {
+  "act": "look",
+  "w": 63,
+  "h": 50
+ },
+ "f_mirror": {
+  "act": "mirror",
+  "w": 39,
+  "h": 55
+ },
+ "f_mirror_stand": {
+  "act": "mirror",
+  "w": 41,
+  "h": 72
+ },
+ "f_rug_small": {
+  "act": "rug",
+  "w": 79,
+  "h": 42
+ },
+ "f_rug_round": {
+  "act": "rug",
+  "w": 95,
+  "h": 53
+ },
+ "f_rug_persian": {
+  "act": "rug",
+  "w": 113,
+  "h": 57
+ },
+ "f_bear_rug": {
+  "act": "rug",
+  "w": 93,
+  "h": 57
+ },
+ "f_tapestry": {
+  "act": "look",
+  "w": 67,
+  "h": 68
+ },
+ "f_banner": {
+  "act": "look",
+  "w": 46,
+  "h": 70
+ },
+ "f_curtains": {
+  "act": "look",
+  "w": 72,
+  "h": 68
+ },
+ "f_hanging_sign": {
+  "act": "look",
+  "w": 43,
+  "h": 48
+ },
+ "f_table_runner": {
+  "act": "rug",
+  "w": 69,
+  "h": 46
+ },
+ "f_quilt_wall": {
+  "act": "look",
+  "w": 63,
+  "h": 55
+ },
+ "f_fern": {
+  "act": "plant",
+  "w": 50,
+  "h": 50
+ },
+ "f_plant": {
+  "act": "plant",
+  "w": 35,
+  "h": 58
+ },
+ "f_hanging_plant": {
+  "act": "plant",
+  "w": 33,
+  "h": 55
+ },
+ "f_workbench": {
+  "act": "craft",
+  "w": 57,
+  "h": 58
+ },
+ "f_anvil_stump": {
+  "act": "craft",
+  "w": 42,
+  "h": 48
+ },
+ "f_spinning_wheel": {
+  "act": "craft",
+  "w": 52,
+  "h": 60
+ },
+ "f_fountain": {
+  "act": "drink",
+  "w": 63,
+  "h": 68
+ },
+ "f_folding_screen": {
+  "act": "look",
+  "w": 68,
+  "h": 70
+ },
+ "f_market_stall": {
+  "act": "look",
+  "w": 78,
+  "h": 78
+ },
+ "f_log_pile": {
+  "act": "wood",
+  "w": 54,
+  "h": 40
+ }
+}

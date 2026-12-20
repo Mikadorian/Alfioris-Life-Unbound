@@ -30,6 +30,53 @@
    "fps": 14,
    "loop": false,
    "hit_frame": 2
+  },
+  "atk_sword": {
+   "sheet": "w_sword",
+   "start": 0,
+   "frames": 6,
+   "fps": 14,
+   "loop": false,
+   "hit_frame": 3
+  },
+  "atk_bow": {
+   "sheet": "w_bow",
+   "start": 0,
+   "frames": 6,
+   "fps": 14,
+   "loop": false,
+   "hit_frame": 3
+  },
+  "atk_staff": {
+   "sheet": "w_staff",
+   "start": 0,
+   "frames": 6,
+   "fps": 14,
+   "loop": false,
+   "hit_frame": 3
+  },
+  "atk_club": {
+   "sheet": "w_club",
+   "start": 0,
+   "frames": 6,
+   "fps": 14,
+   "loop": false,
+   "hit_frame": 3
+  },
+  "atk_spear": {
+   "sheet": "w_spear",
+   "start": 0,
+   "frames": 6,
+   "fps": 14,
+   "loop": false,
+   "hit_frame": 3
+  },
+  "sit": {
+   "sheet": "sit",
+   "start": 0,
+   "frames": 1,
+   "fps": 1,
+   "loop": true
   }
  },
  "anchor": [
@@ -44,6 +91,60 @@
    "anchor": [
     40,
     82
+   ]
+  },
+  "w_sword": {
+   "png": "char_human_m_w_sword",
+   "hframes": 6,
+   "vframes": 4,
+   "anchor": [
+    75,
+    100
+   ]
+  },
+  "w_bow": {
+   "png": "char_human_m_w_bow",
+   "hframes": 6,
+   "vframes": 4,
+   "anchor": [
+    75,
+    100
+   ]
+  },
+  "w_staff": {
+   "png": "char_human_m_w_staff",
+   "hframes": 6,
+   "vframes": 4,
+   "anchor": [
+    75,
+    100
+   ]
+  },
+  "w_club": {
+   "png": "char_human_m_w_club",
+   "hframes": 6,
+   "vframes": 4,
+   "anchor": [
+    75,
+    100
+   ]
+  },
+  "w_spear": {
+   "png": "char_human_m_w_spear",
+   "hframes": 6,
+   "vframes": 4,
+   "anchor": [
+    75,
+    100
+   ]
+  },
+  "sit": {
+   "png": "char_human_m_sit",
+   "hframes": 1,
+   "vframes": 4,
+   "anchor": [
+    20,
+    63
    ]
   }
  }

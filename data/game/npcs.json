@@ -117,7 +117,9 @@
    "pickaxe",
    "smith_hammer",
    "nails",
-   "sword_iron"
+   "sword_iron",
+   "club_stone",
+   "mace_flanged"
   ],
   "schedule": [
    {

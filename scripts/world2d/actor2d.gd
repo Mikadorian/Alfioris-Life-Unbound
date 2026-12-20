@@ -13,6 +13,7 @@ var base = {}           # основний аркуш (texture/hframes/vframes/o
 var sheets = {}         # додаткові аркуші анімацій (attack…)
 var one_shot = ""       # анімація, що грає один раз (атака)
 var one_shot_done = true
+var hold_anim = ""       # поза, що тримається (сидіння)
 
 signal one_shot_frame(anim, frame)
 signal one_shot_finished(anim)
@@ -88,6 +89,8 @@ func animate(delta: float, moving: bool, speed_mul := 1.0) -> void:
 			_apply()
 			return
 	var a = "walk" if moving else "idle"
+	if hold_anim != "" and has_anim(hold_anim):
+		a = hold_anim
 	if a != anim:
 		anim = a
 		frame_t = 0.0

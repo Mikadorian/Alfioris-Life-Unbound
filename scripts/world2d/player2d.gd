@@ -12,7 +12,13 @@ signal lie_changed(on)
 const Held2D = preload("res://scripts/world2d/held2d.gd")
 var held: Sprite
 var lying = false
-var busy_tool = false        # рибалить тощо — рух заблоковано
+var busy_tool = false
+var attack_t = 0.0
+var staff_sheet = false
+var cur_anim = ""
+var stuck_t = 0.0
+var sitting = false
+var stand_pos = Vector2.ZERO        # рибалить тощо — рух заблоковано
 
 const ATTACK_COST = 4.0
 const ATTACK_REACH = 30.0
@@ -90,6 +96,26 @@ func facing_dir() -> Vector2:
 func facing_name() -> String:
 	return str(actor.meta["directions"][actor.facing])
 
+# Сісти на стілець/лаву/крісло: героїня стає на сидіння, обличчям до глядача; рух — встати.
+func set_sitting(on: bool, seat := Vector2.ZERO) -> void:
+	if on == sitting:
+		return
+	sitting = on
+	if on:
+		stand_pos = position
+		position = seat + Vector2(0, 3)      # трохи перед сидінням, щоб фігура була поверх стільця
+		actor.face_vector(Vector2.DOWN)
+		actor.position = Vector2(0, -4) if actor.has_anim("sit") else Vector2(0, -10)
+		actor.hold_anim = "sit"
+		collision_layer = 0
+		collision_mask = 0
+	else:
+		position = stand_pos
+		actor.hold_anim = ""
+		actor.position = Vector2.ZERO
+		collision_layer = 1
+		collision_mask = 1
+
 func set_lying(on: bool) -> void:
 	if on == lying or (on and (attacking or busy_tool)):
 		return
@@ -105,46 +131,90 @@ func attack() -> bool:
 	if lying:
 		set_lying(false)
 		return false
+	if sitting:
+		set_sitting(false)
+		return false
 	var tl = str(Data.items.get(Game.held_item(), {}).get("tool", ""))
 	if tl == "rod":
 		emit_signal("use_tool", "rod")
 		return true
-	var staff = Game.held_weapon() == "staff" and actor.has_anim("attack")
-	var cost = ATTACK_COST if staff else PUNCH_COST
+	var wt = Game.held_weapon()
+	var wanim = {"sword": "atk_sword", "knife": "atk_sword", "dagger": "atk_sword", "bow": "atk_bow", "staff": "atk_staff",
+		"club": "atk_club", "mace": "atk_club", "spear": "atk_spear"}.get(wt, "")
+	if wanim != "" and not actor.has_anim(wanim):
+		wanim = "attack" if wt == "staff" and actor.has_anim("attack") else ""
+	var staff_w = wanim != ""
+	var staff = staff_w          # є окрема анімація зброї — предмет у руці ховаємо, його малює аркуш
+	var cost = ATTACK_COST if staff_w else PUNCH_COST
 	if attacking or attack_cd > 0.0 or Game.stats.get("stamina", 0.0) < cost:
 		return false
 	attacking = true
-	attack_kind = "staff" if staff else "punch"
+	attack_t = 0.0
+	attack_kind = "punch"
+	if wt == "staff":
+		attack_kind = "staff"
+	elif wt in ["sword", "knife", "dagger"]:
+		attack_kind = "blade"
+	elif wt == "bow":
+		attack_kind = "bow"
+	elif wt != "":
+		attack_kind = wt
+	staff_sheet = staff
 	if tl in ["axe", "pickaxe", "hammer"]:
 		attack_kind = tl
-	elif Game.held_weapon() in ["sword", "knife"]:
-		attack_kind = "blade"
-	if attack_kind != "punch" and attack_kind != "staff":
-		held.start_swing()
+		staff = false
+		staff_sheet = false
+		wanim = ""
+	if not staff and attack_kind != "punch":
+		held.start_swing()          # немає окремої анімації — махаємо предметом у руці
 	attack_cd = 0.15
 	Game.stats["stamina"] = max(0.0, Game.stats["stamina"] - cost)
 	if swoosh and swoosh.stream:
-		swoosh.pitch_scale = rand_range(0.92, 1.08) * (1.0 if staff else 1.35)
-		swoosh.volume_db = -6.0 if staff else -11.0
+		swoosh.pitch_scale = rand_range(0.92, 1.08) * (1.0 if staff_w else 1.35)
+		swoosh.volume_db = -6.0 if staff_w else -11.0
 		swoosh.play()
-	if not actor.play_once("attack" if staff else "punch"):
-		_on_attack_frame(attack_kind, 1)
+	cur_anim = wanim if staff else "punch"
+	if not actor.play_once(cur_anim):
+		_on_attack_frame("punch", 1)
 		yield(get_tree().create_timer(0.25), "timeout")
-		_on_attack_done(attack_kind)
+		attacking = false
 	return true
 
+# Якщо гравець тисне рух, а з місця не зрушує понад 1,5 с (затиснуло між деревами, тваринами тощо) —
+# шукаємо найближче вільне місце й ставимо туди.
+func _anti_stuck(delta: float, inp: Vector2, p0: Vector2) -> void:
+	if inp.length() < 0.5 or position.distance_to(p0) > 0.3:
+		stuck_t = 0.0
+		return
+	stuck_t += delta
+	if stuck_t < 1.5:
+		return
+	stuck_t = 0.0
+	unstick()
+
+func unstick() -> bool:
+	var t = global_transform
+	for r2 in [8, 14, 20, 28, 36, 48, 64]:
+		for i in range(16):
+			var off2 = Vector2(r2, 0).rotated(i * PI / 8.0)
+			var tt2 = t
+			tt2.origin = t.origin + off2
+			if not test_move(tt2, Vector2(3, 0)) and not test_move(tt2, Vector2(-3, 0)) and not test_move(tt2, Vector2(0, 3)) and not test_move(tt2, Vector2(0, -3)):
+				position += off2
+				return true
+	return false
+
 func _on_attack_frame(name: String, f: int) -> void:
-	if not (name in ["attack", "punch", "staff"]):
+	if not (name in ["attack", "punch"] or name.begins_with("atk_")):
 		return
 	var hf = int(actor.meta.get("animations", {}).get(name, {}).get("hit_frame", 1))
 	if f == hf:
 		var d = facing_dir()
-		var reach = PUNCH_REACH if attack_kind == "punch" else ATTACK_REACH
+		var reach = PUNCH_REACH if attack_kind == "punch" else (ATTACK_REACH * 2.5 if attack_kind == "bow" else ATTACK_REACH)
 		emit_signal("attack_hit", position + Vector2(0, -12) + d * reach, d, attack_kind)
 
-func _on_attack_done(name: String) -> void:
-	if name in ["attack", "punch", "staff"]:
-		attacking = false
+func _on_attack_done(_name: String) -> void:
+	attacking = false
 
 func _physics_process(delta: float) -> void:
 	var inp = test_input
@@ -168,11 +238,21 @@ func _physics_process(delta: float) -> void:
 		set_lying(not lying)
 	if lying and inp.length() > 0.1 and input_enabled:
 		set_lying(false)
+	if sitting:
+		if inp.length() > 0.1 and input_enabled:
+			set_sitting(false)
+		inp = Vector2.ZERO
+		Game.stats["stamina"] = min(100.0, Game.stats["stamina"] + 8.0 * delta)
 	# предмет у руці
 	var hid = Game.held_item()
 	if held.item != hid:
 		held.set_item(hid)
-	held.visible = held.texture != null and not lying and not (attacking and attack_kind == "staff")
+	held.visible = held.texture != null and not lying and not (attacking and staff_sheet)
+	# запобіжник: атака не може «зависнути» і заблокувати керування
+	if attacking:
+		attack_t += delta
+		if attack_t > 1.2:
+			attacking = false
 	held.tick(delta, facing_name())
 	if lying or busy_tool:
 		inp = Vector2.ZERO
@@ -186,8 +266,10 @@ func _physics_process(delta: float) -> void:
 		speed = walk_speed * 0.5
 	if Game.carried_weight() > Game.carry_capacity():
 		speed *= 0.6
+	var p0 = position
 	velocity = move_and_slide(inp * speed)
 	var moving = velocity.length() > 8.0
+	_anti_stuck(delta, inp, p0)
 	if inp.length() > 0.1:
 		actor.face_vector(inp)
 	actor.animate(delta, moving, 1.5 if running else (0.6 if sneaking else 1.0))
