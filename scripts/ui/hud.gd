@@ -67,6 +67,7 @@ func _ready() -> void:
 	_build_dialogue()
 	_build_inventory()
 	_build_chest()
+	_build_shop()
 	_build_skills()
 	_build_map()
 	_build_cook()
@@ -373,6 +374,97 @@ func _build_chest() -> void:
 			chest_right = g
 	chest_info = UITheme.label(I18n.t("chest_hint"), 15)
 	vb.add_child(chest_info)
+
+# ---------------------------------------------------------------- крамниця (купити / продати)
+var shop_panel: Control
+var shop_npc = ""
+var shop_left: GridContainer
+var shop_right: GridContainer
+var shop_info: Label
+var shop_money: Label
+signal shop_closed
+
+func _build_shop() -> void:
+	var r = _modal(I18n.t("shop_title"), Vector2(820, 470))
+	shop_panel = r[0]
+	var vb: VBoxContainer = r[1]
+	shop_money = UITheme.label("", 18, "body", UITheme.GOLD)
+	vb.add_child(shop_money)
+	var hb = HBoxContainer.new()
+	hb.add_constant_override("separation", 24)
+	vb.add_child(hb)
+	for side in [0, 1]:
+		var col = VBoxContainer.new()
+		col.add_child(UITheme.label(I18n.t("shop_goods") if side == 0 else I18n.t("shop_sell"), 18, "caps", UITheme.GOLD))
+		var sc = ScrollContainer.new()
+		sc.rect_min_size = Vector2(380, 300)
+		col.add_child(sc)
+		var g = GridContainer.new()
+		g.columns = 5
+		g.add_constant_override("hseparation", 5)
+		g.add_constant_override("vseparation", 5)
+		sc.add_child(g)
+		hb.add_child(col)
+		if side == 0:
+			shop_left = g
+		else:
+			shop_right = g
+	shop_info = UITheme.label(I18n.t("shop_hint"), 15)
+	shop_info.autowrap = true
+	vb.add_child(shop_info)
+
+func show_shop(npc: String) -> void:
+	close_panels()
+	shop_npc = npc
+	shop_panel.get_meta("title_label").text = "%s — %s" % [I18n.t("shop_title"), Society.full_name(npc)]
+	shop_panel.visible = true
+	shop_info.text = I18n.t("shop_hint")
+	refresh_shop()
+
+func _shop_btn(id: String, n: int, price: int, buying: bool, ok: bool) -> Button:
+	var b = Button.new()
+	b.rect_min_size = Vector2(70, 70)
+	b.icon = Data.item_icon(id)
+	b.expand_icon = true
+	b.hint_tooltip = "%s — %d" % [Data.item_name(id), price]
+	b.add_stylebox_override("normal", UITheme.flat(Color(0.06, 0.05, 0.05, 0.9), UITheme.GOLD_DIM if ok else Color(0.3, 0.25, 0.2), 2, 4, 4))
+	b.modulate = Color(1, 1, 1) if ok else Color(0.55, 0.55, 0.55)
+	b.connect("gui_input", self, "_on_shop_slot", [id, buying])
+	var cnt = UITheme.label(str(n), 13, "title", UITheme.INK)
+	cnt.rect_position = Vector2(4, 2)
+	b.add_child(cnt)
+	var pr = UITheme.label(str(price) if price > 0 else "—", 13, "title", UITheme.GOLD)
+	pr.rect_position = Vector2(42, 50)
+	b.add_child(pr)
+	return b
+
+func refresh_shop() -> void:
+	if shop_panel == null or not shop_panel.visible:
+		return
+	for g in [shop_left, shop_right]:
+		for c in g.get_children():
+			c.queue_free()
+	for id in Data.npcs[shop_npc].get("shop", []):
+		var q = Economy.qty(shop_npc, id)
+		shop_left.add_child(_shop_btn(id, q, Economy.buy_price(shop_npc, id), true, q > 0))
+	for id in Game.inventory_order:
+		var sp = Economy.sell_price(shop_npc, id)
+		shop_right.add_child(_shop_btn(id, Game.inventory[id], sp, false, sp > 0))
+	shop_money.text = I18n.t("shop_money") % [Game.money, Economy.npc_purse(shop_npc)]
+
+func _on_shop_slot(ev: InputEvent, id: String, buying: bool) -> void:
+	if not (ev is InputEventMouseButton and ev.pressed and ev.button_index == BUTTON_LEFT):
+		return
+	var n = 5 if ev.shift else 1
+	var err = Economy.buy(shop_npc, id, n) if buying else Economy.sell(shop_npc, id, n)
+	if err != "":
+		shop_info.text = I18n.t(err)
+		if err == "out_of_stock" and not Economy.in_season(id):
+			shop_info.text = I18n.t("not_in_season")
+	else:
+		shop_info.text = "%s: %s" % [I18n.t("bought" if buying else "sold"), Data.item_name(id)]
+	refresh_shop()
+	refresh_inventory()
 
 func show_chest(cid: String) -> void:
 	close_panels()
@@ -706,10 +798,10 @@ func _on_dialogue_btn(id) -> void:
 
 # ---------------------------------------------------------------- панелі
 func any_panel_open() -> bool:
-	return inventory_panel.visible or skills_panel.visible or map_panel.visible or pause_panel.visible or cook_panel.visible or (chest_panel != null and chest_panel.visible) or (settings_panel != null and settings_panel.visible)
+	return inventory_panel.visible or skills_panel.visible or map_panel.visible or pause_panel.visible or cook_panel.visible or (chest_panel != null and chest_panel.visible) or (shop_panel != null and shop_panel.visible) or (settings_panel != null and settings_panel.visible)
 
 func close_panels() -> void:
-	for p in [inventory_panel, skills_panel, map_panel, pause_panel, cook_panel, chest_panel]:
+	for p in [inventory_panel, skills_panel, map_panel, pause_panel, cook_panel, chest_panel, shop_panel]:
 		if p:
 			p.visible = false
 	if settings_panel:

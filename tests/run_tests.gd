@@ -512,6 +512,40 @@ func _run() -> void:
 	check(ssd["ext"].has("society") and ssd["ext"]["society"]["rumors"].size() > 0, "society state is saved")
 	snb.say("Тест")
 	check(snb.bubble.visible, "NPC speech bubble shows")
+	# 14. Економіка: запаси, продаж, насичення, гаманець торговця, ліміт роботи, немає петлі прибутку
+	var E = eco()
+	E.reset_state()
+	var q0 = E.qty("baker_teobald", "bread")
+	Game.money = 500
+	check(E.buy("baker_teobald", "bread", q0) == "" and E.qty("baker_teobald", "bread") == 0, "buying empties stock", str(q0))
+	check(E.buy("baker_teobald", "bread") == "out_of_stock", "out of stock refused")
+	Game.add_item("fish_trout", 10, false)
+	var p1 = E.sell_price("fisher_ravenar", "fish_trout")
+	E.sell("fisher_ravenar", "fish_trout", 5)
+	var p2 = E.sell_price("fisher_ravenar", "fish_trout")
+	check(p1 > 0 and p2 < p1, "selling the same item lowers its price", "%d -> %d" % [p1, p2])
+	check(E.sell("tailor_adelin", "fish_trout") == "not_buying", "tailor does not buy fish")
+	var loop_ok = true
+	for npc in E.merchants():
+		for it in Data.npcs[npc].get("shop", []):
+			for npc2 in E.merchants():
+				if E.sell_price(npc2, it) >= E.buy_price(npc, it) and E.sell_price(npc2, it) > 0:
+					loop_ok = false
+	check(loop_ok, "no buy-low/sell-high loop between merchants")
+	E.purse["fisher_ravenar"] = 0
+	check(E.sell("fisher_ravenar", "fish_trout") == "merchant_poor", "merchant purse limits selling")
+	var w0 = E.work_done
+	E.work_day = Game.day_index()
+	E.work_done = 3
+	check(not E.can_work(), "work limited per day")
+	E.restocked["baker_teobald"] = Game.day_index() - 5
+	E._on_day(0)
+	check(E.qty("baker_teobald", "bread") > 0 and E.npc_purse("fisher_ravenar") > 0, "restock and purse refill next days")
+	check(Game.to_dict()["ext"].has("economy"), "economy state is saved")
+	world.hud.show_shop("baker_teobald")
+	yield(frames(3), "completed")
+	check(world.hud.shop_panel.visible and world.hud.shop_left.get_child_count() == 4, "shop window lists goods")
+	world.hud.close_panels()
 	# 12a. Безпечне збереження: резервна копія, пошкоджений файл, міграція v1
 	Game.money = 77
 	check(Game.save_game(), "save ok")
@@ -611,6 +645,9 @@ func _find(world, kind: String):
 		if is_instance_valid(it) and it.kind == kind:
 			return it
 	return null
+
+func eco():
+	return root.get_node("Economy")
 
 func soc():
 	return root.get_node("Society")

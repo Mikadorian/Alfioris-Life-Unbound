@@ -1907,12 +1907,8 @@ func _show_main_dialogue(npc_id: String, text: String) -> void:
 	var d: Dictionary = Data.npcs[npc_id]
 	var opts = []
 	var lo = float(Game.loyalty.get(npc_id, 0.0))
-	if lo >= -39:
-		for it in d.get("shop", []):
-			var price = Data.item_price(it, max(lo, 0.0))
-			opts.append({"id": "buy:" + it, "text": "%s %s (%d)" % [I18n.t("buy"), Data.item_name(it).to_lower(), price]})
-			if opts.size() >= 2:
-				break
+	if lo >= -39 and d.has("shop"):
+		opts.append({"id": "trade", "text": I18n.t("trade")})
 	opts.append({"id": "talk", "text": str(_topics_data().get("talk", "Поговорити"))})
 	opts.append({"id": "news", "text": I18n.t("ask_news")})
 	opts.append({"id": "about", "text": I18n.t("ask_about")})
@@ -2122,9 +2118,14 @@ func _do_work(npc_id: String) -> void:
 	if Game.stats["stamina"] < 20.0:
 		_show_topics(npc_id, str(w["tired"]))
 		return
+	if not Economy.can_work():
+		_show_topics(npc_id, I18n.t("no_more_work"))
+		return
 	Game.advance_minutes(60)
 	Game.change_stat("stamina", -18.0)
-	var pay = 8 + Game.rng.randi() % 7
+	var prof0 = Data.row("professions", str(Data.npcs[npc_id].get("profession", "")))
+	var k0 = str(prof0.get("ключові навички", "")).split(",")[0].strip_edges()
+	var pay = Economy.work_pay(npc_id, float(Game.skills.get(k0, 0.0)))
 	Game.add_money(pay)
 	Game.change_loyalty(npc_id, 3.0)
 	Society.deed("help", npc_id, npc_id)
@@ -2176,6 +2177,10 @@ func _on_dialogue_choice(id: String) -> void:
 		return
 	if id.begins_with("buy:"):
 		buy_item(npc_id, id.substr(4))
+	elif id == "trade":
+		var tn = npc_id
+		_end_dialogue()
+		hud.show_shop(tn)
 	elif id == "news":
 		var rn = Society.rumor_for(npc_id)
 		_show_main_dialogue(npc_id, str(rn.get("text", "…")))
@@ -2207,15 +2212,11 @@ func _on_dialogue_choice(id: String) -> void:
 		_end_dialogue()
 
 func buy_item(npc_id: String, item: String) -> bool:
-	var lo = float(Game.loyalty.get(npc_id, 0.0))
-	var price = Data.item_price(item, max(lo, 0.0))
-	if Game.money < price:
+	var err = Economy.buy(npc_id, item, 1)
+	if err != "":
 		if hud:
-			_show_main_dialogue(npc_id, I18n.t("not_enough_money"))
+			_show_main_dialogue(npc_id, I18n.t(err))
 		return false
-	Game.add_money(-price)
-	Game.add_item(item, 1)
-	Game.practice("trading")
 	Game.change_loyalty(npc_id, 1.0)
 	if hud:
 		var thanks = _fill(pick_line(["подяка"], npc_id, _npc_tags(npc_id)), npc_id)

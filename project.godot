@@ -30,6 +30,7 @@ Game="*res://scripts/autoload/game.gd"
 Music="*res://scripts/autoload/music.gd"
 Cursors="*res://scripts/autoload/cursors.gd"
 Society="*res://scripts/systems/society.gd"
+Economy="*res://scripts/systems/economy.gd"
 
 [debug]
 
