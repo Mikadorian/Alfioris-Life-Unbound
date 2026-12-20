@@ -608,6 +608,54 @@ func _run() -> void:
 	yield(frames(2), "completed")
 	check(world.hud.skills_list.get_child_count() > 40, "skills panel lists perks")
 	world.hud.close_panels()
+	# 17. Квести: прийняти, прогрес від подій, здати, відмова, провал, щоденні, збереження
+	var QS = qst()
+	QS.reset_state()
+	check(QS.is_active("new_home"), "intro quest starts with a new game")
+	for nid in ["farmer_livia", "smith_ormond", "fisher_ravenar"]:
+		QS.notify("talk", nid)
+	check(QS.ready("new_home"), "talking to 3 villagers completes the intro")
+	var m0 = Game.money
+	check(QS.turn_in("new_home") and Game.money == m0 + 15 and QS.is_done("new_home"), "turn in gives reward")
+	Game.loyalty["fisher_ravenar"] = 12.0
+	check(QS.available_for("fisher_ravenar").has("first_catch"), "fisher offers a quest to an acquaintance")
+	QS.accept("first_catch")
+	for k in range(3):
+		QS.notify("catch", "fish_carp", 1)
+	check(QS.ready("first_catch"), "catching 3 fish completes the goal")
+	QS.turn_in("first_catch")
+	check(Game.world_flags.has("recipe_grilled_fish"), "quest reward unlocks a recipe")
+	Game.loyalty["alchemist_mirana"] = 12.0
+	QS.accept("fresh_mint")
+	QS.state["fresh_mint"]["day"] = Game.day_index() - 5
+	QS._on_day(0)
+	check(QS.state["fresh_mint"]["status"] == "failed", "deadline fails the quest")
+	Game.loyalty["tailor_adelin"] = 12.0
+	QS.accept("apron_cloth")
+	check(not QS.ready("apron_cloth"), "deliver goal waits for crafting")
+	Game.add_item("flax", 3, false)
+	world.craft("spinning_wheel", "cloth")
+	check(QS.ready("apron_cloth"), "crafting + having cloth completes both goals")
+	var cl0 = int(Game.inventory.get("cloth", 0))
+	QS.turn_in("apron_cloth")
+	check(int(Game.inventory.get("cloth", 0)) == cl0 - 1, "delivered item is taken")
+	Game.loyalty["baker_teobald"] = 12.0
+	var did = QS.todays_daily("baker_teobald")
+	check(did != "", "baker has a daily errand")
+	Game.loyalty["hunter_orvelin"] = 12.0
+	QS.accept("fox_scare")
+	QS.notify("visit", "forest_edge")
+	QS.notify("hit", "fox")
+	check(QS.ready("fox_scare"), "visit + hit goals complete")
+	QS.abandon("fox_scare")
+	check(QS.state["fox_scare"]["status"] == "failed", "abandon marks failed")
+	var qd = Game.to_dict()
+	check(qd["ext"]["quests"]["state"].has("first_catch"), "quest progress is saved")
+	world.hud.toggle_panel("journal")
+	yield(frames(2), "completed")
+	check(world.hud.journal_panel.visible and world.hud.journal_list.get_child_count() > 3, "journal shows quests")
+	world.hud.close_panels()
+	check(InputMap.has_action("journal"), "journal key bound")
 	# 12a. Безпечне збереження: резервна копія, пошкоджений файл, міграція v1
 	Game.money = 77
 	check(Game.save_game(), "save ok")
@@ -707,6 +755,9 @@ func _find(world, kind: String):
 		if is_instance_valid(it) and it.kind == kind:
 			return it
 	return null
+
+func qst():
+	return root.get_node("Quests")
 
 func eco():
 	return root.get_node("Economy")

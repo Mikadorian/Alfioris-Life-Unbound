@@ -907,6 +907,7 @@ func _on_player_attack(point: Vector2, dir: Vector2, kind := "staff") -> void:
 	for c in creatures:
 		if c.is_inside_tree() and c.position.distance_to(point) < r:
 			c.hit(player.position)
+			Quests.notify("hit", c.creature_id)
 			Game.practice(Progression.weapon_skill(Game.held_weapon(), _perks()), 0.8)
 			attack_hits += 1
 
@@ -1487,6 +1488,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		hud.toggle_panel("inventory")
 	elif event.is_action_pressed("skills") and not hud.dialogue_panel.visible:
 		hud.toggle_panel("skills")
+	elif event.is_action_pressed("journal") and not hud.dialogue_panel.visible:
+		hud.toggle_panel("journal")
 	elif event.is_action_pressed("map") and not hud.dialogue_panel.visible:
 		hud.toggle_panel("map")
 	elif event.is_action_pressed("quicksave"):
@@ -1625,6 +1628,7 @@ func _chop(point: Vector2) -> bool:
 		return true
 	var n = 2 + Game.rng.randi() % 2 + int(float(Game.skills.get("woodcutting", 0.0)) / 25.0)
 	Game.add_item("wood", n)
+	Quests.notify("chop", "", 1)
 	Game.practice("woodcutting", 1.5)
 	Game.node_harvested(best["id"], 1440 * 4)
 	_refresh_trees()
@@ -1654,6 +1658,7 @@ func _mine(point: Vector2) -> bool:
 	if Game.rng.randf() < Progression.coal_chance() + (0.25 if Society.tip_active("coal_luck") else 0.0):
 		Game.add_item("coal", 1)
 	Game.practice("mining", 1.2)
+	Quests.notify("mine", "", 1)
 	Game.node_harvested(best["id"], 720)
 	return true
 
@@ -1746,6 +1751,7 @@ func _reel() -> void:
 				break
 		Game.add_item(fish, 2 if sk >= 60 and Game.rng.randf() < 0.15 else 1)
 		play_fx("splash_anim", fishing["base"], 10.0)
+		Quests.notify("catch", fish, 1)
 		Game.practice("fishing", 1.5)
 		last_catch = fish
 	else:
@@ -1767,6 +1773,10 @@ func _update_social(delta: float) -> void:
 	if social_t < 1.0 or menu_mode or in_interior:
 		return
 	social_t = 0.0
+	for sp in Quests.visit_targets():
+		if info["spots"].has(sp) and player.position.distance_to(info["spots"][sp]) < 90.0:
+			Quests.notify("visit", sp)
+	_update_quest_markers()
 	var ids = npcs.keys()
 	for a in ids:
 		var na = npcs[a]
@@ -1800,6 +1810,38 @@ func _update_social(delta: float) -> void:
 			var tm = get_tree().create_timer(1.8)
 			tm.connect("timeout", nb, "say", [Society.chatter_line(b, a), 2.6, 22.0 if abs(na.position.x - nb.position.x) < 120.0 else 0.0])
 			break
+
+# Мітки завдань: «!» над жителем із новим завданням, «★» — можна здати, над точкою «прийти сюди» — зірка.
+var spot_markers = {}
+
+func _update_quest_markers() -> void:
+	var gives = Quests.give_targets()
+	for id in npcs.keys():
+		var m = ""
+		for q in Quests.active_for(id):
+			if Quests.ready(q):
+				m = "q_star"
+		if m == "" and gives.has(id):
+			m = "q_star"
+		if m == "" and not Quests.available_for(id).empty():
+			m = "q_exclaim"
+		npcs[id].set_marker(m)
+	var want = Quests.visit_targets()
+	for sp in spot_markers.keys():
+		if not want.has(sp):
+			spot_markers[sp].queue_free()
+			spot_markers.erase(sp)
+	for sp2 in want:
+		if not spot_markers.has(sp2) and info["spots"].has(sp2):
+			var mk = Sprite.new()
+			mk.texture = Data.load_icon("q_star")
+			mk.scale = Vector2(0.5, 0.5)
+			mk.position = info["spots"][sp2] + Vector2(0, -30)
+			mk.z_index = 50
+			add_child(mk)
+			spot_markers[sp2] = mk
+	for sp3 in spot_markers.keys():
+		spot_markers[sp3].position.y = info["spots"][sp3].y - 30 + sin(OS.get_ticks_msec() / 300.0) * 3.0
 
 # ---- ефекти й стріли
 var fx_list = []
@@ -1843,6 +1885,7 @@ func _update_fx(delta: float) -> void:
 			if cr.is_inside_tree() and cr.position.distance_to(a["s"].position + Vector2(0, 8)) < 14.0:
 				if cr.has_method("hit"):
 					cr.hit(a["s"].position - a["dir"] * 20.0)
+					Quests.notify("hit", cr.creature_id)
 				hit = true
 				break
 		if is_water(a["s"].position) and a["left"] < 120.0:
@@ -1910,6 +1953,7 @@ func _npc_display(npc_id: String) -> String:
 
 func _start_dialogue(npc_id: String) -> void:
 	talking_npc = npc_id
+	Quests.notify("talk", npc_id)
 	var n = npcs[npc_id]
 	n.talking = true
 	n.face_towards(player.position)
@@ -1937,6 +1981,14 @@ func _show_main_dialogue(npc_id: String, text: String) -> void:
 	if lo >= -39 and d.has("shop"):
 		opts.append({"id": "trade", "text": I18n.t("trade")})
 	opts.append({"id": "talk", "text": str(_topics_data().get("talk", "Поговорити"))})
+	for qid in Quests.active_for(npc_id):
+		if Quests.ready(qid):
+			opts.push_front({"id": "qdone:" + qid, "text": "%s: %s" % [I18n.t("quest_turn_in"), Quests.t(Quests.defs[qid], "title")]})
+		else:
+			opts.append({"id": "qinfo:" + qid, "text": "%s: %s" % [I18n.t("quest_about"), Quests.t(Quests.defs[qid], "title")]})
+	var avq = Quests.available_for(npc_id)
+	if not avq.empty():
+		opts.push_front({"id": "qoffer:" + str(avq[0]), "text": I18n.t("quest_ask")})
 	opts.append({"id": "news", "text": I18n.t("ask_news")})
 	opts.append({"id": "about", "text": I18n.t("ask_about")})
 	opts.append({"id": "leave", "text": I18n.t("leave")})
@@ -2229,6 +2281,32 @@ func _on_dialogue_choice(id: String) -> void:
 		return
 	if id.begins_with("buy:"):
 		buy_item(npc_id, id.substr(4))
+	elif id.begins_with("qoffer:"):
+		var qid = id.substr(7)
+		var q = Quests.defs[qid]
+		hud.show_dialogue(_npc_display(npc_id), Data.npcs[npc_id].get("portrait", "portrait_m"),
+			"%s\n\n%s" % [Quests.t(q, "title"), Quests.t(q, "desc")],
+			[{"id": "qaccept:" + qid, "text": I18n.t("quest_accept")}, {"id": "qdecline:" + qid, "text": I18n.t("quest_decline")}])
+	elif id.begins_with("qaccept:"):
+		Quests.accept(id.substr(8))
+		_show_main_dialogue(npc_id, I18n.t("quest_thanks"))
+	elif id.begins_with("qdecline:"):
+		Quests.decline(id.substr(9))
+		_show_main_dialogue(npc_id, I18n.t("quest_maybe_later"))
+	elif id.begins_with("qinfo:"):
+		var qi = id.substr(6)
+		var lines = []
+		for gi in range(Quests.defs[qi]["goals"].size()):
+			lines.append("• " + Quests.goal_text(qi, gi))
+		hud.show_dialogue(_npc_display(npc_id), Data.npcs[npc_id].get("portrait", "portrait_m"),
+			"%s\n%s" % [Quests.t(Quests.defs[qi], "desc"), "\n".join(lines)],
+			[{"id": "back", "text": I18n.t("back")}, {"id": "qabandon:" + qi, "text": I18n.t("quest_abandon")}])
+	elif id.begins_with("qabandon:"):
+		Quests.abandon(id.substr(9))
+		_show_main_dialogue(npc_id, I18n.t("quest_disappointed"))
+	elif id.begins_with("qdone:"):
+		Quests.turn_in(id.substr(6))
+		_show_main_dialogue(npc_id, I18n.t("quest_thank_you"))
 	elif id == "trade":
 		var tn = npc_id
 		_end_dialogue()
@@ -2400,6 +2478,7 @@ func craft(station: String, recipe_id: String) -> bool:
 		for ing in r["ings"].keys():
 			Game.remove_item(_ing_have(ing, int(r["ings"][ing])), int(r["ings"][ing]))
 		Game.add_item(recipe_id, int(r.get("out", 1)))
+		Quests.notify("craft", recipe_id, int(r.get("out", 1)))
 		Game.change_stat("stamina", -6.0)
 		Game.practice(o["skill"], 1.5 + float(r.get("lvl", 0)) * 0.1)
 		Game.advance_minutes(o["minutes"])
@@ -2416,6 +2495,7 @@ func cook(recipe_id: String) -> bool:
 				Game.remove_item(i, 1)
 			var portions = 2 if Game.rng.randf() < Progression.double_portion(o["skill"]) else 1
 			Game.add_item(recipe_id, portions)
+			Quests.notify("craft", recipe_id, portions)
 			Game.practice(o["skill"], 1.0)
 			Game.advance_minutes(30)
 			return true

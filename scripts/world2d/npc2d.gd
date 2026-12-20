@@ -29,6 +29,8 @@ var bubble_t = 0.0
 var chat_cd = 0.0
 var flinch_t = 0.0
 var greeted_day = -1
+var marker: Sprite
+var marker_name = ""
 
 func setup(id: String, d: Dictionary, spot_map: Dictionary, rx: float, ry: float) -> void:
 	npc_id = id
@@ -67,6 +69,11 @@ func setup(id: String, d: Dictionary, spot_map: Dictionary, rx: float, ry: float
 	broot.z_as_relative = false
 	add_child(broot)
 	broot.add_child(bubble_box)
+	marker = Sprite.new()
+	marker.position = Vector2(0, -70)
+	marker.scale = Vector2(0.45, 0.45)
+	marker.visible = false
+	broot.add_child(marker)
 	body = StaticBody2D.new()
 	var cs = CollisionShape2D.new()
 	var c = CircleShape2D.new()
@@ -219,10 +226,21 @@ func _process(delta: float) -> void:
 			bubble_box.visible = false
 	if chat_cd > 0.0:
 		chat_cd -= delta
+	if marker_name != "":
+		marker.position.y = -70 + sin(OS.get_ticks_msec() / 250.0) * 2.5
+		marker.visible = visible and not bubble_box.visible
 	if flinch_t > 0.0:
 		flinch_t -= delta
 		if flinch_t <= 0.0:
 			actor.modulate = Color(1, 1, 1)
+
+func set_marker(icon: String) -> void:
+	if icon == marker_name:
+		return
+	marker_name = icon
+	marker.visible = icon != ""
+	if icon != "":
+		marker.texture = Data.load_icon(icon)
 
 func is_idle() -> bool:
 	return visible and path.empty() and not talking

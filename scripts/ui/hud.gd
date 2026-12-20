@@ -68,6 +68,8 @@ func _ready() -> void:
 	_build_inventory()
 	_build_chest()
 	_build_shop()
+	_build_journal()
+	_build_tracker()
 	_build_skills()
 	_build_map()
 	_build_cook()
@@ -374,6 +376,86 @@ func _build_chest() -> void:
 			chest_right = g
 	chest_info = UITheme.label(I18n.t("chest_hint"), 15)
 	vb.add_child(chest_info)
+
+# ---------------------------------------------------------------- журнал завдань і трекер
+var journal_panel: Control
+var journal_list: VBoxContainer
+var tracker_box: VBoxContainer
+var tracker_panel: PanelContainer
+
+func _build_journal() -> void:
+	var r = _modal(I18n.t("journal"), Vector2(620, 460))
+	journal_panel = r[0]
+	var sc = ScrollContainer.new()
+	sc.rect_min_size = Vector2(600, 390)
+	r[1].add_child(sc)
+	journal_list = VBoxContainer.new()
+	journal_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	journal_list.add_constant_override("separation", 6)
+	sc.add_child(journal_list)
+	Quests.connect("changed", self, "_on_quests_changed")
+
+func _on_quests_changed() -> void:
+	refresh_tracker()
+	if journal_panel and journal_panel.visible:
+		refresh_journal()
+
+func refresh_journal() -> void:
+	for c in journal_list.get_children():
+		c.queue_free()
+	var act = Quests.active_ids()
+	journal_list.add_child(UITheme.label(I18n.t("journal_active"), 19, "caps", UITheme.GOLD))
+	if act.empty():
+		journal_list.add_child(UITheme.label(I18n.t("journal_none"), 15, "body", Color(0.75, 0.72, 0.66)))
+	for id in act:
+		var q = Quests.defs[id]
+		var giver = Society.full_name(str(q["giver"]))
+		journal_list.add_child(UITheme.label("%s  ·  %s  ·  %s" % [Quests.t(q, "title"), I18n.t("qtype_" + str(q.get("type", "side"))), giver], 17, "title", UITheme.GOLD))
+		var d = UITheme.label(Quests.t(q, "desc"), 14)
+		d.autowrap = true
+		d.rect_min_size = Vector2(580, 0)
+		journal_list.add_child(d)
+		for gi in range(q["goals"].size()):
+			journal_list.add_child(UITheme.label("    " + ("+ " if Quests.goal_done(id, gi) else "• ") + Quests.goal_text(id, gi), 15, "body",
+				Color(0.6, 0.85, 0.55) if Quests.goal_done(id, gi) else UITheme.INK))
+		if q.has("deadline"):
+			var left = int(q["deadline"]) - (Game.day_index() - int(Quests.state[id]["day"]))
+			journal_list.add_child(UITheme.label("    " + I18n.t("quest_days_left") % max(0, left), 14, "body", Color(0.9, 0.6, 0.4)))
+		var rw = q.get("reward", {})
+		journal_list.add_child(UITheme.label("    %s: %d %s" % [I18n.t("quest_reward"), int(rw.get("money", 0)), I18n.t("coins")], 14, "body", Color(0.8, 0.74, 0.6)))
+	journal_list.add_child(HSeparator.new())
+	journal_list.add_child(UITheme.label(I18n.t("journal_done"), 19, "caps", UITheme.GOLD))
+	for id2 in Quests.state.keys():
+		var st = str(Quests.state[id2]["status"])
+		if st == "done" or st == "failed":
+			journal_list.add_child(UITheme.label("%s — %s" % [Quests.t(Quests.defs[id2], "title"), I18n.t("quest_" + st)], 15, "body",
+				Color(0.65, 0.62, 0.55) if st == "done" else Color(0.75, 0.45, 0.4)))
+
+func _build_tracker() -> void:
+	tracker_panel = PanelContainer.new()
+	tracker_panel.rect_position = Vector2(14, 222)
+	tracker_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tracker_panel.add_stylebox_override("panel", UITheme.flat(Color(0.05, 0.04, 0.04, 0.6), Color(0.35, 0.28, 0.18, 0.7), 1, 4, 6))
+	root.add_child(tracker_panel)
+	tracker_box = VBoxContainer.new()
+	tracker_box.add_constant_override("separation", 0)
+	tracker_panel.add_child(tracker_box)
+	refresh_tracker()
+
+func refresh_tracker() -> void:
+	if tracker_box == null:
+		return
+	for c in tracker_box.get_children():
+		tracker_box.remove_child(c)
+		c.queue_free()
+	var shown = 0
+	for lines in Quests.tracker_lines():
+		if shown >= 2:
+			break
+		shown += 1
+		for i in range(lines.size()):
+			tracker_box.add_child(UITheme.label(str(lines[i]), 15 if i == 0 else 13, "title" if i == 0 else "body", UITheme.GOLD if i == 0 else UITheme.INK))
+	tracker_panel.visible = shown > 0
 
 # ---------------------------------------------------------------- крамниця (купити / продати)
 var shop_panel: Control
@@ -798,10 +880,10 @@ func _on_dialogue_btn(id) -> void:
 
 # ---------------------------------------------------------------- панелі
 func any_panel_open() -> bool:
-	return inventory_panel.visible or skills_panel.visible or map_panel.visible or pause_panel.visible or cook_panel.visible or (chest_panel != null and chest_panel.visible) or (shop_panel != null and shop_panel.visible) or (settings_panel != null and settings_panel.visible)
+	return inventory_panel.visible or skills_panel.visible or map_panel.visible or pause_panel.visible or cook_panel.visible or (chest_panel != null and chest_panel.visible) or (shop_panel != null and shop_panel.visible) or (journal_panel != null and journal_panel.visible) or (settings_panel != null and settings_panel.visible)
 
 func close_panels() -> void:
-	for p in [inventory_panel, skills_panel, map_panel, pause_panel, cook_panel, chest_panel, shop_panel]:
+	for p in [inventory_panel, skills_panel, map_panel, pause_panel, cook_panel, chest_panel, shop_panel, journal_panel]:
 		if p:
 			p.visible = false
 	if settings_panel:
@@ -809,13 +891,15 @@ func close_panels() -> void:
 	get_tree().paused = false
 
 func toggle_panel(which: String) -> void:
-	var p: Control = {"inventory": inventory_panel, "skills": skills_panel, "map": map_panel, "pause": pause_panel}[which]
+	var p: Control = {"inventory": inventory_panel, "skills": skills_panel, "map": map_panel, "pause": pause_panel, "journal": journal_panel}[which]
 	var was = p.visible
 	close_panels()
 	if not was:
 		p.visible = true
 		if which == "inventory":
 			refresh_inventory()
+		elif which == "journal":
+			refresh_journal()
 		elif which == "skills":
 			refresh_skills()
 		elif which == "pause":
