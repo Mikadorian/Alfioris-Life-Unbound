@@ -83,6 +83,7 @@ func _ready() -> void:
 	sh_spr.texture = preload("res://scripts/world2d/art2d.gd").sprite_tex("shadow_small")
 	sh_spr.show_behind_parent = true
 	sh_spr.modulate = Color(1, 1, 1, 0.5)
+	sh_spr.add_to_group("blob_shadow")
 	add_child(sh_spr)
 	move_child(sh_spr, 0)
 	actor.connect("one_shot_frame", self, "_on_attack_frame")

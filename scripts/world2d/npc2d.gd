@@ -41,6 +41,7 @@ func setup(id: String, d: Dictionary, spot_map: Dictionary, rx: float, ry: float
 	var sh_spr = Sprite.new()
 	sh_spr.texture = Art2D.sprite_tex("shadow_small")
 	sh_spr.modulate = Color(1, 1, 1, 0.5)
+	sh_spr.add_to_group("blob_shadow")
 	add_child(sh_spr)
 	actor = Sprite.new()
 	actor.set_script(Actor2D)

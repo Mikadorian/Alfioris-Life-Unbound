@@ -32,6 +32,36 @@ func _run() -> void:
 	var Settings = root.get_node("Settings")
 	var I18n = root.get_node("I18n")
 
+	# 0. Сонце і тіні
+	var Sun = load("res://scripts/systems/sun.gd")
+	for se in ["spring", "summer", "autumn", "winter"]:
+		var t = Sun.times(se)
+		var prev_az = -1.0
+		var mono = true
+		var cont = true
+		var prev_s = Sun.state(0.0, se)
+		for i in range(1, 241):
+			var hh = i * 0.1
+			var st = Sun.state(hh, se)
+			if st["az"] < prev_az - 0.0001:
+				mono = false
+			prev_az = st["az"]
+			if abs(st["strength"] - prev_s["strength"]) > 0.2 or (st["shadow"] - prev_s["shadow"]).length() > 0.2:
+				cont = false
+			prev_s = st
+		check(mono, "sun azimuth monotonic (" + se + ")")
+		check(cont, "sun/shadow change smoothly (" + se + ")")
+		var morning = Sun.state(t[0] + 1.0, se)
+		var noon = Sun.state((t[0] + t[1]) * 0.5, se)
+		var evening = Sun.state(t[1] - 1.0, se)
+		check(morning["shadow"].x < -0.3 and evening["shadow"].x > 0.3, "shadow left in morning, right in evening (" + se + ")")
+		check(noon["shadow"].y < -0.9 and abs(noon["shadow"].x) < 0.1, "noon shadow points up (" + se + ")")
+		check(Sun.state(t[0] + 1.0, se)["shear"] > noon["shear"], "low sun gives longer shadow (" + se + ")")
+		check(Sun.state(1.0, se)["strength"] == 0.0 and Sun.state(23.5, se)["strength"] == 0.0, "no shadow at night (" + se + ")")
+		check(Sun.state(12.0, se, 0.3)["strength"] < Sun.state(12.0, se, 1.0)["strength"], "clouds soften shadow (" + se + ")")
+	check(Sun.times("summer")[1] - Sun.times("summer")[0] > Sun.times("winter")[1] - Sun.times("winter")[0], "summer day longer than winter")
+	check(Sun.warp(Sun.times("winter")[0], "winter") == Sun.REF_RISE, "warp maps sunrise to reference")
+
 	# 1. Дані
 	check(Data.errors.empty(), "canon data loads", str(Data.errors))
 	check(Data.canon.size() >= 40, "all canon sheets present", str(Data.canon.size()))

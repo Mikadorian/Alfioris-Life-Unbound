@@ -68,6 +68,10 @@ var particles = {}
 var waterfalls = []
 var night = 0.0
 var ambient = Color(1, 1, 1)
+var shadow_root: Node2D
+var shadow_mat: ShaderMaterial
+var shadows = []              # [джерело, тінь]
+var sun_state = {}
 var current_season = ""
 var road_x = 1280.0
 var road_y = 840.0
@@ -84,6 +88,7 @@ func _ready() -> void:
 	road_x = (map["road_ns"][0] + map["road_ns"][1]) / 2.0
 	road_y = (map["road_ew"][0] + map["road_ew"][1]) / 2.0
 	_build_ground()
+	_build_shadow_layer()
 	ysort = YSort.new()
 	ysort.name = "Objects"
 	add_child(ysort)
@@ -275,6 +280,8 @@ func _build_objects() -> void:
 		var s = _add_sprite(pat, pos)
 		if s == null:
 			continue
+		if k in SHADOW_KINDS:
+			_add_shadow(s)
 		if o.has("season"):
 			season_only.append([s, o["season"]])
 		if k == "grass":
@@ -1349,6 +1356,83 @@ func _place_screen_fx() -> void:
 	particles["snow"].position = Vector2(c.x, r.position.y - 10)
 	particles["leaves"].position = c
 
+
+# ---------------------------------------------------------------- сонце й тіні
+const Sun = preload("res://scripts/systems/sun.gd")
+const SHADOW_KINDS = ["tree", "house", "well", "stall", "rock", "lamp", "barrel", "crate", "sack", "scarecrow", "sign_bread",
+	"forge", "weapon_rack", "cloth_rack", "fish_dryer", "fish_crates", "fish_traps", "sawhorse", "spice_barrels", "lumber_rack",
+	"anvil", "quench", "coal_crate", "rod_rack"]
+const SHADOW_SHADER = """shader_type canvas_item;
+uniform vec2 dir = vec2(-1.0, 0.0);
+uniform float strength = 0.4;
+void vertex() {
+	float h = max(0.0, -VERTEX.y);
+	VERTEX = vec2(VERTEX.x + dir.x * h, dir.y * h + max(VERTEX.y, 0.0));
+}
+void fragment() {
+	COLOR = vec4(0.0, 0.0, 0.0, texture(TEXTURE, UV).a * strength);
+}"""
+
+func _build_shadow_layer() -> void:
+	shadow_root = Node2D.new()
+	shadow_root.name = "Shadows"
+	add_child(shadow_root)
+	var sh = Shader.new()
+	sh.code = SHADOW_SHADER
+	shadow_mat = ShaderMaterial.new()
+	shadow_mat.shader = sh
+
+func _add_shadow(src: Sprite) -> void:
+	if not Settings.p("shadows"):
+		return
+	var sh = Sprite.new()
+	sh.material = shadow_mat
+	shadow_root.add_child(sh)
+	sh.position = src.position
+	_sync_shadow(src, sh)
+	src.set_meta("shadow", sh)
+	shadows.append([src, sh])
+
+func _sync_shadow(src: Sprite, sh: Sprite) -> void:
+	sh.texture = src.texture
+	sh.centered = src.centered
+	sh.offset = src.offset
+	sh.hframes = src.hframes
+	sh.vframes = src.vframes
+	sh.frame = src.frame
+	sh.flip_h = src.flip_h
+	sh.visible = src.visible
+
+func _sync_all_shadows() -> void:
+	for e in shadows:
+		_sync_shadow(e[0], e[1])
+
+func _update_sun() -> void:
+	var h = Game.minutes / 60.0
+	var cloud = {"rain": 0.3, "storm": 0.12, "fog": 0.35, "snow": 0.5, "wind": 0.9}.get(Game.weather, 1.0)
+	sun_state = Sun.state(h, Game.season_key(), cloud)
+	var shear: float = sun_state["shear"]
+	var d: Vector2 = sun_state["shadow"]
+	var k = 0.0 if in_interior else float(sun_state["strength"])
+	if shadow_mat:
+		shadow_mat.set_shader_param("dir", Vector2(d.x * shear, d.y * shear * 0.5 - 0.2))
+		shadow_mat.set_shader_param("strength", 0.5 * k)
+	if shadow_root:
+		shadow_root.visible = not in_interior and k > 0.01
+	# круглі тіні під ногами: подовжуються й зсуваються від сонця
+	for n in get_tree().get_nodes_in_group("blob_shadow"):
+		if in_interior:
+			n.position = Vector2.ZERO
+			n.rotation = 0.0
+			n.scale = Vector2.ONE
+			n.modulate.a = 0.5
+		else:
+			var v = Vector2(d.x, d.y * 0.5)
+			n.position = v * (3.0 + 9.0 * shear) * k
+			n.rotation = v.angle()
+			n.scale = Vector2(1.0 + shear * 0.9 * k, 1.0)
+			n.modulate.a = 0.22 + 0.3 * k
+
 # Ключові кадри доби: [година, колір множення (освітлення)]
 const DAY_KEYS = [
 	[0.0, Color(0.20, 0.24, 0.42)],
@@ -1366,7 +1450,7 @@ const SEASON_TINT = {"spring": Color(1.0, 1.0, 1.0), "summer": Color(1.02, 1.01,
 	"autumn": Color(1.04, 0.96, 0.86), "winter": Color(0.9, 0.95, 1.06)}
 
 func update_time() -> void:
-	var h = Game.minutes / 60.0
+	var h = Sun.warp(Game.minutes / 60.0, Game.season_key())
 	var col: Color = DAY_KEYS[0][1]
 	for i in range(DAY_KEYS.size() - 1):
 		if h >= DAY_KEYS[i][0] and h <= DAY_KEYS[i + 1][0]:
@@ -1392,6 +1476,7 @@ func update_time() -> void:
 	for c in glow_root.get_children():
 		if c.has_meta("interior"):
 			c.visible = in_interior
+	_update_sun()
 
 # ================================================================ ЗВУКИ АТМОСФЕРИ
 # Дощ, вітер, річка, вогонь — петлі, гучність за погодою і місцем; гроза — спалах і грім із затримкою.
@@ -1590,6 +1675,8 @@ func _update_sway(delta: float) -> void:
 	for sp in _sway_list:
 		if sp.hframes > 1 and vr.has_point(sp.global_position):
 			sp.frame = SWAY[(base + int(sp.get_meta("phase"))) % 6] % sp.hframes
+			if sp.has_meta("shadow"):
+				sp.get_meta("shadow").frame = sp.frame
 
 func update_season() -> void:
 	var key = Game.season_key()
@@ -1611,6 +1698,7 @@ func update_season() -> void:
 			e[0].texture = Art2D.sprite_tex(n2)
 	for e in season_only:
 		e[0].visible = e[1] == key
+	_sync_all_shadows()
 	ground_mat.set_shader_param("flow", 0.0 if key == "winter" else 1.0)
 	for wf in waterfalls:
 		wf.visible = key != "winter"
