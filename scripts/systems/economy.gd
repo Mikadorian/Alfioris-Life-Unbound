@@ -42,6 +42,10 @@ func base_qty(item: String) -> int:
 
 func _ensure(npc: String) -> void:
 	if stock.has(npc):
+		# нові товари в асортименті (оновлення гри) додаються до старих збережень
+		for item in Data.npcs[npc].get("shop", []):
+			if not stock[npc].has(item):
+				stock[npc][item] = base_qty(item) if in_season(item) else 0
 		return
 	stock[npc] = {}
 	for item in Data.npcs[npc].get("shop", []):
@@ -77,6 +81,8 @@ func buys(npc: String, item: String) -> bool:
 		if b == "@tool" and it.has("tool"):
 			return true
 		if b == "@weapon" and it.has("weapon"):
+			return true
+		if b == "@wear" and it.has("wear"):
 			return true
 		if b == "@fish" and item.begins_with("fish_"):
 			return true

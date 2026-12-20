@@ -327,6 +327,9 @@ func carry_capacity() -> float:
 
 func use_item(id: String) -> bool:
 	var it: Dictionary = Data.items.get(id, {})
+	if str(it.get("wear", "")) != "":
+		var lk = get_node_or_null("/root/Look")
+		return lk != null and lk.toggle_wear(id)
 	if not it.has("food") and not it.has("stamina"):
 		return false
 	if not remove_item(id, 1):

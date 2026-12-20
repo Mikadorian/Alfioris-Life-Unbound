@@ -754,6 +754,61 @@ func _run() -> void:
 	check(exits == 2, "village has two road exits")
 	check(not world.travel("vitaura") and Game.location == "kavasato", "closed road does not move the player")
 	check(Game.to_dict()["location"] == "kavasato", "location is saved")
+	# 22. Зовнішність: зачіски, колір, головні убори, дзеркало
+	var lk = root.get_node("Look")
+	lk.reset_state()
+	check(lk.is_default() and lk.textures_for("f").empty(), "default look uses the hero's own sheets")
+	var hats = 0
+	for iid in Data.items.keys():
+		if str(Data.items[iid].get("wear", "")) == "head":
+			hats += 1
+			if not ResourceLoader.exists("res://assets/ui/icons/%s.png" % Data.items[iid]["icon"]):
+				check(false, "hat icon exists", iid)
+	check(hats == 43, "43 headwear items", str(hats))
+	lk.set_hair(12)
+	var lt = lk.textures_for("f")
+	var lh = lk.heads("f")
+	check(lt.size() == lh.size() and lt.has("base") and lt.has("w_sword") and lt.has("p_lie"), "hair change rebuilds every hero sheet", str(lt.size()))
+	var lorig = load("res://assets/art2d/sprites/char_human_f.png")
+	check(lt["base"].get_width() == lorig.get_width() and lt["base"].get_height() == lorig.get_height(), "composited sheet keeps the original layout")
+	var limg = lt["base"].get_data()
+	var bimg = load("res://assets/art2d/look/f_bald_base.png").get_data()
+	limg.lock()
+	bimg.lock()
+	var ldiff = 0
+	for yy in range(0, 30):
+		for xx in range(5, 35):
+			if limg.get_pixel(xx, yy) != bimg.get_pixel(xx, yy):
+				ldiff += 1
+	limg.unlock()
+	bimg.unlock()
+	check(ldiff > 40, "hairstyle is drawn on the head of the first frame", str(ldiff))
+	lk.cycle_color(1)
+	check(lk.hair_color == "black", "hair colour cycles")
+	lk.textures_for("f")
+	check(not lk.toggle_wear("hat_w_12"), "cannot wear a hat you do not own")
+	Game.add_item("hat_w_12", 1)
+	check(Game.use_item("hat_w_12") and lk.head == "hat_w_12" and Game.has_item("hat_w_12"), "using a hat puts it on (not consumed)")
+	var lt2 = lk.textures_for("f")
+	check(lt2.has("base") and lt2["base"] != lt["base"], "hat changes the composited sheets")
+	var ld = lk.save_state()
+	lk.reset_state()
+	lk.load_state(ld)
+	check(lk.hair == 12 and lk.hair_color == "black" and lk.head == "hat_w_12", "look is saved and restored")
+	check(Game.to_dict().get("ext", {}).has("look"), "look stored in save ext")
+	Game.add_item("hat_w_7", 1)
+	Game.use_item("hat_w_7")
+	check(lk.head_is_warm(), "knitted hat counts as warm")
+	Game.remove_item("hat_w_7", 1)
+	check(lk.head == "", "selling/losing the worn hat takes it off")
+	world.hud.show_mirror()
+	check(world.hud.mirror_panel.visible and world.hud.any_panel_open(), "mirror panel opens")
+	world.hud._mirror_hair(1)
+	check(lk.hair == 13 and world.hud.mirror_hair.text != "", "mirror arrows change the hairstyle")
+	world.hud.close_panels()
+	check(world.player.actor.texture != null, "player sprite still has a texture after look change")
+	lk.reset_state()
+	Game.remove_item("hat_w_12", 1)
 	Game.profile["gender"] = "m"
 	check(I18n.t("sit_on").begins_with("Сів"), "male hero gets masculine verbs", I18n.t("sit_on"))
 	Game.profile["gender"] = "f"

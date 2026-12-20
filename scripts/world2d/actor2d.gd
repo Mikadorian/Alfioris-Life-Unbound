@@ -39,6 +39,24 @@ func setup(char_name: String) -> void:
 			sheets[k] = {"texture": t, "hframes": int(sd["hframes"]), "vframes": int(sd["vframes"]), "offset": Vector2(-an[0], -an[1])}
 	_apply()
 
+var _orig_tex = {}
+
+# Підміна текстур (зовнішність героя): d = {"base": Texture, "<sheet>": Texture}; порожньо — рідні.
+func set_textures(d: Dictionary) -> void:
+	if _orig_tex.empty():
+		_orig_tex["base"] = base.get("texture")
+		for k in sheets.keys():
+			_orig_tex[k] = sheets[k]["texture"]
+	var bt = d.get("base", _orig_tex.get("base"))
+	if bt:
+		base["texture"] = bt
+	for k in sheets.keys():
+		var t = d.get(k, _orig_tex.get(k))
+		if t:
+			sheets[k]["texture"] = t
+	texture = null
+	_apply()
+
 func has_anim(name: String) -> bool:
 	return meta.get("animations", {}).has(name) and (not meta["animations"][name].has("sheet") or sheets.has(meta["animations"][name]["sheet"]))
 
@@ -105,7 +123,7 @@ func _apply() -> void:
 		return
 	var ad: Dictionary = meta["animations"].get(anim, {"start": 0, "frames": 1})
 	var sh: Dictionary = sheets.get(ad.get("sheet", ""), base)
-	if not sh.empty() and texture != sh["texture"]:
+	if not sh.empty() and texture != sh["texture"] and sh["texture"] != null:
 		texture = sh["texture"]
 		hframes = sh["hframes"]
 		vframes = sh["vframes"]

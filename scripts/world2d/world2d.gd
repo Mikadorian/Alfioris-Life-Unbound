@@ -832,7 +832,10 @@ func _use_furniture(it) -> void:
 		"clock":
 			hud.show_toast(I18n.t("clock_says") % [Game.hour(), int(Game.minutes) % 60], "hourglass")
 		"mirror":
-			hud.show_toast(I18n.t("mirror_look") % str(Game.profile.get("name", "")), "")
+			if it.params.get("home", false) or house_owner(int(it.params.get("house", -1))) == "":
+				hud.show_mirror()
+			else:
+				hud.show_toast(I18n.t("mirror_look") % str(Game.profile.get("name", "")), "")
 		"look", "table":
 			hud.show_toast(I18n.t("look_" + n) if I18n.has("look_" + n) else I18n.t("look_generic"), "")
 		"map_table":

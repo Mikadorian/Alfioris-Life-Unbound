@@ -370,5 +370,450 @@
   "weight": 0.4,
   "uk": "Риба на вогні",
   "en": "Grilled fish"
+ },
+ "hat_a_0": {
+  "icon": "hat_a_0",
+  "rarity": "uncommon",
+  "price": 60,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_0",
+  "uk": "Шкіряний шолом",
+  "en": "Leather helmet"
+ },
+ "hat_a_1": {
+  "icon": "hat_a_1",
+  "rarity": "uncommon",
+  "price": 120,
+  "weight": 0.4,
+  "wear": "head",
+  "look": "a_1",
+  "uk": "Залізний шолом",
+  "en": "Iron helmet"
+ },
+ "hat_a_2": {
+  "icon": "hat_a_2",
+  "rarity": "rare",
+  "price": 220,
+  "weight": 0.4,
+  "wear": "head",
+  "look": "a_2",
+  "uk": "Лицарський шолом",
+  "en": "Knight's helm"
+ },
+ "hat_a_4": {
+  "icon": "hat_a_4",
+  "rarity": "rare",
+  "price": 240,
+  "weight": 0.4,
+  "wear": "head",
+  "look": "a_4",
+  "uk": "Чорний рогатий шолом",
+  "en": "Black horned helm"
+ },
+ "hat_a_5": {
+  "icon": "hat_a_5",
+  "rarity": "common",
+  "price": 18,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_5",
+  "uk": "Повстяна шапка",
+  "en": "Felt cap",
+  "warm": true
+ },
+ "hat_a_6": {
+  "icon": "hat_a_6",
+  "rarity": "common",
+  "price": 30,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_6",
+  "uk": "Зелений каптур",
+  "en": "Green hood",
+  "warm": true
+ },
+ "hat_a_7": {
+  "icon": "hat_a_7",
+  "rarity": "uncommon",
+  "price": 40,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_7",
+  "uk": "Мисливський капелюх з пером",
+  "en": "Hunter's feathered hat"
+ },
+ "hat_a_8": {
+  "icon": "hat_a_8",
+  "rarity": "uncommon",
+  "price": 45,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_8",
+  "uk": "Лісовий каптур",
+  "en": "Forest hood",
+  "warm": true
+ },
+ "hat_a_9": {
+  "icon": "hat_a_9",
+  "rarity": "uncommon",
+  "price": 45,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_9",
+  "uk": "Чорний каптур",
+  "en": "Black hood",
+  "warm": true
+ },
+ "hat_a_10": {
+  "icon": "hat_a_10",
+  "rarity": "common",
+  "price": 22,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_10",
+  "uk": "Полотняний каптур",
+  "en": "Linen hood",
+  "warm": true
+ },
+ "hat_a_11": {
+  "icon": "hat_a_11",
+  "rarity": "uncommon",
+  "price": 80,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_11",
+  "uk": "Капелюх мага",
+  "en": "Wizard's hat"
+ },
+ "hat_a_12": {
+  "icon": "hat_a_12",
+  "rarity": "uncommon",
+  "price": 50,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_12",
+  "uk": "Фіолетовий каптур",
+  "en": "Violet hood",
+  "warm": true
+ },
+ "hat_a_13": {
+  "icon": "hat_a_13",
+  "rarity": "rare",
+  "price": 90,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_13",
+  "uk": "Синій каптур з обручем",
+  "en": "Blue hood with circlet",
+  "warm": true
+ },
+ "hat_a_14": {
+  "icon": "hat_a_14",
+  "rarity": "rare",
+  "price": 120,
+  "weight": 0.4,
+  "wear": "head",
+  "look": "a_14",
+  "uk": "Зоряний каптур",
+  "en": "Starry hood",
+  "warm": true
+ },
+ "hat_a_15": {
+  "icon": "hat_a_15",
+  "rarity": "common",
+  "price": 20,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_15",
+  "uk": "Чорна пов'язка",
+  "en": "Black head wrap"
+ },
+ "hat_a_16": {
+  "icon": "hat_a_16",
+  "rarity": "common",
+  "price": 28,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_16",
+  "uk": "Коричневий каптур",
+  "en": "Brown hood",
+  "warm": true
+ },
+ "hat_a_17": {
+  "icon": "hat_a_17",
+  "rarity": "common",
+  "price": 35,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_17",
+  "uk": "Темний каптур",
+  "en": "Dark hood",
+  "warm": true
+ },
+ "hat_a_18": {
+  "icon": "hat_a_18",
+  "rarity": "uncommon",
+  "price": 40,
+  "weight": 0.2,
+  "wear": "head",
+  "look": "a_18",
+  "uk": "Каптур мандрівника",
+  "en": "Traveller's cowl",
+  "warm": true
+ },
+ "hat_a_19": {
+  "icon": "hat_a_19",
+  "rarity": "rare",
+  "price": 260,
+  "weight": 0.4,
+  "wear": "head",
+  "look": "a_19",
+  "uk": "Сталевий шолом-маска",
+  "en": "Steel masked helm"
+ },
+ "hat_w_0": {
+  "icon": "hat_w_0",
+  "rarity": "common",
+  "price": 12,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_0",
+  "uk": "Біла шапочка",
+  "en": "White cap"
+ },
+ "hat_w_1": {
+  "icon": "hat_w_1",
+  "rarity": "common",
+  "price": 14,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_1",
+  "uk": "Чепець",
+  "en": "Bonnet",
+  "warm": true
+ },
+ "hat_w_2": {
+  "icon": "hat_w_2",
+  "rarity": "common",
+  "price": 24,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_2",
+  "uk": "Бордовий берет",
+  "en": "Burgundy beret"
+ },
+ "hat_w_3": {
+  "icon": "hat_w_3",
+  "rarity": "common",
+  "price": 10,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_3",
+  "uk": "Синя хустка",
+  "en": "Blue kerchief"
+ },
+ "hat_w_4": {
+  "icon": "hat_w_4",
+  "rarity": "common",
+  "price": 10,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_4",
+  "uk": "Коричнева хустка",
+  "en": "Brown kerchief"
+ },
+ "hat_w_5": {
+  "icon": "hat_w_5",
+  "rarity": "common",
+  "price": 20,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_5",
+  "uk": "Шкіряна шапка",
+  "en": "Leather cap",
+  "warm": true
+ },
+ "hat_w_6": {
+  "icon": "hat_w_6",
+  "rarity": "common",
+  "price": 22,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_6",
+  "uk": "Рибальська панама",
+  "en": "Fisher's sou'wester"
+ },
+ "hat_w_7": {
+  "icon": "hat_w_7",
+  "rarity": "common",
+  "price": 16,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_7",
+  "uk": "В'язана шапка",
+  "en": "Knitted hat",
+  "warm": true
+ },
+ "hat_w_8": {
+  "icon": "hat_w_8",
+  "rarity": "common",
+  "price": 30,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_8",
+  "uk": "Капітанський кашкет",
+  "en": "Captain's cap"
+ },
+ "hat_w_9": {
+  "icon": "hat_w_9",
+  "rarity": "common",
+  "price": 12,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_9",
+  "uk": "Полотняна шапочка",
+  "en": "Linen cap"
+ },
+ "hat_w_10": {
+  "icon": "hat_w_10",
+  "rarity": "common",
+  "price": 18,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_10",
+  "uk": "Мереживний чепець",
+  "en": "Lace bonnet"
+ },
+ "hat_w_11": {
+  "icon": "hat_w_11",
+  "rarity": "common",
+  "price": 22,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_11",
+  "uk": "Коричневий берет",
+  "en": "Brown beret"
+ },
+ "hat_w_12": {
+  "icon": "hat_w_12",
+  "rarity": "common",
+  "price": 15,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_12",
+  "uk": "Солом'яний капелюх",
+  "en": "Straw hat"
+ },
+ "hat_w_13": {
+  "icon": "hat_w_13",
+  "rarity": "common",
+  "price": 14,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_13",
+  "uk": "Солом'яний чепець",
+  "en": "Straw bonnet"
+ },
+ "hat_w_14": {
+  "icon": "hat_w_14",
+  "rarity": "common",
+  "price": 18,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_14",
+  "uk": "Широкий солом'яний капелюх",
+  "en": "Wide straw hat"
+ },
+ "hat_w_15": {
+  "icon": "hat_w_15",
+  "rarity": "common",
+  "price": 18,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_15",
+  "uk": "Коричневий кашкет",
+  "en": "Brown flat cap"
+ },
+ "hat_w_16": {
+  "icon": "hat_w_16",
+  "rarity": "common",
+  "price": 20,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_16",
+  "uk": "Святковий чепець",
+  "en": "Festive bonnet"
+ },
+ "hat_w_17": {
+  "icon": "hat_w_17",
+  "rarity": "common",
+  "price": 34,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_17",
+  "uk": "Берет з пером",
+  "en": "Feathered beret"
+ },
+ "hat_w_18": {
+  "icon": "hat_w_18",
+  "rarity": "common",
+  "price": 20,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_18",
+  "uk": "Синій кашкет",
+  "en": "Blue cap"
+ },
+ "hat_w_19": {
+  "icon": "hat_w_19",
+  "rarity": "common",
+  "price": 12,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_19",
+  "uk": "Нічний чепець",
+  "en": "Night bonnet"
+ },
+ "hat_w_20": {
+  "icon": "hat_w_20",
+  "rarity": "common",
+  "price": 24,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_20",
+  "uk": "Вишневий берет",
+  "en": "Cherry beret"
+ },
+ "hat_w_21": {
+  "icon": "hat_w_21",
+  "rarity": "common",
+  "price": 10,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_21",
+  "uk": "Сіра хустка",
+  "en": "Grey kerchief"
+ },
+ "hat_w_22": {
+  "icon": "hat_w_22",
+  "rarity": "common",
+  "price": 10,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_22",
+  "uk": "Руда пов'язка",
+  "en": "Red bandana"
+ },
+ "hat_w_23": {
+  "icon": "hat_w_23",
+  "rarity": "common",
+  "price": 20,
+  "weight": 0.1,
+  "wear": "head",
+  "look": "w_23",
+  "uk": "Тепла в'язана шапка",
+  "en": "Warm knitted hat",
+  "warm": true
  }
 }

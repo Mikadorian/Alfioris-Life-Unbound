@@ -73,7 +73,10 @@ func stamina_regen_mult() -> float:
 	return 0.5 if is_cold() else 1.0
 
 func cold_drain_per_minute() -> float:
-	return 0.05 if is_cold() else 0.0
+	if not is_cold():
+		return 0.0
+	var lk = get_node_or_null("/root/Look")
+	return 0.035 if lk != null and lk.head_is_warm() else 0.05
 
 func move_mult() -> float:
 	match Game.weather:

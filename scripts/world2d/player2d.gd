@@ -74,6 +74,10 @@ func _ready() -> void:
 	add_child(actor)
 	actor.setup("human_f" if Game.profile.get("gender", "f") == "f" else "human_m")
 	actor.set_facing_index(int(Game.player_facing))
+	var look = get_node_or_null("/root/Look")
+	if look:
+		look.connect("changed", self, "refresh_look")
+		refresh_look()
 	# м'яка тінь під ногами
 	var sh_spr = Sprite.new()
 	sh_spr.texture = preload("res://scripts/world2d/art2d.gd").sprite_tex("shadow_small")
@@ -90,6 +94,12 @@ func _ready() -> void:
 	swoosh.stream = load("res://assets/audio/sfx_swoosh.wav")
 	swoosh.volume_db = -6.0
 	add_child(swoosh)
+
+func refresh_look() -> void:
+	var look = get_node_or_null("/root/Look")
+	if look == null or actor == null:
+		return
+	actor.set_textures(look.textures_for("f" if Game.profile.get("gender", "f") == "f" else "m"))
 
 func facing_dir() -> Vector2:
 	match actor.meta["directions"][actor.facing]:

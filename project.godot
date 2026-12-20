@@ -33,6 +33,7 @@ Society="*res://scripts/systems/society.gd"
 Economy="*res://scripts/systems/economy.gd"
 Quests="*res://scripts/systems/quests.gd"
 Climate="*res://scripts/systems/climate.gd"
+Look="*res://scripts/systems/look.gd"
 
 [debug]
 

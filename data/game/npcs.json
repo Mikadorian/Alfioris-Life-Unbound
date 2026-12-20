@@ -47,7 +47,10 @@
    "cabbage",
    "onion",
    "apple",
-   "flax"
+   "flax",
+   "hat_w_12",
+   "hat_w_13",
+   "hat_w_14"
   ],
   "schedule": [
    {
@@ -82,7 +85,17 @@
    "honey",
    "salt_i",
    "pot_clay",
-   "mint"
+   "mint",
+   "hat_w_18",
+   "hat_w_19",
+   "hat_w_21",
+   "hat_w_22",
+   "hat_w_23",
+   "hat_a_12",
+   "hat_a_15",
+   "hat_a_16",
+   "hat_a_17",
+   "hat_a_18"
   ],
   "schedule": [
    {
@@ -120,7 +133,12 @@
    "nails",
    "sword_iron",
    "club_stone",
-   "mace_flanged"
+   "mace_flanged",
+   "hat_a_0",
+   "hat_a_1",
+   "hat_a_2",
+   "hat_a_4",
+   "hat_a_19"
   ],
   "schedule": [
    {
@@ -157,7 +175,24 @@
   "home_spot": "tailor_home",
   "shop": [
    "cloth",
-   "leather"
+   "leather",
+   "hat_w_0",
+   "hat_w_1",
+   "hat_w_2",
+   "hat_w_3",
+   "hat_w_4",
+   "hat_w_5",
+   "hat_w_7",
+   "hat_w_9",
+   "hat_w_10",
+   "hat_w_11",
+   "hat_w_15",
+   "hat_w_16",
+   "hat_w_17",
+   "hat_w_20",
+   "hat_a_5",
+   "hat_a_6",
+   "hat_a_10"
   ],
   "schedule": [
    {
@@ -196,7 +231,9 @@
    "fishing_rod",
    "fish_carp",
    "fish_perch",
-   "fish_trout"
+   "fish_trout",
+   "hat_w_6",
+   "hat_w_8"
   ],
   "schedule": [
    {
@@ -252,7 +289,9 @@
    "leather",
    "knife_hunting",
    "bow_simple",
-   "spear_iron"
+   "spear_iron",
+   "hat_a_7",
+   "hat_a_8"
   ],
   "schedule": [
    {
@@ -295,7 +334,11 @@
   "shop": [
    "herb_tea",
    "mint",
-   "honey"
+   "honey",
+   "hat_a_9",
+   "hat_a_11",
+   "hat_a_13",
+   "hat_a_14"
   ],
   "schedule": [
    {

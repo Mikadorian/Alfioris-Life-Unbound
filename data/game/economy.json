@@ -5,27 +5,127 @@
  "restock_days": 3,
  "saturation_step": 0.12,
  "saturation_recovery": 0.8,
- "purse": {"default": 180, "trader_goran": 400, "smith_ormond": 260},
+ "purse": {
+  "default": 180,
+  "trader_goran": 400,
+  "smith_ormond": 260
+ },
  "purse_daily": 60,
  "work_per_day": 3,
- "base_stock": {"common": 8, "uncommon": 4, "rare": 2, "legendary": 1},
+ "base_stock": {
+  "common": 8,
+  "uncommon": 4,
+  "rare": 2,
+  "legendary": 1
+ },
  "tool_stock": 2,
  "seasons": {
-  "apple": ["summer", "autumn"], "carrot": ["spring", "summer", "autumn"], "cabbage": ["summer", "autumn"],
-  "mint": ["spring", "summer", "autumn"], "honey": ["summer", "autumn"], "fish_trout": ["spring", "summer", "autumn"],
-  "fish_carp": ["spring", "summer", "autumn"], "fish_perch": ["spring", "summer", "autumn", "winter"]
+  "apple": [
+   "summer",
+   "autumn"
+  ],
+  "carrot": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "cabbage": [
+   "summer",
+   "autumn"
+  ],
+  "mint": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "honey": [
+   "summer",
+   "autumn"
+  ],
+  "fish_trout": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "fish_carp": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "fish_perch": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ]
  },
  "buys": {
-  "baker_teobald": ["flour", "honey", "apple", "wood", "salt_i", "carrot", "water_clean"],
-  "farmer_livia": ["carrot", "cabbage", "onion", "apple", "mint", "water_clean", "wood"],
-  "trader_goran": ["*"],
-  "smith_ormond": ["coal", "ingot_iron", "stone", "wood", "nails", "@tool", "@weapon"],
-  "tailor_adelin": ["cloth", "leather"],
-  "fisher_ravenar": ["@fish", "wood", "bread"],
-  "hunter_orvelin": ["meat", "leather", "bow_simple", "knife_hunting", "spear_iron"],
-  "alchemist_mirana": ["mint", "honey", "herb_tea", "fish_eel", "water_clean", "apple"],
-  "miner_lavren": ["stone", "coal", "ingot_iron", "pickaxe", "bread", "meat"]
+  "baker_teobald": [
+   "flour",
+   "honey",
+   "apple",
+   "wood",
+   "salt_i",
+   "carrot",
+   "water_clean"
+  ],
+  "farmer_livia": [
+   "carrot",
+   "cabbage",
+   "onion",
+   "apple",
+   "mint",
+   "water_clean",
+   "wood"
+  ],
+  "trader_goran": [
+   "*"
+  ],
+  "smith_ormond": [
+   "coal",
+   "ingot_iron",
+   "stone",
+   "wood",
+   "nails",
+   "@tool",
+   "@weapon"
+  ],
+  "tailor_adelin": [
+   "cloth",
+   "leather",
+   "@wear"
+  ],
+  "fisher_ravenar": [
+   "@fish",
+   "wood",
+   "bread"
+  ],
+  "hunter_orvelin": [
+   "meat",
+   "leather",
+   "bow_simple",
+   "knife_hunting",
+   "spear_iron"
+  ],
+  "alchemist_mirana": [
+   "mint",
+   "honey",
+   "herb_tea",
+   "fish_eel",
+   "water_clean",
+   "apple"
+  ],
+  "miner_lavren": [
+   "stone",
+   "coal",
+   "ingot_iron",
+   "pickaxe",
+   "bread",
+   "meat"
+  ]
  },
  "trader_ratio": 0.7,
- "never_buy": ["lockpick"]
+ "never_buy": [
+  "lockpick"
+ ]
 }

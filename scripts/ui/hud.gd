@@ -69,6 +69,7 @@ func _ready() -> void:
 	_build_chest()
 	_build_shop()
 	_build_journal()
+	_build_mirror()
 	_build_tracker()
 	_build_skills()
 	_build_map()
@@ -350,6 +351,115 @@ func _modal(title: String, size: Vector2) -> Array:
 	p.visible = false
 	p.set_meta("title_label", t)
 	return [p, vb]
+
+# ---------------------------------------------------------------- дзеркало (зовнішність)
+var mirror_panel: Control
+var mirror_preview: TextureRect
+var mirror_hair: Label
+var mirror_color: Label
+var mirror_hat: Label
+var mirror_off: Button
+var mirror_dir = 0
+
+func _build_mirror() -> void:
+	var r = _modal(I18n.t("mirror_title"), Vector2(560, 400))
+	mirror_panel = r[0]
+	var vb: VBoxContainer = r[1]
+	var hb = HBoxContainer.new()
+	hb.add_constant_override("separation", 22)
+	vb.add_child(hb)
+	var pv = VBoxContainer.new()
+	hb.add_child(pv)
+	var frame = PanelContainer.new()
+	frame.rect_min_size = Vector2(176, 272)
+	pv.add_child(frame)
+	mirror_preview = TextureRect.new()
+	mirror_preview.expand = true
+	mirror_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	mirror_preview.rect_min_size = Vector2(160, 264)
+	frame.add_child(mirror_preview)
+	var turn = Button.new()
+	turn.text = I18n.t("mirror_turn")
+	turn.connect("pressed", self, "_mirror_turn")
+	pv.add_child(turn)
+	var col = VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_constant_override("separation", 14)
+	hb.add_child(col)
+	mirror_hair = _mirror_row(col, I18n.t("mirror_hair"), "_mirror_hair")
+	mirror_color = _mirror_row(col, I18n.t("mirror_color"), "_mirror_color")
+	col.add_child(UITheme.label(I18n.t("mirror_head"), 17, "caps", UITheme.GOLD))
+	mirror_hat = UITheme.label("", 16)
+	mirror_hat.autowrap = true
+	col.add_child(mirror_hat)
+	mirror_off = Button.new()
+	mirror_off.text = I18n.t("mirror_take_off")
+	mirror_off.connect("pressed", self, "_mirror_take_off")
+	col.add_child(mirror_off)
+	var hint = UITheme.label(I18n.t("mirror_hint"), 14, "body", Color(0.8, 0.78, 0.72))
+	hint.autowrap = true
+	col.add_child(hint)
+	var done = Button.new()
+	done.text = I18n.t("mirror_done")
+	done.connect("pressed", self, "close_panels")
+	col.add_child(done)
+	Look.connect("changed", self, "_refresh_mirror")
+
+func _mirror_row(parent: Control, title: String, cb: String) -> Label:
+	parent.add_child(UITheme.label(title, 17, "caps", UITheme.GOLD))
+	var row = HBoxContainer.new()
+	row.add_constant_override("separation", 8)
+	parent.add_child(row)
+	var a = Button.new()
+	a.text = "◀"
+	a.connect("pressed", self, cb, [-1])
+	row.add_child(a)
+	var l = UITheme.label("", 17)
+	l.align = Label.ALIGN_CENTER
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(l)
+	var b = Button.new()
+	b.text = "▶"
+	b.connect("pressed", self, cb, [1])
+	row.add_child(b)
+	return l
+
+func show_mirror() -> void:
+	close_panels()
+	mirror_dir = 0
+	mirror_panel.visible = true
+	_refresh_mirror()
+
+func _mirror_hair(step: int) -> void:
+	Look.cycle_hair(step)
+
+func _mirror_color(step: int) -> void:
+	Look.cycle_color(step)
+
+func _mirror_turn() -> void:
+	mirror_dir = [1, 3, 2, 0][mirror_dir]
+	_refresh_mirror()
+
+func _mirror_take_off() -> void:
+	if Look.head != "":
+		Look.toggle_wear(Look.head)
+
+func _refresh_mirror() -> void:
+	if mirror_panel == null or not mirror_panel.visible:
+		return
+	mirror_hair.text = Look.hair_name()
+	mirror_color.text = I18n.t("hcolor_" + Look.hair_color)
+	mirror_hat.text = Data.item_name(Look.head) if Look.head != "" else I18n.t("mirror_no_head")
+	mirror_off.disabled = Look.head == ""
+	var g = "f" if Game.profile.get("gender", "f") == "f" else "m"
+	var tex = Look.textures_for(g).get("base", null)
+	if tex == null:
+		tex = load("res://assets/art2d/sprites/char_human_%s.png" % g)
+	var at = AtlasTexture.new()
+	at.atlas = tex
+	at.region = Rect2(0, mirror_dir * 66, 40, 66)
+	at.flags = 0
+	mirror_preview.texture = at
 
 # ---------------------------------------------------------------- скриня (склад)
 var chest_panel: Control
@@ -896,10 +1006,10 @@ func _on_dialogue_btn(id) -> void:
 
 # ---------------------------------------------------------------- панелі
 func any_panel_open() -> bool:
-	return inventory_panel.visible or skills_panel.visible or map_panel.visible or pause_panel.visible or cook_panel.visible or (chest_panel != null and chest_panel.visible) or (shop_panel != null and shop_panel.visible) or (journal_panel != null and journal_panel.visible) or (settings_panel != null and settings_panel.visible)
+	return inventory_panel.visible or skills_panel.visible or map_panel.visible or pause_panel.visible or cook_panel.visible or (chest_panel != null and chest_panel.visible) or (shop_panel != null and shop_panel.visible) or (journal_panel != null and journal_panel.visible) or (mirror_panel != null and mirror_panel.visible) or (settings_panel != null and settings_panel.visible)
 
 func close_panels() -> void:
-	for p in [inventory_panel, skills_panel, map_panel, pause_panel, cook_panel, chest_panel, shop_panel, journal_panel]:
+	for p in [inventory_panel, skills_panel, map_panel, pause_panel, cook_panel, chest_panel, shop_panel, journal_panel, mirror_panel]:
 		if p:
 			p.visible = false
 	if settings_panel:
