@@ -25,6 +25,7 @@ var hotbar_slots = []
 var coins_label: Label
 var prompt_panel: PanelContainer
 var prompt_label: Label
+var book_panel: Control
 var dialogue_panel: PanelContainer
 var dialogue_portrait: TextureRect
 var dialogue_name: Label
@@ -1073,7 +1074,7 @@ func _on_dialogue_btn(id) -> void:
 
 # ---------------------------------------------------------------- панелі
 func any_panel_open() -> bool:
-	return inventory_panel.visible or skills_panel.visible or map_panel.visible or pause_panel.visible or cook_panel.visible or (chest_panel != null and chest_panel.visible) or (shop_panel != null and shop_panel.visible) or (journal_panel != null and journal_panel.visible) or (mirror_panel != null and mirror_panel.visible) or (settings_panel != null and settings_panel.visible)
+	return inventory_panel.visible or skills_panel.visible or map_panel.visible or pause_panel.visible or cook_panel.visible or (chest_panel != null and chest_panel.visible) or (shop_panel != null and shop_panel.visible) or (journal_panel != null and journal_panel.visible) or (mirror_panel != null and mirror_panel.visible) or (settings_panel != null and settings_panel.visible) or (book_panel != null and book_panel.visible)
 
 func close_panels() -> void:
 	for p in [inventory_panel, skills_panel, map_panel, pause_panel, cook_panel, chest_panel, shop_panel, journal_panel, mirror_panel]:
@@ -1081,6 +1082,8 @@ func close_panels() -> void:
 			p.visible = false
 	if settings_panel:
 		settings_panel.visible = false
+	if book_panel:
+		book_panel.visible = false
 	get_tree().paused = false
 
 func toggle_panel(which: String) -> void:

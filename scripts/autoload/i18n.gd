@@ -226,6 +226,8 @@ const S = {
 	"feast_not_yours": ["Це чужий стіл — господарі глянули скоса", "Not your table — the owners frown"],
 	"warm_up": ["Погрілася біля вогню", "Warmed up by the fire"],
 	"cook_not_yours": ["Тут готують господарі", "The owners cook here"],
+	"book_hint": ["← → або клік — гортати  •  Esc — закрити", "← → or click — turn pages  •  Esc — close"],
+	"book_hint_sw": ["← → або клік — гортати  •  Tab — інша книга  •  Esc — закрити", "← → or click — turn pages  •  Tab — another book  •  Esc — close"],
 	"book_next": ["Далі", "Next page"],
 	"book_other": ["Інша книга з полиці", "Another book from the shelf"],
 	"book_close": ["Поставити на місце", "Put it back"],

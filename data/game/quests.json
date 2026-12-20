@@ -62,7 +62,7 @@
    "title": "Що де в Кавасато", "title_en": "Getting to Know Kavasato",
    "desc": "Горан каже: хто торгує, той знає місцевість. Дійди до водоспаду й до каменоломні.",
    "desc_en": "Goran says a trader must know the land. Walk to the waterfall and the quarry.",
-   "goals": [{"type": "visit", "spot": "fishing_spot", "text": "Біля водоспаду", "text_en": "By the waterfall"},
+   "goals": [{"type": "visit", "spot": "waterfall", "text": "Біля водоспаду", "text_en": "By the waterfall"},
              {"type": "visit", "spot": "quarry", "text": "Каменоломня", "text_en": "The quarry"}],
    "reward": {"money": 15, "loyalty": {"trader_goran": 5}, "skill": {"trading": 1}}}
  ],

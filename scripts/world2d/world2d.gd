@@ -871,37 +871,45 @@ func _read_book(it) -> void:
 
 func _show_book() -> void:
 	var b: Dictionary = _books()[reading["shelf"][reading["i"]]]
-	var pages: Array = b["pages"]
-	var opts = []
-	if reading["page"] < pages.size() - 1:
-		opts.append({"id": "book:next", "text": I18n.t("book_next")})
-	opts.append({"id": "book:other", "text": I18n.t("book_other")})
-	opts.append({"id": "book:close", "text": I18n.t("book_close")})
-	var title = "%s (%d/%d)" % [b["title"], reading["page"] + 1, pages.size()]
-	hud.show_dialogue(title, "scroll", pages[reading["page"]], opts)
-	var key = "read_" + str(b["id"])
-	if not Game.world_flags.has(key) and reading["page"] == pages.size() - 1:
-		Game.world_flags[key] = 1
-		Game.practice("literacy", 1.0)
-		if b.has("skill"):
-			Game.practice(str(b["skill"]), 3.0)
-		for rid in b.get("unlocks", []):
-			Game.world_flags["recipe_" + str(rid)] = 1
-			hud.show_toast(I18n.t("recipe_learned") % Data.item_name(str(rid)), "scroll")
+	if hud.book_panel == null:
+		var br = BookReader.new()
+		hud.add_child(br)
+		hud.book_panel = br
+		br.connect("closed", self, "_on_book_closed")
+		br.connect("other_book", self, "_on_book_other")
+		br.connect("reached_end", self, "_on_book_end")
+	hud.book_panel.open_book(b, reading["shelf"].size() > 1)
+
+func _on_book_end(bid: String) -> void:
+	var key = "read_" + bid
+	if Game.world_flags.has(key):
+		return
+	var b: Dictionary = {}
+	for x in _books():
+		if str(x["id"]) == bid:
+			b = x
+	Game.world_flags[key] = 1
+	Game.practice("literacy", 1.0)
+	if b.has("skill"):
+		Game.practice(str(b["skill"]), 3.0)
+	for rid in b.get("unlocks", []):
+		Game.world_flags["recipe_" + str(rid)] = 1
+		hud.show_toast(I18n.t("recipe_learned") % Data.item_name(str(rid)), "scroll")
+
+func _on_book_other() -> void:
+	if reading.empty():
+		return
+	reading["i"] = (reading["i"] + 1) % reading["shelf"].size()
+	_show_book()
+
+func _on_book_closed() -> void:
+	if reading.empty():
+		return
+	reading = {}
+	player.reading_pose = false
 
 func _on_book_choice(id: String) -> void:
-	match id:
-		"book:next":
-			reading["page"] += 1
-			_show_book()
-		"book:other":
-			reading["i"] = (reading["i"] + 1) % reading["shelf"].size()
-			reading["page"] = 0
-			_show_book()
-		_:
-			reading = {}
-			player.reading_pose = false
-			hud.hide_dialogue()
+	pass
 
 func _use_furniture(it) -> void:
 	var n = str(it.params.get("furn", ""))
@@ -981,6 +989,7 @@ func _spawn_npcs() -> void:
 		n.name = "NPC_" + id
 		ysort.add_child(n)
 		n.setup(id, Data.npcs[id], info["spots"], road_x, road_y)
+		n.rivers = map["rivers"]
 		var it = Node2D.new()
 		it.set_script(Interactable2D)
 		it.kind = "npc"
@@ -1362,6 +1371,7 @@ const Sun = preload("res://scripts/systems/sun.gd")
 const SHADOW_KINDS = ["tree", "house", "well", "stall", "rock", "lamp", "barrel", "crate", "sack", "scarecrow", "sign_bread",
 	"forge", "weapon_rack", "cloth_rack", "fish_dryer", "fish_crates", "fish_traps", "sawhorse", "spice_barrels", "lumber_rack",
 	"anvil", "quench", "coal_crate", "rod_rack"]
+const BookReader = preload("res://scripts/ui/book_reader.gd")
 const SHADOW_SHADER = """shader_type canvas_item;
 uniform vec2 dir = vec2(-1.0, 0.0);
 uniform float strength = 0.4;
@@ -2142,6 +2152,8 @@ func _update_social(delta: float) -> void:
 	for sp in Quests.visit_targets():
 		if info["spots"].has(sp) and player.position.distance_to(info["spots"][sp]) < 90.0:
 			Quests.notify("visit", sp)
+		elif sp == "waterfall" and player.position.distance_to(info["spots"]["waterfall_2"]) < 90.0:
+			Quests.notify("visit", sp)      # обидва водоспади зараховуються
 	_update_quest_markers()
 	var ids = npcs.keys()
 	for a in ids:

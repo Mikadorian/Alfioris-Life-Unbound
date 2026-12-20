@@ -31,6 +31,7 @@ var flinch_t = 0.0
 var greeted_day = -1
 var marker: Sprite
 var marker_name = ""
+var rivers = []          # смуги річок [x0,x1]: переходити їх лише мостом на східно-західній дорозі
 
 func setup(id: String, d: Dictionary, spot_map: Dictionary, rx: float, ry: float) -> void:
 	npc_id = id
@@ -164,11 +165,33 @@ func go_to(target: String) -> void:
 		pass
 	path.append(rb)
 	path.append(b + jitter)
+	path = _route_bridges(a, path)
 	current_spot = target
 	visible = true
 	body.get_child(0).disabled = false
 	if interact_node:
 		interact_node.enabled = true
+
+func _zone(x: float) -> int:
+	var z = 0
+	for r in rivers:
+		if x > (float(r[0]) + float(r[1])) / 2.0:
+			z += 1
+	return z
+
+# Не ходити по воді: між берегами через річку — тільки через міст (дорога y = road_y)
+func _route_bridges(start: Vector2, pts: Array) -> Array:
+	if rivers.empty():
+		return pts
+	var out = []
+	var cur = start
+	for p in pts:
+		if _zone(cur.x) != _zone(p.x):
+			out.append(Vector2(cur.x, road_y))
+			out.append(Vector2(p.x, road_y))
+		out.append(p)
+		cur = p
+	return out
 
 func _work_entry() -> Dictionary:
 	var e = _entry_for_hour(Game.hour())

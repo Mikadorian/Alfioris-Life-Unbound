@@ -62,6 +62,31 @@ func _run() -> void:
 	check(Sun.times("summer")[1] - Sun.times("summer")[0] > Sun.times("winter")[1] - Sun.times("winter")[0], "summer day longer than winter")
 	check(Sun.warp(Sun.times("winter")[0], "winter") == Sun.REF_RISE, "warp maps sunrise to reference")
 
+	# 0b. Споти не у воді, квест «водоспад/каменоломня»
+	var mp = Art2D_load("res://data/world2d/kavasato.json")
+	var spots_ok = true
+	for k in mp["spots"].keys():
+		var sp = mp["spots"][k]
+		for r in mp["rivers"]:
+			if sp[0] > r[0] + 4 and sp[0] < r[1] - 4 and not (sp[1] >= mp["road_ew"][0] - 6 and sp[1] <= mp["road_ew"][1] + 6):
+				spots_ok = false
+				_log("spot in water: " + k)
+	check(spots_ok, "no map spot lies in a river")
+	check(mp["spots"].has("waterfall") and mp["spots"].has("quarry"), "waterfall and quarry spots exist")
+
+	# 0c. Читалка книг: 20 кадрів перегортання, сторінки не порожні
+	var frames_ok = true
+	for bi in range(20):
+		if not ResourceLoader.exists("res://assets/ui/book/bf%02d.png" % bi):
+			frames_ok = false
+	check(frames_ok, "book flip frames present (20)")
+	var bk = Art2D_load("res://data/game/books.json")
+	var pages_ok = bk.has("books") and bk["books"].size() > 0
+	for b in bk.get("books", []):
+		if b["pages"].empty():
+			pages_ok = false
+	check(pages_ok, "every book has pages")
+
 	# 1. Дані
 	check(Data.errors.empty(), "canon data loads", str(Data.errors))
 	check(Data.canon.size() >= 40, "all canon sheets present", str(Data.canon.size()))
@@ -495,10 +520,20 @@ func _run() -> void:
 	check(not p.sitting, "moving stands up")
 	world.interact(shelf)
 	yield(frames(2), "completed")
-	check(world.hud.dialogue_panel.visible and world.reading.size() > 0, "bookshelf opens a book")
-	world._on_dialogue_choice("book:other")
-	world._on_dialogue_choice("book:close")
-	check(not world.hud.dialogue_panel.visible, "book closes")
+	check(world.hud.book_panel != null and world.hud.book_panel.visible and world.reading.size() > 0, "bookshelf opens a book")
+	var br = world.hud.book_panel
+	var bk_sp = br.spread
+	br.turn(1)
+	yield(create_timer(1.5), "timeout")
+	check(br.spreads() < 2 or (br.spread == bk_sp + 1 and not br.anim), "book page turns forward")
+	br.turn(-1)
+	yield(create_timer(1.5), "timeout")
+	check(br.spread == bk_sp, "book page turns back")
+	var b_before = br.book.get("id", "")
+	world._on_book_other()
+	check(br.book.get("id", "") != b_before and br.visible, "another book from the shelf")
+	world.hud.close_panels()
+	check(not br.visible and world.reading.empty(), "book closes")
 	check(world.fires.size() >= 13 and world.fires[0].hframes == 8, "fires burn in hearths", str(world.fires.size()))
 	var n_furn = 0
 	for it in world.interactables:
