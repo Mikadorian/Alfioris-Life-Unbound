@@ -292,7 +292,7 @@ func _build_objects() -> void:
 				_circle_shape(pos + Vector2(0, -4), 9.0)
 		# вогні/дим
 		var e: Dictionary = Art2D.entry(pat.replace("{s}", "autumn"))
-		if e.has("smoke"):
+		if e.has("smoke") and Settings.p("smoke"):
 			for sp in e["smoke"]:
 				smokes.append(_make_smoke(pos + Vector2(sp[0], sp[1])))
 		if k == "lamp":
@@ -1383,6 +1383,10 @@ func strike_lightning() -> void:
 
 # Гойдання від вітру: кадри з аркушів автора (0-1-2-3-2-1), кожен об'єкт зі своєю фазою.
 # У негоду вітер сильніший — кадри міняються швидше.
+var _sway_last = -1
+var _sway_list = []
+var _frame_n = 0
+
 func _update_sway(delta: float) -> void:
 	var fps = 2.2
 	if Game.weather in ["rain", "storm", "snow"]:
@@ -1391,15 +1395,24 @@ func _update_sway(delta: float) -> void:
 		fps = 6.0
 	sway_t += delta * fps
 	var base = int(sway_t)
-	for e in seasonal:
-		var sp: Sprite = e[0]
-		if sp.hframes > 1 and sp.get_meta("sway"):
+	if base == _sway_last:
+		return                       # кадр гойдання змінюється 2–6 разів на секунду, а не щокадру
+	_sway_last = base
+	if _sway_list.empty():
+		for e in seasonal:
+			if e[0].get_meta("sway") if e[0].has_meta("sway") else false:
+				_sway_list.append(e[0])
+	var vr = _view_rect().grow(120)
+	for sp in _sway_list:
+		if sp.hframes > 1 and vr.has_point(sp.global_position):
 			sp.frame = SWAY[(base + int(sp.get_meta("phase"))) % 6] % sp.hframes
 
 func update_season() -> void:
 	var key = Game.season_key()
 	if key != current_season:
 		current_season = key
+		_sway_list = []
+		_sway_last = -1
 		ground.texture = Art2D.tex("res://assets/art2d/ground_%s.png" % key)
 		for e in seasonal:
 			var n = e[1].replace("{s}", key)
@@ -1455,7 +1468,9 @@ func _process(delta: float) -> void:
 	_update_fishing(delta)
 	_update_fx(delta)
 	_update_social(delta)
-	_update_cursor()
+	_frame_n += 1
+	if _frame_n % 3 == 0:
+		_update_cursor()
 	if menu_mode:
 		menu_t += delta
 		camera.position = Vector2(1180 + sin(menu_t * 0.05) * 140.0, 700 + cos(menu_t * 0.04) * 60.0)
@@ -1468,7 +1483,8 @@ func _process(delta: float) -> void:
 	var locked: bool = hud.dialogue_panel.visible or hud.any_panel_open() or busy
 	player.input_enabled = not locked
 	_place_screen_fx()
-	_update_prompt()
+	if _frame_n % 2 == 0 or Input.is_action_just_pressed("interact"):
+		_update_prompt()
 	_update_occluders(delta)
 
 var _alpha_cache = {}

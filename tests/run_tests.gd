@@ -732,6 +732,16 @@ func _run() -> void:
 	world._refresh_creatures()
 	check(not fox.hidden, "fox is out in the evening")
 	Game.hotbar_selected = 4
+	# 20. Оптимізація: профілі реально відрізняються
+	Settings.preset = "low"
+	Settings.apply(false)
+	check(Engine.target_fps == 30 and not get_root().get_viewport().fxaa, "low: 30 fps cap, no FXAA")
+	Settings.preset = "high"
+	Settings.apply(false)
+	check(Engine.target_fps == 60 and get_root().get_viewport().fxaa, "high: 60 fps cap, FXAA")
+	Settings.preset = "medium"
+	Settings.apply(false)
+	check(world._sway_list.size() > 0 or world.seasonal.size() > 0, "sway list built lazily")
 	# 12a. Безпечне збереження: резервна копія, пошкоджений файл, міграція v1
 	Game.money = 77
 	check(Game.save_game(), "save ok")

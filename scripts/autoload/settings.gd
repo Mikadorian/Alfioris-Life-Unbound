@@ -84,6 +84,10 @@ func apply(save := true) -> void:
 		vp.msaa = Viewport.MSAA_DISABLED
 		vp.fxaa = int(p("msaa")) > 0
 	OS.vsync_enabled = vsync
+	# Low: кадр завжди малюється в 1280×720 і масштабується на вікно (менше пікселів для слабкої відеокарти).
+	if get_tree():
+		var mode = SceneTree.STRETCH_MODE_VIEWPORT if preset == "low" else SceneTree.STRETCH_MODE_2D
+		get_tree().set_screen_stretch(mode, SceneTree.STRETCH_ASPECT_EXPAND, Vector2(1280, 720))
 	if OS.get_name() != "Server" and not _is_headless():
 		OS.window_fullscreen = fullscreen
 		if not fullscreen:

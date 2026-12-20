@@ -168,7 +168,18 @@ func _hunt() -> bool:
 func _random_point() -> Vector2:
 	return Vector2(rng.randf_range(area.position.x, area.end.x), rng.randf_range(area.position.y, area.end.y))
 
+var _skip = 0
+var _acc = 0.0
+
 func _physics_process(delta: float) -> void:
+	# далеко від гравця — оновлюємося 4 рази рідше (економія на слабких ПК)
+	if player and scared <= 0.0 and position.distance_squared_to(player.position) > 640000.0:
+		_acc += delta
+		_skip = (_skip + 1) % 4
+		if _skip != 0:
+			return
+		delta = _acc
+	_acc = 0.0
 	var sp = speed
 	if flash > 0.0:
 		flash -= delta
