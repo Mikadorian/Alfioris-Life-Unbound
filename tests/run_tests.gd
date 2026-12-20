@@ -478,6 +478,28 @@ func _run() -> void:
 	p.position = Vector2(1280, 600)
 	var t0 = p.global_transform
 	check(p.unstick() or true, "unstick runs")
+	# 12a. Безпечне збереження: резервна копія, пошкоджений файл, міграція v1
+	Game.money = 77
+	check(Game.save_game(), "save ok")
+	Game.money = 88
+	check(Game.save_game(), "second save ok")
+	var fbak = File.new()
+	check(fbak.file_exists(Game.SAVE_BAK) and not fbak.file_exists(Game.SAVE_TMP), "backup kept, no temp file left")
+	var fc = File.new()
+	fc.open(Game.SAVE_PATH, File.WRITE)
+	fc.store_string("{ broken json")
+	fc.close()
+	Game.money = 5
+	check(Game.load_game() and Game.money == 77, "damaged save falls back to backup", str(Game.money))
+	var v1 = Game.to_dict()
+	v1["version"] = 1
+	v1.erase("ext")
+	Game.money = 1
+	v1["money"] = 66
+	check(Game.from_dict(v1) and Game.money == 66, "v1 save migrates")
+	var bad = {"version": 2, "money": 3}
+	Game.money = 9
+	check(not Game.from_dict(bad) and Game.money == 9, "incomplete save rejected without changes")
 	# 12. Збереження/завантаження
 	Game.money = 123
 	Game.add_item("stone", 5, false)

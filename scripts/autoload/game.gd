@@ -15,7 +15,11 @@ signal skill_changed(skill_id, value)
 signal loyalty_changed(npc_id, value)
 
 const SAVE_PATH = "user://saves/slot1.json"
-const SAVE_VERSION = 1
+const SAVE_VERSION = 2          # 1 → 2: додано розділ "ext" (модулі: суспільство, економіка, квести…); v1 читається з міграцією
+const SAVE_BAK = "user://saves/slot1.bak.json"
+const SAVE_TMP = "user://saves/slot1.tmp.json"
+var savers = {}                 # ім'я → вузол із save_state() / load_state(d) / reset_state()
+var last_load_error = ""
 
 # Константи часу: «Константи» → time_scale_hours_per_week = 1 (1 реальна година = 1 ігровий тиждень)
 var game_minutes_per_second = 2.8
@@ -100,6 +104,9 @@ func reset_new_game(p: Dictionary) -> void:
 	for i in range(HOTBAR_SIZE):
 		hotbar.append("")
 	containers = {"chest_h0_f0": {"axe": 1, "fishing_rod": 1}}   # старі інструменти вдома
+	for k in savers.keys():
+		if is_instance_valid(savers[k]):
+			savers[k].reset_state()
 	unlocked = {}
 
 # ---------------- Час ----------------
@@ -394,11 +401,48 @@ func to_dict() -> Dictionary:
 		"player_pos": [player_pos.x, player_pos.y, player_pos.z], "player_facing": player_facing,
 		"player_pos2d": [player_pos2d.x, player_pos2d.y],
 		"hotbar_selected": hotbar_selected, "hotbar": hotbar, "containers": containers, "unlocked": unlocked,
+		"ext": _ext_state(),
 	}
 
+# ---------------- Модулі, що зберігають свій стан ----------------
+func register_saver(name: String, node) -> void:
+	savers[name] = node
+
+func _ext_state() -> Dictionary:
+	var out = {}
+	for k in savers.keys():
+		if is_instance_valid(savers[k]):
+			out[k] = savers[k].save_state()
+	return out
+
+func _ext_load(ext: Dictionary) -> void:
+	for k in savers.keys():
+		if not is_instance_valid(savers[k]):
+			continue
+		if ext.has(k) and typeof(ext[k]) == TYPE_DICTIONARY:
+			savers[k].load_state(ext[k])
+		else:
+			savers[k].reset_state()
+
+# Міграція старих збережень: кожен крок піднімає версію на 1.
+func migrate(d: Dictionary) -> Dictionary:
+	var v = int(d.get("version", 0))
+	if v < 1:
+		return {}
+	if v == 1:
+		d["ext"] = {}
+		d["version"] = 2
+	return d
+
 func from_dict(d: Dictionary) -> bool:
+	d = migrate(d)
 	if int(d.get("version", 0)) != SAVE_VERSION:
+		last_load_error = "version"
 		return false
+	for key in ["profile", "stats", "attributes", "skills", "inventory", "money", "loyalty", "day_of_year", "year", "minutes"]:
+		if not d.has(key):
+			last_load_error = "missing:" + key
+			return false
 	profile = d["profile"]; stats = d["stats"]; attributes = d["attributes"]
 	skills = d["skills"]; inventory = {}; inventory_order = []
 	for r in Data.canon.get("skills", []):
@@ -427,32 +471,69 @@ func from_dict(d: Dictionary) -> bool:
 	var hb = d.get("hotbar", [])
 	for i in range(HOTBAR_SIZE):
 		hotbar.append(str(hb[i]) if i < hb.size() and inventory.has(str(hb[i])) else "")
+	_ext_load(d.get("ext", {}))
 	return true
 
+# Безпечний запис: тимчасовий файл → перевірка читанням → попереднє збереження стає .bak → заміна.
 func save_game() -> bool:
 	var dir = Directory.new()
 	dir.make_dir_recursive("user://saves")
+	var text = JSON.print(to_dict(), "  ")
 	var f = File.new()
-	if f.open(SAVE_PATH, File.WRITE) != OK:
+	if f.open(SAVE_TMP, File.WRITE) != OK:
+		emit_signal("toast", I18n.t("save_failed"), "q_exclaim")
 		return false
-	f.store_string(JSON.print(to_dict(), "  "))
+	f.store_string(text)
 	f.close()
+	if _read_save(SAVE_TMP).empty():
+		emit_signal("toast", I18n.t("save_failed"), "q_exclaim")
+		return false
+	if dir.file_exists(SAVE_PATH):
+		if dir.file_exists(SAVE_BAK):
+			dir.remove(SAVE_BAK)
+		dir.rename(SAVE_PATH, SAVE_BAK)
+	if dir.rename(SAVE_TMP, SAVE_PATH) != OK:
+		emit_signal("toast", I18n.t("save_failed"), "q_exclaim")
+		return false
 	emit_signal("toast", I18n.t("saved"), "scroll")
 	return true
 
-func has_save() -> bool:
-	return File.new().file_exists(SAVE_PATH)
-
-func load_game() -> bool:
+func _read_save(path: String) -> Dictionary:
 	var f = File.new()
-	if f.open(SAVE_PATH, File.READ) != OK:
-		return false
+	if not f.file_exists(path) or f.open(path, File.READ) != OK:
+		return {}
 	var res = JSON.parse(f.get_as_text())
 	f.close()
 	if res.error != OK or typeof(res.result) != TYPE_DICTIONARY:
+		return {}
+	return res.result
+
+func has_save() -> bool:
+	var f = File.new()
+	return f.file_exists(SAVE_PATH) or f.file_exists(SAVE_BAK)
+
+# Завантаження: основний файл; якщо він пошкоджений — резервна копія (.bak) з повідомленням.
+func load_game() -> bool:
+	last_load_error = ""
+	var snapshot = to_dict()
+	var ok = false
+	var used_bak = false
+	var d = _read_save(SAVE_PATH)
+	if not d.empty():
+		ok = from_dict(d)
+	if not ok:
+		var b = _read_save(SAVE_BAK)
+		if not b.empty():
+			ok = from_dict(b)
+			used_bak = ok
+	if not ok:
+		if last_load_error == "":
+			last_load_error = "corrupt"
+		from_dict(snapshot)          # стан гри не змінюється, якщо обидва файли непридатні
+		emit_signal("toast", I18n.t("load_failed"), "q_exclaim")
 		return false
-	var ok = from_dict(res.result)
-	if ok:
-		emit_signal("stats_changed"); emit_signal("inventory_changed"); emit_signal("money_changed")
-		emit_signal("season_changed", season()); emit_signal("weather_changed", weather); emit_signal("time_tick")
+	if used_bak:
+		emit_signal("toast", I18n.t("load_from_backup"), "q_exclaim")
+	emit_signal("stats_changed"); emit_signal("inventory_changed"); emit_signal("money_changed")
+	emit_signal("season_changed", season()); emit_signal("weather_changed", weather); emit_signal("time_tick")
 	return ok
