@@ -478,6 +478,40 @@ func _run() -> void:
 	p.position = Vector2(1280, 600)
 	var t0 = p.global_transform
 	check(p.unstick() or true, "unstick runs")
+	# 13. Суспільство: профілі, рівні, подарунки, пам'ять, чутки, погода
+	check(soc().full_name("baker_teobald").find("Мірошник") >= 0, "NPC has canon epithet", soc().full_name("baker_teobald"))
+	Game.loyalty["smith_ormond"] = 0.0
+	check(soc().tier_id("smith_ormond") == "stranger", "zero affinity = stranger")
+	Game.loyalty["smith_ormond"] = 35.0
+	check(soc().tier_id("smith_ormond") == "friend", "35 = friend")
+	Game.add_item("meat", 2, false)
+	var slo0 = float(Game.loyalty["smith_ormond"])
+	world.talking_npc = "smith_ormond"
+	world._do_gift("smith_ormond", "meat")
+	check(float(Game.loyalty["smith_ormond"]) >= slo0 + 8.0 and soc().remembers("smith_ormond", "gift_loved"), "loved gift +8 and remembered")
+	var slo1 = float(Game.loyalty["smith_ormond"])
+	world._do_gift("smith_ormond", "meat")
+	check(float(Game.loyalty["smith_ormond"]) == slo1 and Game.has_item("meat"), "one gift per day")
+	world._end_dialogue()
+	soc().deed("theft", "baker_teobald", "baker_teobald")
+	check(float(soc().trust.get("baker_teobald", 0)) < 0 and soc().rumors.size() > 0, "theft lowers trust and starts a rumor")
+	var sknown0 = soc().rumors[soc().rumors.size() - 1]["known"].size()
+	Game.rng.seed = 3
+	for di in range(3):
+		soc()._on_day(0)
+	check(soc().rumors[soc().rumors.size() - 1]["known"].size() > sknown0, "rumor spreads to neighbours")
+	check(soc().rumor_for("baker_teobald").get("text", "").find(str(Game.profile.get("name"))) >= 0, "NPC retells rumor about the player")
+	Game.loyalty["farmer_livia"] = 85.0
+	soc().trust["farmer_livia"] = -60.0
+	check(soc().tier_id("farmer_livia") == "acquaintance", "distrust caps the tier")
+	Game.set_weather("storm")
+	var snb = world.npcs["baker_teobald"]
+	check(snb._entry_for_hour(10).get("shelter", false), "NPC shelters from storm")
+	Game.set_weather("clear")
+	var ssd = Game.to_dict()
+	check(ssd["ext"].has("society") and ssd["ext"]["society"]["rumors"].size() > 0, "society state is saved")
+	snb.say("Тест")
+	check(snb.bubble.visible, "NPC speech bubble shows")
 	# 12a. Безпечне збереження: резервна копія, пошкоджений файл, міграція v1
 	Game.money = 77
 	check(Game.save_game(), "save ok")
@@ -577,3 +611,6 @@ func _find(world, kind: String):
 		if is_instance_valid(it) and it.kind == kind:
 			return it
 	return null
+
+func soc():
+	return root.get_node("Society")

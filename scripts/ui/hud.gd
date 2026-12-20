@@ -198,13 +198,14 @@ func refresh_relations(_a = null, _b = null) -> void:
 		nm.rect_min_size = Vector2(82, 0)
 		row.add_child(nm)
 		var lo = float(Game.loyalty.get(nid, 0.0))
+		nm.hint_tooltip = Society.tier_name(nid)
 		var b = UITheme.bar(Color(0.85, 0.35, 0.4) if lo >= 0 else Color(0.45, 0.45, 0.5), 90, 8)
 		b.min_value = -100
 		b.max_value = 100
 		b.value = lo
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(b)
-		row.add_child(UITheme.label("%+d" % int(round(lo)), 14, "body", UITheme.GOLD))
+		row.add_child(UITheme.label(Society.tier_name(nid), 13, "body", UITheme.GOLD))
 		relations_box.add_child(row)
 	if relations_box.get_child_count() == 1:
 		relations_box.add_child(UITheme.label(I18n.t("no_relations"), 14, "body", Color(0.75, 0.72, 0.66)))
@@ -420,7 +421,12 @@ func _on_chest_slot(ev: InputEvent, id: String, to_chest: bool) -> void:
 			show_toast(I18n.t("chest_full"), "q_exclaim")
 	else:
 		var n2 = Game.container(chest_id).get(id, 0) if all else 1
-		Game.take_from_container(chest_id, id, n2)
+		if Game.take_from_container(chest_id, id, n2) > 0:
+			var w = get_parent()
+			while w and not w.has_method("on_take_from_container"):
+				w = w.get_parent()
+			if w:
+				w.on_take_from_container(chest_id, id)
 	refresh_chest()
 
 func _build_inventory() -> void:

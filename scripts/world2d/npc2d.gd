@@ -4,6 +4,7 @@ extends Node2D
 const Actor2D = preload("res://scripts/world2d/actor2d.gd")
 const Art2D = preload("res://scripts/world2d/art2d.gd")
 const Held2D = preload("res://scripts/world2d/held2d.gd")
+const UITheme = preload("res://scripts/ui/ui_theme.gd")
 var held: Sprite
 var jitter = Vector2.ZERO
 var bobber: Sprite
@@ -22,6 +23,12 @@ var hidden_at_home = false
 var talking = false
 var body: StaticBody2D
 var interact_node
+var bubble: Label
+var bubble_box: PanelContainer
+var bubble_t = 0.0
+var chat_cd = 0.0
+var flinch_t = 0.0
+var greeted_day = -1
 
 func setup(id: String, d: Dictionary, spot_map: Dictionary, rx: float, ry: float) -> void:
 	npc_id = id
@@ -47,6 +54,19 @@ func setup(id: String, d: Dictionary, spot_map: Dictionary, rx: float, ry: float
 	bobber.texture = Art2D.sprite_tex("bobber")
 	bobber.visible = false
 	add_child(bobber)
+	bubble = Label.new()
+	bubble.align = Label.ALIGN_CENTER
+	bubble.add_font_override("font", UITheme.font("body", 13))
+	bubble.add_color_override("font_color", Color(0.18, 0.12, 0.08))
+	bubble_box = PanelContainer.new()
+	bubble_box.add_stylebox_override("panel", UITheme.flat(Color(0.98, 0.94, 0.84, 0.94), Color(0.45, 0.32, 0.2), 1, 6, 4))
+	bubble_box.add_child(bubble)
+	bubble_box.visible = false
+	var broot = Node2D.new()
+	broot.z_index = 60
+	broot.z_as_relative = false
+	add_child(broot)
+	broot.add_child(bubble_box)
 	body = StaticBody2D.new()
 	var cs = CollisionShape2D.new()
 	var c = CircleShape2D.new()
@@ -63,7 +83,25 @@ func _spot_key(entry: Dictionary) -> String:
 		return str(data.get("home_spot", "baker_home"))
 	return s
 
+# Розклад з урахуванням погоди, сезону й візитів (профіль Society): гроза — усі вдома;
+# дощ — відпочинок на вулиці замінюється домом; узимку рибалка не рибалить; щодня один візит до сусіда.
 func _entry_for_hour(h: int) -> Dictionary:
+	var e = _base_entry(h)
+	if e.empty() or e.get("hidden", false):
+		return e
+	if Game.weather == "storm":
+		return {"spot": "home", "hidden": true, "shelter": true}
+	var leisure = not e.has("work") and str(e.get("spot", "")) in ["square", "well", "market"]
+	if Game.weather == "rain" and leisure:
+		return {"spot": "home", "hidden": true, "shelter": true}
+	if Game.season() == 3 and str(e.get("work", "")) == "fish":
+		return {"spot": "market"}
+	var v = Society.profile(npc_id).get("visit", {})
+	if not v.empty() and int(v["hour"]) == h and Game.weather != "rain":
+		return {"spot": str(v["spot"]), "visit": true}
+	return e
+
+func _base_entry(h: int) -> Dictionary:
 	for e in data.get("schedule", []):
 		var a = int(e["from"])
 		var b = int(e["to"])
@@ -156,6 +194,38 @@ func _physics_process(delta: float) -> void:
 	position += step
 	actor.face_vector(step)
 	actor.animate(delta, true)
+
+func say(text: String, secs := 3.0, lift := 0.0) -> void:
+	if text == "" or not visible:
+		return
+	bubble.text = text
+	bubble_box.rect_size = Vector2.ZERO
+	bubble_box.visible = true
+	bubble.visible = true
+	var sz = bubble_box.get_combined_minimum_size()
+	bubble_box.rect_position = Vector2(-sz.x / 2.0, -74.0 - sz.y - lift)
+	bubble_t = secs
+
+func flinch(dir: Vector2) -> void:
+	flinch_t = 0.25
+	actor.modulate = Color(1, 0.6, 0.6)
+	position += dir.normalized() * 4.0
+
+func _process(delta: float) -> void:
+	if bubble_t > 0.0:
+		bubble_t -= delta
+		if bubble_t <= 0.0:
+			bubble.visible = false
+			bubble_box.visible = false
+	if chat_cd > 0.0:
+		chat_cd -= delta
+	if flinch_t > 0.0:
+		flinch_t -= delta
+		if flinch_t <= 0.0:
+			actor.modulate = Color(1, 1, 1)
+
+func is_idle() -> bool:
+	return visible and path.empty() and not talking
 
 func face_towards(p: Vector2) -> void:
 	actor.face_vector(p - position)

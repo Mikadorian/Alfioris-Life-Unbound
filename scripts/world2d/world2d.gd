@@ -588,7 +588,9 @@ func try_pick_lock(lock_id: String, level: int) -> bool:
 	if witness != "":
 		var nm = Data.npcs.get(witness, {}).get("name", witness)
 		hud.show_toast(I18n.t("seen_picking") % nm, "q_exclaim")
-		Game.change_loyalty(witness, -6.0)
+		Society.deed("lockpick", witness, witness)
+		if npcs.has(witness):
+			npcs[witness].say(I18n.t("npc_seen_lock"))
 	var ok = Game.rng.randf() < chance
 	if ok:
 		Game.unlocked[lock_id] = Game.day_index()
@@ -603,6 +605,44 @@ func try_pick_lock(lock_id: String, level: int) -> bool:
 			hud.show_toast(I18n.t("lock_failed"), "q_exclaim")
 	_refresh_locks()
 	return ok
+
+func _witness_except(skip: String) -> String:
+	for id in npcs.keys():
+		var n = npcs[id]
+		if id != skip and n.visible and n.position.distance_to(player.position) < 200.0:
+			return id
+	return ""
+
+# Власник будинку (хто живе в будинку hi) — за роллю будинку.
+const ROLE_OWNER = {"bakery": "baker_teobald", "livia": "farmer_livia", "trader_home": "trader_goran", "smith": "smith_ormond",
+	"tailor": "tailor_adelin", "fisher": "fisher_ravenar", "hunter": "hunter_orvelin", "alchemist": "alchemist_mirana", "miner": "miner_lavren"}
+
+func house_owner(hi: int) -> String:
+	if hi < 0 or hi >= houses.size():
+		return ""
+	return str(ROLE_OWNER.get(str(houses[hi].get("role", "")), ""))
+
+# Узяли з чужої скрині/шафи: крадіжка. Бачить господар, якщо він удома й не спить.
+func on_take_from_container(cid: String, item: String) -> void:
+	var hi = -1
+	var rx = RegEx.new()
+	rx.compile("_h(\\d+)")
+	var m = rx.search(cid)
+	if m:
+		hi = int(m.get_string(1))
+	if hi < 0 or (houses.size() > hi and str(houses[hi].get("role", "")) == "home"):
+		return
+	var owner = house_owner(hi)
+	Game.world_flags["stolen_" + cid] = int(Game.world_flags.get("stolen_" + cid, 0)) + 1
+	if owner == "" or not npcs.has(owner):
+		return
+	var n = npcs[owner]
+	var h = Game.hour()
+	var at_home = n.hidden_at_home and h >= 6 and h < 22
+	var in_room = in_interior and cur_int and int(cur_int["house"]) == hi
+	if at_home and in_room and not player.sneaking:
+		hud.show_toast(I18n.t("seen_stealing") % Data.npcs[owner].get("name", owner), "q_exclaim")
+		Society.deed("theft", owner, owner)
 
 func _witness() -> String:
 	if in_interior:
@@ -824,6 +864,16 @@ func _on_sneak(on: bool) -> void:
 		hud.show_toast(I18n.t("sneak_on" if on else "sneak_off"))
 
 func _on_player_attack(point: Vector2, dir: Vector2, kind := "staff") -> void:
+	for nid in npcs.keys():
+		var nn = npcs[nid]
+		if nn.visible and nn.position.distance_to(point + Vector2(0, 10)) < 20.0:
+			Society.deed("attack", nid, nid)
+			nn.say(I18n.t("npc_hit"))
+			nn.flinch(dir)
+			var w2 = _witness_except(nid)
+			if w2 != "":
+				Society.deed("attack", w2, nid)
+			return
 	if kind == "bow":
 		_shoot_arrow(player.position + Vector2(0, -16), dir)
 		return
@@ -1319,6 +1369,7 @@ func _process(delta: float) -> void:
 	_update_ambience(delta)
 	_update_fishing(delta)
 	_update_fx(delta)
+	_update_social(delta)
 	_update_cursor()
 	if menu_mode:
 		menu_t += delta
@@ -1681,6 +1732,48 @@ func _end_fishing() -> void:
 	if player:
 		player.busy_tool = false
 
+# ---- живе село: розмови жителів між собою, привітання гравця
+var social_t = 0.0
+
+func _update_social(delta: float) -> void:
+	social_t += delta
+	if social_t < 1.0 or menu_mode or in_interior:
+		return
+	social_t = 0.0
+	var ids = npcs.keys()
+	for a in ids:
+		var na = npcs[a]
+		if not na.visible:
+			continue
+		# привітання: раз на день, коли гравець підходить
+		if na.greeted_day != Game.day_index() and na.position.distance_to(player.position) < 50.0 and not na.talking:
+			na.greeted_day = Game.day_index()
+			na.face_towards(player.position)
+			na.say(Society.greeting(a))
+			continue
+		if na.chat_cd > 0.0 or not na.is_idle():
+			continue
+		for b in ids:
+			if b == a:
+				continue
+			var nb = npcs[b]
+			if nb.chat_cd > 0.0 or not nb.is_idle() or na.position.distance_to(nb.position) > 70.0:
+				continue
+			var busy_near = false
+			for c in ids:
+				if npcs[c].bubble_box.visible and npcs[c].position.distance_to(na.position) < 160.0:
+					busy_near = true
+			if busy_near:
+				break
+			na.face_towards(nb.position)
+			nb.face_towards(na.position)
+			na.say(Society.chatter_line(a, b))
+			nb.chat_cd = 22.0 + Game.rng.randf() * 10.0
+			na.chat_cd = nb.chat_cd
+			var tm = get_tree().create_timer(1.8)
+			tm.connect("timeout", nb, "say", [Society.chatter_line(b, a), 2.6, 22.0 if abs(na.position.x - nb.position.x) < 120.0 else 0.0])
+			break
+
 # ---- ефекти й стріли
 var fx_list = []
 var arrows = []
@@ -1786,8 +1879,7 @@ func _npc_tags(npc_id: String) -> Array:
 	return tags
 
 func _npc_display(npc_id: String) -> String:
-	var d: Dictionary = Data.npcs[npc_id]
-	return d.get("name_en", "") if I18n.lang == "en" else d.get("name", "")
+	return "%s · %s" % [Society.full_name(npc_id), Society.tier_name(npc_id)]
 
 func _start_dialogue(npc_id: String) -> void:
 	talking_npc = npc_id
@@ -1822,6 +1914,8 @@ func _show_main_dialogue(npc_id: String, text: String) -> void:
 			if opts.size() >= 2:
 				break
 	opts.append({"id": "talk", "text": str(_topics_data().get("talk", "Поговорити"))})
+	opts.append({"id": "news", "text": I18n.t("ask_news")})
+	opts.append({"id": "about", "text": I18n.t("ask_about")})
 	opts.append({"id": "leave", "text": I18n.t("leave")})
 	hud.show_dialogue(_npc_display(npc_id), d.get("portrait", "portrait_m"), text, opts)
 
@@ -1841,6 +1935,9 @@ func _topics_data() -> Dictionary:
 	return _topics
 
 func npc_temperament(npc_id: String) -> String:
+	var pt = str(Society.profile(npc_id).get("temperament", ""))
+	if pt != "":
+		return pt
 	var t = ["friendly", "grumpy", "talkative"]
 	return t[int(abs(hash(npc_id))) % 3]
 
@@ -1975,10 +2072,10 @@ func _start_topic(npc_id: String, t: String) -> void:
 			var g = td["gift"]
 			var opts = []
 			for id in Game.inventory_order:
-				var it: Dictionary = Data.items.get(id, {})
-				if it.has("food") or it.has("stamina"):
-					opts.append({"id": "gift:" + id, "text": Data.item_name(id)})
-				if opts.size() >= 4:
+				if id in ["lockpick"]:
+					continue
+				opts.append({"id": "gift:" + id, "text": Data.item_name(id)})
+				if opts.size() >= 6:
 					break
 			if opts.empty():
 				_show_topics(npc_id, str(g["none"]))
@@ -2030,6 +2127,7 @@ func _do_work(npc_id: String) -> void:
 	var pay = 8 + Game.rng.randi() % 7
 	Game.add_money(pay)
 	Game.change_loyalty(npc_id, 3.0)
+	Society.deed("help", npc_id, npc_id)
 	var prof = Data.row("professions", str(Data.npcs[npc_id].get("profession", "")))
 	var keys = str(prof.get("ключові навички", "")).split(",")
 	if keys.size() > 0 and Game.skills.has(keys[0].strip_edges()):
@@ -2053,16 +2151,20 @@ func _do_learn(npc_id: String) -> void:
 
 func _do_gift(npc_id: String, item: String) -> void:
 	var g = _topics_data()["gift"]
+	if not Society.can_gift_today(npc_id):
+		_show_topics(npc_id, I18n.t("gift_already"))
+		return
 	if not Game.remove_item(item, 1):
 		_show_topics(npc_id)
 		return
-	var fav = _topics_data().get("favorites", {}).get(npc_id, [])
-	if fav.has(item):
-		Game.change_loyalty(npc_id, 6.0)
-		_show_topics(npc_id, _fill_npc(_pick(g["love"]), npc_id))
-	else:
-		Game.change_loyalty(npc_id, 3.0)
-		_show_topics(npc_id, _fill_npc(_pick(g["thanks"]), npc_id))
+	var r = Society.give_gift(npc_id, item)
+	match r:
+		"loved":
+			_show_topics(npc_id, _fill_npc(_pick(g["love"]), npc_id))
+		"disliked":
+			_show_topics(npc_id, I18n.t("gift_disliked"))
+		_:
+			_show_topics(npc_id, _fill_npc(_pick(g["thanks"]), npc_id))
 
 func _on_dialogue_choice(id: String) -> void:
 	if id.begins_with("book:"):
@@ -2074,6 +2176,11 @@ func _on_dialogue_choice(id: String) -> void:
 		return
 	if id.begins_with("buy:"):
 		buy_item(npc_id, id.substr(4))
+	elif id == "news":
+		var rn = Society.rumor_for(npc_id)
+		_show_main_dialogue(npc_id, str(rn.get("text", "…")))
+	elif id == "about":
+		_show_main_dialogue(npc_id, Society.about(npc_id))
 	elif id == "rumors":
 		_show_main_dialogue(npc_id, _fill(pick_line(["чутки"], npc_id, _npc_tags(npc_id)), npc_id))
 	elif id == "talk" or id == "topics":
@@ -2216,6 +2323,11 @@ func _set_interior(on: bool) -> void:
 	update_weather()
 
 # ---------------------------------------------------------------- події часу
+func _npcs_reconsider() -> void:
+	for id in npcs.keys():
+		if id != talking_npc:
+			npcs[id].on_hour(Game.hour())
+
 func _on_hour(h: int) -> void:
 	_update_smoke()
 	_refresh_locks()
@@ -2230,9 +2342,15 @@ func _on_tick() -> void:
 func _on_season(_s) -> void:
 	update_season()
 
-func _on_weather(_w) -> void:
+func _on_weather(w) -> void:
 	update_weather()
 	update_time()
+	var wl = Society.P.get("weather_lines", {}).get(str(w), [])
+	if not wl.empty():
+		for id in npcs.keys():
+			if npcs[id].visible and Game.rng.randf() < 0.6:
+				npcs[id].say(str(wl[Game.rng.randi() % wl.size()]))
+	_npcs_reconsider()
 
 func _on_settings() -> void:
 	apply_quality()
