@@ -684,6 +684,54 @@ func _run() -> void:
 	Game.set_weather("clear")
 	Game.world_flags.erase("bed_0")
 	check(Game.to_dict()["ext"].has("climate"), "climate state is saved")
+	# 19. Бій і тварини
+	var CB = load("res://scripts/systems/combat.gd")
+	var cd = CB.data()
+	check(CB.damage(cd, "sword_iron", "sword", 0, 0) > CB.damage(cd, "", "", 0, 0), "sword hits harder than fists")
+	check(CB.weapon(cd, "spear")["reach"] > CB.weapon(cd, "sword")["reach"], "spear reaches further than sword")
+	var hare = null
+	var fox = null
+	for c in world.creatures:
+		if c.creature_id == "hare" and hare == null:
+			hare = c
+		if c.creature_id == "fox":
+			fox = c
+	hare.set_hidden(false)
+	hare.revive()
+	var hp0 = hare.hp
+	var meat0 = int(Game.inventory.get("meat", 0))
+	Game.hotbar_selected = 4
+	world._damage_creature(hare, hare.position + Vector2(-20, 0), 10.0)
+	check(hare.hp < hp0 and hare.alive, "a punch hurts but does not kill a hare")
+	Game.add_item("sword_iron", 1, false)
+	Game.assign_hotbar(0, "sword_iron")
+	Game.hotbar_selected = 0
+	for k in range(6):
+		if hare.alive:
+			world._damage_creature(hare, hare.position + Vector2(-20, 0), 10.0)
+	check(not hare.alive and int(Game.inventory.get("meat", 0)) > meat0, "hare falls and drops meat")
+	check(not Game.node_ready(world._creature_flag(hare)), "dead hare respawns later")
+	Game.world_flags[world._creature_flag(hare)] = 0
+	world._refresh_creatures()
+	check(hare.alive or hare.hidden, "hare comes back after respawn time")
+	var h0 = Game.stats["health"]
+	Game._invuln_until = 0
+	check(Game.damage_player(5) and Game.stats["health"] == h0 - 5, "player takes damage")
+	check(not Game.damage_player(5), "invulnerability after a hit")
+	var money0 = Game.money
+	Game._invuln_until = 0
+	Game.damage_player(1000)
+	yield(frames(90), "completed")
+	check(Game.stats["health"] >= 40 and world.in_interior and Game.money <= money0, "fainting wakes you at home")
+	world._exit_house()
+	yield(frames(40), "completed")
+	Game.set_time(13.0)
+	world._refresh_creatures()
+	check(fox.hidden, "fox rests at midday")
+	Game.set_time(18.0)
+	world._refresh_creatures()
+	check(not fox.hidden, "fox is out in the evening")
+	Game.hotbar_selected = 4
 	# 12a. Безпечне збереження: резервна копія, пошкоджений файл, міграція v1
 	Game.money = 77
 	check(Game.save_game(), "save ok")

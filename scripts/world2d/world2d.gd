@@ -5,6 +5,8 @@ extends Node2D
 
 const Art2D = preload("res://scripts/world2d/art2d.gd")
 const Progression = preload("res://scripts/systems/progression.gd")
+const Combat = preload("res://scripts/systems/combat.gd")
+var combat_d = null
 var perks = null
 const Player2D = preload("res://scripts/world2d/player2d.gd")
 const NPC2D = preload("res://scripts/world2d/npc2d.gd")
@@ -108,6 +110,9 @@ func _ready() -> void:
 		player.connect("attack_hit", self, "_on_player_attack")
 		player.connect("sneak_changed", self, "_on_sneak")
 		player.connect("use_tool", self, "_on_use_tool")
+		if not Game.is_connected("player_fainted", self, "_on_fainted"):
+			Game.connect("player_fainted", self, "_on_fainted")
+			Game.connect("player_hurt", self, "_on_player_hurt")
 		player.connect("lie_changed", self, "_on_lie")
 		var p: Vector2 = Game.player_pos2d
 		if p.x < 0:
@@ -903,29 +908,87 @@ func _on_player_attack(point: Vector2, dir: Vector2, kind := "staff") -> void:
 	if kind == "pickaxe" and _mine(point):
 		play_fx("chips_stone", point, 12.0)
 		return
-	# удар: тварини поруч із точкою удару лякаються й тікають
-	var r = 34.0 if kind == "staff" else 24.0
+	# удар: шкода тваринам у радіусі зброї (формула канону), вони відскакують і тікають
+	var w = Combat.weapon(_cdata(), "" if kind in ["axe", "pickaxe", "hammer"] else Game.held_weapon())
+	var r = float(w.get("radius", 24.0))
 	for c in creatures:
-		if c.is_inside_tree() and c.position.distance_to(point) < r:
-			c.hit(player.position)
-			Quests.notify("hit", c.creature_id)
-			Game.practice(Progression.weapon_skill(Game.held_weapon(), _perks()), 0.8)
+		if c.is_inside_tree() and c.alive and not c.hidden and c.position.distance_to(point) < r:
+			_damage_creature(c, player.position, float(w.get("knock", 10)))
 			attack_hits += 1
 
+func _cdata() -> Dictionary:
+	if combat_d == null:
+		combat_d = Combat.data()
+	return combat_d
+
 func _spawn_creatures() -> void:
-	var hares = 4 if Settings.preset != "low" else 2
+	var hares = 4 if Settings.preset != "low" else 3
+	var food = []
+	for it in interactables:
+		if is_instance_valid(it) and it.kind in ["garden_bed", "herb"]:
+			food.append(it.position)
+	var list = []
 	for i in range(hares):
+		list.append(["hare", info["meadow"], 100 + i])
+	list.append(["fox", info["forest_edge"], 77])
+	for i2 in range(list.size()):
 		var c = KinematicBody2D.new()
 		c.set_script(Creature2D)
 		ysort.add_child(c)
-		c.setup("hare", info["meadow"], 100 + i)
+		c.setup(list[i2][0], list[i2][1], list[i2][2])
+		c.configure(_cdata().get("creatures", {}).get(list[i2][0], {}), i2)
+		c.food_spots = food
+		c.connect("died", self, "_on_creature_died")
+		c.connect("bit", self, "_on_creature_bit")
 		creatures.append(c)
-	var fox = KinematicBody2D.new()
-	fox.set_script(Creature2D)
-	ysort.add_child(fox)
-	fox.setup("fox", info["forest_edge"], 77)
-	creatures.append(fox)
+	for c2 in creatures:
+		c2.others = creatures
 	call_deferred("_settle_creatures")
+	call_deferred("_refresh_creatures")
+
+func _damage_creature(c, from: Vector2, knock: float) -> void:
+	var wt = Game.held_weapon()
+	var sk = Progression.weapon_skill(wt, _perks())
+	var dmg = Combat.damage(_cdata(), Game.held_item(), wt, float(Game.skills.get(sk, 0.0)), float(c.cdef.get("defense", 0)))
+	if player.weak_magic:
+		dmg *= 0.5
+	Quests.notify("hit", c.creature_id)
+	Game.practice(sk, 0.8)
+	c.take_damage(dmg, from, knock)
+
+func _creature_flag(c) -> String:
+	return "creature_%d" % c.index
+
+func _on_creature_died(c) -> void:
+	var d = c.cdef
+	for item in d.get("drops", {}).keys():
+		var r = d["drops"][item]
+		var n = Game.rng.randi_range(int(r[0]), int(r[1]))
+		if n > 0:
+			Game.add_item(item, n)
+	Game.practice("hunting", 1.5)
+	Game.practice("butchering", 0.6)
+	Quests.notify("hunt", c.creature_id)
+	Game.node_harvested(_creature_flag(c), int(float(d.get("respawn_days", 2)) * 1440))
+	hud.show_toast(I18n.t("hunted") % I18n.t("creature_" + c.creature_id), "q_star")
+
+func _on_creature_bit(amount: float) -> void:
+	if Game.damage_player(amount):
+		hud.show_toast(I18n.t("bitten"), "q_exclaim")
+
+# Хто з тварин активний зараз: години активності, зима (частина зайців у норах), відродження.
+func _refresh_creatures() -> void:
+	var h = Game.hour()
+	for c in creatures:
+		var act = c.cdef.get("active", [0, 24])
+		var a0 = int(act[0])
+		var a1 = int(act[1])
+		var on = (h >= a0 and h < a1) if a0 < a1 else (h >= a0 or h < a1)
+		if current_season == "winter" and c.creature_id == "hare" and c.index % 2 == 1:
+			on = false
+		c.set_hidden(not on)
+		if not c.alive and Game.node_ready(_creature_flag(c)):
+			c.revive()
 
 func _settle_creatures() -> void:
 	for c in creatures:
@@ -1859,6 +1922,42 @@ func _update_quest_markers() -> void:
 	for sp3 in spot_markers.keys():
 		spot_markers[sp3].position.y = info["spots"][sp3].y - 30 + sin(OS.get_ticks_msec() / 300.0) * 3.0
 
+func _on_player_hurt(_a) -> void:
+	if player:
+		player.actor.modulate = Color(1, 0.5, 0.5)
+		var t = get_tree().create_timer(0.2)
+		t.connect("timeout", self, "_unflash_player")
+
+func _unflash_player() -> void:
+	if player:
+		player.actor.modulate = Color(1, 1, 1)
+
+# Знепритомніла: прокидаєшся вдома біля ліжка, частина грошей загублена, здоров'я — частково.
+func _on_fainted() -> void:
+	var P = _cdata().get("player", {})
+	busy = true
+	yield(hud.fade_to(1.0, 0.6), "completed")
+	var lost = int(Game.money * float(P.get("faint_money_loss", 0.1)))
+	Game.add_money(-lost)
+	Game.stats["health"] = float(P.get("faint_health", 40))
+	Game.advance_minutes(120)
+	_enter_house_instant(0)
+	hud.show_toast(I18n.t("fainted") % lost, "q_exclaim")
+	yield(hud.fade_to(0.0, 0.6), "completed")
+	busy = false
+
+func _enter_house_instant(hi: int) -> void:
+	var it = interior_of(hi, 0)
+	if it == null:
+		return
+	cur_int = it
+	interior_rect = it["rect"]
+	var e = it["e"]
+	player.position = it["rect"].position + Vector2(e["spawn"][0], e["spawn"][1])
+	_set_interior(true)
+	camera.position = interior_rect.position + interior_rect.size / 2.0
+	camera.reset_smoothing()
+
 # ---- ефекти й стріли
 var fx_list = []
 var arrows = []
@@ -1898,12 +1997,13 @@ func _update_fx(delta: float) -> void:
 		a["left"] -= step
 		var hit = false
 		for cr in creatures:
-			if cr.is_inside_tree() and cr.position.distance_to(a["s"].position + Vector2(0, 8)) < 14.0:
-				if cr.has_method("hit"):
-					cr.hit(a["s"].position - a["dir"] * 20.0)
-					Quests.notify("hit", cr.creature_id)
+			if cr.is_inside_tree() and cr.alive and not cr.hidden and cr.position.distance_to(a["s"].position + Vector2(0, 8)) < 14.0:
+				_damage_creature(cr, a["s"].position - a["dir"] * 20.0, 8.0)
 				hit = true
 				break
+		if not hit and not get_world_2d().direct_space_state.intersect_point(a["s"].position + Vector2(0, 10), 1, [], 1).empty():
+			play_fx("chips_wood", a["s"].position, 14.0)
+			hit = true
 		if is_water(a["s"].position) and a["left"] < 120.0:
 			play_fx("splash_anim", a["s"].position, 9.0)
 			hit = true
@@ -2573,6 +2673,8 @@ func _npcs_reconsider() -> void:
 			npcs[id].on_hour(Game.hour())
 
 func _on_hour(h: int) -> void:
+	if creatures.size() > 0:
+		_refresh_creatures()
 	_update_smoke()
 	_refresh_locks()
 	for id in npcs.keys():

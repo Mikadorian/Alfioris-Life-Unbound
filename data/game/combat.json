@@ -1,0 +1,19 @@
+{
+ "_note": "Бій (DRAFT). Формула шкоди — з канону (Баланс_шкоди): база × множник рідкості × (1 + навичка/100) × (1 + стат/100) − захист (не менше 1). Стат: сила (для лука — спритність, для посоха — розум, ×10 бо атрибути 1–10).",
+ "rarity_mult": {"common": 1.0, "uncommon": 1.225, "rare": 1.45, "epic": 1.75, "legendary": 2.2},
+ "weapons": {
+  "":       {"base": 4,  "reach": 18, "radius": 22, "cooldown": 0.30, "stamina": 2,  "mana": 0, "stat": "strength", "knock": 6},
+  "knife":  {"base": 7,  "reach": 22, "radius": 22, "cooldown": 0.30, "stamina": 3,  "mana": 0, "stat": "agility",  "knock": 6},
+  "sword":  {"base": 12, "reach": 30, "radius": 30, "cooldown": 0.45, "stamina": 6,  "mana": 0, "stat": "strength", "knock": 10},
+  "club":   {"base": 10, "reach": 28, "radius": 30, "cooldown": 0.60, "stamina": 7,  "mana": 0, "stat": "strength", "knock": 16},
+  "mace":   {"base": 14, "reach": 28, "radius": 30, "cooldown": 0.65, "stamina": 8,  "mana": 0, "stat": "strength", "knock": 16},
+  "spear":  {"base": 11, "reach": 44, "radius": 20, "cooldown": 0.55, "stamina": 6,  "mana": 0, "stat": "strength", "knock": 12},
+  "staff":  {"base": 8,  "reach": 34, "radius": 34, "cooldown": 0.50, "stamina": 4,  "mana": 3, "stat": "mind",     "knock": 12},
+  "bow":    {"base": 9,  "reach": 230, "radius": 14, "cooldown": 0.70, "stamina": 4, "mana": 0, "stat": "agility",  "knock": 8}
+ },
+ "creatures": {
+  "hare": {"hp": 12, "defense": 1, "drops": {"meat": [1, 1]}, "respawn_days": 2, "active": [5, 21], "bite": 0},
+  "fox":  {"hp": 22, "defense": 2, "drops": {"leather": [1, 1], "meat": [0, 1]}, "respawn_days": 3, "active": [17, 9], "bite": 6, "bite_chance": 0.45}
+ },
+ "player": {"invuln": 1.0, "faint_money_loss": 0.1, "faint_health": 40}
+}

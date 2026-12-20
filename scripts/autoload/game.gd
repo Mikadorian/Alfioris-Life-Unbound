@@ -336,6 +336,22 @@ func use_item(id: String) -> bool:
 	emit_signal("toast", "%s: %s" % [I18n.t("ate"), Data.item_name(id)], it.get("icon", ""))
 	return true
 
+# ---------------- Шкода гравцю ----------------
+signal player_hurt(amount)
+signal player_fainted
+var _invuln_until = 0
+
+func damage_player(amount: float) -> bool:
+	if amount <= 0.0 or OS.get_ticks_msec() < _invuln_until:
+		return false
+	_invuln_until = OS.get_ticks_msec() + 1000
+	stats["health"] = max(0.0, stats["health"] - amount)
+	emit_signal("player_hurt", amount)
+	emit_signal("stats_changed")
+	if stats["health"] <= 0.0:
+		emit_signal("player_fainted")
+	return true
+
 func add_money(delta: int) -> void:
 	money = int(max(0, money + delta))
 	emit_signal("money_changed")

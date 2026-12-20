@@ -16,6 +16,7 @@ var busy_tool = false
 var attack_t = 0.0
 var staff_sheet = false
 var cur_anim = ""
+var weak_magic = false
 var reading_pose = false
 var stuck_t = 0.0
 var sitting = false
@@ -25,6 +26,9 @@ const ATTACK_COST = 4.0
 const ATTACK_REACH = 30.0
 const PUNCH_COST = 2.0
 const PUNCH_REACH = 18.0
+const Combat = preload("res://scripts/systems/combat.gd")
+var combat = null
+var wstat = {}
 var attacking = false
 var attack_kind = ""         # "staff" | "punch"
 var sneaking = false
@@ -150,7 +154,11 @@ func attack() -> bool:
 		wanim = "attack" if wt == "staff" and actor.has_anim("attack") else ""
 	var staff_w = wanim != ""
 	var staff = staff_w          # є окрема анімація зброї — предмет у руці ховаємо, його малює аркуш
-	var cost = ATTACK_COST if staff_w else PUNCH_COST
+	if combat == null:
+		combat = Combat.data()
+	var wkey = "" if tl in ["axe", "pickaxe", "hammer"] else wt
+	wstat = Combat.weapon(combat, wkey)
+	var cost = float(wstat.get("stamina", ATTACK_COST if staff_w else PUNCH_COST))
 	if attacking or attack_cd > 0.0 or Game.stats.get("stamina", 0.0) < cost:
 		return false
 	attacking = true
@@ -174,7 +182,14 @@ func attack() -> bool:
 			wanim = ""
 	if not staff and attack_kind != "punch":
 		held.start_swing()          # немає окремої анімації — махаємо предметом у руці
-	attack_cd = 0.15
+	attack_cd = float(wstat.get("cooldown", 0.3))
+	var mana_cost = float(wstat.get("mana", 0))
+	weak_magic = false
+	if mana_cost > 0.0:
+		if Game.stats.get("mana", 0.0) >= mana_cost:
+			Game.stats["mana"] -= mana_cost
+		else:
+			weak_magic = true
 	Game.stats["stamina"] = max(0.0, Game.stats["stamina"] - cost)
 	if swoosh and swoosh.stream:
 		swoosh.pitch_scale = rand_range(0.92, 1.08) * (1.0 if staff_w else 1.35)
@@ -217,7 +232,9 @@ func _on_attack_frame(name: String, f: int) -> void:
 	var hf = int(actor.meta.get("animations", {}).get(name, {}).get("hit_frame", 1))
 	if f == hf:
 		var d = facing_dir()
-		var reach = PUNCH_REACH if attack_kind == "punch" else (ATTACK_REACH * 2.5 if attack_kind == "bow" else ATTACK_REACH)
+		var reach = float(wstat.get("reach", PUNCH_REACH if attack_kind == "punch" else ATTACK_REACH))
+		if attack_kind == "bow":
+			reach = 30.0
 		emit_signal("attack_hit", position + Vector2(0, -12) + d * reach, d, attack_kind)
 
 func _on_attack_done(_name: String) -> void:
