@@ -249,7 +249,7 @@ func _physics_process(delta: float) -> void:
 		if inp.length() > 0.1 and input_enabled:
 			set_sitting(false)
 		inp = Vector2.ZERO
-		Game.stats["stamina"] = min(100.0, Game.stats["stamina"] + 8.0 * delta)
+		Game.stats["stamina"] = min(100.0, Game.stats["stamina"] + 8.0 * delta * Climate.stamina_regen_mult())
 	# предмет у руці
 	var hid = Game.held_item()
 	if held.item != hid:
@@ -283,6 +283,7 @@ func _physics_process(delta: float) -> void:
 		speed = walk_speed * 0.5
 	if Game.carried_weight() > Game.carry_capacity():
 		speed *= 0.6
+	speed *= Climate.move_mult()
 	var p0 = position
 	velocity = move_and_slide(inp * speed)
 	var moving = velocity.length() > 8.0
@@ -294,11 +295,11 @@ func _physics_process(delta: float) -> void:
 	if running and moving:
 		Game.stats["stamina"] = max(0.0, Game.stats["stamina"] - 9.0 * delta)
 	elif lying:
-		Game.stats["stamina"] = min(100.0, Game.stats["stamina"] + 14.0 * delta)
+		Game.stats["stamina"] = min(100.0, Game.stats["stamina"] + 14.0 * delta * Climate.stamina_regen_mult())
 	elif not moving:
-		Game.stats["stamina"] = min(100.0, Game.stats["stamina"] + 4.0 * delta)
+		Game.stats["stamina"] = min(100.0, Game.stats["stamina"] + 4.0 * delta * Climate.stamina_regen_mult())
 	else:
-		Game.stats["stamina"] = min(100.0, Game.stats["stamina"] + 1.0 * delta)
+		Game.stats["stamina"] = min(100.0, Game.stats["stamina"] + 1.0 * delta * Climate.stamina_regen_mult())
 	Game.player_pos2d = position
 	Game.player_facing = actor.facing
 	if moving:

@@ -656,6 +656,34 @@ func _run() -> void:
 	check(world.hud.journal_panel.visible and world.hud.journal_list.get_child_count() > 3, "journal shows quests")
 	world.hud.close_panels()
 	check(InputMap.has_action("journal"), "journal key bound")
+	# 18. Сезони й погода в геймплеї
+	var C = clim()
+	Game.set_season(3)
+	check(not C.grows_now("apple") and not C.grows_now("mint") and C.grows_now("stone"), "winter: no apples or mint")
+	Game.set_season(1)
+	check(C.grows_now("apple") and C.fish_weight("fish_catfish") > C.fish_weight("fish_trout"), "summer: apples, catfish bite more than trout")
+	Game.set_season(2)
+	check(C.fish_weight("fish_pike") > 1.0, "autumn: pike season")
+	Game.set_season(3)
+	C.indoors = false
+	C.warm_until = -1
+	check(C.is_cold() and C.stamina_regen_mult() < 1.0, "winter outdoors is cold")
+	C.warm_up(2.0)
+	check(not C.is_cold(), "warming at a fire removes the cold")
+	C.warm_until = -1
+	C.indoors = true
+	check(not C.is_cold(), "indoors is warm")
+	C.indoors = false
+	Game.set_season(1)
+	Game.set_weather("snow")
+	check(C.move_mult() < 1.0, "snow slows walking")
+	Game.set_weather("clear")
+	Game.world_flags["bed_0"] = Game.absolute_minute() + 1000
+	Game.set_weather("rain")
+	check(int(Game.world_flags["bed_0"]) <= Game.absolute_minute() + 520, "rain speeds up garden growth")
+	Game.set_weather("clear")
+	Game.world_flags.erase("bed_0")
+	check(Game.to_dict()["ext"].has("climate"), "climate state is saved")
 	# 12a. Безпечне збереження: резервна копія, пошкоджений файл, міграція v1
 	Game.money = 77
 	check(Game.save_game(), "save ok")
@@ -755,6 +783,9 @@ func _find(world, kind: String):
 		if is_instance_valid(it) and it.kind == kind:
 			return it
 	return null
+
+func clim():
+	return root.get_node("Climate")
 
 func qst():
 	return root.get_node("Quests")

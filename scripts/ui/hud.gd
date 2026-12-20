@@ -442,6 +442,18 @@ func _build_tracker() -> void:
 	tracker_panel.add_child(tracker_box)
 	refresh_tracker()
 
+var cold_label: Label
+
+func set_cold(on: bool) -> void:
+	if cold_label == null:
+		cold_label = UITheme.label(I18n.t("status_cold"), 15, "body", Color(0.65, 0.85, 1.0))
+		cold_label.rect_position = Vector2(46, 126)
+		var ic = UITheme.icon_rect(Data.load_icon("snowflake"), Vector2(22, 22))
+		ic.rect_position = Vector2(-26, -1)
+		cold_label.add_child(ic)
+		root.add_child(cold_label)
+	cold_label.visible = on
+
 func refresh_tracker() -> void:
 	if tracker_box == null:
 		return

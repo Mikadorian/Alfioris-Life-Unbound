@@ -856,6 +856,7 @@ func _use_furniture(it) -> void:
 		"warm":
 			Game.advance_minutes(15)
 			Game.change_stat("stamina", 8.0)
+			Climate.warm_up(3.0)
 			hud.show_toast(I18n.t("warm_up"), "")
 		"cook_other":
 			hud.show_toast(I18n.t("cook_not_yours"), "q_exclaim")
@@ -1560,6 +1561,9 @@ func _gather(it) -> void:
 	if not it.is_ready():
 		hud.show_toast(I18n.t("regrowing"), "hourglass")
 		return
+	if not Climate.grows_now(str(it.params.get("item", ""))):
+		hud.show_toast(I18n.t("not_growing_season"), "snowflake")
+		return
 	var cost = 6.0
 	if Game.stats["stamina"] < cost:
 		hud.show_toast(I18n.t("too_tired"), "q_exclaim")
@@ -1573,7 +1577,7 @@ func _gather(it) -> void:
 		n += 1
 	Game.add_item(item, n)
 	Game.practice(it.params.get("skill", "farming"), float(it.params.get("difficulty", 1.0)))
-	Game.node_harvested(it.node_id, int(it.params.get("regrow_minutes", 1440)))
+	Game.node_harvested(it.node_id, Climate.regrow_minutes(str(it.params.get("item", "")), int(it.params.get("regrow_minutes", 1440))))
 	it.refresh_visual()
 	Game.advance_minutes(5)
 
@@ -1737,7 +1741,7 @@ func _reel() -> void:
 		var allowed = []
 		for e0 in table:
 			if Progression.fish_allowed(e0[0], _perks()):
-				allowed.append(e0)
+				allowed.append([e0[0], float(e0[1]) * Climate.fish_weight(e0[0]) * (1.3 if Society.tip_active("fish_luck") and e0[0] == "fish_trout" else 1.0)])
 		table = allowed
 		var tot = 0.0
 		for e in table:
@@ -1773,6 +1777,7 @@ func _update_social(delta: float) -> void:
 	if social_t < 1.0 or menu_mode or in_interior:
 		return
 	social_t = 0.0
+	_update_cold()
 	for sp in Quests.visit_targets():
 		if info["spots"].has(sp) and player.position.distance_to(info["spots"][sp]) < 90.0:
 			Quests.notify("visit", sp)
@@ -1810,6 +1815,17 @@ func _update_social(delta: float) -> void:
 			var tm = get_tree().create_timer(1.8)
 			tm.connect("timeout", nb, "say", [Society.chatter_line(b, a), 2.6, 22.0 if abs(na.position.x - nb.position.x) < 120.0 else 0.0])
 			break
+
+var was_cold = false
+
+func _update_cold() -> void:
+	var c = Climate.is_cold()
+	if c:
+		Game.change_stat("stamina", -Climate.cold_drain_per_minute() * Game.game_minutes_per_second)
+	if c != was_cold:
+		was_cold = c
+		hud.show_toast(I18n.t("cold_on") if c else I18n.t("cold_off"), "snowflake" if c else "")
+		hud.set_cold(c)
 
 # Мітки завдань: «!» над жителем із новим завданням, «★» — можна здати, над точкою «прийти сюди» — зірка.
 var spot_markers = {}
@@ -2486,6 +2502,7 @@ func craft(station: String, recipe_id: String) -> bool:
 	return false
 
 func _open_cooking() -> void:
+	Climate.warm_up(3.0)
 	open_station("hearth")
 
 func cook(recipe_id: String) -> bool:
@@ -2514,6 +2531,7 @@ func _sleep() -> void:
 	if need < 60.0:
 		need += 1440.0
 	Game.advance_minutes(need)
+	Climate.warm_up(4.0)
 	Game.change_stat("stamina", 100)
 	Game.change_stat("health", 25)
 	_refresh_resources()
@@ -2530,6 +2548,9 @@ func _go_interior(enter: bool) -> void:
 
 func _set_interior(on: bool) -> void:
 	in_interior = on
+	Climate.indoors = on
+	if on:
+		Climate.warm_up(1.0)
 	if on:
 		camera.limit_left = -10000000
 		camera.limit_top = -10000000

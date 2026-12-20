@@ -81,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		sp = flee_speed * 1.15
 	elif player and player.is_inside_tree():
 		var to_p: Vector2 = player.global_position - global_position
-		var rad = player.noise_radius() if player.has_method("noise_radius") else 130.0
+		var rad = (player.noise_radius() if player.has_method("noise_radius") else 130.0) * Climate.animal_alert_mult()
 		if to_p.length() < rad:
 			target = position - to_p.normalized() * 160.0
 			target.x = clamp(target.x, area.position.x, area.end.x)
