@@ -541,9 +541,9 @@
    "wall"
   ],
   [
-   "bunk_bed_iso",
-   1033,
-   588
+   "bunk_bed_d45",
+   1043,
+   581
   ],
   [
    "sconce_wr",
@@ -719,9 +719,9 @@
  ],
  "trader_home": [
   [
-   "bed_red_f",
+   "display_case_f",
    300,
-   494
+   471
   ],
   [
    "bookshelf_f",
@@ -735,8 +735,8 @@
    "main"
   ],
   [
-   "bunk_bed_iso2",
-   249,
+   "bunk_bed_d45",
+   233,
    569,
    "flip"
   ],

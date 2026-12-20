@@ -1387,6 +1387,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_bunk_bed_d45": {
+  "anchor": [
+   52,
+   157
+  ],
+  "kind": "furniture",
+  "size": [
+   105,
+   158
+  ],
+  "src": "author_parts_3d"
+ },
  "f_bunk_bed_f": {
   "anchor": [
    51,

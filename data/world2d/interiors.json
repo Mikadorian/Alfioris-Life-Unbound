@@ -1499,30 +1499,30 @@
      "id": "look_h2_5"
     },
     {
-     "sprite": "f_bunk_bed_iso",
+     "sprite": "f_bunk_bed_d45",
      "pos": [
-      888,
-      506
+      897,
+      500
      ],
      "flip": false,
      "act": "bed",
      "base": "bunk_bed",
      "colpoly": [
       [
-       837.7,
-       464.1
+       900.0,
+       500.7
       ],
       [
-       904.0,
-       504.4
+       844.5,
+       445.3
       ],
       [
-       940.4,
-       483.6
+       894.4,
+       432.8
       ],
       [
-       874.1,
-       443.3
+       949.9,
+       488.2
       ]
      ],
      "id": "bed_h2_6"
@@ -2024,21 +2024,21 @@
    ],
    "props": [
     {
-     "sprite": "f_bed_red_f",
+     "sprite": "f_display_case_f",
      "pos": [
       258,
-      425
+      405
      ],
      "flip": false,
-     "act": "bed",
-     "base": "bed_red",
+     "act": "store",
+     "base": "display_case",
      "col": [
       235,
-      411,
-      47,
+      391,
+      46,
       14
      ],
-     "id": "bed_h3_0"
+     "id": "store_h3_0"
     },
     {
      "sprite": "f_bookshelf_f",
@@ -2075,9 +2075,9 @@
      "id": "chest_h3_f0"
     },
     {
-     "sprite": "f_bunk_bed_iso2",
+     "sprite": "f_bunk_bed_d45",
      "pos": [
-      214,
+      200,
       489
      ],
      "flip": true,
@@ -2085,20 +2085,20 @@
      "base": "bunk_bed",
      "colpoly": [
       [
-       266.0,
-       450.8
+       197.0,
+       489.7
       ],
       [
-       196.0,
-       488.2
+       252.5,
+       434.3
       ],
       [
-       161.0,
-       467.0
+       202.6,
+       421.8
       ],
       [
-       231.0,
-       429.5
+       147.1,
+       477.2
       ]
      ],
      "id": "bed_h3_3"
@@ -2294,7 +2294,7 @@
       40,
       4
      ],
-     "id": "store_h3_0",
+     "id": "store_h3_1",
      "floor": 1
     },
     {
@@ -2329,7 +2329,7 @@
       47,
       4
      ],
-     "id": "store_h3_1",
+     "id": "store_h3_2",
      "floor": 1
     }
    ],

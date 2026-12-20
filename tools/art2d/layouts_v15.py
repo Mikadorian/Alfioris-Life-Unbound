@@ -263,7 +263,7 @@ def livia():
     r.back("chest_iron_f", 850, ("main",))
     r.back("bed_quilt_f", 955)
     r.wall("painting_f", 955, 405)
-    r.side("R", "bunk_bed_iso", 0.66)
+    r.side("R", "bunk_bed_d45", 0.62)
     r.side_wall("R", "sconce_wr", 0.45, 78)
     r.rug("rug_small", 520, 610)
     r.table_set("table_long_f", 700, 580, ("l", "r", "up"))
@@ -287,10 +287,10 @@ def fisher():
 
 def trader():
     r = Room("trader_home", "b")
-    r.back("bed_red_f", 300)
+    r.back("display_case_f", 300)
     r.back("bookshelf_f", 483)
     r.back("chest_gold_f", 995, ("main",))
-    r.side("L", "bunk_bed_iso2", 0.50)
+    r.side("L", "bunk_bed_d45", 0.50)
     r.side_wall("L", "banner_lion_wl", 0.30, 78)
     r.side_wall("R", "painting_wr", 0.20, 78)
     r.mid("wine_barrel_f", 1010, 545)
