@@ -902,6 +902,32 @@ func refresh_skills() -> void:
 		row.add_child(b)
 		row.add_child(UITheme.label("  %.2f  %s" % [v, Data.skill_level_title(v)], 15))
 		skills_list.add_child(row)
+		_perk_row(id)
+
+const Progression = preload("res://scripts/systems/progression.gd")
+var _perk_data = null
+
+func _perk_row(id: String) -> void:
+	if _perk_data == null:
+		_perk_data = Progression.data()
+	var lines = Progression.perk_lines(id, _perk_data)
+	if lines.empty():
+		return
+	var got = []
+	var nxt = ""
+	for pl in lines:
+		if pl[2]:
+			got.append(pl[1])
+		elif nxt == "":
+			nxt = "%s %d: %s" % [I18n.t("next_perk"), pl[0], pl[1]]
+	var txt = ""
+	if got.size() > 0:
+		txt = I18n.t("perk_has") + " " + str(got[got.size() - 1])
+	if nxt != "":
+		txt += ("   ·   " if txt != "" else "") + nxt
+	var pl2 = UITheme.label("      " + txt, 13, "body", Color(0.8, 0.74, 0.6))
+	pl2.autowrap = true
+	skills_list.add_child(pl2)
 
 func _on_skill(_id, _v) -> void:
 	if skills_panel.visible:

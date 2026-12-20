@@ -574,6 +574,40 @@ func _run() -> void:
 	yield(frames(2), "completed")
 	check(world.hud.cook_panel.visible and world.hud.cook_panel.get_meta("title_label").text != "", "station window opens")
 	world.hud.close_panels()
+	# 16. Прогресія: рівні дають переваги, навчання в жителів
+	var PR = load("res://scripts/systems/progression.gd")
+	var pd = PR.data()
+	Game.skills["fishing"] = 0.0
+	check(not PR.fish_allowed("fish_pike", pd) and PR.fish_allowed("fish_carp", pd), "low fishing: no pike yet")
+	Game.skills["fishing"] = 10.0
+	check(PR.fish_allowed("fish_pike", pd) and not PR.fish_allowed("fish_eel", pd), "fishing 10 unlocks pike, not eel")
+	Game.skills["trading"] = 35.0
+	var bp = eco().buy_price("farmer_livia", "onion")
+	Game.skills["trading"] = 0.0
+	check(eco().buy_price("farmer_livia", "onion") >= bp, "trading level gives discount")
+	Game.skills["farming"] = 16.0
+	check(PR.farming_bonus() == 1, "farming 15+ gives +1 harvest")
+	Game.loyalty["fisher_ravenar"] = 15.0
+	Game.money = 200
+	Game.world_flags.erase("learned_fisher_ravenar")
+	var f0 = float(Game.skills["fishing"])
+	world.talking_npc = "fisher_ravenar"
+	world._do_learn("fisher_ravenar")
+	check(float(Game.skills["fishing"]) > f0 and Game.money < 200, "learning from the fisher raises fishing for coin")
+	var f1 = float(Game.skills["fishing"])
+	world._do_learn("fisher_ravenar")
+	check(float(Game.skills["fishing"]) == f1, "one lesson per teacher per day")
+	Game.skills["fishing"] = 25.0
+	Game.world_flags.erase("learned_fisher_ravenar")
+	world._do_learn("fisher_ravenar")
+	check(float(Game.skills["fishing"]) == 25.0, "advanced lessons need a friend")
+	world._end_dialogue()
+	Game.skills["fishing"] = 0.0
+	world.hud.toggle_panel("skills")
+	world.hud.refresh_skills()
+	yield(frames(2), "completed")
+	check(world.hud.skills_list.get_child_count() > 40, "skills panel lists perks")
+	world.hud.close_panels()
 	# 12a. Безпечне збереження: резервна копія, пошкоджений файл, міграція v1
 	Game.money = 77
 	check(Game.save_game(), "save ok")

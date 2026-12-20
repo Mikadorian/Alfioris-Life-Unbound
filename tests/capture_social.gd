@@ -66,4 +66,15 @@ func _run() -> void:
 	world.open_station("anvil_stump")
 	yield(wait(10), "completed")
 	shot("anvil")
+	world.hud.close_panels()
+	Game.skills["fishing"] = 9.0
+	world.hud.toggle_panel("skills")
+	world.hud.refresh_skills()
+	yield(wait(6), "completed")
+	var sc = world.hud.skills_list.get_parent()
+	for c in world.hud.skills_list.get_children():
+		if c is Label and c.text.find("Щука") >= 0:
+			sc.scroll_vertical = int(c.rect_position.y) - 200
+	yield(wait(6), "completed")
+	shot("skills")
 	quit()

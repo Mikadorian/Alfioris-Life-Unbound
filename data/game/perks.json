@@ -1,0 +1,27 @@
+{
+ "_note": "Переваги рівнів навичок (DRAFT). Рівні й назви ступенів — з канону (Рівні_навичок: Новачок 0, Учень 20, Умілець 40, Майстер 60, Легенда 80).",
+ "fish_min_level": {"fish_carp": 0, "fish_perch": 0, "fish_trout": 3, "fish_pike": 8, "fish_catfish": 15, "fish_eel": 25, "fish_gold": 40},
+ "perks": {
+  "fishing": [[0, "Короп і окунь", "Carp and perch"], [3, "Форель", "Trout"], [8, "Щука", "Pike"], [15, "Сом; довше вікно підсікання", "Catfish; longer hook window"], [25, "Вугор", "Eel"], [40, "Шанс золотої рибки", "Chance of the golden fish"], [60, "Інколи дві рибини за раз", "Sometimes two fish at once"]],
+  "farming": [[15, "+1 до врожаю", "+1 harvest"], [40, "+2 до врожаю", "+2 harvest"]],
+  "cooking": [[20, "25% шанс подвійної порції", "25% chance of a double portion"], [50, "50% шанс подвійної порції", "50% chance of a double portion"]],
+  "baking": [[20, "25% шанс подвійної порції хліба", "25% chance of double bread"]],
+  "smithing": [[3, "Мисливський ніж", "Hunting knife"], [5, "Сокира", "Axe"], [6, "Кайло", "Pickaxe"], [8, "Спис", "Spear"], [12, "Меч (з книгою)", "Sword (with the book)"]],
+  "carpentry": [[1, "Кийок", "Club"], [3, "Вудка (з книгою)", "Fishing rod (with the book)"], [4, "Відмички", "Lockpicks"], [8, "Лук", "Bow"]],
+  "tailoring": [[5, "Шкіра з м'яса й солі", "Leather from meat and salt"]],
+  "mining": [[20, "+1 камінь", "+1 stone"], [30, "Частіше вугілля", "More coal"]],
+  "woodcutting": [[25, "+1 дрова", "+1 firewood"], [50, "+2 дрова; дерево падає швидше", "+2 firewood; trees fall faster"]],
+  "trading": [[0, "Краща ціна продажу з кожним рівнем", "Better selling price each level"], [30, "−5% до цін купівлі", "−5% buying prices"], [60, "−10% до цін купівлі", "−10% buying prices"]],
+  "persuasion": [[25, "+10% до симпатії від розмов і подарунків", "+10% affinity from talks and gifts"], [50, "+20%", "+20%"]],
+  "sword": [[0, "+1% шкоди за рівень", "+1% damage per level"]],
+  "bow": [[0, "+1% шкоди за рівень", "+1% damage per level"]],
+  "mace": [[0, "+1% шкоди за рівень (кийок, булава, посох)", "+1% damage per level (club, mace, staff)"]],
+  "spear": [[0, "+1% шкоди за рівень", "+1% damage per level"]],
+  "dagger": [[0, "+1% шкоди за рівень", "+1% damage per level"]],
+  "fists": [[0, "+1% шкоди за рівень", "+1% damage per level"]],
+  "lockpicking": [[0, "+1,2% до шансу зламу за рівень", "+1.2% lockpick chance per level"]],
+  "stealth": [[0, "Тихіші кроки", "Quieter steps"]]
+ },
+ "weapon_skill": {"sword": "sword", "knife": "dagger", "dagger": "dagger", "bow": "bow", "staff": "mace", "club": "mace", "mace": "mace", "spear": "spear", "": "fists"},
+ "learn": {"base_cost": 10, "cost_per_level": 2, "friend_from_level": 20, "gain": 6.0}
+}

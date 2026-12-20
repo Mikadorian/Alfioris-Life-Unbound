@@ -4,6 +4,8 @@ extends Node2D
 # Логіка гри (діалоги з канону, торгівля, кулінарія, сон, збір, збереження) — та сама, що в 3D-версії.
 
 const Art2D = preload("res://scripts/world2d/art2d.gd")
+const Progression = preload("res://scripts/systems/progression.gd")
+var perks = null
 const Player2D = preload("res://scripts/world2d/player2d.gd")
 const NPC2D = preload("res://scripts/world2d/npc2d.gd")
 const Creature2D = preload("res://scripts/world2d/creature2d.gd")
@@ -695,6 +697,11 @@ const FURN_KIND = {"sit": "sit", "read": "read", "store": "chest", "drink": "dri
 	"clock": "clock", "mirror": "mirror", "look": "look", "map": "map_table", "craft": "craft", "plant": "plant",
 	"wood": "woodpile", "eat": "feast", "table": "table", "cook": "hearth", "fire": "hearth", "bed": "bed"}
 
+func _perks() -> Dictionary:
+	if perks == null:
+		perks = Progression.data()
+	return perks
+
 func _furniture_interactable(pr: Dictionary, spr: Sprite, hi: int, home: bool, k_store: int) -> void:
 	var act = str(pr["act"])
 	if act == "rug" or not FURN_KIND.has(act):
@@ -900,6 +907,7 @@ func _on_player_attack(point: Vector2, dir: Vector2, kind := "staff") -> void:
 	for c in creatures:
 		if c.is_inside_tree() and c.position.distance_to(point) < r:
 			c.hit(player.position)
+			Game.practice(Progression.weapon_skill(Game.held_weapon(), _perks()), 0.8)
 			attack_hits += 1
 
 func _spawn_creatures() -> void:
@@ -1556,6 +1564,8 @@ func _gather(it) -> void:
 	Game.change_stat("stamina", -cost)
 	var item: String = it.params["item"]
 	var n = int(it.params.get("count", 1))
+	if str(it.params.get("skill", "")) == "farming":
+		n += Progression.farming_bonus()
 	if Game.rng.randf() < float(Game.attributes.get("luck", 5)) / 50.0:
 		n += 1
 	Game.add_item(item, n)
@@ -1640,8 +1650,8 @@ func _mine(point: Vector2) -> bool:
 		rock_hp[best["id"]] = hp
 		return true
 	rock_hp.erase(best["id"])
-	Game.add_item("stone", 1 + Game.rng.randi() % (3 if best["big"] else 2))
-	if Game.rng.randf() < 0.18:
+	Game.add_item("stone", 1 + Game.rng.randi() % (3 if best["big"] else 2) + Progression.mining_bonus())
+	if Game.rng.randf() < Progression.coal_chance() + (0.25 if Society.tip_active("coal_luck") else 0.0):
 		Game.add_item("coal", 1)
 	Game.practice("mining", 1.2)
 	Game.node_harvested(best["id"], 720)
@@ -1719,6 +1729,11 @@ func _reel() -> void:
 		var sk = float(Game.skills.get("fishing", 0.0))
 		var table = [["fish_carp", 30.0], ["fish_perch", 30.0], ["fish_trout", 15.0 + sk * 0.1], ["fish_pike", 12.0 + sk * 0.1],
 			["fish_catfish", 8.0 + sk * 0.1], ["fish_eel", 4.0 + sk * 0.08], ["fish_gold", 0.5 + sk * 0.02]]
+		var allowed = []
+		for e0 in table:
+			if Progression.fish_allowed(e0[0], _perks()):
+				allowed.append(e0)
+		table = allowed
 		var tot = 0.0
 		for e in table:
 			tot += e[1]
@@ -1729,7 +1744,7 @@ func _reel() -> void:
 			if r <= 0.0:
 				fish = e[0]
 				break
-		Game.add_item(fish, 1)
+		Game.add_item(fish, 2 if sk >= 60 and Game.rng.randf() < 0.15 else 1)
 		play_fx("splash_anim", fishing["base"], 10.0)
 		Game.practice("fishing", 1.5)
 		last_catch = fish
@@ -2074,7 +2089,8 @@ func _start_topic(npc_id: String, t: String) -> void:
 			if float(Game.loyalty.get(npc_id, 0.0)) < 12.0:
 				_show_topics(npc_id, _fill_npc(_pick(l["low"]), npc_id))
 			else:
-				hud.show_dialogue(_npc_display(npc_id), port, _fill_npc(_pick(l["offer"]), npc_id),
+				var ks = teach_skill(npc_id)
+				hud.show_dialogue(_npc_display(npc_id), port, "%s (%s — %d)" % [_fill_npc(_pick(l["offer"]), npc_id), Data.skill_name(ks), learn_cost(npc_id)],
 					[{"id": "learn_yes", "text": l["yes"]}, {"id": "topics", "text": l["no"]}])
 		"gift":
 			var g = td["gift"]
@@ -2147,20 +2163,44 @@ func _do_work(npc_id: String) -> void:
 		Game.practice(keys[0].strip_edges(), 1.5)
 	_show_topics(npc_id, "%s (+%d)" % [_fill_npc(_pick(w["done"]), npc_id), pay])
 
-func _do_learn(npc_id: String) -> void:
-	var l = _topics_data()["learn"]
-	if Game.money < 10:
-		_show_topics(npc_id, str(l["poor"]))
-		return
-	Game.add_money(-10)
-	Game.advance_minutes(60)
+# Навчання у жителя: його головна навичка (аркуш Професії). Ціна росте з рівнем; від рівня 20
+# учитель береться лише за друга; раз на день у кожного вчителя.
+func teach_skill(npc_id: String) -> String:
 	var prof = Data.row("professions", str(Data.npcs[npc_id].get("profession", "")))
 	for sk in str(prof.get("ключові навички", "")).split(","):
 		var k = sk.strip_edges()
 		if Game.skills.has(k):
-			Game.practice(k, 3.0)
+			return k
+	return ""
+
+func learn_cost(npc_id: String) -> int:
+	var L = _perks().get("learn", {})
+	var k = teach_skill(npc_id)
+	return int(L.get("base_cost", 10)) + int(float(Game.skills.get(k, 0.0)) * float(L.get("cost_per_level", 2)))
+
+func _do_learn(npc_id: String) -> void:
+	var l = _topics_data()["learn"]
+	var L = _perks().get("learn", {})
+	var k = teach_skill(npc_id)
+	if k == "":
+		_show_topics(npc_id, "…")
+		return
+	if int(Game.world_flags.get("learned_" + npc_id, -1)) == Game.day_index():
+		_show_topics(npc_id, I18n.t("learn_tomorrow"))
+		return
+	if float(Game.skills.get(k, 0.0)) >= float(L.get("friend_from_level", 20)) and Society.tier_index(npc_id) < 3:
+		_show_topics(npc_id, I18n.t("learn_need_friend"))
+		return
+	var cost = learn_cost(npc_id)
+	if Game.money < cost:
+		_show_topics(npc_id, str(l["poor"]))
+		return
+	Game.add_money(-cost)
+	Game.advance_minutes(60)
+	Game.world_flags["learned_" + npc_id] = Game.day_index()
+	Game.practice(k, float(L.get("gain", 6.0)))
 	Game.change_loyalty(npc_id, 1.0)
-	_show_topics(npc_id, _fill_npc(_pick(l["done"]), npc_id))
+	_show_topics(npc_id, "%s (%s, −%d)" % [_fill_npc(_pick(l["done"]), npc_id), Data.skill_name(k), cost])
 
 func _do_gift(npc_id: String, item: String) -> void:
 	var g = _topics_data()["gift"]
@@ -2374,7 +2414,8 @@ func cook(recipe_id: String) -> bool:
 		if o["id"] == recipe_id and o["ok"]:
 			for i in o["ings"]:
 				Game.remove_item(i, 1)
-			Game.add_item(recipe_id, 1)
+			var portions = 2 if Game.rng.randf() < Progression.double_portion(o["skill"]) else 1
+			Game.add_item(recipe_id, portions)
 			Game.practice(o["skill"], 1.0)
 			Game.advance_minutes(30)
 			return true

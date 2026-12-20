@@ -1,4 +1,5 @@
 extends Node
+const Progression = preload("res://scripts/systems/progression.gd")
 # Society — жителі як особистості: профілі, рівні стосунків, довіра, пам'ять про вчинки гравця,
 # подарунки за смаками, чутки (правдиві й перекручені), поради про ресурси.
 # Дані — data/game/npc_profiles.json. Стан зберігається через Game.register_saver("society", …).
@@ -126,7 +127,8 @@ func can_gift_today(npc_id: String) -> bool:
 func give_gift(npc_id: String, item: String) -> String:
 	var r = gift_reaction(npc_id, item)
 	gifts_today[npc_id] = Game.day_index()
-	Game.change_loyalty(npc_id, float(P.get("gift_effect", {}).get(r, 2)))
+	var ge = float(P.get("gift_effect", {}).get(r, 2))
+	Game.change_loyalty(npc_id, ge * (Progression.affinity_mult() if ge > 0 else 1.0))
 	if r == "loved":
 		deed("gift_loved", npc_id, npc_id)
 	else:

@@ -1,4 +1,5 @@
 extends Node
+const Progression = preload("res://scripts/systems/progression.gd")
 # Economy — запаси й гаманці торговців, купівля/продаж, сезонність, дефіцит, насичення попиту,
 # ліміт підробітку. Дані — data/game/economy.json. Стан зберігається (Game.register_saver).
 
@@ -63,6 +64,7 @@ func buy_price(npc: String, item: String) -> int:
 	var p = float(Data.item_price(item, lo))
 	if qty(npc, item) <= 1:
 		p *= 1.25                    # дефіцит
+	p *= 1.0 - Progression.buy_discount()
 	return int(max(1, round(p)))
 
 func buys(npc: String, item: String) -> bool:
