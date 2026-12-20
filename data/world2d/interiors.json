@@ -262,6 +262,23 @@
      "id": "look_h0_4"
     },
     {
+     "sprite": "f_bed_simple_f",
+     "pos": [
+      867,
+      432
+     ],
+     "flip": false,
+     "act": "bed",
+     "base": "bed_simple",
+     "col": [
+      846,
+      418,
+      42,
+      14
+     ],
+     "id": "bed_h0_5"
+    },
+    {
      "sprite": "f_log_pile",
      "pos": [
       757,
@@ -275,65 +292,7 @@
       43,
       12
      ],
-     "id": "wood_h0_5"
-    },
-    {
-     "sprite": "f_grandfather_clock_d45",
-     "pos": [
-      897,
-      457
-     ],
-     "flip": false,
-     "act": "clock",
-     "base": "grandfather_clock",
-     "colpoly": [
-      [
-       871.8,
-       431.2
-      ],
-      [
-       897.2,
-       431.2
-      ],
-      [
-       923.0,
-       457.0
-      ],
-      [
-       897.6,
-       457.0
-      ]
-     ],
-     "id": "clock_h0_6"
-    },
-    {
-     "sprite": "f_bed_quilt_d45",
-     "pos": [
-      934,
-      522
-     ],
-     "flip": false,
-     "act": "bed",
-     "base": "bed_quilt",
-     "colpoly": [
-      [
-       880.3,
-       460.2
-      ],
-      [
-       926.7,
-       460.2
-      ],
-      [
-       988.5,
-       522.0
-      ],
-      [
-       942.1,
-       522.0
-      ]
-     ],
-     "id": "bed_h0_7"
+     "id": "wood_h0_6"
     },
     {
      "sprite": "f_sconce_wr",
@@ -345,7 +304,7 @@
      "act": "lamp",
      "base": "wall_lantern",
      "layer": "wall",
-     "id": "lamp_h0_8"
+     "id": "lamp_h0_7"
     },
     {
      "sprite": "f_rug_round",
@@ -356,7 +315,7 @@
      "flip": false,
      "act": "rug",
      "layer": "rug",
-     "id": "rug_h0_9"
+     "id": "rug_h0_8"
     },
     {
      "sprite": "f_table_round_f",
@@ -373,7 +332,7 @@
       38,
       12
      ],
-     "id": "table_h0_10"
+     "id": "table_h0_9"
     },
     {
      "sprite": "f_chair_r",
@@ -391,7 +350,7 @@
       21,
       14
      ],
-     "id": "sit_h0_11"
+     "id": "sit_h0_10"
     },
     {
      "sprite": "f_chair_l",
@@ -409,7 +368,7 @@
       21,
       14
      ],
-     "id": "sit_h0_12"
+     "id": "sit_h0_11"
     },
     {
      "sprite": "f_chair_up",
@@ -427,7 +386,7 @@
       19,
       13
      ],
-     "id": "sit_h0_13"
+     "id": "sit_h0_12"
     },
     {
      "sprite": "f_desk_f",
@@ -444,7 +403,7 @@
       44,
       14
      ],
-     "id": "read_h0_14"
+     "id": "read_h0_13"
     },
     {
      "sprite": "f_chair_up",
@@ -462,7 +421,7 @@
       19,
       13
      ],
-     "id": "sit_h0_15"
+     "id": "sit_h0_14"
     },
     {
      "sprite": "f_armchair_cream_l",
@@ -480,7 +439,7 @@
       28,
       14
      ],
-     "id": "sit_h0_16"
+     "id": "sit_h0_15"
     },
     {
      "sprite": "f_plant",
@@ -496,7 +455,7 @@
       28,
       14
      ],
-     "id": "plant_h0_17"
+     "id": "plant_h0_16"
     },
     {
      "sprite": "f_bookshelf_f",
@@ -513,7 +472,7 @@
       37,
       4
      ],
-     "id": "read_h0_18",
+     "id": "read_h0_17",
      "floor": 1
     },
     {
@@ -548,7 +507,7 @@
       28,
       4
      ],
-     "id": "plant_h0_20",
+     "id": "plant_h0_19",
      "floor": 1
     },
     {
@@ -584,7 +543,7 @@
       25,
       4
      ],
-     "id": "drink_h0_22",
+     "id": "drink_h0_21",
      "floor": 1
     },
     {
@@ -934,77 +893,36 @@
      "id": "store_h1_1"
     },
     {
-     "sprite": "f_barrel_f",
+     "sprite": "f_bed_simple_f",
      "pos": [
       719,
-      410
+      422
      ],
      "flip": false,
-     "act": "drink",
-     "base": "barrel",
-     "col": [
-      707,
-      397,
-      25,
-      13
-     ],
-     "id": "drink_h1_4"
-    },
-    {
-     "sprite": "f_bed_simple_d45",
-     "pos": [
-      278,
-      458
-     ],
-     "flip": true,
      "act": "bed",
      "base": "bed_simple",
-     "colpoly": [
-      [
-       328.2,
-       400.1
-      ],
-      [
-       284.9,
-       400.1
-      ],
-      [
-       227.0,
-       458.0
-      ],
-      [
-       270.4,
-       458.0
-      ]
+     "col": [
+      698,
+      408,
+      42,
+      14
      ],
-     "id": "bed_h1_5"
+     "id": "bed_h1_4"
     },
     {
-     "sprite": "f_chest_strong_d45",
+     "sprite": "f_chest_strong_f",
      "pos": [
-      185,
-      526
+      219,
+      482
      ],
-     "flip": true,
+     "flip": false,
      "act": "store",
      "base": "chest_strong",
-     "colpoly": [
-      [
-       215.4,
-       491.6
-      ],
-      [
-       188.4,
-       491.6
-      ],
-      [
-       154.0,
-       526.0
-      ],
-      [
-       181.0,
-       526.0
-      ]
+     "col": [
+      200,
+      470,
+      38,
+      12
      ],
      "id": "chest_h1_f0"
     },
@@ -1023,7 +941,7 @@
       34,
       14
      ],
-     "id": "cook_h1_7"
+     "id": "cook_h1_6"
     },
     {
      "sprite": "f_table_long_f",
@@ -1040,7 +958,7 @@
       50,
       13
      ],
-     "id": "table_h1_8"
+     "id": "table_h1_7"
     },
     {
      "sprite": "f_chair_r",
@@ -1058,7 +976,7 @@
       21,
       14
      ],
-     "id": "sit_h1_9"
+     "id": "sit_h1_8"
     },
     {
      "sprite": "f_chair_l",
@@ -1076,7 +994,7 @@
       21,
       14
      ],
-     "id": "sit_h1_10"
+     "id": "sit_h1_9"
     },
     {
      "sprite": "f_chair_up",
@@ -1094,7 +1012,7 @@
       19,
       13
      ],
-     "id": "sit_h1_11"
+     "id": "sit_h1_10"
     },
     {
      "sprite": "f_crates_f",
@@ -1128,7 +1046,7 @@
       31,
       14
      ],
-     "id": "drink_h1_13"
+     "id": "drink_h1_12"
     },
     {
      "sprite": "f_barrel_f",
@@ -1145,7 +1063,7 @@
       25,
       4
      ],
-     "id": "drink_h1_14",
+     "id": "drink_h1_13",
      "floor": 1
     },
     {
@@ -1180,7 +1098,7 @@
       28,
       4
      ],
-     "id": "plant_h1_16",
+     "id": "plant_h1_15",
      "floor": 1
     },
     {
@@ -1518,18 +1436,18 @@
      "id": "cook_h2_1"
     },
     {
-     "sprite": "f_hutch_f",
+     "sprite": "f_wardrobe_f",
      "pos": [
-      593,
+      597,
       409
      ],
      "flip": false,
      "act": "store",
-     "base": "hutch",
+     "base": "wardrobe",
      "col": [
-      570,
+      571,
       395,
-      46,
+      52,
       14
      ],
      "id": "store_h2_0"
@@ -1552,27 +1470,27 @@
      "id": "chest_h2_f0"
     },
     {
-     "sprite": "f_dresser_f",
+     "sprite": "f_bed_quilt_f",
      "pos": [
-      817,
-      415
+      821,
+      429
      ],
      "flip": false,
-     "act": "store",
-     "base": "dresser",
+     "act": "bed",
+     "base": "bed_quilt",
      "col": [
-      793,
-      401,
-      48,
+      798,
+      415,
+      46,
       14
      ],
-     "id": "store_h2_1"
+     "id": "bed_h2_4"
     },
     {
      "sprite": "f_painting_f",
      "pos": [
-      817,
-      354
+      821,
+      348
      ],
      "flip": false,
      "act": "look",
@@ -1581,62 +1499,33 @@
      "id": "look_h2_5"
     },
     {
-     "sprite": "f_wardrobe_d45",
+     "sprite": "f_bunk_bed_iso",
      "pos": [
-      890,
-      470
-     ],
-     "flip": false,
-     "act": "store",
-     "base": "wardrobe",
-     "colpoly": [
-      [
-       850.4,
-       424.2
-      ],
-      [
-       884.7,
-       424.2
-      ],
-      [
-       930.5,
-       470.0
-      ],
-      [
-       896.2,
-       470.0
-      ]
-     ],
-     "id": "store_h2_2"
-    },
-    {
-     "sprite": "f_bed_green_d45",
-     "pos": [
-      939,
-      532
+      888,
+      506
      ],
      "flip": false,
      "act": "bed",
-     "base": "bed_green",
+     "base": "bunk_bed",
      "colpoly": [
       [
-       884.3,
-       472.5
+       837.7,
+       464.1
       ],
       [
-       935.0,
-       472.5
+       904.0,
+       504.4
       ],
       [
-       994.5,
-       532.0
+       940.4,
+       483.6
       ],
       [
-       943.8,
-       532.0
+       874.1,
+       443.3
       ]
      ],
-     "id": "bed_h2_7"
+     "id": "bed_h2_6"
     },
     {
      "sprite": "f_sconce_wr",
@@ -1648,7 +1537,7 @@
      "act": "lamp",
      "base": "wall_lantern",
      "layer": "wall",
-     "id": "lamp_h2_8"
+     "id": "lamp_h2_7"
     },
     {
      "sprite": "f_rug_small",
@@ -1659,7 +1548,7 @@
      "flip": false,
      "act": "rug",
      "layer": "rug",
-     "id": "rug_h2_9"
+     "id": "rug_h2_8"
     },
     {
      "sprite": "f_table_long_f",
@@ -1676,7 +1565,7 @@
       50,
       13
      ],
-     "id": "table_h2_10"
+     "id": "table_h2_9"
     },
     {
      "sprite": "f_chair_r",
@@ -1694,7 +1583,7 @@
       21,
       14
      ],
-     "id": "sit_h2_11"
+     "id": "sit_h2_10"
     },
     {
      "sprite": "f_chair_l",
@@ -1712,7 +1601,7 @@
       21,
       14
      ],
-     "id": "sit_h2_12"
+     "id": "sit_h2_11"
     },
     {
      "sprite": "f_chair_up",
@@ -1730,7 +1619,7 @@
       19,
       13
      ],
-     "id": "sit_h2_13"
+     "id": "sit_h2_12"
     },
     {
      "sprite": "f_barrel_f",
@@ -1747,7 +1636,7 @@
       25,
       13
      ],
-     "id": "drink_h2_14"
+     "id": "drink_h2_13"
     },
     {
      "sprite": "f_fern",
@@ -1763,7 +1652,7 @@
       40,
       14
      ],
-     "id": "plant_h2_15"
+     "id": "plant_h2_14"
     },
     {
      "sprite": "f_chest_iron_f",
@@ -1780,7 +1669,7 @@
       38,
       4
      ],
-     "id": "store_h2_3",
+     "id": "store_h2_1",
      "floor": 1
     },
     {
@@ -1798,7 +1687,7 @@
       37,
       4
      ],
-     "id": "read_h2_17",
+     "id": "read_h2_16",
      "floor": 1
     },
     {
@@ -1815,7 +1704,7 @@
       28,
       4
      ],
-     "id": "plant_h2_18",
+     "id": "plant_h2_17",
      "floor": 1
     },
     {
@@ -1833,7 +1722,7 @@
       47,
       4
      ],
-     "id": "store_h2_4",
+     "id": "store_h2_2",
      "floor": 1
     },
     {
@@ -1851,7 +1740,7 @@
       25,
       4
      ],
-     "id": "drink_h2_20",
+     "id": "drink_h2_19",
      "floor": 1
     },
     {
@@ -1869,7 +1758,7 @@
       48,
       4
      ],
-     "id": "store_h2_5",
+     "id": "store_h2_3",
      "floor": 1
     }
    ],
@@ -2135,21 +2024,21 @@
    ],
    "props": [
     {
-     "sprite": "f_display_case_f",
+     "sprite": "f_bed_red_f",
      "pos": [
       258,
-      405
+      425
      ],
      "flip": false,
-     "act": "store",
-     "base": "display_case",
+     "act": "bed",
+     "base": "bed_red",
      "col": [
       235,
-      391,
-      46,
+      411,
+      47,
       14
      ],
-     "id": "store_h3_0"
+     "id": "bed_h3_0"
     },
     {
      "sprite": "f_bookshelf_f",
@@ -2169,79 +2058,50 @@
      "id": "read_h3_1"
     },
     {
-     "sprite": "f_china_cabinet_f",
+     "sprite": "f_chest_gold_f",
      "pos": [
       856,
-      405
-     ],
-     "flip": false,
-     "act": "store",
-     "base": "china_cabinet",
-     "col": [
-      832,
-      391,
-      48,
-      14
-     ],
-     "id": "store_h3_1"
-    },
-    {
-     "sprite": "f_bed_red_d45",
-     "pos": [
-      177,
-      508
-     ],
-     "flip": true,
-     "act": "bed",
-     "base": "bed_red",
-     "colpoly": [
-      [
-       231.7,
-       445.3
-      ],
-      [
-       184.2,
-       445.3
-      ],
-      [
-       121.5,
-       508.0
-      ],
-      [
-       169.0,
-       508.0
-      ]
-     ],
-     "id": "bed_h3_3"
-    },
-    {
-     "sprite": "f_chest_gold_d45",
-     "pos": [
-      935,
-      482
+      408
      ],
      "flip": false,
      "act": "store",
      "base": "chest_gold",
-     "colpoly": [
-      [
-       903.1,
-       446.1
-      ],
-      [
-       931.6,
-       446.1
-      ],
-      [
-       967.5,
-       482.0
-      ],
-      [
-       939.1,
-       482.0
-      ]
+     "col": [
+      836,
+      396,
+      40,
+      12
      ],
      "id": "chest_h3_f0"
+    },
+    {
+     "sprite": "f_bunk_bed_iso2",
+     "pos": [
+      214,
+      489
+     ],
+     "flip": true,
+     "act": "bed",
+     "base": "bunk_bed",
+     "colpoly": [
+      [
+       266.0,
+       450.8
+      ],
+      [
+       196.0,
+       488.2
+      ],
+      [
+       161.0,
+       467.0
+      ],
+      [
+       231.0,
+       429.5
+      ]
+     ],
+     "id": "bed_h3_3"
     },
     {
      "sprite": "f_banner_lion_wl",
@@ -2253,7 +2113,7 @@
      "act": "look",
      "base": "banner",
      "layer": "wall",
-     "id": "look_h3_5"
+     "id": "look_h3_4"
     },
     {
      "sprite": "f_painting_wr",
@@ -2265,41 +2125,41 @@
      "act": "look",
      "base": "painting",
      "layer": "wall",
-     "id": "look_h3_6"
+     "id": "look_h3_5"
     },
     {
      "sprite": "f_wine_barrel_f",
      "pos": [
-      284,
-      464
+      869,
+      469
      ],
      "flip": false,
      "act": "drink",
      "base": "wine_barrel",
      "col": [
-      269,
-      450,
+      854,
+      455,
       31,
       14
      ],
-     "id": "drink_h3_7"
+     "id": "drink_h3_6"
     },
     {
      "sprite": "f_kitchen_counter_f",
      "pos": [
-      370,
-      516
+      404,
+      525
      ],
      "flip": false,
      "act": "cook",
      "base": "kitchen_counter",
      "col": [
-      342,
-      502,
+      376,
+      511,
       57,
       14
      ],
-     "id": "cook_h3_8"
+     "id": "cook_h3_7"
     },
     {
      "sprite": "f_rug_persian_f",
@@ -2311,7 +2171,7 @@
      "act": "rug",
      "base": "rug_persian",
      "layer": "rug",
-     "id": "rug_h3_9"
+     "id": "rug_h3_8"
     },
     {
      "sprite": "f_table_feast_f",
@@ -2328,7 +2188,7 @@
       64,
       14
      ],
-     "id": "eat_h3_10"
+     "id": "eat_h3_9"
     },
     {
      "sprite": "f_chair_r",
@@ -2346,7 +2206,7 @@
       21,
       14
      ],
-     "id": "sit_h3_11"
+     "id": "sit_h3_10"
     },
     {
      "sprite": "f_chair_l",
@@ -2364,7 +2224,7 @@
       21,
       14
      ],
-     "id": "sit_h3_12"
+     "id": "sit_h3_11"
     },
     {
      "sprite": "f_chair_up",
@@ -2382,7 +2242,7 @@
       19,
       13
      ],
-     "id": "sit_h3_13"
+     "id": "sit_h3_12"
     },
     {
      "sprite": "f_candelabra_f",
@@ -2399,7 +2259,7 @@
       23,
       14
      ],
-     "id": "lamp_h3_14"
+     "id": "lamp_h3_13"
     },
     {
      "sprite": "f_bookshelf_f",
@@ -2416,7 +2276,7 @@
       37,
       4
      ],
-     "id": "read_h3_15",
+     "id": "read_h3_14",
      "floor": 1
     },
     {
@@ -2434,7 +2294,7 @@
       40,
       4
      ],
-     "id": "store_h3_2",
+     "id": "store_h3_0",
      "floor": 1
     },
     {
@@ -2451,7 +2311,7 @@
       28,
       4
      ],
-     "id": "plant_h3_17",
+     "id": "plant_h3_16",
      "floor": 1
     },
     {
@@ -2469,7 +2329,7 @@
       47,
       4
      ],
-     "id": "store_h3_3",
+     "id": "store_h3_1",
      "floor": 1
     }
    ],
@@ -2836,50 +2696,21 @@
      "id": "chest_h4_f0"
     },
     {
-     "sprite": "f_wardrobe_f",
+     "sprite": "f_bed_simple_f",
      "pos": [
       611,
-      408
-     ],
-     "flip": false,
-     "act": "store",
-     "base": "wardrobe",
-     "col": [
-      585,
-      394,
-      52,
-      14
-     ],
-     "id": "store_h4_0"
-    },
-    {
-     "sprite": "f_bed_simple_d45",
-     "pos": [
-      920,
-      490
+      425
      ],
      "flip": false,
      "act": "bed",
      "base": "bed_simple",
-     "colpoly": [
-      [
-       869.8,
-       432.1
-      ],
-      [
-       913.1,
-       432.1
-      ],
-      [
-       971.0,
-       490.0
-      ],
-      [
-       927.6,
-       490.0
-      ]
+     "col": [
+      590,
+      411,
+      42,
+      14
      ],
-     "id": "bed_h4_3"
+     "id": "bed_h4_2"
     },
     {
      "sprite": "f_painting_wr",
@@ -2891,7 +2722,7 @@
      "act": "look",
      "base": "painting",
      "layer": "wall",
-     "id": "look_h4_4"
+     "id": "look_h4_3"
     },
     {
      "sprite": "f_rug_round",
@@ -2902,7 +2733,7 @@
      "flip": false,
      "act": "rug",
      "layer": "rug",
-     "id": "rug_h4_5"
+     "id": "rug_h4_4"
     },
     {
      "sprite": "f_table_round_f",
@@ -2919,7 +2750,7 @@
       38,
       12
      ],
-     "id": "table_h4_6"
+     "id": "table_h4_5"
     },
     {
      "sprite": "f_chair_r",
@@ -2937,7 +2768,7 @@
       21,
       14
      ],
-     "id": "sit_h4_7"
+     "id": "sit_h4_6"
     },
     {
      "sprite": "f_chair_l",
@@ -2955,7 +2786,7 @@
       21,
       14
      ],
-     "id": "sit_h4_8"
+     "id": "sit_h4_7"
     },
     {
      "sprite": "f_chair_up",
@@ -2973,7 +2804,7 @@
       19,
       13
      ],
-     "id": "sit_h4_9"
+     "id": "sit_h4_8"
     },
     {
      "sprite": "f_barrel_f",
@@ -2990,7 +2821,7 @@
       25,
       13
      ],
-     "id": "drink_h4_10"
+     "id": "drink_h4_9"
     },
     {
      "sprite": "f_plant",
@@ -3006,7 +2837,7 @@
       28,
       4
      ],
-     "id": "plant_h4_11",
+     "id": "plant_h4_10",
      "floor": 1
     },
     {
@@ -3024,7 +2855,7 @@
       38,
       4
      ],
-     "id": "store_h4_1",
+     "id": "store_h4_0",
      "floor": 1
     },
     {
@@ -3042,7 +2873,7 @@
       37,
       4
      ],
-     "id": "read_h4_13",
+     "id": "read_h4_12",
      "floor": 1
     },
     {
@@ -3060,7 +2891,7 @@
       47,
       4
      ],
-     "id": "store_h4_2",
+     "id": "store_h4_1",
      "floor": 1
     }
    ],
@@ -3384,33 +3215,16 @@
      "id": "store_h5_0"
     },
     {
-     "sprite": "f_bookshelf_f",
-     "pos": [
-      731,
-      409
-     ],
-     "flip": false,
-     "act": "read",
-     "base": "bookshelf",
-     "col": [
-      713,
-      395,
-      37,
-      14
-     ],
-     "id": "read_h5_1"
-    },
-    {
      "sprite": "f_chest_iron_f",
      "pos": [
-      821,
+      731,
       413
      ],
      "flip": false,
      "act": "store",
      "base": "chest_iron",
      "col": [
-      802,
+      712,
       401,
       38,
       12
@@ -3418,33 +3232,21 @@
      "id": "chest_h5_f0"
     },
     {
-     "sprite": "f_bed_simple_d45",
+     "sprite": "f_bed_simple_f",
      "pos": [
-      897,
-      487
+      821,
+      427
      ],
      "flip": false,
      "act": "bed",
      "base": "bed_simple",
-     "colpoly": [
-      [
-       846.8,
-       429.1
-      ],
-      [
-       890.1,
-       429.1
-      ],
-      [
-       948.0,
-       487.0
-      ],
-      [
-       904.6,
-       487.0
-      ]
+     "col": [
+      800,
+      413,
+      42,
+      14
      ],
-     "id": "bed_h5_3"
+     "id": "bed_h5_2"
     },
     {
      "sprite": "f_rug_small",
@@ -3455,7 +3257,7 @@
      "flip": false,
      "act": "rug",
      "layer": "rug",
-     "id": "rug_h5_4"
+     "id": "rug_h5_3"
     },
     {
      "sprite": "f_table_round_f",
@@ -3472,7 +3274,7 @@
       38,
       12
      ],
-     "id": "table_h5_5"
+     "id": "table_h5_4"
     },
     {
      "sprite": "f_chair_r",
@@ -3490,7 +3292,7 @@
       21,
       14
      ],
-     "id": "sit_h5_6"
+     "id": "sit_h5_5"
     },
     {
      "sprite": "f_chair_l",
@@ -3508,7 +3310,7 @@
       21,
       14
      ],
-     "id": "sit_h5_7"
+     "id": "sit_h5_6"
     },
     {
      "sprite": "f_barrel_f",
@@ -3525,7 +3327,7 @@
       25,
       13
      ],
-     "id": "drink_h5_8"
+     "id": "drink_h5_7"
     },
     {
      "sprite": "f_candelabra_f",
@@ -3542,7 +3344,7 @@
       23,
       14
      ],
-     "id": "lamp_h5_9"
+     "id": "lamp_h5_8"
     },
     {
      "sprite": "f_chest_iron_f",
@@ -3577,7 +3379,7 @@
       37,
       4
      ],
-     "id": "read_h5_11",
+     "id": "read_h5_10",
      "floor": 1
     },
     {
@@ -3594,7 +3396,7 @@
       28,
       4
      ],
-     "id": "plant_h5_12",
+     "id": "plant_h5_11",
      "floor": 1
     },
     {
@@ -3630,7 +3432,7 @@
       25,
       4
      ],
-     "id": "drink_h5_14",
+     "id": "drink_h5_13",
      "floor": 1
     },
     {
@@ -3977,62 +3779,21 @@
      "id": "store_h6_0"
     },
     {
-     "sprite": "f_dresser_d45",
+     "sprite": "f_bed_simple_f",
      "pos": [
-      889,
-      452
-     ],
-     "flip": false,
-     "act": "store",
-     "base": "dresser",
-     "colpoly": [
-      [
-       860.6,
-       409.7
-      ],
-      [
-       875.7,
-       409.7
-      ],
-      [
-       918.0,
-       452.0
-      ],
-      [
-       902.9,
-       452.0
-      ]
-     ],
-     "id": "store_h6_1"
-    },
-    {
-     "sprite": "f_bed_quilt_d45",
-     "pos": [
-      936,
-      524
+      867,
+      432
      ],
      "flip": false,
      "act": "bed",
-     "base": "bed_quilt",
-     "colpoly": [
-      [
-       882.3,
-       462.2
-      ],
-      [
-       928.7,
-       462.2
-      ],
-      [
-       990.5,
-       524.0
-      ],
-      [
-       944.1,
-       524.0
-      ]
+     "base": "bed_simple",
+     "col": [
+      846,
+      418,
+      42,
+      14
      ],
-     "id": "bed_h6_4"
+     "id": "bed_h6_3"
     },
     {
      "sprite": "f_rug_round",
@@ -4043,7 +3804,7 @@
      "flip": false,
      "act": "rug",
      "layer": "rug",
-     "id": "rug_h6_5"
+     "id": "rug_h6_4"
     },
     {
      "sprite": "f_table_round_f",
@@ -4060,7 +3821,7 @@
       38,
       12
      ],
-     "id": "table_h6_6"
+     "id": "table_h6_5"
     },
     {
      "sprite": "f_chair_r",
@@ -4078,7 +3839,7 @@
       21,
       14
      ],
-     "id": "sit_h6_7"
+     "id": "sit_h6_6"
     },
     {
      "sprite": "f_chair_l",
@@ -4096,7 +3857,7 @@
       21,
       14
      ],
-     "id": "sit_h6_8"
+     "id": "sit_h6_7"
     },
     {
      "sprite": "f_chair_up",
@@ -4114,7 +3875,7 @@
       19,
       13
      ],
-     "id": "sit_h6_9"
+     "id": "sit_h6_8"
     },
     {
      "sprite": "f_plant",
@@ -4130,7 +3891,7 @@
       28,
       14
      ],
-     "id": "plant_h6_10"
+     "id": "plant_h6_9"
     },
     {
      "sprite": "f_bookshelf_f",
@@ -4147,7 +3908,7 @@
       37,
       4
      ],
-     "id": "read_h6_11",
+     "id": "read_h6_10",
      "floor": 1
     },
     {
@@ -4165,7 +3926,7 @@
       38,
       4
      ],
-     "id": "store_h6_2",
+     "id": "store_h6_1",
      "floor": 1
     },
     {
@@ -4182,7 +3943,7 @@
       28,
       4
      ],
-     "id": "plant_h6_13",
+     "id": "plant_h6_12",
      "floor": 1
     },
     {
@@ -4200,7 +3961,7 @@
       48,
       4
      ],
-     "id": "store_h6_3",
+     "id": "store_h6_2",
      "floor": 1
     },
     {
@@ -4218,7 +3979,7 @@
       25,
       4
      ],
-     "id": "drink_h6_15",
+     "id": "drink_h6_14",
      "floor": 1
     },
     {
@@ -4236,7 +3997,7 @@
       47,
       4
      ],
-     "id": "store_h6_4",
+     "id": "store_h6_3",
      "floor": 1
     }
    ],
@@ -4551,77 +4312,36 @@
      "id": "look_h7_2"
     },
     {
-     "sprite": "f_sword_rack_f",
+     "sprite": "f_bed_simple_f",
      "pos": [
       719,
-      402
+      422
      ],
      "flip": false,
-     "act": "look",
-     "base": "sword_rack",
-     "col": [
-      700,
-      388,
-      39,
-      14
-     ],
-     "id": "look_h7_3"
-    },
-    {
-     "sprite": "f_bed_simple_d45",
-     "pos": [
-      278,
-      458
-     ],
-     "flip": true,
      "act": "bed",
      "base": "bed_simple",
-     "colpoly": [
-      [
-       328.2,
-       400.1
-      ],
-      [
-       284.9,
-       400.1
-      ],
-      [
-       227.0,
-       458.0
-      ],
-      [
-       270.4,
-       458.0
-      ]
+     "col": [
+      698,
+      408,
+      42,
+      14
      ],
-     "id": "bed_h7_4"
+     "id": "bed_h7_3"
     },
     {
-     "sprite": "f_chest_strong_d45",
+     "sprite": "f_chest_strong_f",
      "pos": [
-      185,
-      526
+      219,
+      482
      ],
-     "flip": true,
+     "flip": false,
      "act": "store",
      "base": "chest_strong",
-     "colpoly": [
-      [
-       215.4,
-       491.6
-      ],
-      [
-       188.4,
-       491.6
-      ],
-      [
-       154.0,
-       526.0
-      ],
-      [
-       181.0,
-       526.0
-      ]
+     "col": [
+      200,
+      470,
+      38,
+      12
      ],
      "id": "chest_h7_f0"
     },
@@ -4640,7 +4360,7 @@
       37,
       14
      ],
-     "id": "craft_h7_6"
+     "id": "craft_h7_5"
     },
     {
      "sprite": "f_stool_f",
@@ -4657,7 +4377,7 @@
       18,
       9
      ],
-     "id": "sit_h7_7"
+     "id": "sit_h7_6"
     },
     {
      "sprite": "f_log_pile",
@@ -4673,7 +4393,7 @@
       43,
       12
      ],
-     "id": "wood_h7_8"
+     "id": "wood_h7_7"
     },
     {
      "sprite": "f_brazier",
@@ -4689,7 +4409,7 @@
       35,
       12
      ],
-     "id": "fire_h7_9"
+     "id": "fire_h7_8"
     },
     {
      "sprite": "f_barrel_f",
@@ -4706,7 +4426,7 @@
       25,
       13
      ],
-     "id": "drink_h7_10"
+     "id": "drink_h7_9"
     },
     {
      "sprite": "f_crates_f",
@@ -4740,7 +4460,7 @@
       25,
       4
      ],
-     "id": "drink_h7_12",
+     "id": "drink_h7_11",
      "floor": 1
     },
     {
@@ -4775,7 +4495,7 @@
       28,
       4
      ],
-     "id": "plant_h7_14",
+     "id": "plant_h7_13",
      "floor": 1
     },
     {
@@ -5129,108 +4849,38 @@
      "id": "chest_h8_f0"
     },
     {
-     "sprite": "f_dresser_f",
+     "sprite": "f_wardrobe_white_f",
      "pos": [
-      654,
-      421
+      655,
+      415
      ],
      "flip": false,
      "act": "store",
-     "base": "dresser",
+     "base": "wardrobe_white",
      "col": [
-      630,
-      407,
-      48,
+      629,
+      401,
+      52,
       14
      ],
      "id": "store_h8_0"
     },
     {
-     "sprite": "f_curtains_f",
-     "pos": [
-      655,
-      361
-     ],
-     "flip": false,
-     "act": "look",
-     "base": "curtains",
-     "layer": "wall",
-     "id": "look_h8_4"
-    },
-    {
-     "sprite": "f_bookshelf_f",
+     "sprite": "f_bed_simple_f",
      "pos": [
       867,
-      415
-     ],
-     "flip": false,
-     "act": "read",
-     "base": "bookshelf",
-     "col": [
-      849,
-      401,
-      37,
-      14
-     ],
-     "id": "read_h8_5"
-    },
-    {
-     "sprite": "f_wardrobe_white_d45",
-     "pos": [
-      907,
-      481
-     ],
-     "flip": false,
-     "act": "store",
-     "base": "wardrobe_white",
-     "colpoly": [
-      [
-       867.8,
-       434.5
-      ],
-      [
-       900.5,
-       434.5
-      ],
-      [
-       947.0,
-       481.0
-      ],
-      [
-       914.3,
-       481.0
-      ]
-     ],
-     "id": "store_h8_1"
-    },
-    {
-     "sprite": "f_bed_red_d45",
-     "pos": [
-      958,
-      547
+      432
      ],
      "flip": false,
      "act": "bed",
-     "base": "bed_red",
-     "colpoly": [
-      [
-       903.3,
-       484.3
-      ],
-      [
-       950.8,
-       484.3
-      ],
-      [
-       1013.5,
-       547.0
-      ],
-      [
-       966.0,
-       547.0
-      ]
+     "base": "bed_simple",
+     "col": [
+      846,
+      418,
+      42,
+      14
      ],
-     "id": "bed_h8_7"
+     "id": "bed_h8_4"
     },
     {
      "sprite": "f_painting_wr",
@@ -5242,7 +4892,7 @@
      "act": "look",
      "base": "painting",
      "layer": "wall",
-     "id": "look_h8_8"
+     "id": "look_h8_5"
     },
     {
      "sprite": "f_spinning_wheel",
@@ -5258,7 +4908,7 @@
       41,
       14
      ],
-     "id": "craft_h8_9"
+     "id": "craft_h8_6"
     },
     {
      "sprite": "f_folding_screen_f",
@@ -5275,7 +4925,7 @@
       55,
       14
      ],
-     "id": "look_h8_10"
+     "id": "look_h8_7"
     },
     {
      "sprite": "f_rug_persian_f",
@@ -5287,7 +4937,7 @@
      "act": "rug",
      "base": "rug_persian",
      "layer": "rug",
-     "id": "rug_h8_11"
+     "id": "rug_h8_8"
     },
     {
      "sprite": "f_table_long_f",
@@ -5304,7 +4954,7 @@
       50,
       13
      ],
-     "id": "table_h8_12"
+     "id": "table_h8_9"
     },
     {
      "sprite": "f_chair_r",
@@ -5322,7 +4972,7 @@
       21,
       14
      ],
-     "id": "sit_h8_13"
+     "id": "sit_h8_10"
     },
     {
      "sprite": "f_chair_l",
@@ -5340,7 +4990,7 @@
       21,
       14
      ],
-     "id": "sit_h8_14"
+     "id": "sit_h8_11"
     },
     {
      "sprite": "f_armchair_cream_l",
@@ -5358,7 +5008,7 @@
       28,
       14
      ],
-     "id": "sit_h8_15"
+     "id": "sit_h8_12"
     },
     {
      "sprite": "f_coat_rack",
@@ -5374,7 +5024,7 @@
       26,
       14
      ],
-     "id": "look_h8_16"
+     "id": "look_h8_13"
     },
     {
      "sprite": "f_bookshelf_f",
@@ -5391,7 +5041,7 @@
       37,
       4
      ],
-     "id": "read_h8_17",
+     "id": "read_h8_14",
      "floor": 1
     },
     {
@@ -5409,7 +5059,7 @@
       38,
       4
      ],
-     "id": "store_h8_2",
+     "id": "store_h8_1",
      "floor": 1
     },
     {
@@ -5426,7 +5076,7 @@
       28,
       4
      ],
-     "id": "plant_h8_19",
+     "id": "plant_h8_16",
      "floor": 1
     },
     {
@@ -5444,7 +5094,7 @@
       48,
       4
      ],
-     "id": "store_h8_3",
+     "id": "store_h8_2",
      "floor": 1
     },
     {
@@ -5462,7 +5112,7 @@
       25,
       4
      ],
-     "id": "drink_h8_21",
+     "id": "drink_h8_18",
      "floor": 1
     },
     {
@@ -5480,7 +5130,7 @@
       47,
       4
      ],
-     "id": "store_h8_4",
+     "id": "store_h8_3",
      "floor": 1
     }
    ],
@@ -5812,50 +5462,21 @@
      "id": "chest_h9_f0"
     },
     {
-     "sprite": "f_barrel_f",
+     "sprite": "f_bed_simple_f",
      "pos": [
       821,
-      415
-     ],
-     "flip": false,
-     "act": "drink",
-     "base": "barrel",
-     "col": [
-      809,
-      402,
-      25,
-      13
-     ],
-     "id": "drink_h9_4"
-    },
-    {
-     "sprite": "f_bed_simple_d45",
-     "pos": [
-      897,
-      487
+      427
      ],
      "flip": false,
      "act": "bed",
      "base": "bed_simple",
-     "colpoly": [
-      [
-       846.8,
-       429.1
-      ],
-      [
-       890.1,
-       429.1
-      ],
-      [
-       948.0,
-       487.0
-      ],
-      [
-       904.6,
-       487.0
-      ]
+     "col": [
+      800,
+      413,
+      42,
+      14
      ],
-     "id": "bed_h9_5"
+     "id": "bed_h9_4"
     },
     {
      "sprite": "f_hammock_f",
@@ -5872,7 +5493,7 @@
       78,
       14
      ],
-     "id": "bed_h9_6"
+     "id": "bed_h9_5"
     },
     {
      "sprite": "f_table_round_f",
@@ -5889,7 +5510,7 @@
       38,
       12
      ],
-     "id": "table_h9_7"
+     "id": "table_h9_6"
     },
     {
      "sprite": "f_chair_r",
@@ -5907,7 +5528,7 @@
       21,
       14
      ],
-     "id": "sit_h9_8"
+     "id": "sit_h9_7"
     },
     {
      "sprite": "f_chair_l",
@@ -5925,7 +5546,7 @@
       21,
       14
      ],
-     "id": "sit_h9_9"
+     "id": "sit_h9_8"
     },
     {
      "sprite": "f_barrel_f",
@@ -5942,7 +5563,7 @@
       25,
       13
      ],
-     "id": "drink_h9_10"
+     "id": "drink_h9_9"
     },
     {
      "sprite": "f_rug_small",
@@ -5953,7 +5574,7 @@
      "flip": false,
      "act": "rug",
      "layer": "rug",
-     "id": "rug_h9_11"
+     "id": "rug_h9_10"
     },
     {
      "sprite": "f_laundry",
@@ -5969,7 +5590,7 @@
       27,
       11
      ],
-     "id": "wash_h9_12"
+     "id": "wash_h9_11"
     },
     {
      "sprite": "f_chest_iron_f",
@@ -6004,7 +5625,7 @@
       37,
       4
      ],
-     "id": "read_h9_14",
+     "id": "read_h9_13",
      "floor": 1
     },
     {
@@ -6021,7 +5642,7 @@
       28,
       4
      ],
-     "id": "plant_h9_15",
+     "id": "plant_h9_14",
      "floor": 1
     },
     {
@@ -6057,7 +5678,7 @@
       25,
       4
      ],
-     "id": "drink_h9_17",
+     "id": "drink_h9_16",
      "floor": 1
     },
     {
@@ -6365,7 +5986,7 @@
    ],
    "props": [
     {
-     "sprite": "f_sword_rack_f",
+     "sprite": "f_weapon_rack",
      "pos": [
       416,
       405
@@ -6376,39 +5997,22 @@
      "col": [
       397,
       391,
-      39,
+      38,
       14
      ],
      "id": "look_h10_0"
     },
     {
-     "sprite": "f_weapon_rack",
-     "pos": [
-      488,
-      405
-     ],
-     "flip": false,
-     "act": "look",
-     "base": "sword_rack",
-     "col": [
-      469,
-      391,
-      38,
-      14
-     ],
-     "id": "look_h10_1"
-    },
-    {
      "sprite": "f_chest_iron_f",
      "pos": [
-      611,
+      488,
       411
      ],
      "flip": false,
      "act": "store",
      "base": "chest_iron",
      "col": [
-      592,
+      469,
       399,
       38,
       12
@@ -6416,33 +6020,21 @@
      "id": "chest_h10_f0"
     },
     {
-     "sprite": "f_bed_simple_d45",
+     "sprite": "f_bed_simple_f",
      "pos": [
-      920,
-      490
+      611,
+      425
      ],
      "flip": false,
      "act": "bed",
      "base": "bed_simple",
-     "colpoly": [
-      [
-       869.8,
-       432.1
-      ],
-      [
-       913.1,
-       432.1
-      ],
-      [
-       971.0,
-       490.0
-      ],
-      [
-       927.6,
-       490.0
-      ]
+     "col": [
+      590,
+      411,
+      42,
+      14
      ],
-     "id": "bed_h10_3"
+     "id": "bed_h10_2"
     },
     {
      "sprite": "f_banner_wr",
@@ -6454,7 +6046,7 @@
      "act": "look",
      "base": "banner",
      "layer": "wall",
-     "id": "look_h10_4"
+     "id": "look_h10_3"
     },
     {
      "sprite": "f_bear_rug_f",
@@ -6466,7 +6058,7 @@
      "act": "rug",
      "base": "bear_rug",
      "layer": "rug",
-     "id": "rug_h10_5"
+     "id": "rug_h10_4"
     },
     {
      "sprite": "f_armchair_cream_l",
@@ -6484,7 +6076,7 @@
       28,
       14
      ],
-     "id": "sit_h10_6"
+     "id": "sit_h10_5"
     },
     {
      "sprite": "f_log_pile",
@@ -6500,7 +6092,7 @@
       43,
       12
      ],
-     "id": "wood_h10_7"
+     "id": "wood_h10_6"
     },
     {
      "sprite": "f_crates_f",
@@ -6534,7 +6126,7 @@
       38,
       12
      ],
-     "id": "table_h10_9"
+     "id": "table_h10_8"
     },
     {
      "sprite": "f_chair_r",
@@ -6552,7 +6144,7 @@
       21,
       14
      ],
-     "id": "sit_h10_10"
+     "id": "sit_h10_9"
     },
     {
      "sprite": "f_chair_l",
@@ -6570,7 +6162,7 @@
       21,
       14
      ],
-     "id": "sit_h10_11"
+     "id": "sit_h10_10"
     },
     {
      "sprite": "f_keg",
@@ -6587,7 +6179,7 @@
       30,
       14
      ],
-     "id": "drink_h10_12"
+     "id": "drink_h10_11"
     },
     {
      "sprite": "f_plant",
@@ -6603,7 +6195,7 @@
       28,
       4
      ],
-     "id": "plant_h10_13",
+     "id": "plant_h10_12",
      "floor": 1
     },
     {
@@ -6639,7 +6231,7 @@
       37,
       4
      ],
-     "id": "read_h10_15",
+     "id": "read_h10_14",
      "floor": 1
     },
     {
@@ -7008,50 +6600,21 @@
      "id": "chest_h11_f0"
     },
     {
-     "sprite": "f_bookshelf_tall_f",
+     "sprite": "f_bed_quilt_f",
      "pos": [
       611,
-      408
-     ],
-     "flip": false,
-     "act": "read",
-     "base": "bookshelf_tall",
-     "col": [
-      585,
-      394,
-      53,
-      14
-     ],
-     "id": "read_h11_2"
-    },
-    {
-     "sprite": "f_bed_canopy_d45",
-     "pos": [
-      902,
-      490
+      427
      ],
      "flip": false,
      "act": "bed",
-     "base": "bed_canopy",
-     "colpoly": [
-      [
-       833.4,
-       423.6
-      ],
-      [
-       905.1,
-       423.6
-      ],
-      [
-       971.5,
-       490.0
-      ],
-      [
-       899.9,
-       490.0
-      ]
+     "base": "bed_quilt",
+     "col": [
+      588,
+      413,
+      46,
+      14
      ],
-     "id": "bed_h11_3"
+     "id": "bed_h11_2"
     },
     {
      "sprite": "f_sconce_wr",
@@ -7063,7 +6626,7 @@
      "act": "lamp",
      "base": "wall_lantern",
      "layer": "wall",
-     "id": "lamp_h11_4"
+     "id": "lamp_h11_3"
     },
     {
      "sprite": "f_desk_scroll_f",
@@ -7080,7 +6643,7 @@
       45,
       14
      ],
-     "id": "read_h11_5"
+     "id": "read_h11_4"
     },
     {
      "sprite": "f_chair_up",
@@ -7098,7 +6661,7 @@
       19,
       13
      ],
-     "id": "sit_h11_6"
+     "id": "sit_h11_5"
     },
     {
      "sprite": "f_secretary_f",
@@ -7115,7 +6678,7 @@
       58,
       14
      ],
-     "id": "read_h11_7"
+     "id": "read_h11_6"
     },
     {
      "sprite": "f_plant_stand",
@@ -7131,7 +6694,7 @@
       32,
       14
      ],
-     "id": "plant_h11_8"
+     "id": "plant_h11_7"
     },
     {
      "sprite": "f_fern",
@@ -7147,7 +6710,7 @@
       40,
       14
      ],
-     "id": "plant_h11_9"
+     "id": "plant_h11_8"
     },
     {
      "sprite": "f_rug_persian_f",
@@ -7159,7 +6722,7 @@
      "act": "rug",
      "base": "rug_persian",
      "layer": "rug",
-     "id": "rug_h11_10"
+     "id": "rug_h11_9"
     },
     {
      "sprite": "f_armchair_cream_l",
@@ -7177,7 +6740,7 @@
       28,
       14
      ],
-     "id": "sit_h11_11"
+     "id": "sit_h11_10"
     },
     {
      "sprite": "f_map_easel",
@@ -7193,7 +6756,7 @@
       44,
       14
      ],
-     "id": "map_h11_12"
+     "id": "map_h11_11"
     },
     {
      "sprite": "f_plant",
@@ -7209,7 +6772,7 @@
       28,
       4
      ],
-     "id": "plant_h11_13",
+     "id": "plant_h11_12",
      "floor": 1
     },
     {
@@ -7245,7 +6808,7 @@
       37,
       4
      ],
-     "id": "read_h11_15",
+     "id": "read_h11_14",
      "floor": 1
     },
     {
@@ -7616,77 +7179,36 @@
      "id": "store_h12_0"
     },
     {
-     "sprite": "f_barrel_f",
+     "sprite": "f_bed_simple_f",
      "pos": [
       719,
-      410
+      422
      ],
      "flip": false,
-     "act": "drink",
-     "base": "barrel",
-     "col": [
-      707,
-      397,
-      25,
-      13
-     ],
-     "id": "drink_h12_3"
-    },
-    {
-     "sprite": "f_bed_simple_d45",
-     "pos": [
-      278,
-      458
-     ],
-     "flip": true,
      "act": "bed",
      "base": "bed_simple",
-     "colpoly": [
-      [
-       328.2,
-       400.1
-      ],
-      [
-       284.9,
-       400.1
-      ],
-      [
-       227.0,
-       458.0
-      ],
-      [
-       270.4,
-       458.0
-      ]
+     "col": [
+      698,
+      408,
+      42,
+      14
      ],
-     "id": "bed_h12_4"
+     "id": "bed_h12_3"
     },
     {
-     "sprite": "f_chest_iron_d45",
+     "sprite": "f_chest_iron_f",
      "pos": [
-      185,
-      526
+      219,
+      482
      ],
-     "flip": true,
+     "flip": false,
      "act": "store",
      "base": "chest_iron",
-     "colpoly": [
-      [
-       214.9,
-       492.5
-      ],
-      [
-       188.0,
-       492.5
-      ],
-      [
-       154.5,
-       526.0
-      ],
-      [
-       181.4,
-       526.0
-      ]
+     "col": [
+      200,
+      470,
+      38,
+      12
      ],
      "id": "chest_h12_f0"
     },
@@ -7704,7 +7226,7 @@
       43,
       12
      ],
-     "id": "wood_h12_6"
+     "id": "wood_h12_5"
     },
     {
      "sprite": "f_table_round_f",
@@ -7721,7 +7243,7 @@
       38,
       12
      ],
-     "id": "table_h12_7"
+     "id": "table_h12_6"
     },
     {
      "sprite": "f_chair_r",
@@ -7739,7 +7261,7 @@
       21,
       14
      ],
-     "id": "sit_h12_8"
+     "id": "sit_h12_7"
     },
     {
      "sprite": "f_chair_l",
@@ -7757,7 +7279,7 @@
       21,
       14
      ],
-     "id": "sit_h12_9"
+     "id": "sit_h12_8"
     },
     {
      "sprite": "f_trunk_f",
@@ -7791,7 +7313,7 @@
       12,
       9
      ],
-     "id": "lamp_h12_11"
+     "id": "lamp_h12_10"
     },
     {
      "sprite": "f_barrel_f",
@@ -7808,7 +7330,7 @@
       25,
       4
      ],
-     "id": "drink_h12_12",
+     "id": "drink_h12_11",
      "floor": 1
     },
     {
@@ -7843,7 +7365,7 @@
       28,
       4
      ],
-     "id": "plant_h12_14",
+     "id": "plant_h12_13",
      "floor": 1
     },
     {

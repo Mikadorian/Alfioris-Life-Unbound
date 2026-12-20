@@ -97,8 +97,6 @@ class Room:
         self._place(name, x, y, ("wall",), floor=False)
 
     def side(self, side, name, t, opts=()):
-        if "f_%s_d45" % name in FU:
-            name = name + "_d45"        # під скошеною стіною — меблі під 45°, як сама стіна
         return self._side(side, name, t, opts)
 
     def side_seq(self, side, names, start=26, gap=4, opts_first=()):
@@ -106,8 +104,6 @@ class Room:
         seg = VIS[self.k].get(side) or self.s[side]
         cur = seg[0][1] + start
         for i, n in enumerate(names):
-            if "f_%s_d45" % n in FU:
-                n = n + "_d45"
             wf = -FU["f_" + n]["foot"][0][1] / K if FU["f_" + n].get("foot") else 20
             y = cur + wf
             (x0, y0), (x1, y1) = seg
@@ -189,8 +185,8 @@ def home():
     r.back("chest_iron_f", 690, ("main",))
     r.back("workbench_f", 758)
     r.wall("painting_f", 762, 405)
+    r.back("bed_simple_f", 1008)
     r.mid("log_pile", 880, 566)
-    r.side_seq("R", ["grandfather_clock", "bed_quilt"])
     r.side_wall("R", "sconce_wr", 0.52, 78)
     r.rug("rug_round", 640, 604)
     r.table_set("table_round_f", 640, 566)
@@ -206,10 +202,8 @@ def tailor():
     r.back("candelabra_f", 500)
     r.back("mirror_stand_f", 635)
     r.back("trunk_f", 690, ("main",))
-    r.back("dresser_f", 760)
-    r.wall("curtains_f", 762, 420)
-    r.back("bookshelf_f", 1008)
-    r.side_seq("R", ["wardrobe_white", "bed_red"], start=30)
+    r.back("wardrobe_white_f", 762)
+    r.back("bed_simple_f", 1008)
     r.side_wall("R", "painting_wr", 0.45, 78)
     r.mid("spinning_wheel", 430, 560)
     r.mid("folding_screen_f", 380, 610)
@@ -225,9 +219,8 @@ def bakery():
     r.wall("wall_lantern_f", 569, 425)
     r.back("flour_sacks_f", 620)
     r.back("hutch_f", 680)
-    r.back("barrel_f", 836)
-    r.side("L", "bed_simple", 0.30)
-    r.side("L", "chest_strong", 0.80, ("main",))
+    r.back("bed_simple_f", 836)
+    r.mid("chest_strong_f", 255, 560, ("main",))
     r.mid("stove_f", 440, 545)
     r.table_set("table_long_f", 640, 580, ("l", "r", "up"))
     r.mid("crates_f", 870, 585)
@@ -239,9 +232,8 @@ def smith():
     r.back("workbench_f", 280)
     r.wall("wall_lantern_f", 569, 425)
     r.back("weapon_rack", 680)
-    r.back("sword_rack_f", 836)
-    r.side("L", "bed_simple", 0.30)
-    r.side("L", "chest_strong", 0.80, ("main",))
+    r.back("bed_simple_f", 836)
+    r.mid("chest_strong_f", 255, 560, ("main",))
     r.mid("anvil_stump_f", 640, 560)
     r.mid("stool_f", 690, 590)
     r.mid("log_pile", 440, 545)
@@ -255,9 +247,8 @@ def miner():
     r.back("workbench_f", 280)
     r.wall("wall_lantern_f", 569, 425)
     r.back("crates_f", 680)
-    r.back("barrel_f", 836)
-    r.side("L", "bed_simple", 0.30)
-    r.side("L", "chest_iron", 0.80, ("main",))
+    r.back("bed_simple_f", 836)
+    r.mid("chest_iron_f", 255, 560, ("main",))
     r.mid("log_pile", 440, 545)
     r.table_set("table_round_f", 650, 580, ("l", "r"))
     r.mid("trunk_f", 860, 610)
@@ -268,11 +259,11 @@ def livia():
     r = Room("livia", "a")
     r.back("plant", 370)
     r.back("kitchen_counter_f", 575)
-    r.back("hutch_f", 690)
+    r.back("wardrobe_f", 694)
     r.back("chest_iron_f", 850, ("main",))
-    r.back("dresser_f", 950)
-    r.wall("painting_f", 950, 412)
-    r.side_seq("R", ["wardrobe", "bed_green"], start=28)
+    r.back("bed_quilt_f", 955)
+    r.wall("painting_f", 955, 405)
+    r.side("R", "bunk_bed_iso", 0.66)
     r.side_wall("R", "sconce_wr", 0.45, 78)
     r.rug("rug_small", 520, 610)
     r.table_set("table_long_f", 700, 580, ("l", "r", "up"))
@@ -286,8 +277,7 @@ def fisher():
     r.wall("wall_lantern_f", 575, 415)
     r.back("trunk_f", 690)
     r.back("chest_iron_f", 850, ("main",))
-    r.back("barrel_f", 955)
-    r.side_seq("R", ["bed_simple"], start=34)
+    r.back("bed_simple_f", 955)
     r.mid("hammock_f", 850, 610)
     r.table_set("table_round_f", 700, 575, ("l", "r"))
     r.mid("barrel_f", 360, 520)
@@ -297,15 +287,14 @@ def fisher():
 
 def trader():
     r = Room("trader_home", "b")
-    r.back("display_case_f", 300)
+    r.back("bed_red_f", 300)
     r.back("bookshelf_f", 483)
-    r.back("china_cabinet_f", 995)
-    r.side("L", "bed_red", 0.62)
-    r.side("R", "chest_gold", 0.45, ("main",))
+    r.back("chest_gold_f", 995, ("main",))
+    r.side("L", "bunk_bed_iso2", 0.50)
     r.side_wall("L", "banner_lion_wl", 0.30, 78)
     r.side_wall("R", "painting_wr", 0.20, 78)
-    r.mid("wine_barrel_f", 330, 540)
-    r.mid("kitchen_counter_f", 430, 600)
+    r.mid("wine_barrel_f", 1010, 545)
+    r.mid("kitchen_counter_f", 470, 610)
     r.rug("rug_persian_f", 880, 610)
     r.table_set("table_feast_f", 880, 575, ("l", "r", "up"), chair="chair")
     r.mid("candelabra_f", 1010, 612)
@@ -315,8 +304,7 @@ def alchemist():
     r = Room("alchemist", "e")
     r.back("bookshelf_f", 484)
     r.back("chest_iron_f", 568, ("main",))
-    r.back("bookshelf_tall_f", 710)
-    r.side("R", "bed_canopy", 0.55)
+    r.back("bed_quilt_f", 710)
     r.side_wall("R", "sconce_wr", 0.25, 78)
     r.mid("desk_scroll_f", 600, 575)
     r.mid("chair_up", 600, 603)
@@ -330,10 +318,9 @@ def alchemist():
 
 def hunter():
     r = Room("hunter", "e")
-    r.back("sword_rack_f", 484)
-    r.back("weapon_rack", 568)
-    r.back("chest_iron_f", 710, ("main",))
-    r.side("R", "bed_simple", 0.55)
+    r.back("weapon_rack", 484)
+    r.back("chest_iron_f", 568, ("main",))
+    r.back("bed_simple_f", 710)
     r.side_wall("R", "banner_wr", 0.25, 78)
     r.rug("bear_rug_f", 640, 585)
     r.mid("armchair_cream_l", 720, 560)
@@ -347,8 +334,7 @@ def far_e():
     r = Room("far_e", "e")
     r.back("bookshelf_f", 484)
     r.back("chest_iron_f", 568, ("main",))
-    r.back("wardrobe_f", 710)
-    r.side("R", "bed_simple", 0.55)
+    r.back("bed_simple_f", 710)
     r.side_wall("R", "painting_wr", 0.25, 78)
     r.rug("rug_round", 640, 610)
     r.table_set("table_round_f", 640, 572)
@@ -358,9 +344,8 @@ def far_e():
 def far_a():
     r = Room("far_a", "a")
     r.back("wardrobe_f", 580)
-    r.back("bookshelf_f", 850)
-    r.back("chest_iron_f", 955, ("main",))
-    r.side_seq("R", ["bed_simple"], start=34)
+    r.back("chest_iron_f", 850, ("main",))
+    r.back("bed_simple_f", 955)
     r.rug("rug_small", 520, 610)
     r.table_set("table_round_f", 700, 575, ("l", "r"))
     r.mid("barrel_f", 360, 520)
@@ -372,8 +357,7 @@ def far_d():
     r.back("candelabra_f", 500)
     r.back("chest_iron_f", 690, ("main",))
     r.back("wardrobe_f", 760)
-    r.side("R", "dresser", 0.2)
-    r.side("R", "bed_quilt", 0.66)
+    r.back("bed_simple_f", 1008)
     r.rug("rug_round", 640, 604)
     r.table_set("table_round_f", 640, 566)
     r.mid("plant", 362, 630)
@@ -393,7 +377,7 @@ GALLERY = {
 
 def main():
     out = {"_note": "Меблі в будинках: [спрайт без f_, x, y(низ), опції]. Опції: flip, wall (на стіні), rug, main (головна скриня). "
-                    "v1.3: розстановку генерує tools/art2d/layouts_v15.py — рівні меблі під задньою стіною, косі під скошеними, без дверей і вікон.",
+                    "v1.3: розстановку генерує tools/art2d/layouts_v15.py — рівні меблі під задньою стіною, під скошеними стінами лише декор і дрібні речі (косі меблі прибрано у v1.3.1), без дверей і вікон.",
            "shell_for_role": OLD["shell_for_role"]}
     errs = 0
     for fn in (home, tailor, bakery, smith, miner, livia, fisher, trader, alchemist, hunter, far_e, far_a, far_d):

@@ -1,5 +1,5 @@
 {
- "_note": "Меблі в будинках: [спрайт без f_, x, y(низ), опції]. Опції: flip, wall (на стіні), rug, main (головна скриня). v1.3: розстановку генерує tools/art2d/layouts_v15.py — рівні меблі під задньою стіною, косі під скошеними, без дверей і вікон.",
+ "_note": "Меблі в будинках: [спрайт без f_, x, y(низ), опції]. Опції: flip, wall (на стіні), rug, main (головна скриня). v1.3: розстановку генерує tools/art2d/layouts_v15.py — рівні меблі під задньою стіною, під скошеними стінами лише декор і дрібні речі (косі меблі прибрано у v1.3.1), без дверей і вікон.",
  "shell_for_role": {
   "home": "d",
   "bakery": "c",
@@ -47,19 +47,14 @@
    "wall"
   ],
   [
+   "bed_simple_f",
+   1008,
+   502
+  ],
+  [
    "log_pile",
    880,
    566
-  ],
-  [
-   "grandfather_clock_d45",
-   1043,
-   531
-  ],
-  [
-   "bed_quilt_d45",
-   1086,
-   607
   ],
   [
    "sconce_wr",
@@ -170,30 +165,14 @@
    "main"
   ],
   [
-   "dresser_f",
-   760,
-   489
-  ],
-  [
-   "curtains_f",
+   "wardrobe_white_f",
    762,
-   420,
-   "wall"
-  ],
-  [
-   "bookshelf_f",
-   1008,
    482
   ],
   [
-   "wardrobe_white_d45",
-   1055,
-   559
-  ],
-  [
-   "bed_red_d45",
-   1114,
-   636
+   "bed_simple_f",
+   1008,
+   502
   ],
   [
    "painting_wr",
@@ -298,22 +277,15 @@
    471
   ],
   [
-   "barrel_f",
+   "bed_simple_f",
    836,
-   477
+   491
   ],
   [
-   "bed_simple_d45",
-   323,
-   532,
-   "flip"
-  ],
-  [
-   "chest_strong_d45",
-   215,
-   612,
-   "main",
-   "flip"
+   "chest_strong_f",
+   255,
+   560,
+   "main"
   ],
   [
    "stove_f",
@@ -391,22 +363,15 @@
    468
   ],
   [
-   "sword_rack_f",
+   "bed_simple_f",
    836,
-   468
+   491
   ],
   [
-   "bed_simple_d45",
-   323,
-   532,
-   "flip"
-  ],
-  [
-   "chest_strong_d45",
-   215,
-   612,
-   "main",
-   "flip"
+   "chest_strong_f",
+   255,
+   560,
+   "main"
   ],
   [
    "anvil_stump_f",
@@ -479,22 +444,15 @@
    478
   ],
   [
-   "barrel_f",
+   "bed_simple_f",
    836,
-   477
+   491
   ],
   [
-   "bed_simple_d45",
-   323,
-   532,
-   "flip"
-  ],
-  [
-   "chest_iron_d45",
-   215,
-   612,
-   "main",
-   "flip"
+   "chest_iron_f",
+   255,
+   560,
+   "main"
   ],
   [
    "log_pile",
@@ -561,8 +519,8 @@
    483
   ],
   [
-   "hutch_f",
-   690,
+   "wardrobe_f",
+   694,
    476
   ],
   [
@@ -572,25 +530,20 @@
    "main"
   ],
   [
-   "dresser_f",
-   950,
-   483
+   "bed_quilt_f",
+   955,
+   499
   ],
   [
    "painting_f",
-   950,
-   412,
+   955,
+   405,
    "wall"
   ],
   [
-   "wardrobe_d45",
-   1035,
-   546
-  ],
-  [
-   "bed_green_d45",
-   1092,
-   619
+   "bunk_bed_iso",
+   1033,
+   588
   ],
   [
    "sconce_wr",
@@ -691,14 +644,9 @@
    "main"
   ],
   [
-   "barrel_f",
+   "bed_simple_f",
    955,
-   482
-  ],
-  [
-   "bed_simple_d45",
-   1043,
-   566
+   496
   ],
   [
    "hammock_f",
@@ -771,9 +719,9 @@
  ],
  "trader_home": [
   [
-   "display_case_f",
+   "bed_red_f",
    300,
-   471
+   494
   ],
   [
    "bookshelf_f",
@@ -781,21 +729,16 @@
    471
   ],
   [
-   "china_cabinet_f",
+   "chest_gold_f",
    995,
-   471
-  ],
-  [
-   "bed_red_d45",
-   206,
-   591,
-   "flip"
-  ],
-  [
-   "chest_gold_d45",
-   1087,
-   560,
+   475,
    "main"
+  ],
+  [
+   "bunk_bed_iso2",
+   249,
+   569,
+   "flip"
   ],
   [
    "banner_lion_wl",
@@ -811,13 +754,13 @@
   ],
   [
    "wine_barrel_f",
-   330,
-   540
+   1010,
+   545
   ],
   [
    "kitchen_counter_f",
-   430,
-   600
+   470,
+   610
   ],
   [
    "rug_persian_f",
@@ -886,14 +829,9 @@
    "main"
   ],
   [
-   "bookshelf_tall_f",
+   "bed_quilt_f",
    710,
-   474
-  ],
-  [
-   "bed_canopy_d45",
-   1049,
-   570
+   497
   ],
   [
    "sconce_wr",
@@ -967,25 +905,20 @@
  ],
  "hunter": [
   [
-   "sword_rack_f",
+   "weapon_rack",
    484,
    471
   ],
   [
-   "weapon_rack",
-   568,
-   471
-  ],
-  [
    "chest_iron_f",
-   710,
+   568,
    478,
    "main"
   ],
   [
-   "bed_simple_d45",
-   1070,
-   570
+   "bed_simple_f",
+   710,
+   494
   ],
   [
    "banner_wr",
@@ -1070,14 +1003,9 @@
    "main"
   ],
   [
-   "wardrobe_f",
+   "bed_simple_f",
    710,
-   474
-  ],
-  [
-   "bed_simple_d45",
-   1070,
-   570
+   494
   ],
   [
    "painting_wr",
@@ -1146,20 +1074,15 @@
    476
   ],
   [
-   "bookshelf_f",
-   850,
-   476
-  ],
-  [
    "chest_iron_f",
-   955,
+   850,
    480,
    "main"
   ],
   [
-   "bed_simple_d45",
-   1043,
-   566
+   "bed_simple_f",
+   955,
+   496
   ],
   [
    "rug_small",
@@ -1243,14 +1166,9 @@
    482
   ],
   [
-   "dresser_d45",
-   1034,
-   525
-  ],
-  [
-   "bed_quilt_d45",
-   1088,
-   609
+   "bed_simple_f",
+   1008,
+   502
   ],
   [
    "rug_round",

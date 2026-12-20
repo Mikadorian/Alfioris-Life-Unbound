@@ -1399,6 +1399,30 @@
   ],
   "src": "author_furniture_v12"
  },
+ "f_bunk_bed_iso": {
+  "anchor": [
+   55,
+   129
+  ],
+  "kind": "furniture",
+  "size": [
+   111,
+   130
+  ],
+  "src": "author_bunk_iso"
+ },
+ "f_bunk_bed_iso2": {
+  "anchor": [
+   57,
+   127
+  ],
+  "kind": "furniture",
+  "size": [
+   114,
+   128
+  ],
+  "src": "author_bunk_iso"
+ },
  "f_bunk_bed_side": {
   "anchor": [
    29,
