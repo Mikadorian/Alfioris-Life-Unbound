@@ -920,7 +920,9 @@ func toggle_panel(which: String) -> void:
 			refresh_skills()
 		elif which == "pause":
 			get_tree().paused = true
-			pause_panel.get_child(0).get_child(2).call_deferred("grab_focus")
+			var rb = pause_panel.find_node("resume", true, false)
+			if rb:
+				rb.call_deferred("grab_focus")
 
 func refresh_inventory() -> void:
 	if inventory_grid == null:
