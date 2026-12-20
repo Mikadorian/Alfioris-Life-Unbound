@@ -19,6 +19,84 @@
    "draw": true,
    "walk": [
     [
+     304,
+     286
+    ],
+    [
+     304,
+     284
+    ],
+    [
+     912,
+     284
+    ],
+    [
+     912,
+     258
+    ],
+    [
+     304,
+     258
+    ],
+    [
+     304,
+     256
+    ],
+    [
+     192,
+     256
+    ],
+    [
+     192,
+     256
+    ],
+    [
+     202,
+     260
+    ],
+    [
+     198,
+     260
+    ],
+    [
+     119,
+     518
+    ],
+    [
+     108,
+     518
+    ],
+    [
+     81,
+     560
+    ],
+    [
+     1029,
+     560
+    ],
+    [
+     894,
+     408
+    ],
+    [
+     292,
+     408
+    ],
+    [
+     292,
+     518
+    ],
+    [
+     214,
+     518
+    ],
+    [
+     277,
+     286
+    ]
+   ],
+   "walk_ground": [
+    [
      292,
      409
     ],
@@ -43,6 +121,24 @@
      518
     ]
    ],
+   "gallery": [
+    [
+     297,
+     258
+    ],
+    [
+     912,
+     258
+    ],
+    [
+     912,
+     284
+    ],
+    [
+     297,
+     284
+    ]
+   ],
    "colliders": [
     [
      722,
@@ -61,108 +157,6 @@
      451,
      18,
      12
-    ],
-    [
-     313,
-     399,
-     48,
-     14
-    ],
-    [
-     597,
-     399,
-     48,
-     14
-    ],
-    [
-     657,
-     399,
-     32,
-     14
-    ],
-    [
-     845,
-     418,
-     35,
-     12
-    ],
-    [
-     532,
-     475,
-     36,
-     12
-    ],
-    [
-     504,
-     476,
-     21,
-     14
-    ],
-    [
-     577,
-     476,
-     21,
-     14
-    ],
-    [
-     758,
-     457,
-     36,
-     14
-    ],
-    [
-     877,
-     483,
-     71,
-     14
-    ],
-    [
-     841,
-     446,
-     43,
-     12
-    ],
-    [
-     341,
-     478,
-     40,
-     14
-    ],
-    [
-     347,
-     461,
-     29,
-     14
-    ],
-    [
-     304,
-     519,
-     28,
-     14
-    ],
-    [
-     423,
-     416,
-     23,
-     14
-    ],
-    [
-     718,
-     526,
-     45,
-     14
-    ],
-    [
-     541,
-     503,
-     19,
-     13
-    ],
-    [
-     385,
-     399,
-     39,
-     14
     ]
    ],
    "door": [
@@ -173,98 +167,185 @@
     550,
     531
    ],
-   "stairs": [
-    172,
-    528
-   ],
-   "arrive": [
-    194,
-    533
+   "stairs_poly": [
+    [
+     119,
+     519
+    ],
+    [
+     213,
+     519
+    ],
+    [
+     284,
+     260
+    ],
+    [
+     198,
+     260
+    ]
    ],
    "props": [
     {
-     "sprite": "f_wardrobe",
+     "sprite": "f_candelabra_f",
      "pos": [
-      337,
-      413
+      430,
+      412
+     ],
+     "flip": false,
+     "act": "lamp",
+     "base": "candelabra",
+     "col": [
+      419,
+      398,
+      23,
+      14
+     ],
+     "id": "lamp_h0_0"
+    },
+    {
+     "sprite": "f_mirror_f",
+     "pos": [
+      547,
+      384
+     ],
+     "flip": false,
+     "act": "mirror",
+     "base": "mirror",
+     "layer": "wall",
+     "id": "mirror_h0_1"
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      593,
+      418
      ],
      "flip": false,
      "act": "store",
-     "id": "store_h0_0"
-    },
-    {
-     "sprite": "f_bookshelf_tall",
-     "pos": [
-      621,
-      413
+     "base": "chest_iron",
+     "col": [
+      574,
+      406,
+      38,
+      12
      ],
-     "flip": false,
-     "act": "read",
-     "id": "read_h0_1"
-    },
-    {
-     "sprite": "f_grandfather_clock",
-     "pos": [
-      673,
-      413
-     ],
-     "flip": false,
-     "act": "clock",
-     "id": "clock_h0_2"
-    },
-    {
-     "sprite": "f_chest_iron",
-     "pos": [
-      862,
-      430
-     ],
-     "flip": false,
-     "act": "store",
      "id": "chest_h0_f0"
     },
     {
-     "sprite": "f_table_round",
+     "sprite": "f_workbench_f",
      "pos": [
-      550,
+      652,
+      422
+     ],
+     "flip": false,
+     "act": "craft",
+     "base": "workbench",
+     "col": [
+      627,
+      408,
+      51,
+      14
+     ],
+     "id": "craft_h0_3"
+    },
+    {
+     "sprite": "f_painting_f",
+     "pos": [
+      655,
+      348
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "painting",
+     "layer": "wall",
+     "id": "look_h0_4"
+    },
+    {
+     "sprite": "f_log_pile",
+     "pos": [
+      757,
       487
      ],
      "flip": false,
-     "act": "table",
-     "id": "table_h0_4"
+     "act": "wood",
+     "col": [
+      736,
+      475,
+      43,
+      12
+     ],
+     "id": "wood_h0_5"
     },
     {
-     "sprite": "f_chair_r",
+     "sprite": "f_grandfather_clock_d45",
      "pos": [
-      514,
-      490
+      897,
+      457
      ],
      "flip": false,
-     "act": "sit",
-     "base": "chair",
-     "face": "r",
-     "id": "sit_h0_5"
+     "act": "clock",
+     "base": "grandfather_clock",
+     "colpoly": [
+      [
+       871.8,
+       431.2
+      ],
+      [
+       897.2,
+       431.2
+      ],
+      [
+       923.0,
+       457.0
+      ],
+      [
+       897.6,
+       457.0
+      ]
+     ],
+     "id": "clock_h0_6"
     },
     {
-     "sprite": "f_chair_l",
+     "sprite": "f_bed_quilt_d45",
      "pos": [
-      587,
-      490
+      934,
+      522
      ],
      "flip": false,
-     "act": "sit",
-     "base": "chair",
-     "face": "l",
-     "id": "sit_h0_6"
+     "act": "bed",
+     "base": "bed_quilt",
+     "colpoly": [
+      [
+       880.3,
+       460.2
+      ],
+      [
+       926.7,
+       460.2
+      ],
+      [
+       988.5,
+       522.0
+      ],
+      [
+       942.1,
+       522.0
+      ]
+     ],
+     "id": "bed_h0_7"
     },
     {
-     "sprite": "f_rocking_chair",
+     "sprite": "f_sconce_wr",
      "pos": [
-      776,
-      471
+      978,
+      420
      ],
      "flip": false,
-     "act": "sit",
-     "id": "sit_h0_7"
+     "act": "lamp",
+     "base": "wall_lantern",
+     "layer": "wall",
+     "id": "lamp_h0_8"
     },
     {
      "sprite": "f_rug_round",
@@ -275,157 +356,254 @@
      "flip": false,
      "act": "rug",
      "layer": "rug",
-     "id": "rug_h0_8"
+     "id": "rug_h0_9"
     },
     {
-     "sprite": "f_bed_quilt",
+     "sprite": "f_table_round_f",
      "pos": [
-      912,
-      497
+      550,
+      487
      ],
      "flip": false,
-     "act": "bed",
-     "id": "bed_h0_9"
-    },
-    {
-     "sprite": "f_log_pile",
-     "pos": [
-      862,
-      458
+     "act": "table",
+     "base": "table_round",
+     "col": [
+      531,
+      475,
+      38,
+      12
      ],
-     "flip": false,
-     "act": "wood",
-     "id": "wood_h0_10"
+     "id": "table_h0_10"
     },
     {
-     "sprite": "f_desk",
+     "sprite": "f_chair_r",
      "pos": [
-      361,
-      492
-     ],
-     "flip": false,
-     "act": "read",
-     "id": "read_h0_11"
-    },
-    {
-     "sprite": "f_chair_tall",
-     "pos": [
-      361,
-      475
+      514,
+      488
      ],
      "flip": false,
      "act": "sit",
+     "base": "chair",
+     "face": "r",
+     "col": [
+      504,
+      474,
+      21,
+      14
+     ],
+     "id": "sit_h0_11"
+    },
+    {
+     "sprite": "f_chair_l",
+     "pos": [
+      587,
+      488
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "l",
+     "col": [
+      577,
+      474,
+      21,
+      14
+     ],
      "id": "sit_h0_12"
-    },
-    {
-     "sprite": "f_plant",
-     "pos": [
-      318,
-      533
-     ],
-     "flip": false,
-     "act": "plant",
-     "id": "plant_h0_13"
-    },
-    {
-     "sprite": "f_painting",
-     "pos": [
-      550,
-      378
-     ],
-     "flip": false,
-     "act": "look",
-     "layer": "wall",
-     "id": "look_h0_14"
-    },
-    {
-     "sprite": "f_mirror",
-     "pos": [
-      482,
-      387
-     ],
-     "flip": false,
-     "act": "mirror",
-     "layer": "wall",
-     "id": "mirror_h0_15"
-    },
-    {
-     "sprite": "f_candelabra",
-     "pos": [
-      434,
-      430
-     ],
-     "flip": false,
-     "act": "lamp",
-     "id": "lamp_h0_16"
-    },
-    {
-     "sprite": "f_book_ledge",
-     "pos": [
-      748,
-      327
-     ],
-     "flip": false,
-     "act": "read",
-     "layer": "wall",
-     "id": "read_h0_17"
-    },
-    {
-     "sprite": "f_workbench",
-     "pos": [
-      740,
-      540
-     ],
-     "flip": false,
-     "act": "craft",
-     "id": "craft_h0_18"
     },
     {
      "sprite": "f_chair_up",
      "pos": [
       550,
-      516
+      509
      ],
      "flip": false,
      "act": "sit",
      "base": "chair",
      "face": "up",
-     "id": "sit_h0_19"
+     "col": [
+      541,
+      496,
+      19,
+      13
+     ],
+     "id": "sit_h0_13"
     },
     {
-     "sprite": "f_painting_wr",
+     "sprite": "f_desk_f",
      "pos": [
-      940,
-      387
+      344,
+      482
      ],
      "flip": false,
-     "act": "look",
-     "base": "painting",
-     "layer": "wall",
-     "id": "look_h0_20"
+     "act": "read",
+     "base": "desk",
+     "col": [
+      322,
+      468,
+      44,
+      14
+     ],
+     "id": "read_h0_14"
     },
     {
-     "sprite": "f_sconce_wr",
+     "sprite": "f_chair_up",
      "pos": [
-      1001,
-      447
+      344,
+      506
      ],
      "flip": false,
-     "act": "lamp",
-     "base": "wall_lantern",
-     "layer": "wall",
-     "id": "lamp_h0_21"
+     "act": "sit",
+     "base": "chair",
+     "face": "up",
+     "col": [
+      335,
+      493,
+      19,
+      13
+     ],
+     "id": "sit_h0_15"
     },
     {
-     "sprite": "f_dish_cupboard",
+     "sprite": "f_armchair_cream_l",
+     "pos": [
+      826,
+      475
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "armchair",
+     "face": "l",
+     "col": [
+      812,
+      461,
+      28,
+      14
+     ],
+     "id": "sit_h0_16"
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      311,
+      542
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      297,
+      528,
+      28,
+      14
+     ],
+     "id": "plant_h0_17"
+    },
+    {
+     "sprite": "f_bookshelf_f",
      "pos": [
       404,
-      413
+      263
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      386,
+      259,
+      37,
+      4
+     ],
+     "id": "read_h0_18",
+     "floor": 1
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      469,
+      267
      ],
      "flip": false,
      "act": "store",
-     "base": "dish_cupboard",
-     "id": "store_h0_1"
+     "base": "chest_iron",
+     "col": [
+      450,
+      263,
+      38,
+      4
+     ],
+     "id": "store_h0_0",
+     "floor": 1
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      602,
+      261
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      588,
+      257,
+      28,
+      4
+     ],
+     "id": "plant_h0_20",
+     "floor": 1
+    },
+    {
+     "sprite": "f_wardrobe_f",
+     "pos": [
+      658,
+      263
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "wardrobe",
+     "col": [
+      632,
+      259,
+      52,
+      4
+     ],
+     "id": "store_h0_1",
+     "floor": 1
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      832,
+      268
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      820,
+      264,
+      25,
+      4
+     ],
+     "id": "drink_h0_22",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      879,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      856,
+      265,
+      47,
+      4
+     ],
+     "id": "store_h0_2",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -449,6 +627,21 @@
       282,
       294
      ]
+    },
+    {
+     "sprite": "int8_d_b0",
+     "pos": [
+      203,
+      519
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_d_o0",
+     "pos": [
+      721,
+      425
+     ]
     }
    ],
    "fires": [
@@ -457,56 +650,37 @@
      406
     ]
    ],
-   "chest_main": "chest_h0_f0"
-  },
-  {
-   "id": "int8_d",
-   "house": 0,
-   "floors": 2,
-   "role": "home",
-   "variant": "home",
-   "shell": "d",
-   "origin": [
-    3200,
-    400
+   "fire_sort": [
+    426
    ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
+   "wall_vis": {
+    "R": [
+     [
+      875,
+      408
+     ],
+     [
+      1032,
+      565
+     ]
+    ]
+   },
+   "back_y": 409,
+   "gallery_no": [
     [
-     297,
-     258
+     314,
+     366
     ],
     [
-     912,
-     258
+     525,
+     580
     ],
     [
-     912,
-     284
-    ],
-    [
-     297,
-     284
+     710,
+     813
     ]
    ],
-   "colliders": [],
-   "spawn": [
-    320,
-    272
-   ],
-   "stairs": [
-    303,
-    272
-   ],
-   "arrive": [
-    320,
-    272
-   ]
+   "chest_main": "chest_h0_f0"
   },
   {
    "id": "int8_c",
@@ -526,6 +700,80 @@
    "floor": 0,
    "draw": true,
    "walk": [
+    [
+     314,
+     248
+    ],
+    [
+     314,
+     284
+    ],
+    [
+     804,
+     284
+    ],
+    [
+     804,
+     266
+    ],
+    [
+     811,
+     266
+    ],
+    [
+     857,
+     506
+    ],
+    [
+     804,
+     506
+    ],
+    [
+     804,
+     400
+    ],
+    [
+     185,
+     400
+    ],
+    [
+     137,
+     550
+    ],
+    [
+     971,
+     550
+    ],
+    [
+     942,
+     506
+    ],
+    [
+     939,
+     506
+    ],
+    [
+     888,
+     266
+    ],
+    [
+     890,
+     266
+    ],
+    [
+     890,
+     246
+    ],
+    [
+     790,
+     246
+    ],
+    [
+     790,
+     248
+    ]
+   ],
+   "walk_ground": [
     [
      185,
      400
@@ -549,6 +797,24 @@
     [
      138,
      550
+    ]
+   ],
+   "gallery": [
+    [
+     314,
+     248
+    ],
+    [
+     804,
+     248
+    ],
+    [
+     804,
+     284
+    ],
+    [
+     314,
+     284
     ]
    ],
    "colliders": [
@@ -575,96 +841,6 @@
      516,
      17,
      12
-    ],
-    [
-     492,
-     404,
-     48,
-     14
-    ],
-    [
-     581,
-     402,
-     42,
-     14
-    ],
-    [
-     654,
-     413,
-     34,
-     12
-    ],
-    [
-     681,
-     468,
-     48,
-     14
-    ],
-    [
-     198,
-     521,
-     35,
-     12
-    ],
-    [
-     525,
-     481,
-     51,
-     13
-    ],
-    [
-     534,
-     505,
-     33,
-     11
-    ],
-    [
-     813,
-     417,
-     26,
-     13
-    ],
-    [
-     154,
-     468,
-     71,
-     14
-    ],
-    [
-     756,
-     433,
-     36,
-     14
-    ],
-    [
-     384,
-     416,
-     40,
-     14
-    ],
-    [
-     177,
-     433,
-     20,
-     14
-    ],
-    [
-     420,
-     407,
-     55,
-     14
-    ],
-    [
-     845,
-     468,
-     30,
-     14
-    ],
-    [
-     719,
-     502,
-     43,
-     14
     ]
    ],
    "door": [
@@ -675,179 +851,355 @@
     553,
     531
    ],
-   "stairs": [
-    894,
-    518
-   ],
-   "arrive": [
-    877,
-    525
+   "stairs_poly": [
+    [
+     858,
+     509
+    ],
+    [
+     939,
+     509
+    ],
+    [
+     886,
+     258
+    ],
+    [
+     810,
+     258
+    ]
    ],
    "props": [
     {
-     "sprite": "f_kitchen_counter",
+     "sprite": "f_kitchen_counter_f",
      "pos": [
-      516,
-      418
-     ],
-     "flip": false,
-     "act": "cook",
-     "id": "cook_h1_0"
-    },
-    {
-     "sprite": "f_hutch",
-     "pos": [
-      602,
-      416
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h1_0"
-    },
-    {
-     "sprite": "f_flour_sacks",
-     "pos": [
-      671,
-      425
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h1_1"
-    },
-    {
-     "sprite": "f_crates",
-     "pos": [
-      705,
-      482
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h1_2"
-    },
-    {
-     "sprite": "f_chest_strong",
-     "pos": [
-      215,
-      533
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "chest_h1_f0"
-    },
-    {
-     "sprite": "f_table_long",
-     "pos": [
-      550,
-      494
-     ],
-     "flip": false,
-     "act": "table",
-     "id": "table_h1_5"
-    },
-    {
-     "sprite": "f_bench",
-     "pos": [
-      550,
-      516
-     ],
-     "flip": false,
-     "act": "sit",
-     "id": "sit_h1_6"
-    },
-    {
-     "sprite": "f_barrel",
-     "pos": [
-      826,
-      430
-     ],
-     "flip": false,
-     "act": "drink",
-     "id": "drink_h1_7"
-    },
-    {
-     "sprite": "f_bed_simple",
-     "pos": [
-      189,
-      482
-     ],
-     "flip": false,
-     "act": "bed",
-     "id": "bed_h1_8"
-    },
-    {
-     "sprite": "f_stove",
-     "pos": [
-      774,
-      447
-     ],
-     "flip": false,
-     "act": "cook",
-     "id": "cook_h1_9"
-    },
-    {
-     "sprite": "f_dish_rack",
-     "pos": [
-      404,
-      430
-     ],
-     "flip": false,
-     "act": "look",
-     "id": "look_h1_10"
-    },
-    {
-     "sprite": "f_wall_lantern",
-     "pos": [
-      550,
-      370
-     ],
-     "flip": false,
-     "act": "lamp",
-     "layer": "wall",
-     "id": "lamp_h1_11"
-    },
-    {
-     "sprite": "f_dish_cupboard_side",
-     "pos": [
-      187,
-      447
-     ],
-     "flip": false,
-     "act": "store",
-     "base": "dish_cupboard",
-     "id": "store_h1_3"
-    },
-    {
-     "sprite": "f_prep_counter",
-     "pos": [
-      447,
-      421
+      241,
+      411
      ],
      "flip": false,
      "act": "cook",
      "base": "kitchen_counter",
-     "id": "cook_h1_13"
+     "col": [
+      213,
+      397,
+      57,
+      14
+     ],
+     "id": "cook_h1_0"
     },
     {
-     "sprite": "f_keg",
+     "sprite": "f_wall_lantern_f",
      "pos": [
-      860,
-      482
+      489,
+      366
      ],
      "flip": false,
-     "act": "drink",
-     "base": "barrel",
-     "id": "drink_h1_14"
+     "act": "lamp",
+     "base": "wall_lantern",
+     "layer": "wall",
+     "id": "lamp_h1_1"
     },
     {
-     "sprite": "f_crates_sacks",
+     "sprite": "f_flour_sacks_f",
      "pos": [
-      740,
-      516
+      533,
+      408
      ],
      "flip": false,
      "act": "store",
      "base": "flour_sacks",
-     "id": "store_h1_4"
+     "col": [
+      515,
+      396,
+      36,
+      12
+     ],
+     "id": "store_h1_0"
+    },
+    {
+     "sprite": "f_hutch_f",
+     "pos": [
+      585,
+      405
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "hutch",
+     "col": [
+      562,
+      391,
+      46,
+      14
+     ],
+     "id": "store_h1_1"
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      719,
+      410
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      707,
+      397,
+      25,
+      13
+     ],
+     "id": "drink_h1_4"
+    },
+    {
+     "sprite": "f_bed_simple_d45",
+     "pos": [
+      278,
+      458
+     ],
+     "flip": true,
+     "act": "bed",
+     "base": "bed_simple",
+     "colpoly": [
+      [
+       328.2,
+       400.1
+      ],
+      [
+       284.9,
+       400.1
+      ],
+      [
+       227.0,
+       458.0
+      ],
+      [
+       270.4,
+       458.0
+      ]
+     ],
+     "id": "bed_h1_5"
+    },
+    {
+     "sprite": "f_chest_strong_d45",
+     "pos": [
+      185,
+      526
+     ],
+     "flip": true,
+     "act": "store",
+     "base": "chest_strong",
+     "colpoly": [
+      [
+       215.4,
+       491.6
+      ],
+      [
+       188.4,
+       491.6
+      ],
+      [
+       154.0,
+       526.0
+      ],
+      [
+       181.0,
+       526.0
+      ]
+     ],
+     "id": "chest_h1_f0"
+    },
+    {
+     "sprite": "f_stove_f",
+     "pos": [
+      378,
+      469
+     ],
+     "flip": false,
+     "act": "cook",
+     "base": "stove",
+     "col": [
+      361,
+      455,
+      34,
+      14
+     ],
+     "id": "cook_h1_7"
+    },
+    {
+     "sprite": "f_table_long_f",
+     "pos": [
+      550,
+      499
+     ],
+     "flip": false,
+     "act": "table",
+     "base": "table_long",
+     "col": [
+      525,
+      486,
+      50,
+      13
+     ],
+     "id": "table_h1_8"
+    },
+    {
+     "sprite": "f_chair_r",
+     "pos": [
+      507,
+      501
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "r",
+     "col": [
+      497,
+      487,
+      21,
+      14
+     ],
+     "id": "sit_h1_9"
+    },
+    {
+     "sprite": "f_chair_l",
+     "pos": [
+      593,
+      501
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "l",
+     "col": [
+      583,
+      487,
+      21,
+      14
+     ],
+     "id": "sit_h1_10"
+    },
+    {
+     "sprite": "f_chair_up",
+     "pos": [
+      550,
+      521
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "up",
+     "col": [
+      541,
+      508,
+      19,
+      13
+     ],
+     "id": "sit_h1_11"
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      748,
+      503
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      725,
+      489,
+      47,
+      14
+     ],
+     "id": "store_h1_2"
+    },
+    {
+     "sprite": "f_wine_barrel_f",
+     "pos": [
+      774,
+      533
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "wine_barrel",
+     "col": [
+      759,
+      519,
+      31,
+      14
+     ],
+     "id": "drink_h1_13"
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      413,
+      258
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      401,
+      254,
+      25,
+      4
+     ],
+     "id": "drink_h1_14",
+     "floor": 1
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      460,
+      256
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      441,
+      252,
+      38,
+      4
+     ],
+     "id": "store_h1_3",
+     "floor": 1
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      578,
+      250
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      564,
+      246,
+      28,
+      4
+     ],
+     "id": "plant_h1_16",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      722,
+      259
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      699,
+      255,
+      47,
+      4
+     ],
+     "id": "store_h1_4",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -885,6 +1237,21 @@
       131,
       368
      ]
+    },
+    {
+     "sprite": "int8_c_b0",
+     "pos": [
+      803,
+      509
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_c_o0",
+     "pos": [
+      296,
+      432
+     ]
     }
    ],
    "fires": [
@@ -893,56 +1260,41 @@
      384
     ]
    ],
-   "chest_main": "chest_h1_f0"
-  },
-  {
-   "id": "int8_c",
-   "house": 1,
-   "floors": 2,
-   "role": "bakery",
-   "variant": "bakery",
-   "shell": "c",
-   "origin": [
-    4600,
-    400
+   "fire_sort": [
+    433
    ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
+   "wall_vis": {
+    "L": [
+     [
+      284,
+      404
+     ],
+     [
+      138,
+      542
+     ]
+    ]
+   },
+   "back_y": 400,
+   "gallery_no": [
     [
-     314,
-     248
+     327,
+     396
     ],
     [
-     804,
-     248
+     512,
+     555
     ],
     [
-     804,
-     262
+     602,
+     662
     ],
     [
-     314,
-     262
+     757,
+     787
     ]
    ],
-   "colliders": [],
-   "spawn": [
-    774,
-    256
-   ],
-   "stairs": [
-    796,
-    258
-   ],
-   "arrive": [
-    774,
-    256
-   ]
+   "chest_main": "chest_h1_f0"
   },
   {
    "id": "int8_a",
@@ -962,6 +1314,80 @@
    "floor": 0,
    "draw": true,
    "walk": [
+    [
+     304,
+     286
+    ],
+    [
+     304,
+     284
+    ],
+    [
+     934,
+     284
+    ],
+    [
+     934,
+     258
+    ],
+    [
+     304,
+     258
+    ],
+    [
+     304,
+     256
+    ],
+    [
+     201,
+     256
+    ],
+    [
+     209,
+     260
+    ],
+    [
+     208,
+     260
+    ],
+    [
+     148,
+     506
+    ],
+    [
+     138,
+     506
+    ],
+    [
+     104,
+     550
+    ],
+    [
+     1003,
+     550
+    ],
+    [
+     860,
+     404
+    ],
+    [
+     284,
+     404
+    ],
+    [
+     284,
+     506
+    ],
+    [
+     231,
+     506
+    ],
+    [
+     274,
+     286
+    ]
+   ],
+   "walk_ground": [
     [
      284,
      404
@@ -985,6 +1411,24 @@
     [
      284,
      506
+    ]
+   ],
+   "gallery": [
+    [
+     297,
+     258
+    ],
+    [
+     933,
+     258
+    ],
+    [
+     933,
+     284
+    ],
+    [
+     297,
+     284
     ]
    ],
    "colliders": [
@@ -1011,102 +1455,6 @@
      449,
      18,
      12
-    ],
-    [
-     893,
-     502,
-     72,
-     14
-    ],
-    [
-     577,
-     477,
-     51,
-     13
-    ],
-    [
-     586,
-     502,
-     33,
-     11
-    ],
-    [
-     652,
-     404,
-     39,
-     14
-    ],
-    [
-     760,
-     416,
-     28,
-     14
-    ],
-    [
-     806,
-     416,
-     40,
-     14
-    ],
-    [
-     465,
-     418,
-     35,
-     12
-    ],
-    [
-     271,
-     520,
-     26,
-     13
-    ],
-    [
-     561,
-     404,
-     48,
-     14
-    ],
-    [
-     870,
-     433,
-     48,
-     14
-    ],
-    [
-     500,
-     404,
-     32,
-     14
-    ],
-    [
-     352,
-     507,
-     19,
-     9
-    ],
-    [
-     271,
-     436,
-     27,
-     11
-    ],
-    [
-     873,
-     433,
-     20,
-     14
-    ],
-    [
-     593,
-     517,
-     19,
-     13
-    ],
-    [
-     383,
-     416,
-     43,
-     14
     ]
    ],
    "door": [
@@ -1117,212 +1465,412 @@
     553,
     526
    ],
-   "stairs": [
-    185,
-    516
-   ],
-   "arrive": [
-    206,
-    520
+   "stairs_poly": [
+    [
+     148,
+     509
+    ],
+    [
+     230,
+     509
+    ],
+    [
+     279,
+     260
+    ],
+    [
+     208,
+     260
+    ]
    ],
    "props": [
     {
-     "sprite": "f_bed_green",
-     "pos": [
-      929,
-      516
-     ],
-     "flip": false,
-     "act": "bed",
-     "id": "bed_h2_0"
-    },
-    {
-     "sprite": "f_table_long",
-     "pos": [
-      602,
-      490
-     ],
-     "flip": false,
-     "act": "table",
-     "id": "table_h2_1"
-    },
-    {
-     "sprite": "f_bench",
-     "pos": [
-      602,
-      513
-     ],
-     "flip": false,
-     "act": "sit",
-     "id": "sit_h2_2"
-    },
-    {
-     "sprite": "f_herb_dresser",
-     "pos": [
-      671,
-      418
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h2_0"
-    },
-    {
      "sprite": "f_plant",
      "pos": [
-      774,
-      430
+      318,
+      407
      ],
      "flip": false,
      "act": "plant",
-     "id": "plant_h2_4"
-    },
-    {
-     "sprite": "f_fern",
-     "pos": [
-      826,
-      430
+     "col": [
+      304,
+      393,
+      28,
+      14
      ],
-     "flip": false,
-     "act": "plant",
-     "id": "plant_h2_5"
+     "id": "plant_h2_0"
     },
     {
-     "sprite": "f_chest_iron",
+     "sprite": "f_kitchen_counter_f",
      "pos": [
-      482,
-      430
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "chest_h2_f0"
-    },
-    {
-     "sprite": "f_barrel",
-     "pos": [
-      284,
-      533
-     ],
-     "flip": false,
-     "act": "drink",
-     "id": "drink_h2_7"
-    },
-    {
-     "sprite": "f_kitchen_counter",
-     "pos": [
-      585,
-      418
+      494,
+      415
      ],
      "flip": false,
      "act": "cook",
-     "id": "cook_h2_8"
+     "base": "kitchen_counter",
+     "col": [
+      466,
+      401,
+      57,
+      14
+     ],
+     "id": "cook_h2_1"
     },
     {
-     "sprite": "f_wardrobe",
+     "sprite": "f_hutch_f",
      "pos": [
-      894,
-      447
+      593,
+      409
      ],
      "flip": false,
      "act": "store",
+     "base": "hutch",
+     "col": [
+      570,
+      395,
+      46,
+      14
+     ],
+     "id": "store_h2_0"
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      731,
+      413
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      712,
+      401,
+      38,
+      12
+     ],
+     "id": "chest_h2_f0"
+    },
+    {
+     "sprite": "f_dresser_f",
+     "pos": [
+      817,
+      415
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "dresser",
+     "col": [
+      793,
+      401,
+      48,
+      14
+     ],
      "id": "store_h2_1"
     },
     {
-     "sprite": "f_plant_stand",
+     "sprite": "f_painting_f",
      "pos": [
-      516,
-      418
+      817,
+      354
      ],
      "flip": false,
-     "act": "plant",
-     "id": "plant_h2_10"
+     "act": "look",
+     "base": "painting",
+     "layer": "wall",
+     "id": "look_h2_5"
+    },
+    {
+     "sprite": "f_wardrobe_d45",
+     "pos": [
+      890,
+      470
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "wardrobe",
+     "colpoly": [
+      [
+       850.4,
+       424.2
+      ],
+      [
+       884.7,
+       424.2
+      ],
+      [
+       930.5,
+       470.0
+      ],
+      [
+       896.2,
+       470.0
+      ]
+     ],
+     "id": "store_h2_2"
+    },
+    {
+     "sprite": "f_bed_green_d45",
+     "pos": [
+      939,
+      532
+     ],
+     "flip": false,
+     "act": "bed",
+     "base": "bed_green",
+     "colpoly": [
+      [
+       884.3,
+       472.5
+      ],
+      [
+       935.0,
+       472.5
+      ],
+      [
+       994.5,
+       532.0
+      ],
+      [
+       943.8,
+       532.0
+      ]
+     ],
+     "id": "bed_h2_7"
+    },
+    {
+     "sprite": "f_sconce_wr",
+     "pos": [
+      937,
+      402
+     ],
+     "flip": false,
+     "act": "lamp",
+     "base": "wall_lantern",
+     "layer": "wall",
+     "id": "lamp_h2_8"
     },
     {
      "sprite": "f_rug_small",
      "pos": [
-      430,
-      516
+      447,
+      525
      ],
      "flip": false,
      "act": "rug",
      "layer": "rug",
-     "id": "rug_h2_11"
+     "id": "rug_h2_9"
     },
     {
-     "sprite": "f_curtains",
+     "sprite": "f_table_long_f",
      "pos": [
-      550,
-      378
+      602,
+      499
      ],
      "flip": false,
-     "act": "look",
-     "layer": "wall",
-     "id": "look_h2_12"
+     "act": "table",
+     "base": "table_long",
+     "col": [
+      577,
+      486,
+      50,
+      13
+     ],
+     "id": "table_h2_10"
     },
     {
-     "sprite": "f_stool",
+     "sprite": "f_chair_r",
      "pos": [
-      361,
-      516
+      559,
+      501
      ],
      "flip": false,
      "act": "sit",
-     "id": "sit_h2_13"
+     "base": "chair",
+     "face": "r",
+     "col": [
+      549,
+      487,
+      21,
+      14
+     ],
+     "id": "sit_h2_11"
     },
     {
-     "sprite": "f_laundry",
+     "sprite": "f_chair_l",
      "pos": [
-      284,
-      447
+      645,
+      501
      ],
      "flip": false,
-     "act": "wash",
-     "id": "wash_h2_14"
-    },
-    {
-     "sprite": "f_dish_cupboard_side",
-     "pos": [
-      883,
-      447
+     "act": "sit",
+     "base": "chair",
+     "face": "l",
+     "col": [
+      635,
+      487,
+      21,
+      14
      ],
-     "flip": false,
-     "act": "store",
-     "base": "dish_cupboard",
-     "id": "store_h2_2"
-    },
-    {
-     "sprite": "f_curtains_wr",
-     "pos": [
-      980,
-      456
-     ],
-     "flip": false,
-     "act": "look",
-     "base": "curtains",
-     "layer": "wall",
-     "id": "look_h2_16"
+     "id": "sit_h2_12"
     },
     {
      "sprite": "f_chair_up",
      "pos": [
       602,
-      530
+      521
      ],
      "flip": false,
      "act": "sit",
      "base": "chair",
      "face": "up",
-     "id": "sit_h2_17"
+     "col": [
+      593,
+      508,
+      19,
+      13
+     ],
+     "id": "sit_h2_13"
     },
     {
-     "sprite": "f_crates_sacks",
+     "sprite": "f_barrel_f",
      "pos": [
-      404,
-      430
+      310,
+      447
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      298,
+      434,
+      25,
+      13
+     ],
+     "id": "drink_h2_14"
+    },
+    {
+     "sprite": "f_fern",
+     "pos": [
+      482,
+      538
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      462,
+      524,
+      40,
+      14
+     ],
+     "id": "plant_h2_15"
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      464,
+      267
      ],
      "flip": false,
      "act": "store",
-     "base": "flour_sacks",
-     "id": "store_h2_3"
+     "base": "chest_iron",
+     "col": [
+      445,
+      263,
+      38,
+      4
+     ],
+     "id": "store_h2_3",
+     "floor": 1
+    },
+    {
+     "sprite": "f_bookshelf_f",
+     "pos": [
+      559,
+      263
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      541,
+      259,
+      37,
+      4
+     ],
+     "id": "read_h2_17",
+     "floor": 1
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      612,
+      261
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      598,
+      257,
+      28,
+      4
+     ],
+     "id": "plant_h2_18",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      731,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      708,
+      265,
+      47,
+      4
+     ],
+     "id": "store_h2_4",
+     "floor": 1
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      847,
+      268
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      835,
+      264,
+      25,
+      4
+     ],
+     "id": "drink_h2_20",
+     "floor": 1
+    },
+    {
+     "sprite": "f_dresser_f",
+     "pos": [
+      894,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "dresser",
+     "col": [
+      870,
+      265,
+      48,
+      4
+     ],
+     "id": "store_h2_5",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -1353,6 +1901,21 @@
       268,
       320
      ]
+    },
+    {
+     "sprite": "int8_a_b0",
+     "pos": [
+      217,
+      509
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_a_o0",
+     "pos": [
+      342,
+      418
+     ]
     }
    ],
    "fires": [
@@ -1361,56 +1924,41 @@
      409
     ]
    ],
-   "chest_main": "chest_h2_f0"
-  },
-  {
-   "id": "int8_a",
-   "house": 2,
-   "floors": 2,
-   "role": "livia",
-   "variant": "plain",
-   "shell": "a",
-   "origin": [
-    6000,
-    400
+   "fire_sort": [
+    419
    ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
+   "wall_vis": {
+    "R": [
+     [
+      860,
+      400
+     ],
+     [
+      1004,
+      542
+     ]
+    ]
+   },
+   "back_y": 404,
+   "gallery_no": [
     [
-     297,
-     258
+     318,
+     370
     ],
     [
-     933,
-     258
+     490,
+     533
     ],
     [
-     933,
-     284
+     636,
+     688
     ],
     [
-     297,
-     284
+     774,
+     826
     ]
    ],
-   "colliders": [],
-   "spawn": [
-    318,
-    272
-   ],
-   "stairs": [
-    303,
-    272
-   ],
-   "arrive": [
-    318,
-    272
-   ]
+   "chest_main": "chest_h2_f0"
   },
   {
    "id": "int8_b",
@@ -1431,6 +1979,56 @@
    "draw": true,
    "walk": [
     [
+     262,
+     280
+    ],
+    [
+     513,
+     280
+    ],
+    [
+     508,
+     400
+    ],
+    [
+     215,
+     400
+    ],
+    [
+     81,
+     556
+    ],
+    [
+     1033,
+     556
+    ],
+    [
+     894,
+     400
+    ],
+    [
+     601,
+     400
+    ],
+    [
+     596,
+     280
+    ],
+    [
+     848,
+     280
+    ],
+    [
+     848,
+     242
+    ],
+    [
+     262,
+     242
+    ]
+   ],
+   "walk_ground": [
+    [
      215,
      400
     ],
@@ -1447,6 +2045,24 @@
      555
     ]
    ],
+   "gallery": [
+    [
+     262,
+     243
+    ],
+    [
+     847,
+     243
+    ],
+    [
+     847,
+     280
+    ],
+    [
+     262,
+     280
+    ]
+   ],
    "colliders": [
     [
      710,
@@ -1457,7 +2073,13 @@
     [
      484,
      404,
-     141,
+     21,
+     72
+    ],
+    [
+     605,
+     404,
+     21,
      72
     ],
     [
@@ -1483,102 +2105,6 @@
      510,
      20,
      12
-    ],
-    [
-     301,
-     433,
-     52,
-     14
-    ],
-    [
-     290,
-     470,
-     22,
-     12
-    ],
-    [
-     342,
-     470,
-     22,
-     12
-    ],
-    [
-     744,
-     468,
-     60,
-     14
-    ],
-    [
-     717,
-     473,
-     21,
-     14
-    ],
-    [
-     811,
-     473,
-     21,
-     14
-    ],
-    [
-     238,
-     416,
-     40,
-     14
-    ],
-    [
-     380,
-     416,
-     48,
-     14
-    ],
-    [
-     821,
-     399,
-     45,
-     14
-    ],
-    [
-     937,
-     504,
-     36,
-     12
-    ],
-    [
-     152,
-     519,
-     74,
-     14
-    ],
-    [
-     651,
-     401,
-     40,
-     14
-    ],
-    [
-     849,
-     519,
-     23,
-     14
-    ],
-    [
-     903,
-     433,
-     24,
-     14
-    ],
-    [
-     151,
-     468,
-     16,
-     14
-    ],
-    [
-     759,
-     502,
-     31,
-     14
     ]
    ],
    "door": [
@@ -1589,239 +2115,362 @@
     555,
     526
    ],
-   "stairs": [
-    555,
-    487
-   ],
-   "arrive": [
-    555,
-    499
+   "stairs_poly": [
+    [
+     506,
+     480
+    ],
+    [
+     604,
+     480
+    ],
+    [
+     595,
+     256
+    ],
+    [
+     514,
+     256
+    ]
    ],
    "props": [
     {
-     "sprite": "f_bar_counter",
-     "pos": [
-      327,
-      447
-     ],
-     "flip": false,
-     "act": "drink",
-     "id": "drink_h3_0"
-    },
-    {
-     "sprite": "f_bar_stool",
-     "pos": [
-      301,
-      482
-     ],
-     "flip": false,
-     "act": "sit",
-     "id": "sit_h3_1"
-    },
-    {
-     "sprite": "f_bar_stool",
-     "pos": [
-      353,
-      482
-     ],
-     "flip": false,
-     "act": "sit",
-     "id": "sit_h3_2"
-    },
-    {
-     "sprite": "f_table_feast",
-     "pos": [
-      774,
-      482
-     ],
-     "flip": false,
-     "act": "eat",
-     "id": "eat_h3_3"
-    },
-    {
-     "sprite": "f_chair_r",
-     "pos": [
-      727,
-      487
-     ],
-     "flip": false,
-     "act": "sit",
-     "base": "chair",
-     "face": "r",
-     "id": "sit_h3_4"
-    },
-    {
-     "sprite": "f_chair_l",
-     "pos": [
-      821,
-      487
-     ],
-     "flip": false,
-     "act": "sit",
-     "base": "chair",
-     "face": "l",
-     "id": "sit_h3_5"
-    },
-    {
-     "sprite": "f_wine_barrel",
+     "sprite": "f_display_case_f",
      "pos": [
       258,
-      430
-     ],
-     "flip": false,
-     "act": "drink",
-     "id": "drink_h3_6"
-    },
-    {
-     "sprite": "f_crates",
-     "pos": [
-      404,
-      430
+      405
      ],
      "flip": false,
      "act": "store",
+     "base": "display_case",
+     "col": [
+      235,
+      391,
+      46,
+      14
+     ],
      "id": "store_h3_0"
     },
     {
-     "sprite": "f_display_case",
+     "sprite": "f_bookshelf_f",
      "pos": [
-      843,
-      413
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h3_1"
-    },
-    {
-     "sprite": "f_chest_gold",
-     "pos": [
-      955,
-      516
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "chest_h3_f0"
-    },
-    {
-     "sprite": "f_bed_red",
-     "pos": [
-      189,
-      533
-     ],
-     "flip": false,
-     "act": "bed",
-     "id": "bed_h3_10"
-    },
-    {
-     "sprite": "f_bookshelf",
-     "pos": [
-      671,
-      415
-     ],
-     "flip": false,
-     "act": "read",
-     "id": "read_h3_11"
-    },
-    {
-     "sprite": "f_banner",
-     "pos": [
-      679,
-      361
-     ],
-     "flip": false,
-     "act": "look",
-     "layer": "wall",
-     "id": "look_h3_12"
-    },
-    {
-     "sprite": "f_tapestry",
-     "pos": [
-      404,
-      370
-     ],
-     "flip": false,
-     "act": "look",
-     "layer": "wall",
-     "id": "look_h3_13"
-    },
-    {
-     "sprite": "f_rug_persian",
-     "pos": [
-      774,
-      525
-     ],
-     "flip": false,
-     "act": "rug",
-     "layer": "rug",
-     "id": "rug_h3_14"
-    },
-    {
-     "sprite": "f_candelabra",
-     "pos": [
-      860,
-      533
-     ],
-     "flip": false,
-     "act": "lamp",
-     "id": "lamp_h3_15"
-    },
-    {
-     "sprite": "f_cabinet_side",
-     "pos": [
-      915,
-      447
-     ],
-     "flip": false,
-     "act": "store",
-     "base": "china_cabinet",
-     "id": "store_h3_2"
-    },
-    {
-     "sprite": "f_bookshelf_side",
-     "pos": [
-      159,
-      482
+      415,
+      405
      ],
      "flip": false,
      "act": "read",
      "base": "bookshelf",
-     "id": "read_h3_17"
+     "col": [
+      397,
+      391,
+      37,
+      14
+     ],
+     "id": "read_h3_1"
     },
     {
-     "sprite": "f_painting_wr",
+     "sprite": "f_china_cabinet_f",
      "pos": [
-      1010,
-      456
+      856,
+      405
      ],
      "flip": false,
-     "act": "look",
-     "base": "painting",
-     "layer": "wall",
-     "id": "look_h3_18"
+     "act": "store",
+     "base": "china_cabinet",
+     "col": [
+      832,
+      391,
+      48,
+      14
+     ],
+     "id": "store_h3_1"
+    },
+    {
+     "sprite": "f_bed_red_d45",
+     "pos": [
+      177,
+      508
+     ],
+     "flip": true,
+     "act": "bed",
+     "base": "bed_red",
+     "colpoly": [
+      [
+       231.7,
+       445.3
+      ],
+      [
+       184.2,
+       445.3
+      ],
+      [
+       121.5,
+       508.0
+      ],
+      [
+       169.0,
+       508.0
+      ]
+     ],
+     "id": "bed_h3_3"
+    },
+    {
+     "sprite": "f_chest_gold_d45",
+     "pos": [
+      935,
+      482
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_gold",
+     "colpoly": [
+      [
+       903.1,
+       446.1
+      ],
+      [
+       931.6,
+       446.1
+      ],
+      [
+       967.5,
+       482.0
+      ],
+      [
+       939.1,
+       482.0
+      ]
+     ],
+     "id": "chest_h3_f0"
     },
     {
      "sprite": "f_banner_lion_wl",
      "pos": [
-      176,
-      361
+      162,
+      379
      ],
      "flip": false,
      "act": "look",
      "base": "banner",
      "layer": "wall",
-     "id": "look_h3_19"
+     "id": "look_h3_5"
     },
     {
-     "sprite": "f_throne_up",
+     "sprite": "f_painting_wr",
      "pos": [
-      774,
+      936,
+      364
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "painting",
+     "layer": "wall",
+     "id": "look_h3_6"
+    },
+    {
+     "sprite": "f_wine_barrel_f",
+     "pos": [
+      284,
+      464
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "wine_barrel",
+     "col": [
+      269,
+      450,
+      31,
+      14
+     ],
+     "id": "drink_h3_7"
+    },
+    {
+     "sprite": "f_kitchen_counter_f",
+     "pos": [
+      370,
       516
      ],
      "flip": false,
+     "act": "cook",
+     "base": "kitchen_counter",
+     "col": [
+      342,
+      502,
+      57,
+      14
+     ],
+     "id": "cook_h3_8"
+    },
+    {
+     "sprite": "f_rug_persian_f",
+     "pos": [
+      757,
+      525
+     ],
+     "flip": false,
+     "act": "rug",
+     "base": "rug_persian",
+     "layer": "rug",
+     "id": "rug_h3_9"
+    },
+    {
+     "sprite": "f_table_feast_f",
+     "pos": [
+      757,
+      494
+     ],
+     "flip": false,
+     "act": "eat",
+     "base": "table_feast",
+     "col": [
+      725,
+      480,
+      64,
+      14
+     ],
+     "id": "eat_h3_10"
+    },
+    {
+     "sprite": "f_chair_r",
+     "pos": [
+      705,
+      496
+     ],
+     "flip": false,
      "act": "sit",
-     "base": "throne",
+     "base": "chair",
+     "face": "r",
+     "col": [
+      695,
+      482,
+      21,
+      14
+     ],
+     "id": "sit_h3_11"
+    },
+    {
+     "sprite": "f_chair_l",
+     "pos": [
+      808,
+      496
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "l",
+     "col": [
+      798,
+      482,
+      21,
+      14
+     ],
+     "id": "sit_h3_12"
+    },
+    {
+     "sprite": "f_chair_up",
+     "pos": [
+      757,
+      517
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
      "face": "up",
-     "id": "sit_h3_20"
+     "col": [
+      748,
+      504,
+      19,
+      13
+     ],
+     "id": "sit_h3_13"
+    },
+    {
+     "sprite": "f_candelabra_f",
+     "pos": [
+      869,
+      526
+     ],
+     "flip": false,
+     "act": "lamp",
+     "base": "candelabra",
+     "col": [
+      858,
+      512,
+      23,
+      14
+     ],
+     "id": "lamp_h3_14"
+    },
+    {
+     "sprite": "f_bookshelf_f",
+     "pos": [
+      348,
+      249
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      330,
+      245,
+      37,
+      4
+     ],
+     "id": "read_h3_15",
+     "floor": 1
+    },
+    {
+     "sprite": "f_chest_gold_f",
+     "pos": [
+      477,
+      252
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_gold",
+     "col": [
+      457,
+      248,
+      40,
+      4
+     ],
+     "id": "store_h3_2",
+     "floor": 1
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      628,
+      246
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      614,
+      242,
+      28,
+      4
+     ],
+     "id": "plant_h3_17",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      757,
+      255
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      734,
+      251,
+      47,
+      4
+     ],
+     "id": "store_h3_3",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -1873,6 +2522,29 @@
       841,
       366
      ]
+    },
+    {
+     "sprite": "int8_b_b0",
+     "pos": [
+      485,
+      478
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_b_b1",
+     "pos": [
+      602,
+      478
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_b_o0",
+     "pos": [
+      710,
+      420
+     ]
     }
    ],
    "fires": [
@@ -1881,56 +2553,55 @@
      408
     ]
    ],
-   "chest_main": "chest_h3_f0"
-  },
-  {
-   "id": "int8_b",
-   "house": 3,
-   "floors": 2,
-   "role": "trader_home",
-   "variant": "plain2",
-   "shell": "b",
-   "origin": [
-    7400,
-    400
+   "fire_sort": [
+    421
    ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
+   "wall_vis": {
+    "L": [
+     [
+      215,
+      400
+     ],
+     [
+      82,
+      555
+     ]
+    ],
+    "R": [
+     [
+      894,
+      400
+     ],
+     [
+      1032,
+      555
+     ]
+    ]
+   },
+   "back_y": 400,
+   "gallery_no": [
     [
-     262,
-     243
+     249,
+     310
     ],
     [
-     847,
-     243
+     387,
+     447
     ],
     [
-     847,
-     260
+     529,
+     576
     ],
     [
-     262,
-     260
+     662,
+     718
+    ],
+    [
+     796,
+     856
     ]
    ],
-   "colliders": [],
-   "spawn": [
-    533,
-    255
-   ],
-   "stairs": [
-    555,
-    256
-   ],
-   "arrive": [
-    533,
-    255
-   ]
+   "chest_main": "chest_h3_f0"
   },
   {
    "id": "int8_e",
@@ -1950,6 +2621,84 @@
    "floor": 0,
    "draw": true,
    "walk": [
+    [
+     268,
+     286
+    ],
+    [
+     268,
+     284
+    ],
+    [
+     818,
+     284
+    ],
+    [
+     818,
+     258
+    ],
+    [
+     268,
+     258
+    ],
+    [
+     268,
+     256
+    ],
+    [
+     177,
+     256
+    ],
+    [
+     177,
+     256
+    ],
+    [
+     187,
+     260
+    ],
+    [
+     184,
+     260
+    ],
+    [
+     136,
+     504
+    ],
+    [
+     129,
+     504
+    ],
+    [
+     94,
+     542
+    ],
+    [
+     1011,
+     542
+    ],
+    [
+     869,
+     402
+    ],
+    [
+     258,
+     402
+    ],
+    [
+     258,
+     504
+    ],
+    [
+     218,
+     504
+    ],
+    [
+     256,
+     286
+    ]
+   ],
+   "walk_ground": [
     [
      258,
      402
@@ -1973,6 +2722,24 @@
     [
      258,
      504
+    ]
+   ],
+   "gallery": [
+    [
+     262,
+     258
+    ],
+    [
+     817,
+     258
+    ],
+    [
+     817,
+     284
+    ],
+    [
+     262,
+     284
     ]
    ],
    "colliders": [
@@ -2005,66 +2772,6 @@
      489,
      18,
      12
-    ],
-    [
-     920,
-     502,
-     71,
-     14
-    ],
-    [
-     530,
-     478,
-     40,
-     12
-    ],
-    [
-     504,
-     480,
-     21,
-     14
-    ],
-    [
-     577,
-     480,
-     21,
-     14
-    ],
-    [
-     809,
-     506,
-     35,
-     12
-    ],
-    [
-     384,
-     395,
-     40,
-     14
-    ],
-    [
-     690,
-     399,
-     48,
-     14
-    ],
-    [
-     847,
-     434,
-     26,
-     13
-    ],
-    [
-     877,
-     433,
-     28,
-     14
-    ],
-    [
-     541,
-     508,
-     19,
-     13
     ]
    ],
    "door": [
@@ -2075,34 +2782,144 @@
     553,
     528
    ],
-   "stairs": [
-    185,
-    514
-   ],
-   "arrive": [
-    206,
-    519
+   "stairs_poly": [
+    [
+     136,
+     506
+    ],
+    [
+     217,
+     506
+    ],
+    [
+     260,
+     260
+    ],
+    [
+     184,
+     260
+    ]
    ],
    "props": [
     {
-     "sprite": "f_bed_simple",
+     "sprite": "f_bookshelf_f",
      "pos": [
-      955,
-      516
+      416,
+      408
      ],
      "flip": false,
-     "act": "bed",
-     "id": "bed_h4_0"
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      398,
+      394,
+      37,
+      14
+     ],
+     "id": "read_h4_0"
     },
     {
-     "sprite": "f_table_small",
+     "sprite": "f_chest_iron_f",
      "pos": [
-      550,
+      488,
+      411
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      469,
+      399,
+      38,
+      12
+     ],
+     "id": "chest_h4_f0"
+    },
+    {
+     "sprite": "f_wardrobe_f",
+     "pos": [
+      611,
+      408
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "wardrobe",
+     "col": [
+      585,
+      394,
+      52,
+      14
+     ],
+     "id": "store_h4_0"
+    },
+    {
+     "sprite": "f_bed_simple_d45",
+     "pos": [
+      920,
       490
      ],
      "flip": false,
+     "act": "bed",
+     "base": "bed_simple",
+     "colpoly": [
+      [
+       869.8,
+       432.1
+      ],
+      [
+       913.1,
+       432.1
+      ],
+      [
+       971.0,
+       490.0
+      ],
+      [
+       927.6,
+       490.0
+      ]
+     ],
+     "id": "bed_h4_3"
+    },
+    {
+     "sprite": "f_painting_wr",
+     "pos": [
+      918,
+      370
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "painting",
+     "layer": "wall",
+     "id": "look_h4_4"
+    },
+    {
+     "sprite": "f_rug_round",
+     "pos": [
+      550,
+      525
+     ],
+     "flip": false,
+     "act": "rug",
+     "layer": "rug",
+     "id": "rug_h4_5"
+    },
+    {
+     "sprite": "f_table_round_f",
+     "pos": [
+      550,
+      492
+     ],
+     "flip": false,
      "act": "table",
-     "id": "table_h4_1"
+     "base": "table_round",
+     "col": [
+      531,
+      480,
+      38,
+      12
+     ],
+     "id": "table_h4_6"
     },
     {
      "sprite": "f_chair_r",
@@ -2114,7 +2931,13 @@
      "act": "sit",
      "base": "chair",
      "face": "r",
-     "id": "sit_h4_2"
+     "col": [
+      504,
+      480,
+      21,
+      14
+     ],
+     "id": "sit_h4_7"
     },
     {
      "sprite": "f_chair_l",
@@ -2126,104 +2949,119 @@
      "act": "sit",
      "base": "chair",
      "face": "l",
-     "id": "sit_h4_3"
-    },
-    {
-     "sprite": "f_chest_iron",
-     "pos": [
-      826,
-      518
+     "col": [
+      577,
+      480,
+      21,
+      14
      ],
-     "flip": false,
-     "act": "store",
-     "id": "chest_h4_f0"
-    },
-    {
-     "sprite": "f_bookshelf",
-     "pos": [
-      404,
-      409
-     ],
-     "flip": false,
-     "act": "read",
-     "id": "read_h4_5"
-    },
-    {
-     "sprite": "f_wardrobe",
-     "pos": [
-      714,
-      413
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h4_0"
-    },
-    {
-     "sprite": "f_barrel",
-     "pos": [
-      860,
-      447
-     ],
-     "flip": false,
-     "act": "drink",
-     "id": "drink_h4_7"
-    },
-    {
-     "sprite": "f_rug_round",
-     "pos": [
-      550,
-      525
-     ],
-     "flip": false,
-     "act": "rug",
-     "layer": "rug",
-     "id": "rug_h4_8"
-    },
-    {
-     "sprite": "f_painting",
-     "pos": [
-      550,
-      370
-     ],
-     "flip": false,
-     "act": "look",
-     "layer": "wall",
-     "id": "look_h4_9"
-    },
-    {
-     "sprite": "f_wardrobe_side",
-     "pos": [
-      891,
-      447
-     ],
-     "flip": false,
-     "act": "store",
-     "base": "wardrobe",
-     "id": "store_h4_1"
-    },
-    {
-     "sprite": "f_painting_wr",
-     "pos": [
-      987,
-      447
-     ],
-     "flip": false,
-     "act": "look",
-     "base": "painting",
-     "layer": "wall",
-     "id": "look_h4_11"
+     "id": "sit_h4_8"
     },
     {
      "sprite": "f_chair_up",
      "pos": [
       550,
-      521
+      514
      ],
      "flip": false,
      "act": "sit",
      "base": "chair",
      "face": "up",
-     "id": "sit_h4_12"
+     "col": [
+      541,
+      501,
+      19,
+      13
+     ],
+     "id": "sit_h4_9"
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      774,
+      464
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      762,
+      451,
+      25,
+      13
+     ],
+     "id": "drink_h4_10"
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      400,
+      261
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      386,
+      257,
+      28,
+      4
+     ],
+     "id": "plant_h4_11",
+     "floor": 1
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      482,
+      267
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      463,
+      263,
+      38,
+      4
+     ],
+     "id": "store_h4_1",
+     "floor": 1
+    },
+    {
+     "sprite": "f_bookshelf_f",
+     "pos": [
+      606,
+      263
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      588,
+      259,
+      37,
+      4
+     ],
+     "id": "read_h4_13",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      666,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      643,
+      265,
+      47,
+      4
+     ],
+     "id": "store_h4_2",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -2261,6 +3099,28 @@
       815,
       368
      ]
+    },
+    {
+     "sprite": "int8_e_b0",
+     "pos": [
+      203,
+      506
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_e_o0",
+     "pos": [
+      299,
+      415
+     ]
+    },
+    {
+     "sprite": "int8_e_o1",
+     "pos": [
+      757,
+      415
+     ]
     }
    ],
    "fires": [
@@ -2273,56 +3133,50 @@
      394
     ]
    ],
-   "chest_main": "chest_h4_f0"
-  },
-  {
-   "id": "int8_e",
-   "house": 4,
-   "floors": 2,
-   "role": "far",
-   "variant": "far1",
-   "shell": "e",
-   "origin": [
-    8800,
-    400
+   "fire_sort": [
+    416,
+    416
    ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
+   "wall_vis": {
+    "R": [
+     [
+      899,
+      411
+     ],
+     [
+      1010,
+      533
+     ]
+    ]
+   },
+   "back_y": 402,
+   "gallery_no": [
     [
-     262,
-     258
+     267,
+     310
     ],
     [
-     817,
-     258
+     322,
+     374
     ],
     [
-     817,
-     284
+     426,
+     447
     ],
     [
-     262,
-     284
+     516,
+     576
+    ],
+    [
+     701,
+     748
+    ],
+    [
+     770,
+     813
     ]
    ],
-   "colliders": [],
-   "spawn": [
-    284,
-    272
-   ],
-   "stairs": [
-    268,
-    272
-   ],
-   "arrive": [
-    284,
-    272
-   ]
+   "chest_main": "chest_h4_f0"
   },
   {
    "id": "int8_a",
@@ -2342,6 +3196,80 @@
    "floor": 0,
    "draw": true,
    "walk": [
+    [
+     304,
+     286
+    ],
+    [
+     304,
+     284
+    ],
+    [
+     934,
+     284
+    ],
+    [
+     934,
+     258
+    ],
+    [
+     304,
+     258
+    ],
+    [
+     304,
+     256
+    ],
+    [
+     201,
+     256
+    ],
+    [
+     209,
+     260
+    ],
+    [
+     208,
+     260
+    ],
+    [
+     148,
+     506
+    ],
+    [
+     138,
+     506
+    ],
+    [
+     104,
+     550
+    ],
+    [
+     1003,
+     550
+    ],
+    [
+     860,
+     404
+    ],
+    [
+     284,
+     404
+    ],
+    [
+     284,
+     506
+    ],
+    [
+     231,
+     506
+    ],
+    [
+     274,
+     286
+    ]
+   ],
+   "walk_ground": [
     [
      284,
      404
@@ -2365,6 +3293,24 @@
     [
      284,
      506
+    ]
+   ],
+   "gallery": [
+    [
+     297,
+     258
+    ],
+    [
+     933,
+     258
+    ],
+    [
+     933,
+     284
+    ],
+    [
+     297,
+     284
     ]
    ],
    "colliders": [
@@ -2391,66 +3337,6 @@
      449,
      18,
      12
-    ],
-    [
-     894,
-     502,
-     71,
-     14
-    ],
-    [
-     582,
-     478,
-     40,
-     12
-    ],
-    [
-     553,
-     481,
-     21,
-     14
-    ],
-    [
-     843,
-     418,
-     35,
-     12
-    ],
-    [
-     458,
-     399,
-     48,
-     14
-    ],
-    [
-     271,
-     520,
-     26,
-     13
-    ],
-    [
-     651,
-     401,
-     40,
-     14
-    ],
-    [
-     402,
-     416,
-     23,
-     14
-    ],
-    [
-     873,
-     433,
-     20,
-     14
-    ],
-    [
-     631,
-     481,
-     21,
-     14
     ]
    ],
    "door": [
@@ -2461,142 +3347,309 @@
     553,
     526
    ],
-   "stairs": [
-    185,
-    516
-   ],
-   "arrive": [
-    206,
-    520
+   "stairs_poly": [
+    [
+     148,
+     509
+    ],
+    [
+     230,
+     509
+    ],
+    [
+     279,
+     260
+    ],
+    [
+     208,
+     260
+    ]
    ],
    "props": [
     {
-     "sprite": "f_bed_simple",
+     "sprite": "f_wardrobe_f",
      "pos": [
-      929,
-      516
+      499,
+      409
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "wardrobe",
+     "col": [
+      473,
+      395,
+      52,
+      14
+     ],
+     "id": "store_h5_0"
+    },
+    {
+     "sprite": "f_bookshelf_f",
+     "pos": [
+      731,
+      409
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      713,
+      395,
+      37,
+      14
+     ],
+     "id": "read_h5_1"
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      821,
+      413
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      802,
+      401,
+      38,
+      12
+     ],
+     "id": "chest_h5_f0"
+    },
+    {
+     "sprite": "f_bed_simple_d45",
+     "pos": [
+      897,
+      487
      ],
      "flip": false,
      "act": "bed",
-     "id": "bed_h5_0"
+     "base": "bed_simple",
+     "colpoly": [
+      [
+       846.8,
+       429.1
+      ],
+      [
+       890.1,
+       429.1
+      ],
+      [
+       948.0,
+       487.0
+      ],
+      [
+       904.6,
+       487.0
+      ]
+     ],
+     "id": "bed_h5_3"
     },
     {
-     "sprite": "f_table_small",
+     "sprite": "f_rug_small",
+     "pos": [
+      447,
+      525
+     ],
+     "flip": false,
+     "act": "rug",
+     "layer": "rug",
+     "id": "rug_h5_4"
+    },
+    {
+     "sprite": "f_table_round_f",
      "pos": [
       602,
-      490
+      494
      ],
      "flip": false,
      "act": "table",
-     "id": "table_h5_1"
+     "base": "table_round",
+     "col": [
+      583,
+      482,
+      38,
+      12
+     ],
+     "id": "table_h5_5"
     },
     {
      "sprite": "f_chair_r",
      "pos": [
-      563,
-      495
+      566,
+      496
      ],
      "flip": false,
      "act": "sit",
      "base": "chair",
      "face": "r",
-     "id": "sit_h5_2"
-    },
-    {
-     "sprite": "f_chest_iron",
-     "pos": [
-      860,
-      430
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "chest_h5_f0"
-    },
-    {
-     "sprite": "f_wardrobe",
-     "pos": [
+     "col": [
+      556,
       482,
-      413
+      21,
+      14
      ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h5_0"
-    },
-    {
-     "sprite": "f_barrel",
-     "pos": [
-      284,
-      533
-     ],
-     "flip": false,
-     "act": "drink",
-     "id": "drink_h5_5"
-    },
-    {
-     "sprite": "f_bookshelf",
-     "pos": [
-      671,
-      415
-     ],
-     "flip": false,
-     "act": "read",
-     "id": "read_h5_6"
-    },
-    {
-     "sprite": "f_rug_small",
-     "pos": [
-      430,
-      516
-     ],
-     "flip": false,
-     "act": "rug",
-     "layer": "rug",
-     "id": "rug_h5_7"
-    },
-    {
-     "sprite": "f_candelabra",
-     "pos": [
-      413,
-      430
-     ],
-     "flip": false,
-     "act": "lamp",
-     "id": "lamp_h5_8"
-    },
-    {
-     "sprite": "f_dish_cupboard_side",
-     "pos": [
-      883,
-      447
-     ],
-     "flip": false,
-     "act": "store",
-     "base": "dish_cupboard",
-     "id": "store_h5_1"
-    },
-    {
-     "sprite": "f_curtains_wr",
-     "pos": [
-      972,
-      447
-     ],
-     "flip": false,
-     "act": "look",
-     "base": "curtains",
-     "layer": "wall",
-     "id": "look_h5_10"
+     "id": "sit_h5_6"
     },
     {
      "sprite": "f_chair_l",
      "pos": [
-      641,
-      495
+      638,
+      496
      ],
      "flip": false,
      "act": "sit",
      "base": "chair",
      "face": "l",
-     "id": "sit_h5_11"
+     "col": [
+      628,
+      482,
+      21,
+      14
+     ],
+     "id": "sit_h5_7"
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      310,
+      447
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      298,
+      434,
+      25,
+      13
+     ],
+     "id": "drink_h5_8"
+    },
+    {
+     "sprite": "f_candelabra_f",
+     "pos": [
+      396,
+      516
+     ],
+     "flip": false,
+     "act": "lamp",
+     "base": "candelabra",
+     "col": [
+      385,
+      502,
+      23,
+      14
+     ],
+     "id": "lamp_h5_9"
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      464,
+      267
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      445,
+      263,
+      38,
+      4
+     ],
+     "id": "store_h5_1",
+     "floor": 1
+    },
+    {
+     "sprite": "f_bookshelf_f",
+     "pos": [
+      559,
+      263
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      541,
+      259,
+      37,
+      4
+     ],
+     "id": "read_h5_11",
+     "floor": 1
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      612,
+      261
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      598,
+      257,
+      28,
+      4
+     ],
+     "id": "plant_h5_12",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      731,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      708,
+      265,
+      47,
+      4
+     ],
+     "id": "store_h5_2",
+     "floor": 1
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      847,
+      268
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      835,
+      264,
+      25,
+      4
+     ],
+     "id": "drink_h5_14",
+     "floor": 1
+    },
+    {
+     "sprite": "f_dresser_f",
+     "pos": [
+      894,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "dresser",
+     "col": [
+      870,
+      265,
+      48,
+      4
+     ],
+     "id": "store_h5_3",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -2627,6 +3680,21 @@
       268,
       320
      ]
+    },
+    {
+     "sprite": "int8_a_b0",
+     "pos": [
+      217,
+      509
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_a_o0",
+     "pos": [
+      342,
+      418
+     ]
     }
    ],
    "fires": [
@@ -2635,56 +3703,41 @@
      409
     ]
    ],
-   "chest_main": "chest_h5_f0"
-  },
-  {
-   "id": "int8_a",
-   "house": 5,
-   "floors": 2,
-   "role": "far",
-   "variant": "far2",
-   "shell": "a",
-   "origin": [
-    10200,
-    400
+   "fire_sort": [
+    419
    ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
+   "wall_vis": {
+    "R": [
+     [
+      860,
+      400
+     ],
+     [
+      1004,
+      542
+     ]
+    ]
+   },
+   "back_y": 404,
+   "gallery_no": [
     [
-     297,
-     258
+     318,
+     370
     ],
     [
-     933,
-     258
+     490,
+     533
     ],
     [
-     933,
-     284
+     636,
+     688
     ],
     [
-     297,
-     284
+     774,
+     826
     ]
    ],
-   "colliders": [],
-   "spawn": [
-    318,
-    272
-   ],
-   "stairs": [
-    303,
-    272
-   ],
-   "arrive": [
-    318,
-    272
-   ]
+   "chest_main": "chest_h5_f0"
   },
   {
    "id": "int8_d",
@@ -2704,6 +3757,84 @@
    "floor": 0,
    "draw": true,
    "walk": [
+    [
+     304,
+     286
+    ],
+    [
+     304,
+     284
+    ],
+    [
+     912,
+     284
+    ],
+    [
+     912,
+     258
+    ],
+    [
+     304,
+     258
+    ],
+    [
+     304,
+     256
+    ],
+    [
+     192,
+     256
+    ],
+    [
+     192,
+     256
+    ],
+    [
+     202,
+     260
+    ],
+    [
+     198,
+     260
+    ],
+    [
+     119,
+     518
+    ],
+    [
+     108,
+     518
+    ],
+    [
+     81,
+     560
+    ],
+    [
+     1029,
+     560
+    ],
+    [
+     894,
+     408
+    ],
+    [
+     292,
+     408
+    ],
+    [
+     292,
+     518
+    ],
+    [
+     214,
+     518
+    ],
+    [
+     277,
+     286
+    ]
+   ],
+   "walk_ground": [
     [
      292,
      409
@@ -2729,6 +3860,24 @@
      518
     ]
    ],
+   "gallery": [
+    [
+     297,
+     258
+    ],
+    [
+     912,
+     258
+    ],
+    [
+     912,
+     284
+    ],
+    [
+     297,
+     284
+    ]
+   ],
    "colliders": [
     [
      722,
@@ -2747,72 +3896,6 @@
      451,
      18,
      12
-    ],
-    [
-     877,
-     483,
-     71,
-     14
-    ],
-    [
-     532,
-     475,
-     36,
-     12
-    ],
-    [
-     504,
-     476,
-     21,
-     14
-    ],
-    [
-     845,
-     418,
-     35,
-     12
-    ],
-    [
-     313,
-     399,
-     48,
-     14
-    ],
-    [
-     601,
-     399,
-     40,
-     14
-    ],
-    [
-     758,
-     457,
-     36,
-     14
-    ],
-    [
-     304,
-     519,
-     28,
-     14
-    ],
-    [
-     577,
-     476,
-     21,
-     14
-    ],
-    [
-     541,
-     503,
-     19,
-     13
-    ],
-    [
-     463,
-     399,
-     39,
-     14
     ]
    ],
    "door": [
@@ -2823,86 +3906,133 @@
     550,
     531
    ],
-   "stairs": [
-    172,
-    528
-   ],
-   "arrive": [
-    194,
-    533
+   "stairs_poly": [
+    [
+     119,
+     519
+    ],
+    [
+     213,
+     519
+    ],
+    [
+     284,
+     260
+    ],
+    [
+     198,
+     260
+    ]
    ],
    "props": [
     {
-     "sprite": "f_bed_quilt",
+     "sprite": "f_candelabra_f",
      "pos": [
-      912,
-      497
+      430,
+      412
      ],
      "flip": false,
-     "act": "bed",
-     "id": "bed_h6_0"
-    },
-    {
-     "sprite": "f_table_round",
-     "pos": [
-      550,
-      487
+     "act": "lamp",
+     "base": "candelabra",
+     "col": [
+      419,
+      398,
+      23,
+      14
      ],
-     "flip": false,
-     "act": "table",
-     "id": "table_h6_1"
+     "id": "lamp_h6_0"
     },
     {
-     "sprite": "f_chair_r",
+     "sprite": "f_chest_iron_f",
      "pos": [
-      514,
-      490
-     ],
-     "flip": false,
-     "act": "sit",
-     "base": "chair",
-     "face": "r",
-     "id": "sit_h6_2"
-    },
-    {
-     "sprite": "f_chest_iron",
-     "pos": [
-      862,
-      430
+      593,
+      418
      ],
      "flip": false,
      "act": "store",
+     "base": "chest_iron",
+     "col": [
+      574,
+      406,
+      38,
+      12
+     ],
      "id": "chest_h6_f0"
     },
     {
-     "sprite": "f_wardrobe",
+     "sprite": "f_wardrobe_f",
      "pos": [
-      337,
-      413
+      654,
+      415
      ],
      "flip": false,
      "act": "store",
+     "base": "wardrobe",
+     "col": [
+      628,
+      401,
+      52,
+      14
+     ],
      "id": "store_h6_0"
     },
     {
-     "sprite": "f_bookshelf",
+     "sprite": "f_dresser_d45",
      "pos": [
-      621,
-      413
+      889,
+      452
      ],
      "flip": false,
-     "act": "read",
-     "id": "read_h6_5"
+     "act": "store",
+     "base": "dresser",
+     "colpoly": [
+      [
+       860.6,
+       409.7
+      ],
+      [
+       875.7,
+       409.7
+      ],
+      [
+       918.0,
+       452.0
+      ],
+      [
+       902.9,
+       452.0
+      ]
+     ],
+     "id": "store_h6_1"
     },
     {
-     "sprite": "f_rocking_chair",
+     "sprite": "f_bed_quilt_d45",
      "pos": [
-      776,
-      471
+      936,
+      524
      ],
      "flip": false,
-     "act": "sit",
-     "id": "sit_h6_6"
+     "act": "bed",
+     "base": "bed_quilt",
+     "colpoly": [
+      [
+       882.3,
+       462.2
+      ],
+      [
+       928.7,
+       462.2
+      ],
+      [
+       990.5,
+       524.0
+      ],
+      [
+       944.1,
+       524.0
+      ]
+     ],
+     "id": "bed_h6_4"
     },
     {
      "sprite": "f_rug_round",
@@ -2913,64 +4043,201 @@
      "flip": false,
      "act": "rug",
      "layer": "rug",
-     "id": "rug_h6_7"
+     "id": "rug_h6_5"
     },
     {
-     "sprite": "f_plant",
+     "sprite": "f_table_round_f",
      "pos": [
-      318,
-      533
+      550,
+      487
      ],
      "flip": false,
-     "act": "plant",
-     "id": "plant_h6_8"
+     "act": "table",
+     "base": "table_round",
+     "col": [
+      531,
+      475,
+      38,
+      12
+     ],
+     "id": "table_h6_6"
+    },
+    {
+     "sprite": "f_chair_r",
+     "pos": [
+      514,
+      488
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "r",
+     "col": [
+      504,
+      474,
+      21,
+      14
+     ],
+     "id": "sit_h6_7"
     },
     {
      "sprite": "f_chair_l",
      "pos": [
       587,
-      490
+      488
      ],
      "flip": false,
      "act": "sit",
      "base": "chair",
      "face": "l",
-     "id": "sit_h6_9"
-    },
-    {
-     "sprite": "f_painting_wr",
-     "pos": [
-      940,
-      387
+     "col": [
+      577,
+      474,
+      21,
+      14
      ],
-     "flip": false,
-     "act": "look",
-     "base": "painting",
-     "layer": "wall",
-     "id": "look_h6_10"
+     "id": "sit_h6_8"
     },
     {
      "sprite": "f_chair_up",
      "pos": [
       550,
-      516
+      509
      ],
      "flip": false,
      "act": "sit",
      "base": "chair",
      "face": "up",
-     "id": "sit_h6_11"
+     "col": [
+      541,
+      496,
+      19,
+      13
+     ],
+     "id": "sit_h6_9"
     },
     {
-     "sprite": "f_dish_cupboard",
+     "sprite": "f_plant",
      "pos": [
-      482,
-      413
+      311,
+      542
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      297,
+      528,
+      28,
+      14
+     ],
+     "id": "plant_h6_10"
+    },
+    {
+     "sprite": "f_bookshelf_f",
+     "pos": [
+      404,
+      263
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      386,
+      259,
+      37,
+      4
+     ],
+     "id": "read_h6_11",
+     "floor": 1
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      469,
+      267
      ],
      "flip": false,
      "act": "store",
-     "base": "dish_cupboard",
-     "id": "store_h6_1"
+     "base": "chest_iron",
+     "col": [
+      450,
+      263,
+      38,
+      4
+     ],
+     "id": "store_h6_2",
+     "floor": 1
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      602,
+      261
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      588,
+      257,
+      28,
+      4
+     ],
+     "id": "plant_h6_13",
+     "floor": 1
+    },
+    {
+     "sprite": "f_dresser_f",
+     "pos": [
+      658,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "dresser",
+     "col": [
+      634,
+      265,
+      48,
+      4
+     ],
+     "id": "store_h6_3",
+     "floor": 1
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      832,
+      268
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      820,
+      264,
+      25,
+      4
+     ],
+     "id": "drink_h6_15",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      879,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      856,
+      265,
+      47,
+      4
+     ],
+     "id": "store_h6_4",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -2994,6 +4261,21 @@
       282,
       294
      ]
+    },
+    {
+     "sprite": "int8_d_b0",
+     "pos": [
+      203,
+      519
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_d_o0",
+     "pos": [
+      721,
+      425
+     ]
     }
    ],
    "fires": [
@@ -3002,56 +4284,37 @@
      406
     ]
    ],
-   "chest_main": "chest_h6_f0"
-  },
-  {
-   "id": "int8_d",
-   "house": 6,
-   "floors": 2,
-   "role": "far",
-   "variant": "far3",
-   "shell": "d",
-   "origin": [
-    11600,
-    400
+   "fire_sort": [
+    426
    ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
+   "wall_vis": {
+    "R": [
+     [
+      875,
+      408
+     ],
+     [
+      1032,
+      565
+     ]
+    ]
+   },
+   "back_y": 409,
+   "gallery_no": [
     [
-     297,
-     258
+     314,
+     366
     ],
     [
-     912,
-     258
+     525,
+     580
     ],
     [
-     912,
-     284
-    ],
-    [
-     297,
-     284
+     710,
+     813
     ]
    ],
-   "colliders": [],
-   "spawn": [
-    320,
-    272
-   ],
-   "stairs": [
-    303,
-    272
-   ],
-   "arrive": [
-    320,
-    272
-   ]
+   "chest_main": "chest_h6_f0"
   },
   {
    "id": "int8_c",
@@ -3071,6 +4334,80 @@
    "floor": 0,
    "draw": true,
    "walk": [
+    [
+     314,
+     248
+    ],
+    [
+     314,
+     284
+    ],
+    [
+     804,
+     284
+    ],
+    [
+     804,
+     266
+    ],
+    [
+     811,
+     266
+    ],
+    [
+     857,
+     506
+    ],
+    [
+     804,
+     506
+    ],
+    [
+     804,
+     400
+    ],
+    [
+     185,
+     400
+    ],
+    [
+     137,
+     550
+    ],
+    [
+     971,
+     550
+    ],
+    [
+     942,
+     506
+    ],
+    [
+     939,
+     506
+    ],
+    [
+     888,
+     266
+    ],
+    [
+     890,
+     266
+    ],
+    [
+     890,
+     246
+    ],
+    [
+     790,
+     246
+    ],
+    [
+     790,
+     248
+    ]
+   ],
+   "walk_ground": [
     [
      185,
      400
@@ -3094,6 +4431,24 @@
     [
      138,
      550
+    ]
+   ],
+   "gallery": [
+    [
+     314,
+     248
+    ],
+    [
+     804,
+     248
+    ],
+    [
+     804,
+     284
+    ],
+    [
+     314,
+     284
     ]
    ],
    "colliders": [
@@ -3120,90 +4475,6 @@
      516,
      17,
      12
-    ],
-    [
-     534,
-     468,
-     33,
-     14
-    ],
-    [
-     632,
-     416,
-     45,
-     14
-    ],
-    [
-     496,
-     402,
-     41,
-     14
-    ],
-    [
-     681,
-     468,
-     48,
-     14
-    ],
-    [
-     198,
-     521,
-     35,
-     12
-    ],
-    [
-     813,
-     417,
-     26,
-     13
-    ],
-    [
-     154,
-     468,
-     71,
-     14
-    ],
-    [
-     593,
-     490,
-     19,
-     9
-    ],
-    [
-     383,
-     435,
-     43,
-     12
-    ],
-    [
-     757,
-     470,
-     35,
-     12
-    ],
-    [
-     840,
-     470,
-     40,
-     12
-    ],
-    [
-     885,
-     481,
-     19,
-     9
-    ],
-    [
-     178,
-     429,
-     16,
-     14
-    ],
-    [
-     445,
-     402,
-     38,
-     14
     ]
    ],
    "door": [
@@ -3214,167 +4485,316 @@
     553,
     531
    ],
-   "stairs": [
-    894,
-    518
-   ],
-   "arrive": [
-    877,
-    525
+   "stairs_poly": [
+    [
+     858,
+     509
+    ],
+    [
+     939,
+     509
+    ],
+    [
+     886,
+     258
+    ],
+    [
+     810,
+     258
+    ]
    ],
    "props": [
     {
-     "sprite": "f_anvil_stump",
+     "sprite": "f_workbench_f",
+     "pos": [
+      241,
+      413
+     ],
+     "flip": false,
+     "act": "craft",
+     "base": "workbench",
+     "col": [
+      216,
+      399,
+      51,
+      14
+     ],
+     "id": "craft_h7_0"
+    },
+    {
+     "sprite": "f_wall_lantern_f",
+     "pos": [
+      489,
+      366
+     ],
+     "flip": false,
+     "act": "lamp",
+     "base": "wall_lantern",
+     "layer": "wall",
+     "id": "lamp_h7_1"
+    },
+    {
+     "sprite": "f_weapon_rack",
+     "pos": [
+      585,
+      402
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "sword_rack",
+     "col": [
+      566,
+      388,
+      38,
+      14
+     ],
+     "id": "look_h7_2"
+    },
+    {
+     "sprite": "f_sword_rack_f",
+     "pos": [
+      719,
+      402
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "sword_rack",
+     "col": [
+      700,
+      388,
+      39,
+      14
+     ],
+     "id": "look_h7_3"
+    },
+    {
+     "sprite": "f_bed_simple_d45",
+     "pos": [
+      278,
+      458
+     ],
+     "flip": true,
+     "act": "bed",
+     "base": "bed_simple",
+     "colpoly": [
+      [
+       328.2,
+       400.1
+      ],
+      [
+       284.9,
+       400.1
+      ],
+      [
+       227.0,
+       458.0
+      ],
+      [
+       270.4,
+       458.0
+      ]
+     ],
+     "id": "bed_h7_4"
+    },
+    {
+     "sprite": "f_chest_strong_d45",
+     "pos": [
+      185,
+      526
+     ],
+     "flip": true,
+     "act": "store",
+     "base": "chest_strong",
+     "colpoly": [
+      [
+       215.4,
+       491.6
+      ],
+      [
+       188.4,
+       491.6
+      ],
+      [
+       154.0,
+       526.0
+      ],
+      [
+       181.0,
+       526.0
+      ]
+     ],
+     "id": "chest_h7_f0"
+    },
+    {
+     "sprite": "f_anvil_stump_f",
      "pos": [
       550,
       482
      ],
      "flip": false,
      "act": "craft",
-     "id": "craft_h7_0"
-    },
-    {
-     "sprite": "f_workbench",
-     "pos": [
-      654,
-      430
+     "base": "anvil_stump",
+     "col": [
+      532,
+      468,
+      37,
+      14
      ],
-     "flip": false,
-     "act": "craft",
-     "id": "craft_h7_1"
+     "id": "craft_h7_6"
     },
     {
-     "sprite": "f_sword_rack",
+     "sprite": "f_stool_f",
      "pos": [
-      516,
-      416
-     ],
-     "flip": false,
-     "act": "look",
-     "id": "look_h7_2"
-    },
-    {
-     "sprite": "f_crates",
-     "pos": [
-      705,
-      482
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h7_0"
-    },
-    {
-     "sprite": "f_chest_strong",
-     "pos": [
-      215,
-      533
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "chest_h7_f0"
-    },
-    {
-     "sprite": "f_barrel",
-     "pos": [
-      826,
-      430
-     ],
-     "flip": false,
-     "act": "drink",
-     "id": "drink_h7_5"
-    },
-    {
-     "sprite": "f_bed_simple",
-     "pos": [
-      189,
-      482
-     ],
-     "flip": false,
-     "act": "bed",
-     "id": "bed_h7_6"
-    },
-    {
-     "sprite": "f_stool",
-     "pos": [
-      602,
-      499
+      593,
+      507
      ],
      "flip": false,
      "act": "sit",
+     "base": "stool",
+     "col": [
+      584,
+      498,
+      18,
+      9
+     ],
      "id": "sit_h7_7"
     },
     {
      "sprite": "f_log_pile",
      "pos": [
-      404,
-      447
+      378,
+      469
      ],
      "flip": false,
      "act": "wood",
+     "col": [
+      357,
+      457,
+      43,
+      12
+     ],
      "id": "wood_h7_8"
     },
     {
      "sprite": "f_brazier",
      "pos": [
-      774,
+      654,
       482
      ],
      "flip": false,
      "act": "fire",
+     "col": [
+      637,
+      470,
+      35,
+      12
+     ],
      "id": "fire_h7_9"
     },
     {
-     "sprite": "f_banner",
+     "sprite": "f_barrel_f",
      "pos": [
-      550,
-      378
+      789,
+      449
      ],
      "flip": false,
-     "act": "look",
-     "layer": "wall",
-     "id": "look_h7_10"
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      777,
+      436,
+      25,
+      13
+     ],
+     "id": "drink_h7_10"
     },
     {
-     "sprite": "f_table_small",
+     "sprite": "f_crates_f",
      "pos": [
-      860,
-      482
+      740,
+      516
      ],
      "flip": false,
-     "act": "table",
-     "id": "table_h7_11"
+     "act": "store",
+     "base": "crates",
+     "col": [
+      717,
+      502,
+      47,
+      14
+     ],
+     "id": "store_h7_0"
     },
     {
-     "sprite": "f_stool",
+     "sprite": "f_barrel_f",
      "pos": [
-      894,
-      490
+      413,
+      258
      ],
      "flip": false,
-     "act": "sit",
-     "id": "sit_h7_12"
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      401,
+      254,
+      25,
+      4
+     ],
+     "id": "drink_h7_12",
+     "floor": 1
     },
     {
-     "sprite": "f_weapon_rack_side",
+     "sprite": "f_chest_iron_f",
      "pos": [
-      186,
-      443
+      460,
+      256
      ],
      "flip": false,
-     "act": "look",
-     "base": "sword_rack",
-     "id": "look_h7_13"
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      441,
+      252,
+      38,
+      4
+     ],
+     "id": "store_h7_1",
+     "floor": 1
     },
     {
-     "sprite": "f_weapon_rack",
+     "sprite": "f_plant",
      "pos": [
-      464,
-      416
+      578,
+      250
      ],
      "flip": false,
-     "act": "look",
-     "base": "sword_rack",
-     "id": "look_h7_14"
+     "act": "plant",
+     "col": [
+      564,
+      246,
+      28,
+      4
+     ],
+     "id": "plant_h7_14",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      722,
+      259
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      699,
+      255,
+      47,
+      4
+     ],
+     "id": "store_h7_2",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -3412,6 +4832,21 @@
       131,
       368
      ]
+    },
+    {
+     "sprite": "int8_c_b0",
+     "pos": [
+      803,
+      509
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_c_o0",
+     "pos": [
+      296,
+      432
+     ]
     }
    ],
    "fires": [
@@ -3420,56 +4855,41 @@
      384
     ]
    ],
-   "chest_main": "chest_h7_f0"
-  },
-  {
-   "id": "int8_c",
-   "house": 7,
-   "floors": 2,
-   "role": "smith",
-   "variant": "far2",
-   "shell": "c",
-   "origin": [
-    13000,
-    400
+   "fire_sort": [
+    433
    ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
+   "wall_vis": {
+    "L": [
+     [
+      284,
+      404
+     ],
+     [
+      138,
+      542
+     ]
+    ]
+   },
+   "back_y": 400,
+   "gallery_no": [
     [
-     314,
-     248
+     327,
+     396
     ],
     [
-     804,
-     248
+     512,
+     555
     ],
     [
-     804,
-     262
+     602,
+     662
     ],
     [
-     314,
-     262
+     757,
+     787
     ]
    ],
-   "colliders": [],
-   "spawn": [
-    774,
-    256
-   ],
-   "stairs": [
-    796,
-    258
-   ],
-   "arrive": [
-    774,
-    256
-   ]
+   "chest_main": "chest_h7_f0"
   },
   {
    "id": "int8_d",
@@ -3489,6 +4909,84 @@
    "floor": 0,
    "draw": true,
    "walk": [
+    [
+     304,
+     286
+    ],
+    [
+     304,
+     284
+    ],
+    [
+     912,
+     284
+    ],
+    [
+     912,
+     258
+    ],
+    [
+     304,
+     258
+    ],
+    [
+     304,
+     256
+    ],
+    [
+     192,
+     256
+    ],
+    [
+     192,
+     256
+    ],
+    [
+     202,
+     260
+    ],
+    [
+     198,
+     260
+    ],
+    [
+     119,
+     518
+    ],
+    [
+     108,
+     518
+    ],
+    [
+     81,
+     560
+    ],
+    [
+     1029,
+     560
+    ],
+    [
+     894,
+     408
+    ],
+    [
+     292,
+     408
+    ],
+    [
+     292,
+     518
+    ],
+    [
+     214,
+     518
+    ],
+    [
+     277,
+     286
+    ]
+   ],
+   "walk_ground": [
     [
      292,
      409
@@ -3514,6 +5012,24 @@
      518
     ]
    ],
+   "gallery": [
+    [
+     297,
+     258
+    ],
+    [
+     912,
+     258
+    ],
+    [
+     912,
+     284
+    ],
+    [
+     297,
+     284
+    ]
+   ],
    "colliders": [
     [
      722,
@@ -3532,84 +5048,6 @@
      451,
      18,
      12
-    ],
-    [
-     341,
-     468,
-     41,
-     14
-    ],
-    [
-     313,
-     416,
-     54,
-     14
-    ],
-    [
-     603,
-     407,
-     32,
-     14
-    ],
-    [
-     659,
-     404,
-     40,
-     14
-    ],
-    [
-     845,
-     418,
-     35,
-     12
-    ],
-    [
-     856,
-     447,
-     27,
-     11
-    ],
-    [
-     525,
-     474,
-     51,
-     13
-    ],
-    [
-     534,
-     498,
-     33,
-     11
-    ],
-    [
-     875,
-     493,
-     74,
-     14
-    ],
-    [
-     462,
-     402,
-     40,
-     14
-    ],
-    [
-     297,
-     511,
-     26,
-     14
-    ],
-    [
-     755,
-     456,
-     38,
-     14
-    ],
-    [
-     891,
-     433,
-     28,
-     14
     ]
    ],
    "door": [
@@ -3620,179 +5058,430 @@
     550,
     531
    ],
-   "stairs": [
-    172,
-    528
-   ],
-   "arrive": [
-    194,
-    533
+   "stairs_poly": [
+    [
+     119,
+     519
+    ],
+    [
+     213,
+     519
+    ],
+    [
+     284,
+     260
+    ],
+    [
+     198,
+     260
+    ]
    ],
    "props": [
     {
-     "sprite": "f_spinning_wheel",
+     "sprite": "f_candelabra_f",
      "pos": [
-      361,
-      482
+      430,
+      412
      ],
      "flip": false,
-     "act": "craft",
-     "id": "craft_h8_0"
-    },
-    {
-     "sprite": "f_folding_screen",
-     "pos": [
-      340,
-      430
+     "act": "lamp",
+     "base": "candelabra",
+     "col": [
+      419,
+      398,
+      23,
+      14
      ],
-     "flip": false,
-     "act": "look",
-     "id": "look_h8_1"
+     "id": "lamp_h8_0"
     },
     {
-     "sprite": "f_mirror_stand",
+     "sprite": "f_mirror_stand_f",
      "pos": [
-      619,
-      421
+      546,
+      412
      ],
      "flip": false,
      "act": "mirror",
-     "id": "mirror_h8_2"
+     "base": "mirror_stand",
+     "col": [
+      530,
+      398,
+      33,
+      14
+     ],
+     "id": "mirror_h8_1"
     },
     {
-     "sprite": "f_dresser",
+     "sprite": "f_trunk_f",
      "pos": [
-      679,
-      418
+      593,
+      417
      ],
      "flip": false,
      "act": "store",
-     "id": "store_h8_0"
-    },
-    {
-     "sprite": "f_chest_iron",
-     "pos": [
-      862,
-      430
+     "base": "trunk",
+     "col": [
+      575,
+      406,
+      37,
+      11
      ],
-     "flip": false,
-     "act": "store",
      "id": "chest_h8_f0"
     },
     {
-     "sprite": "f_laundry",
+     "sprite": "f_dresser_f",
      "pos": [
-      869,
-      458
-     ],
-     "flip": false,
-     "act": "wash",
-     "id": "wash_h8_5"
-    },
-    {
-     "sprite": "f_table_long",
-     "pos": [
-      550,
-      487
-     ],
-     "flip": false,
-     "act": "table",
-     "id": "table_h8_6"
-    },
-    {
-     "sprite": "f_bench",
-     "pos": [
-      550,
-      509
-     ],
-     "flip": false,
-     "act": "sit",
-     "id": "sit_h8_7"
-    },
-    {
-     "sprite": "f_bed_red",
-     "pos": [
-      912,
-      507
-     ],
-     "flip": false,
-     "act": "bed",
-     "id": "bed_h8_8"
-    },
-    {
-     "sprite": "f_bookshelf",
-     "pos": [
-      482,
-      416
-     ],
-     "flip": false,
-     "act": "read",
-     "id": "read_h8_9"
-    },
-    {
-     "sprite": "f_rug_persian",
-     "pos": [
-      774,
-      482
-     ],
-     "flip": false,
-     "act": "rug",
-     "layer": "rug",
-     "id": "rug_h8_10"
-    },
-    {
-     "sprite": "f_quilt_wall",
-     "pos": [
-      550,
-      378
-     ],
-     "flip": false,
-     "act": "look",
-     "layer": "wall",
-     "id": "look_h8_11"
-    },
-    {
-     "sprite": "f_coat_rack",
-     "pos": [
-      310,
-      525
-     ],
-     "flip": false,
-     "act": "look",
-     "id": "look_h8_12"
-    },
-    {
-     "sprite": "f_armchair",
-     "pos": [
-      774,
-      470
-     ],
-     "flip": false,
-     "act": "sit",
-     "id": "sit_h8_13"
-    },
-    {
-     "sprite": "f_wardrobe_side",
-     "pos": [
-      905,
-      447
+      654,
+      421
      ],
      "flip": false,
      "act": "store",
-     "base": "wardrobe",
-     "id": "store_h8_1"
+     "base": "dresser",
+     "col": [
+      630,
+      407,
+      48,
+      14
+     ],
+     "id": "store_h8_0"
     },
     {
-     "sprite": "f_curtains_wr",
+     "sprite": "f_curtains_f",
      "pos": [
-      1001,
-      456
+      655,
+      361
      ],
      "flip": false,
      "act": "look",
      "base": "curtains",
      "layer": "wall",
-     "id": "look_h8_15"
+     "id": "look_h8_4"
+    },
+    {
+     "sprite": "f_bookshelf_f",
+     "pos": [
+      867,
+      415
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      849,
+      401,
+      37,
+      14
+     ],
+     "id": "read_h8_5"
+    },
+    {
+     "sprite": "f_wardrobe_white_d45",
+     "pos": [
+      907,
+      481
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "wardrobe_white",
+     "colpoly": [
+      [
+       867.8,
+       434.5
+      ],
+      [
+       900.5,
+       434.5
+      ],
+      [
+       947.0,
+       481.0
+      ],
+      [
+       914.3,
+       481.0
+      ]
+     ],
+     "id": "store_h8_1"
+    },
+    {
+     "sprite": "f_bed_red_d45",
+     "pos": [
+      958,
+      547
+     ],
+     "flip": false,
+     "act": "bed",
+     "base": "bed_red",
+     "colpoly": [
+      [
+       903.3,
+       484.3
+      ],
+      [
+       950.8,
+       484.3
+      ],
+      [
+       1013.5,
+       547.0
+      ],
+      [
+       966.0,
+       547.0
+      ]
+     ],
+     "id": "bed_h8_7"
+    },
+    {
+     "sprite": "f_painting_wr",
+     "pos": [
+      968,
+      409
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "painting",
+     "layer": "wall",
+     "id": "look_h8_8"
+    },
+    {
+     "sprite": "f_spinning_wheel",
+     "pos": [
+      370,
+      482
+     ],
+     "flip": false,
+     "act": "craft",
+     "col": [
+      350,
+      468,
+      41,
+      14
+     ],
+     "id": "craft_h8_9"
+    },
+    {
+     "sprite": "f_folding_screen_f",
+     "pos": [
+      327,
+      525
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "folding_screen",
+     "col": [
+      300,
+      511,
+      55,
+      14
+     ],
+     "id": "look_h8_10"
+    },
+    {
+     "sprite": "f_rug_persian_f",
+     "pos": [
+      559,
+      516
+     ],
+     "flip": false,
+     "act": "rug",
+     "base": "rug_persian",
+     "layer": "rug",
+     "id": "rug_h8_11"
+    },
+    {
+     "sprite": "f_table_long_f",
+     "pos": [
+      559,
+      487
+     ],
+     "flip": false,
+     "act": "table",
+     "base": "table_long",
+     "col": [
+      534,
+      474,
+      50,
+      13
+     ],
+     "id": "table_h8_12"
+    },
+    {
+     "sprite": "f_chair_r",
+     "pos": [
+      516,
+      488
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "r",
+     "col": [
+      506,
+      474,
+      21,
+      14
+     ],
+     "id": "sit_h8_13"
+    },
+    {
+     "sprite": "f_chair_l",
+     "pos": [
+      602,
+      488
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "l",
+     "col": [
+      592,
+      474,
+      21,
+      14
+     ],
+     "id": "sit_h8_14"
+    },
+    {
+     "sprite": "f_armchair_cream_l",
+     "pos": [
+      851,
+      482
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "armchair",
+     "face": "l",
+     "col": [
+      837,
+      468,
+      28,
+      14
+     ],
+     "id": "sit_h8_15"
+    },
+    {
+     "sprite": "f_coat_rack",
+     "pos": [
+      447,
+      550
+     ],
+     "flip": false,
+     "act": "look",
+     "col": [
+      434,
+      536,
+      26,
+      14
+     ],
+     "id": "look_h8_16"
+    },
+    {
+     "sprite": "f_bookshelf_f",
+     "pos": [
+      404,
+      263
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      386,
+      259,
+      37,
+      4
+     ],
+     "id": "read_h8_17",
+     "floor": 1
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      469,
+      267
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      450,
+      263,
+      38,
+      4
+     ],
+     "id": "store_h8_2",
+     "floor": 1
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      602,
+      261
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      588,
+      257,
+      28,
+      4
+     ],
+     "id": "plant_h8_19",
+     "floor": 1
+    },
+    {
+     "sprite": "f_dresser_f",
+     "pos": [
+      658,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "dresser",
+     "col": [
+      634,
+      265,
+      48,
+      4
+     ],
+     "id": "store_h8_3",
+     "floor": 1
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      832,
+      268
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      820,
+      264,
+      25,
+      4
+     ],
+     "id": "drink_h8_21",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      879,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      856,
+      265,
+      47,
+      4
+     ],
+     "id": "store_h8_4",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -3816,6 +5505,21 @@
       282,
       294
      ]
+    },
+    {
+     "sprite": "int8_d_b0",
+     "pos": [
+      203,
+      519
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_d_o0",
+     "pos": [
+      721,
+      425
+     ]
     }
    ],
    "fires": [
@@ -3824,56 +5528,37 @@
      406
     ]
    ],
-   "chest_main": "chest_h8_f0"
-  },
-  {
-   "id": "int8_d",
-   "house": 8,
-   "floors": 2,
-   "role": "tailor",
-   "variant": "plain2",
-   "shell": "d",
-   "origin": [
-    14400,
-    400
+   "fire_sort": [
+    426
    ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
+   "wall_vis": {
+    "R": [
+     [
+      875,
+      408
+     ],
+     [
+      1032,
+      565
+     ]
+    ]
+   },
+   "back_y": 409,
+   "gallery_no": [
     [
-     297,
-     258
+     314,
+     366
     ],
     [
-     912,
-     258
+     525,
+     580
     ],
     [
-     912,
-     284
-    ],
-    [
-     297,
-     284
+     710,
+     813
     ]
    ],
-   "colliders": [],
-   "spawn": [
-    320,
-    272
-   ],
-   "stairs": [
-    303,
-    272
-   ],
-   "arrive": [
-    320,
-    272
-   ]
+   "chest_main": "chest_h8_f0"
   },
   {
    "id": "int8_a",
@@ -3893,6 +5578,80 @@
    "floor": 0,
    "draw": true,
    "walk": [
+    [
+     304,
+     286
+    ],
+    [
+     304,
+     284
+    ],
+    [
+     934,
+     284
+    ],
+    [
+     934,
+     258
+    ],
+    [
+     304,
+     258
+    ],
+    [
+     304,
+     256
+    ],
+    [
+     201,
+     256
+    ],
+    [
+     209,
+     260
+    ],
+    [
+     208,
+     260
+    ],
+    [
+     148,
+     506
+    ],
+    [
+     138,
+     506
+    ],
+    [
+     104,
+     550
+    ],
+    [
+     1003,
+     550
+    ],
+    [
+     860,
+     404
+    ],
+    [
+     284,
+     404
+    ],
+    [
+     284,
+     506
+    ],
+    [
+     231,
+     506
+    ],
+    [
+     274,
+     286
+    ]
+   ],
+   "walk_ground": [
     [
      284,
      404
@@ -3916,6 +5675,24 @@
     [
      284,
      506
+    ]
+   ],
+   "gallery": [
+    [
+     297,
+     258
+    ],
+    [
+     933,
+     258
+    ],
+    [
+     933,
+     284
+    ],
+    [
+     297,
+     284
     ]
    ],
    "colliders": [
@@ -3942,84 +5719,6 @@
      449,
      18,
      12
-    ],
-    [
-     894,
-     502,
-     71,
-     14
-    ],
-    [
-     746,
-     468,
-     56,
-     14
-    ],
-    [
-     582,
-     478,
-     40,
-     12
-    ],
-    [
-     553,
-     480,
-     21,
-     14
-    ],
-    [
-     271,
-     520,
-     26,
-     13
-    ],
-    [
-     458,
-     416,
-     48,
-     14
-    ],
-    [
-     582,
-     404,
-     40,
-     14
-    ],
-    [
-     843,
-     418,
-     35,
-     12
-    ],
-    [
-     271,
-     436,
-     27,
-     11
-    ],
-    [
-     672,
-     419,
-     33,
-     11
-    ],
-    [
-     866,
-     433,
-     27,
-     14
-    ],
-    [
-     386,
-     503,
-     36,
-     13
-    ],
-    [
-     631,
-     480,
-     21,
-     14
     ]
    ],
    "door": [
@@ -4030,184 +5729,354 @@
     553,
     526
    ],
-   "stairs": [
-    185,
-    516
-   ],
-   "arrive": [
-    206,
-    520
+   "stairs_poly": [
+    [
+     148,
+     509
+    ],
+    [
+     230,
+     509
+    ],
+    [
+     279,
+     260
+    ],
+    [
+     208,
+     260
+    ]
    ],
    "props": [
     {
-     "sprite": "f_bed_simple",
+     "sprite": "f_crates_f",
      "pos": [
-      929,
-      516
-     ],
-     "flip": false,
-     "act": "bed",
-     "id": "bed_h9_0"
-    },
-    {
-     "sprite": "f_hammock",
-     "pos": [
-      774,
-      482
-     ],
-     "flip": false,
-     "act": "bed",
-     "id": "bed_h9_1"
-    },
-    {
-     "sprite": "f_table_small",
-     "pos": [
-      602,
-      490
-     ],
-     "flip": false,
-     "act": "table",
-     "id": "table_h9_2"
-    },
-    {
-     "sprite": "f_chair_r",
-     "pos": [
-      563,
-      494
-     ],
-     "flip": false,
-     "act": "sit",
-     "base": "chair",
-     "face": "r",
-     "id": "sit_h9_3"
-    },
-    {
-     "sprite": "f_barrel",
-     "pos": [
-      284,
-      533
-     ],
-     "flip": false,
-     "act": "drink",
-     "id": "drink_h9_4"
-    },
-    {
-     "sprite": "f_crates",
-     "pos": [
-      482,
-      430
+      494,
+      415
      ],
      "flip": false,
      "act": "store",
+     "base": "crates",
+     "col": [
+      471,
+      401,
+      47,
+      14
+     ],
      "id": "store_h9_0"
     },
     {
-     "sprite": "f_dish_rack",
+     "sprite": "f_wall_lantern_f",
      "pos": [
-      602,
-      418
-     ],
-     "flip": false,
-     "act": "look",
-     "id": "look_h9_6"
-    },
-    {
-     "sprite": "f_chest_iron",
-     "pos": [
-      860,
-      430
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "chest_h9_f0"
-    },
-    {
-     "sprite": "f_laundry",
-     "pos": [
-      284,
-      447
-     ],
-     "flip": false,
-     "act": "wash",
-     "id": "wash_h9_8"
-    },
-    {
-     "sprite": "f_rug_small",
-     "pos": [
-      430,
-      516
-     ],
-     "flip": false,
-     "act": "rug",
-     "layer": "rug",
-     "id": "rug_h9_9"
-    },
-    {
-     "sprite": "f_trunk",
-     "pos": [
-      688,
-      430
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h9_1"
-    },
-    {
-     "sprite": "f_wall_lantern",
-     "pos": [
-      550,
-      370
-     ],
-     "flip": false,
-     "act": "lamp",
-     "layer": "wall",
-     "id": "lamp_h9_11"
-    },
-    {
-     "sprite": "f_chest_side",
-     "pos": [
-      879,
-      447
-     ],
-     "flip": false,
-     "act": "store",
-     "base": "chest_iron",
-     "id": "store_h9_2"
-    },
-    {
-     "sprite": "f_sconce_wr",
-     "pos": [
-      972,
-      439
+      494,
+      357
      ],
      "flip": false,
      "act": "lamp",
      "base": "wall_lantern",
      "layer": "wall",
-     "id": "lamp_h9_13"
+     "id": "lamp_h9_1"
     },
     {
-     "sprite": "f_barrel_lying",
+     "sprite": "f_trunk_f",
      "pos": [
-      404,
-      516
+      593,
+      412
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "trunk",
+     "col": [
+      575,
+      401,
+      37,
+      11
+     ],
+     "id": "store_h9_1"
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      731,
+      413
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      712,
+      401,
+      38,
+      12
+     ],
+     "id": "chest_h9_f0"
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      821,
+      415
      ],
      "flip": false,
      "act": "drink",
-     "base": "wine_barrel",
-     "id": "drink_h9_14"
+     "base": "barrel",
+     "col": [
+      809,
+      402,
+      25,
+      13
+     ],
+     "id": "drink_h9_4"
+    },
+    {
+     "sprite": "f_bed_simple_d45",
+     "pos": [
+      897,
+      487
+     ],
+     "flip": false,
+     "act": "bed",
+     "base": "bed_simple",
+     "colpoly": [
+      [
+       846.8,
+       429.1
+      ],
+      [
+       890.1,
+       429.1
+      ],
+      [
+       948.0,
+       487.0
+      ],
+      [
+       904.6,
+       487.0
+      ]
+     ],
+     "id": "bed_h9_5"
+    },
+    {
+     "sprite": "f_hammock_f",
+     "pos": [
+      731,
+      525
+     ],
+     "flip": false,
+     "act": "bed",
+     "base": "hammock",
+     "col": [
+      692,
+      511,
+      78,
+      14
+     ],
+     "id": "bed_h9_6"
+    },
+    {
+     "sprite": "f_table_round_f",
+     "pos": [
+      602,
+      494
+     ],
+     "flip": false,
+     "act": "table",
+     "base": "table_round",
+     "col": [
+      583,
+      482,
+      38,
+      12
+     ],
+     "id": "table_h9_7"
+    },
+    {
+     "sprite": "f_chair_r",
+     "pos": [
+      566,
+      496
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "r",
+     "col": [
+      556,
+      482,
+      21,
+      14
+     ],
+     "id": "sit_h9_8"
     },
     {
      "sprite": "f_chair_l",
      "pos": [
-      641,
-      494
+      638,
+      496
      ],
      "flip": false,
      "act": "sit",
      "base": "chair",
      "face": "l",
-     "id": "sit_h9_15"
+     "col": [
+      628,
+      482,
+      21,
+      14
+     ],
+     "id": "sit_h9_9"
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      310,
+      447
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      298,
+      434,
+      25,
+      13
+     ],
+     "id": "drink_h9_10"
+    },
+    {
+     "sprite": "f_rug_small",
+     "pos": [
+      447,
+      525
+     ],
+     "flip": false,
+     "act": "rug",
+     "layer": "rug",
+     "id": "rug_h9_11"
+    },
+    {
+     "sprite": "f_laundry",
+     "pos": [
+      310,
+      529
+     ],
+     "flip": false,
+     "act": "wash",
+     "col": [
+      297,
+      518,
+      27,
+      11
+     ],
+     "id": "wash_h9_12"
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      464,
+      267
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      445,
+      263,
+      38,
+      4
+     ],
+     "id": "store_h9_2",
+     "floor": 1
+    },
+    {
+     "sprite": "f_bookshelf_f",
+     "pos": [
+      559,
+      263
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      541,
+      259,
+      37,
+      4
+     ],
+     "id": "read_h9_14",
+     "floor": 1
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      612,
+      261
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      598,
+      257,
+      28,
+      4
+     ],
+     "id": "plant_h9_15",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      731,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      708,
+      265,
+      47,
+      4
+     ],
+     "id": "store_h9_3",
+     "floor": 1
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      847,
+      268
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      835,
+      264,
+      25,
+      4
+     ],
+     "id": "drink_h9_17",
+     "floor": 1
+    },
+    {
+     "sprite": "f_dresser_f",
+     "pos": [
+      894,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "dresser",
+     "col": [
+      870,
+      265,
+      48,
+      4
+     ],
+     "id": "store_h9_4",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -4238,6 +6107,21 @@
       268,
       320
      ]
+    },
+    {
+     "sprite": "int8_a_b0",
+     "pos": [
+      217,
+      509
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_a_o0",
+     "pos": [
+      342,
+      418
+     ]
     }
    ],
    "fires": [
@@ -4246,56 +6130,41 @@
      409
     ]
    ],
-   "chest_main": "chest_h9_f0"
-  },
-  {
-   "id": "int8_a",
-   "house": 9,
-   "floors": 2,
-   "role": "fisher",
-   "variant": "far1",
-   "shell": "a",
-   "origin": [
-    15800,
-    400
+   "fire_sort": [
+    419
    ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
+   "wall_vis": {
+    "R": [
+     [
+      860,
+      400
+     ],
+     [
+      1004,
+      542
+     ]
+    ]
+   },
+   "back_y": 404,
+   "gallery_no": [
     [
-     297,
-     258
+     318,
+     370
     ],
     [
-     933,
-     258
+     490,
+     533
     ],
     [
-     933,
-     284
+     636,
+     688
     ],
     [
-     297,
-     284
+     774,
+     826
     ]
    ],
-   "colliders": [],
-   "spawn": [
-    318,
-    272
-   ],
-   "stairs": [
-    303,
-    272
-   ],
-   "arrive": [
-    318,
-    272
-   ]
+   "chest_main": "chest_h9_f0"
   },
   {
    "id": "int8_e",
@@ -4315,6 +6184,84 @@
    "floor": 0,
    "draw": true,
    "walk": [
+    [
+     268,
+     286
+    ],
+    [
+     268,
+     284
+    ],
+    [
+     818,
+     284
+    ],
+    [
+     818,
+     258
+    ],
+    [
+     268,
+     258
+    ],
+    [
+     268,
+     256
+    ],
+    [
+     177,
+     256
+    ],
+    [
+     177,
+     256
+    ],
+    [
+     187,
+     260
+    ],
+    [
+     184,
+     260
+    ],
+    [
+     136,
+     504
+    ],
+    [
+     129,
+     504
+    ],
+    [
+     94,
+     542
+    ],
+    [
+     1011,
+     542
+    ],
+    [
+     869,
+     402
+    ],
+    [
+     258,
+     402
+    ],
+    [
+     258,
+     504
+    ],
+    [
+     218,
+     504
+    ],
+    [
+     256,
+     286
+    ]
+   ],
+   "walk_ground": [
     [
      258,
      402
@@ -4338,6 +6285,24 @@
     [
      258,
      504
+    ]
+   ],
+   "gallery": [
+    [
+     262,
+     258
+    ],
+    [
+     817,
+     258
+    ],
+    [
+     817,
+     284
+    ],
+    [
+     262,
+     284
     ]
    ],
    "colliders": [
@@ -4370,78 +6335,6 @@
      489,
      18,
      12
-    ],
-    [
-     384,
-     395,
-     41,
-     14
-    ],
-    [
-     701,
-     407,
-     26,
-     14
-    ],
-    [
-     583,
-     468,
-     38,
-     14
-    ],
-    [
-     531,
-     506,
-     38,
-     10
-    ],
-    [
-     920,
-     502,
-     71,
-     14
-    ],
-    [
-     809,
-     506,
-     35,
-     12
-    ],
-    [
-     839,
-     435,
-     43,
-     12
-    ],
-    [
-     733,
-     433,
-     48,
-     14
-    ],
-    [
-     371,
-     505,
-     33,
-     11
-    ],
-    [
-     891,
-     433,
-     16,
-     14
-    ],
-    [
-     497,
-     499,
-     21,
-     14
-    ],
-    [
-     639,
-     395,
-     30,
-     14
     ]
    ],
    "door": [
@@ -4452,172 +6345,320 @@
     553,
     528
    ],
-   "stairs": [
-    185,
-    514
-   ],
-   "arrive": [
-    206,
-    519
+   "stairs_poly": [
+    [
+     136,
+     506
+    ],
+    [
+     217,
+     506
+    ],
+    [
+     260,
+     260
+    ],
+    [
+     184,
+     260
+    ]
    ],
    "props": [
     {
-     "sprite": "f_bear_rug",
+     "sprite": "f_sword_rack_f",
      "pos": [
-      550,
-      499
-     ],
-     "flip": false,
-     "act": "rug",
-     "layer": "rug",
-     "id": "rug_h10_0"
-    },
-    {
-     "sprite": "f_sword_rack",
-     "pos": [
-      404,
-      409
-     ],
-     "flip": false,
-     "act": "look",
-     "id": "look_h10_1"
-    },
-    {
-     "sprite": "f_coat_rack",
-     "pos": [
-      714,
-      421
-     ],
-     "flip": false,
-     "act": "look",
-     "id": "look_h10_2"
-    },
-    {
-     "sprite": "f_armchair",
-     "pos": [
-      602,
-      482
-     ],
-     "flip": false,
-     "act": "sit",
-     "id": "sit_h10_3"
-    },
-    {
-     "sprite": "f_table_low",
-     "pos": [
-      550,
-      516
-     ],
-     "flip": false,
-     "act": "table",
-     "id": "table_h10_4"
-    },
-    {
-     "sprite": "f_bed_simple",
-     "pos": [
-      955,
-      516
-     ],
-     "flip": false,
-     "act": "bed",
-     "id": "bed_h10_5"
-    },
-    {
-     "sprite": "f_chest_iron",
-     "pos": [
-      826,
-      518
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "chest_h10_f0"
-    },
-    {
-     "sprite": "f_log_pile",
-     "pos": [
-      860,
-      447
-     ],
-     "flip": false,
-     "act": "wood",
-     "id": "wood_h10_7"
-    },
-    {
-     "sprite": "f_crates",
-     "pos": [
-      757,
-      447
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h10_0"
-    },
-    {
-     "sprite": "f_bench",
-     "pos": [
-      387,
-      516
-     ],
-     "flip": false,
-     "act": "sit",
-     "id": "sit_h10_9"
-    },
-    {
-     "sprite": "f_banner",
-     "pos": [
-      550,
-      370
-     ],
-     "flip": false,
-     "act": "look",
-     "layer": "wall",
-     "id": "look_h10_10"
-    },
-    {
-     "sprite": "f_weapon_rack_side",
-     "pos": [
-      899,
-      447
+      416,
+      405
      ],
      "flip": false,
      "act": "look",
      "base": "sword_rack",
-     "id": "look_h10_11"
+     "col": [
+      397,
+      391,
+      39,
+      14
+     ],
+     "id": "look_h10_0"
+    },
+    {
+     "sprite": "f_weapon_rack",
+     "pos": [
+      488,
+      405
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "sword_rack",
+     "col": [
+      469,
+      391,
+      38,
+      14
+     ],
+     "id": "look_h10_1"
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      611,
+      411
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      592,
+      399,
+      38,
+      12
+     ],
+     "id": "chest_h10_f0"
+    },
+    {
+     "sprite": "f_bed_simple_d45",
+     "pos": [
+      920,
+      490
+     ],
+     "flip": false,
+     "act": "bed",
+     "base": "bed_simple",
+     "colpoly": [
+      [
+       869.8,
+       432.1
+      ],
+      [
+       913.1,
+       432.1
+      ],
+      [
+       971.0,
+       490.0
+      ],
+      [
+       927.6,
+       490.0
+      ]
+     ],
+     "id": "bed_h10_3"
     },
     {
      "sprite": "f_banner_wr",
      "pos": [
-      987,
-      439
+      918,
+      370
      ],
      "flip": false,
      "act": "look",
      "base": "banner",
      "layer": "wall",
-     "id": "look_h10_12"
+     "id": "look_h10_4"
+    },
+    {
+     "sprite": "f_bear_rug_f",
+     "pos": [
+      550,
+      503
+     ],
+     "flip": false,
+     "act": "rug",
+     "base": "bear_rug",
+     "layer": "rug",
+     "id": "rug_h10_5"
+    },
+    {
+     "sprite": "f_armchair_cream_l",
+     "pos": [
+      619,
+      482
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "armchair",
+     "face": "l",
+     "col": [
+      605,
+      468,
+      28,
+      14
+     ],
+     "id": "sit_h10_6"
+    },
+    {
+     "sprite": "f_log_pile",
+     "pos": [
+      774,
+      447
+     ],
+     "flip": false,
+     "act": "wood",
+     "col": [
+      753,
+      435,
+      43,
+      12
+     ],
+     "id": "wood_h10_7"
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      301,
+      464
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      278,
+      450,
+      47,
+      14
+     ],
+     "id": "store_h10_0"
+    },
+    {
+     "sprite": "f_table_round_f",
+     "pos": [
+      404,
+      507
+     ],
+     "flip": false,
+     "act": "table",
+     "base": "table_round",
+     "col": [
+      385,
+      495,
+      38,
+      12
+     ],
+     "id": "table_h10_9"
     },
     {
      "sprite": "f_chair_r",
      "pos": [
-      507,
-      513
+      368,
+      509
      ],
      "flip": false,
      "act": "sit",
      "base": "chair",
      "face": "r",
-     "id": "sit_h10_13"
+     "col": [
+      358,
+      495,
+      21,
+      14
+     ],
+     "id": "sit_h10_10"
+    },
+    {
+     "sprite": "f_chair_l",
+     "pos": [
+      440,
+      509
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "l",
+     "col": [
+      430,
+      495,
+      21,
+      14
+     ],
+     "id": "sit_h10_11"
     },
     {
      "sprite": "f_keg",
      "pos": [
-      654,
-      409
+      740,
+      516
      ],
      "flip": false,
      "act": "drink",
      "base": "barrel",
-     "id": "drink_h10_14"
+     "col": [
+      725,
+      502,
+      30,
+      14
+     ],
+     "id": "drink_h10_12"
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      400,
+      261
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      386,
+      257,
+      28,
+      4
+     ],
+     "id": "plant_h10_13",
+     "floor": 1
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      482,
+      267
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      463,
+      263,
+      38,
+      4
+     ],
+     "id": "store_h10_1",
+     "floor": 1
+    },
+    {
+     "sprite": "f_bookshelf_f",
+     "pos": [
+      606,
+      263
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      588,
+      259,
+      37,
+      4
+     ],
+     "id": "read_h10_15",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      666,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      643,
+      265,
+      47,
+      4
+     ],
+     "id": "store_h10_2",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -4655,6 +6696,28 @@
       815,
       368
      ]
+    },
+    {
+     "sprite": "int8_e_b0",
+     "pos": [
+      203,
+      506
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_e_o0",
+     "pos": [
+      299,
+      415
+     ]
+    },
+    {
+     "sprite": "int8_e_o1",
+     "pos": [
+      757,
+      415
+     ]
     }
    ],
    "fires": [
@@ -4665,61 +6728,55 @@
     [
      802,
      394
+    ]
+   ],
+   "fire_sort": [
+    416,
+    416
+   ],
+   "wall_vis": {
+    "R": [
+     [
+      899,
+      411
+     ],
+     [
+      1010,
+      533
+     ]
+    ]
+   },
+   "back_y": 402,
+   "gallery_no": [
+    [
+     267,
+     310
+    ],
+    [
+     322,
+     374
+    ],
+    [
+     426,
+     447
+    ],
+    [
+     516,
+     576
+    ],
+    [
+     701,
+     748
+    ],
+    [
+     770,
+     813
     ]
    ],
    "chest_main": "chest_h10_f0"
   },
   {
    "id": "int8_e",
-   "house": 10,
-   "floors": 2,
-   "role": "hunter",
-   "variant": "far3",
-   "shell": "e",
-   "origin": [
-    17200,
-    400
-   ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
-    [
-     262,
-     258
-    ],
-    [
-     817,
-     258
-    ],
-    [
-     817,
-     284
-    ],
-    [
-     262,
-     284
-    ]
-   ],
-   "colliders": [],
-   "spawn": [
-    284,
-    272
-   ],
-   "stairs": [
-    268,
-    272
-   ],
-   "arrive": [
-    284,
-    272
-   ]
-  },
-  {
-   "id": "int8_e",
    "house": 11,
    "floors": 2,
    "role": "alchemist",
@@ -4736,6 +6793,84 @@
    "floor": 0,
    "draw": true,
    "walk": [
+    [
+     268,
+     286
+    ],
+    [
+     268,
+     284
+    ],
+    [
+     818,
+     284
+    ],
+    [
+     818,
+     258
+    ],
+    [
+     268,
+     258
+    ],
+    [
+     268,
+     256
+    ],
+    [
+     177,
+     256
+    ],
+    [
+     177,
+     256
+    ],
+    [
+     187,
+     260
+    ],
+    [
+     184,
+     260
+    ],
+    [
+     136,
+     504
+    ],
+    [
+     129,
+     504
+    ],
+    [
+     94,
+     542
+    ],
+    [
+     1011,
+     542
+    ],
+    [
+     869,
+     402
+    ],
+    [
+     258,
+     402
+    ],
+    [
+     258,
+     504
+    ],
+    [
+     218,
+     504
+    ],
+    [
+     256,
+     286
+    ]
+   ],
+   "walk_ground": [
     [
      258,
      402
@@ -4759,6 +6894,24 @@
     [
      258,
      504
+    ]
+   ],
+   "gallery": [
+    [
+     262,
+     258
+    ],
+    [
+     817,
+     258
+    ],
+    [
+     817,
+     284
+    ],
+    [
+     262,
+     284
     ]
    ],
    "colliders": [
@@ -4791,90 +6944,6 @@
      489,
      18,
      12
-    ],
-    [
-     531,
-     395,
-     39,
-     14
-    ],
-    [
-     380,
-     395,
-     48,
-     14
-    ],
-    [
-     685,
-     395,
-     40,
-     14
-    ],
-    [
-     489,
-     468,
-     54,
-     14
-    ],
-    [
-     503,
-     450,
-     26,
-     14
-    ],
-    [
-     888,
-     468,
-     49,
-     14
-    ],
-    [
-     583,
-     485,
-     38,
-     14
-    ],
-    [
-     904,
-     512,
-     84,
-     14
-    ],
-    [
-     907,
-     416,
-     45,
-     14
-    ],
-    [
-     281,
-     433,
-     40,
-     14
-    ],
-    [
-     741,
-     433,
-     32,
-     14
-    ],
-    [
-     809,
-     504,
-     35,
-     12
-    ],
-    [
-     356,
-     502,
-     44,
-     14
-    ],
-    [
-     891,
-     433,
-     16,
-     14
     ]
    ],
    "door": [
@@ -4885,189 +6954,317 @@
     553,
     528
    ],
-   "stairs": [
-    185,
-    514
-   ],
-   "arrive": [
-    206,
-    519
+   "stairs_poly": [
+    [
+     136,
+     506
+    ],
+    [
+     217,
+     506
+    ],
+    [
+     260,
+     260
+    ],
+    [
+     184,
+     260
+    ]
    ],
    "props": [
     {
-     "sprite": "f_herb_dresser",
+     "sprite": "f_bookshelf_f",
      "pos": [
-      550,
-      409
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h11_0"
-    },
-    {
-     "sprite": "f_bookshelf_tall",
-     "pos": [
-      404,
-      409
-     ],
-     "flip": false,
-     "act": "read",
-     "id": "read_h11_1"
-    },
-    {
-     "sprite": "f_bookshelf",
-     "pos": [
-      705,
-      409
-     ],
-     "flip": false,
-     "act": "read",
-     "id": "read_h11_2"
-    },
-    {
-     "sprite": "f_desk_scroll",
-     "pos": [
-      516,
-      482
-     ],
-     "flip": false,
-     "act": "read",
-     "id": "read_h11_3"
-    },
-    {
-     "sprite": "f_chair",
-     "pos": [
-      516,
-      464
-     ],
-     "flip": false,
-     "act": "sit",
-     "id": "sit_h11_4"
-    },
-    {
-     "sprite": "f_secretary",
-     "pos": [
-      912,
-      482
-     ],
-     "flip": false,
-     "act": "read",
-     "id": "read_h11_5"
-    },
-    {
-     "sprite": "f_armchair",
-     "pos": [
-      602,
-      499
-     ],
-     "flip": false,
-     "act": "sit",
-     "id": "sit_h11_6"
-    },
-    {
-     "sprite": "f_bed_canopy",
-     "pos": [
-      946,
-      526
-     ],
-     "flip": false,
-     "act": "bed",
-     "id": "bed_h11_7"
-    },
-    {
-     "sprite": "f_display_case",
-     "pos": [
-      929,
-      430
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h11_1"
-    },
-    {
-     "sprite": "f_fern",
-     "pos": [
-      301,
-      447
-     ],
-     "flip": false,
-     "act": "plant",
-     "id": "plant_h11_9"
-    },
-    {
-     "sprite": "f_plant_stand",
-     "pos": [
-      757,
-      447
-     ],
-     "flip": false,
-     "act": "plant",
-     "id": "plant_h11_10"
-    },
-    {
-     "sprite": "f_chest_iron",
-     "pos": [
-      826,
-      516
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "chest_h11_f0"
-    },
-    {
-     "sprite": "f_rug_persian",
-     "pos": [
-      671,
-      525
-     ],
-     "flip": false,
-     "act": "rug",
-     "layer": "rug",
-     "id": "rug_h11_12"
-    },
-    {
-     "sprite": "f_map_easel",
-     "pos": [
-      378,
-      516
-     ],
-     "flip": false,
-     "act": "map",
-     "id": "map_h11_13"
-    },
-    {
-     "sprite": "f_mantel_clock",
-     "pos": [
-      346,
-      316
-     ],
-     "flip": false,
-     "act": "clock",
-     "layer": "wall",
-     "id": "clock_h11_14"
-    },
-    {
-     "sprite": "f_bookshelf_side",
-     "pos": [
-      899,
-      447
+      416,
+      408
      ],
      "flip": false,
      "act": "read",
      "base": "bookshelf",
-     "id": "read_h11_15"
+     "col": [
+      398,
+      394,
+      37,
+      14
+     ],
+     "id": "read_h11_0"
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      488,
+      411
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      469,
+      399,
+      38,
+      12
+     ],
+     "id": "chest_h11_f0"
+    },
+    {
+     "sprite": "f_bookshelf_tall_f",
+     "pos": [
+      611,
+      408
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf_tall",
+     "col": [
+      585,
+      394,
+      53,
+      14
+     ],
+     "id": "read_h11_2"
+    },
+    {
+     "sprite": "f_bed_canopy_d45",
+     "pos": [
+      902,
+      490
+     ],
+     "flip": false,
+     "act": "bed",
+     "base": "bed_canopy",
+     "colpoly": [
+      [
+       833.4,
+       423.6
+      ],
+      [
+       905.1,
+       423.6
+      ],
+      [
+       971.5,
+       490.0
+      ],
+      [
+       899.9,
+       490.0
+      ]
+     ],
+     "id": "bed_h11_3"
     },
     {
      "sprite": "f_sconce_wr",
      "pos": [
-      961,
-      413
+      918,
+      370
      ],
      "flip": false,
      "act": "lamp",
      "base": "wall_lantern",
      "layer": "wall",
-     "id": "lamp_h11_16"
+     "id": "lamp_h11_4"
+    },
+    {
+     "sprite": "f_desk_scroll_f",
+     "pos": [
+      516,
+      494
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "desk_scroll",
+     "col": [
+      494,
+      480,
+      45,
+      14
+     ],
+     "id": "read_h11_5"
+    },
+    {
+     "sprite": "f_chair_up",
+     "pos": [
+      516,
+      519
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "up",
+     "col": [
+      507,
+      506,
+      19,
+      13
+     ],
+     "id": "sit_h11_6"
+    },
+    {
+     "sprite": "f_secretary_f",
+     "pos": [
+      327,
+      482
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "secretary",
+     "col": [
+      298,
+      468,
+      58,
+      14
+     ],
+     "id": "read_h11_7"
+    },
+    {
+     "sprite": "f_plant_stand",
+     "pos": [
+      774,
+      482
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      758,
+      468,
+      32,
+      14
+     ],
+     "id": "plant_h11_8"
+    },
+    {
+     "sprite": "f_fern",
+     "pos": [
+      284,
+      525
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      264,
+      511,
+      40,
+      14
+     ],
+     "id": "plant_h11_9"
+    },
+    {
+     "sprite": "f_rug_persian_f",
+     "pos": [
+      654,
+      525
+     ],
+     "flip": false,
+     "act": "rug",
+     "base": "rug_persian",
+     "layer": "rug",
+     "id": "rug_h11_10"
+    },
+    {
+     "sprite": "f_armchair_cream_l",
+     "pos": [
+      826,
+      516
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "armchair",
+     "face": "l",
+     "col": [
+      812,
+      502,
+      28,
+      14
+     ],
+     "id": "sit_h11_11"
+    },
+    {
+     "sprite": "f_map_easel",
+     "pos": [
+      404,
+      525
+     ],
+     "flip": false,
+     "act": "map",
+     "col": [
+      382,
+      511,
+      44,
+      14
+     ],
+     "id": "map_h11_12"
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      400,
+      261
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      386,
+      257,
+      28,
+      4
+     ],
+     "id": "plant_h11_13",
+     "floor": 1
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      482,
+      267
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      463,
+      263,
+      38,
+      4
+     ],
+     "id": "store_h11_0",
+     "floor": 1
+    },
+    {
+     "sprite": "f_bookshelf_f",
+     "pos": [
+      606,
+      263
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "col": [
+      588,
+      259,
+      37,
+      4
+     ],
+     "id": "read_h11_15",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      666,
+      269
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      643,
+      265,
+      47,
+      4
+     ],
+     "id": "store_h11_1",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -5105,6 +7302,28 @@
       815,
       368
      ]
+    },
+    {
+     "sprite": "int8_e_b0",
+     "pos": [
+      203,
+      506
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_e_o0",
+     "pos": [
+      299,
+      415
+     ]
+    },
+    {
+     "sprite": "int8_e_o1",
+     "pos": [
+      757,
+      415
+     ]
     }
    ],
    "fires": [
@@ -5117,56 +7336,50 @@
      394
     ]
    ],
-   "chest_main": "chest_h11_f0"
-  },
-  {
-   "id": "int8_e",
-   "house": 11,
-   "floors": 2,
-   "role": "alchemist",
-   "variant": "plain",
-   "shell": "e",
-   "origin": [
-    18600,
-    400
+   "fire_sort": [
+    416,
+    416
    ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
+   "wall_vis": {
+    "R": [
+     [
+      899,
+      411
+     ],
+     [
+      1010,
+      533
+     ]
+    ]
+   },
+   "back_y": 402,
+   "gallery_no": [
     [
-     262,
-     258
+     267,
+     310
     ],
     [
-     817,
-     258
+     322,
+     374
     ],
     [
-     817,
-     284
+     426,
+     447
     ],
     [
-     262,
-     284
+     516,
+     576
+    ],
+    [
+     701,
+     748
+    ],
+    [
+     770,
+     813
     ]
    ],
-   "colliders": [],
-   "spawn": [
-    284,
-    272
-   ],
-   "stairs": [
-    268,
-    272
-   ],
-   "arrive": [
-    284,
-    272
-   ]
+   "chest_main": "chest_h11_f0"
   },
   {
    "id": "int8_c",
@@ -5186,6 +7399,80 @@
    "floor": 0,
    "draw": true,
    "walk": [
+    [
+     314,
+     248
+    ],
+    [
+     314,
+     284
+    ],
+    [
+     804,
+     284
+    ],
+    [
+     804,
+     266
+    ],
+    [
+     811,
+     266
+    ],
+    [
+     857,
+     506
+    ],
+    [
+     804,
+     506
+    ],
+    [
+     804,
+     400
+    ],
+    [
+     185,
+     400
+    ],
+    [
+     137,
+     550
+    ],
+    [
+     971,
+     550
+    ],
+    [
+     942,
+     506
+    ],
+    [
+     939,
+     506
+    ],
+    [
+     888,
+     266
+    ],
+    [
+     890,
+     266
+    ],
+    [
+     890,
+     246
+    ],
+    [
+     790,
+     246
+    ],
+    [
+     790,
+     248
+    ]
+   ],
+   "walk_ground": [
     [
      185,
      400
@@ -5209,6 +7496,24 @@
     [
      138,
      550
+    ]
+   ],
+   "gallery": [
+    [
+     314,
+     248
+    ],
+    [
+     804,
+     248
+    ],
+    [
+     804,
+     284
+    ],
+    [
+     314,
+     284
     ]
    ],
    "colliders": [
@@ -5235,90 +7540,6 @@
      516,
      17,
      12
-    ],
-    [
-     632,
-     416,
-     45,
-     14
-    ],
-    [
-     681,
-     468,
-     48,
-     14
-    ],
-    [
-     198,
-     521,
-     35,
-     12
-    ],
-    [
-     813,
-     417,
-     26,
-     13
-    ],
-    [
-     154,
-     468,
-     71,
-     14
-    ],
-    [
-     530,
-     475,
-     40,
-     12
-    ],
-    [
-     507,
-     483,
-     19,
-     9
-    ],
-    [
-     576,
-     483,
-     19,
-     9
-    ],
-    [
-     383,
-     435,
-     43,
-     12
-    ],
-    [
-     592,
-     404,
-     20,
-     9
-    ],
-    [
-     853,
-     505,
-     33,
-     11
-    ],
-    [
-     179,
-     433,
-     27,
-     14
-    ],
-    [
-     738,
-     416,
-     39,
-     14
-    ],
-    [
-     412,
-     503,
-     36,
-     13
     ]
    ],
    "door": [
@@ -5329,168 +7550,319 @@
     553,
     531
    ],
-   "stairs": [
-    894,
-    518
-   ],
-   "arrive": [
-    877,
-    525
+   "stairs_poly": [
+    [
+     858,
+     509
+    ],
+    [
+     939,
+     509
+    ],
+    [
+     886,
+     258
+    ],
+    [
+     810,
+     258
+    ]
    ],
    "props": [
     {
-     "sprite": "f_workbench",
+     "sprite": "f_workbench_f",
      "pos": [
-      654,
-      430
-     ],
-     "flip": false,
-     "act": "craft",
-     "id": "craft_h12_0"
-    },
-    {
-     "sprite": "f_crates",
-     "pos": [
-      705,
-      482
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h12_0"
-    },
-    {
-     "sprite": "f_chest_iron",
-     "pos": [
-      215,
-      533
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "chest_h12_f0"
-    },
-    {
-     "sprite": "f_barrel",
-     "pos": [
-      826,
-      430
-     ],
-     "flip": false,
-     "act": "drink",
-     "id": "drink_h12_3"
-    },
-    {
-     "sprite": "f_bed_simple",
-     "pos": [
-      189,
-      482
-     ],
-     "flip": false,
-     "act": "bed",
-     "id": "bed_h12_4"
-    },
-    {
-     "sprite": "f_table_small",
-     "pos": [
-      550,
-      487
-     ],
-     "flip": false,
-     "act": "table",
-     "id": "table_h12_5"
-    },
-    {
-     "sprite": "f_stool",
-     "pos": [
-      516,
-      492
-     ],
-     "flip": false,
-     "act": "sit",
-     "id": "sit_h12_6"
-    },
-    {
-     "sprite": "f_stool",
-     "pos": [
-      585,
-      492
-     ],
-     "flip": false,
-     "act": "sit",
-     "id": "sit_h12_7"
-    },
-    {
-     "sprite": "f_log_pile",
-     "pos": [
-      404,
-      447
-     ],
-     "flip": false,
-     "act": "wood",
-     "id": "wood_h12_8"
-    },
-    {
-     "sprite": "f_oil_lamp",
-     "pos": [
-      602,
+      241,
       413
      ],
      "flip": false,
+     "act": "craft",
+     "base": "workbench",
+     "col": [
+      216,
+      399,
+      51,
+      14
+     ],
+     "id": "craft_h12_0"
+    },
+    {
+     "sprite": "f_wall_lantern_f",
+     "pos": [
+      489,
+      366
+     ],
+     "flip": false,
      "act": "lamp",
-     "id": "lamp_h12_9"
-    },
-    {
-     "sprite": "f_hanging_sign",
-     "pos": [
-      550,
-      378
-     ],
-     "flip": false,
-     "act": "look",
+     "base": "wall_lantern",
      "layer": "wall",
-     "id": "look_h12_10"
+     "id": "lamp_h12_1"
     },
     {
-     "sprite": "f_trunk",
+     "sprite": "f_crates_f",
      "pos": [
-      869,
-      516
-     ],
-     "flip": false,
-     "act": "store",
-     "id": "store_h12_1"
-    },
-    {
-     "sprite": "f_chest_side",
-     "pos": [
-      192,
-      447
-     ],
-     "flip": false,
-     "act": "store",
-     "base": "chest_iron",
-     "id": "store_h12_2"
-    },
-    {
-     "sprite": "f_crates_stack",
-     "pos": [
-      757,
-      430
+      585,
+      411
      ],
      "flip": false,
      "act": "store",
      "base": "crates",
-     "id": "store_h12_3"
+     "col": [
+      562,
+      397,
+      47,
+      14
+     ],
+     "id": "store_h12_0"
     },
     {
-     "sprite": "f_barrel_lying",
+     "sprite": "f_barrel_f",
      "pos": [
-      430,
-      516
+      719,
+      410
      ],
      "flip": false,
      "act": "drink",
-     "base": "wine_barrel",
-     "id": "drink_h12_14"
+     "base": "barrel",
+     "col": [
+      707,
+      397,
+      25,
+      13
+     ],
+     "id": "drink_h12_3"
+    },
+    {
+     "sprite": "f_bed_simple_d45",
+     "pos": [
+      278,
+      458
+     ],
+     "flip": true,
+     "act": "bed",
+     "base": "bed_simple",
+     "colpoly": [
+      [
+       328.2,
+       400.1
+      ],
+      [
+       284.9,
+       400.1
+      ],
+      [
+       227.0,
+       458.0
+      ],
+      [
+       270.4,
+       458.0
+      ]
+     ],
+     "id": "bed_h12_4"
+    },
+    {
+     "sprite": "f_chest_iron_d45",
+     "pos": [
+      185,
+      526
+     ],
+     "flip": true,
+     "act": "store",
+     "base": "chest_iron",
+     "colpoly": [
+      [
+       214.9,
+       492.5
+      ],
+      [
+       188.0,
+       492.5
+      ],
+      [
+       154.5,
+       526.0
+      ],
+      [
+       181.4,
+       526.0
+      ]
+     ],
+     "id": "chest_h12_f0"
+    },
+    {
+     "sprite": "f_log_pile",
+     "pos": [
+      378,
+      469
+     ],
+     "flip": false,
+     "act": "wood",
+     "col": [
+      357,
+      457,
+      43,
+      12
+     ],
+     "id": "wood_h12_6"
+    },
+    {
+     "sprite": "f_table_round_f",
+     "pos": [
+      559,
+      499
+     ],
+     "flip": false,
+     "act": "table",
+     "base": "table_round",
+     "col": [
+      540,
+      487,
+      38,
+      12
+     ],
+     "id": "table_h12_7"
+    },
+    {
+     "sprite": "f_chair_r",
+     "pos": [
+      523,
+      501
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "r",
+     "col": [
+      513,
+      487,
+      21,
+      14
+     ],
+     "id": "sit_h12_8"
+    },
+    {
+     "sprite": "f_chair_l",
+     "pos": [
+      595,
+      501
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "l",
+     "col": [
+      585,
+      487,
+      21,
+      14
+     ],
+     "id": "sit_h12_9"
+    },
+    {
+     "sprite": "f_trunk_f",
+     "pos": [
+      740,
+      525
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "trunk",
+     "col": [
+      722,
+      514,
+      37,
+      11
+     ],
+     "id": "store_h12_1"
+    },
+    {
+     "sprite": "f_oil_lamp_f",
+     "pos": [
+      654,
+      469
+     ],
+     "flip": false,
+     "act": "lamp",
+     "base": "oil_lamp",
+     "col": [
+      648,
+      460,
+      12,
+      9
+     ],
+     "id": "lamp_h12_11"
+    },
+    {
+     "sprite": "f_barrel_f",
+     "pos": [
+      413,
+      258
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "col": [
+      401,
+      254,
+      25,
+      4
+     ],
+     "id": "drink_h12_12",
+     "floor": 1
+    },
+    {
+     "sprite": "f_chest_iron_f",
+     "pos": [
+      460,
+      256
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "col": [
+      441,
+      252,
+      38,
+      4
+     ],
+     "id": "store_h12_2",
+     "floor": 1
+    },
+    {
+     "sprite": "f_plant",
+     "pos": [
+      578,
+      250
+     ],
+     "flip": false,
+     "act": "plant",
+     "col": [
+      564,
+      246,
+      28,
+      4
+     ],
+     "id": "plant_h12_14",
+     "floor": 1
+    },
+    {
+     "sprite": "f_crates_f",
+     "pos": [
+      722,
+      259
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "col": [
+      699,
+      255,
+      47,
+      4
+     ],
+     "id": "store_h12_3",
+     "floor": 1
     }
    ],
    "overlays": [
@@ -5528,6 +7900,21 @@
       131,
       368
      ]
+    },
+    {
+     "sprite": "int8_c_b0",
+     "pos": [
+      803,
+      509
+     ],
+     "banister": true
+    },
+    {
+     "sprite": "int8_c_o0",
+     "pos": [
+      296,
+      432
+     ]
     }
    ],
    "fires": [
@@ -5536,56 +7923,41 @@
      384
     ]
    ],
-   "chest_main": "chest_h12_f0"
-  },
-  {
-   "id": "int8_c",
-   "house": 12,
-   "floors": 2,
-   "role": "miner",
-   "variant": "far1",
-   "shell": "c",
-   "origin": [
-    20000,
-    400
+   "fire_sort": [
+    433
    ],
-   "size": [
-    1108,
-    623
-   ],
-   "floor": 1,
-   "draw": false,
-   "walk": [
+   "wall_vis": {
+    "L": [
+     [
+      284,
+      404
+     ],
+     [
+      138,
+      542
+     ]
+    ]
+   },
+   "back_y": 400,
+   "gallery_no": [
     [
-     314,
-     248
+     327,
+     396
     ],
     [
-     804,
-     248
+     512,
+     555
     ],
     [
-     804,
-     262
+     602,
+     662
     ],
     [
-     314,
-     262
+     757,
+     787
     ]
    ],
-   "colliders": [],
-   "spawn": [
-    774,
-    256
-   ],
-   "stairs": [
-    796,
-    258
-   ],
-   "arrive": [
-    774,
-    256
-   ]
+   "chest_main": "chest_h12_f0"
   }
  ],
  "_variant": "v8_shells"

@@ -55,6 +55,27 @@ GROUPS = [
     ("decor", 10, 68, [(34, "curtains_wr", "look", "", "curtains"), (46, "curtains_wl", "look", "", "curtains")]),
     ("decor", 2, 38, [(26, "sconce_wr", "lamp", "", "wall_lantern"), (38, "sconce_wl", "lamp", "", "wall_lantern")]),
 ]
+# рівні (передні) версії старих косих меблів: (аркуш, індекс, назва, база — старий предмет, з якого беруться висота й дія)
+FRONTS = [("furn_c", 0, "bed_simple_f", "bed_simple"), ("furn_c", 1, "bed_quilt_f", "bed_quilt"), ("furn_c", 2, "bed_red_f", "bed_red"),
+    ("furn_c", 5, "bed_canopy_f", "bed_canopy"), ("furn_b", 7, "bed_ornate_f", "bed_ornate"), ("furn_b", 8, "bed_canopy_red_f", "bed_canopy_red"),
+    ("furn_b", 40, "bunk_bed_f", "bunk_bed"), ("furn_a", 0, "hammock_f", "hammock"), ("furn_a", 4, "crib_f", "cradle"),
+    ("furn_c", 9, "wardrobe_f", "wardrobe"), ("furn_c", 10, "wardrobe_carved_f", "wardrobe_carved"), ("furn_b", 12, "dresser_f", "dresser"),
+    ("furn_b", 16, "wardrobe_white_f", "wardrobe_white"), ("furn_c", 14, "china_cabinet_f", "china_cabinet"), ("furn_b", 17, "hutch_f", "hutch"),
+    ("furn_c", 18, "table_long_f", "table_long"), ("furn_c", 19, "table_round_f", "table_round"), ("furn_c", 20, "table_feast_f", "table_feast"),
+    ("furn_c", 23, "desk_f", "desk"), ("furn_c", 24, "desk_scroll_f", "desk_scroll"), ("furn_b", 27, "secretary_f", "secretary"),
+    ("furn_c", 27, "chair_f", "chair"), ("furn_b", 31, "stool_f", "stool"), ("furn_c", 32, "throne_f", "throne"), ("furn_b", 45, "sofa_f", "sofa"),
+    ("furn_c", 36, "chest_iron_f", "chest_iron"), ("furn_c", 37, "chest_gold_f", "chest_gold"), ("furn_c", 38, "trunk_f", "trunk"),
+    ("furn_b", 52, "chest_strong_f", "chest_strong"), ("furn_c", 41, "barrel_f", "barrel"), ("furn_a", 15, "wine_barrel_f", "wine_barrel"),
+    ("furn_a", 19, "crates_f", "crates"), ("furn_a", 21, "flour_sacks_f", "flour_sacks"),
+    ("furn_c", 45, "bookshelf_f", "bookshelf"), ("furn_b", 55, "bookshelf_tall_f", "bookshelf_tall"), ("furn_b", 15, "display_case_f", "display_case"),
+    ("furn_a", 59, "sword_rack_f", "sword_rack"), ("furn_a", 26, "stove_f", "stove"), ("furn_a", 30, "bread_oven_f", "bread_oven"),
+    ("furn_a", 12, "kitchen_counter_f", "kitchen_counter"), ("furn_a", 37, "camp_pot_f", "camp_pot"), ("furn_a", 33, "grandfather_clock_f", "grandfather_clock"),
+    ("furn_a", 41, "workbench_f", "workbench"), ("furn_a", 52, "anvil_stump_f", "anvil_stump"), ("furn_a", 48, "fountain_f", "fountain"),
+    ("furn_a", 63, "folding_screen_f", "folding_screen"), ("furn_a", 44, "market_stall_f", "market_stall"), ("furn_a", 8, "stone_bench_f", "stone_bench"),
+    ("furn_a", 55, "mirror_f", "mirror"), ("decor", 6, "mirror_stand_f", "mirror_stand"), ("decor", 0, "candelabra_f", "candelabra"),
+    ("decor", 1, "chandelier_f", "chandelier"), ("decor", 2, "wall_lantern_f", "wall_lantern"), ("decor", 3, "oil_lamp_f", "oil_lamp"),
+    ("decor", 4, "painting_f", "painting"), ("decor", 7, "rug_persian_f", "rug_persian"), ("decor", 8, "bear_rug_f", "bear_rug"),
+    ("decor", 9, "banner_f", "banner"), ("decor", 10, "curtains_f", "curtains"), ("decor", 11, "hanging_plant_f", "hanging_plant")]
 WALL = {"painting_wr", "painting_wl", "banner_wr", "banner_lion_wl", "curtains_wr", "curtains_wl", "sconce_wr", "sconce_wl"}
 
 
@@ -85,6 +106,24 @@ def main():
                 e["wall"] = True
             furn[nm] = e
             made.append(name)
+    for sheet, idx, name, base in FRONTS:
+        if sheet not in keyed:
+            keyed[sheet] = Image.fromarray(key(SRC + sheet + ".jpg"))
+        b = furn["f_" + base]
+        x, y, w, hh = BOX[sheet][idx]
+        crop = keyed[sheet].crop((x, y, x + w, y + hh))
+        crop = crop.crop(nbkey.bbox(crop))
+        th = int(b["h"])
+        out = nbkey.shrink(crop, (max(1, round(crop.width * th / float(crop.height))), th))
+        nm = "f_" + name
+        out.save(os.path.join(OUT, nm + ".png"))
+        man[nm] = {"size": [out.width, out.height], "anchor": [out.width // 2, out.height - 1], "kind": "furniture", "src": "author_furniture_v12"}
+        furn[nm] = {"act": b["act"], "w": out.width, "h": out.height, "base": base}
+        made.append(name)
+    # старі предмети з першого аркуша намальовані навскіс (лицем уліво-вниз): позначка для розстановки
+    for k, v in furn.items():
+        if isinstance(v, dict) and not v.get("base"):
+            v["angled"] = True
     json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1, sort_keys=True)
     json.dump(furn, open(FURN, "w"), ensure_ascii=False, indent=1)
     print("made", len(made), made)

@@ -25,7 +25,7 @@ var ui_scale = 1.0
 var cursor_style = true      # курсори автора (false — системний)
 
 # Дії, які гравець може перепризначити (порядок — як у меню)
-const REBINDABLE = ["move_up", "move_down", "move_left", "move_right", "run", "sneak", "lie", "interact", "attack", "use_held",
+const REBINDABLE = ["build", "move_up", "move_down", "move_left", "move_right", "run", "sneak", "lie", "interact", "attack", "use_held",
 	"inventory", "skills", "journal", "map", "pause", "quicksave", "quickload", "hotbar_1", "hotbar_2", "hotbar_3", "hotbar_4", "hotbar_5"]
 var default_binds = {}       # дія -> [події] з project.godot (для «Скинути»)
 

@@ -811,6 +811,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_anvil_stump_f": {
+  "anchor": [
+   23,
+   47
+  ],
+  "kind": "furniture",
+  "size": [
+   47,
+   48
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_armchair": {
   "anchor": [
    24,
@@ -858,6 +870,18 @@
    70
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_banner_f": {
+  "anchor": [
+   31,
+   69
+  ],
+  "kind": "furniture",
+  "size": [
+   62,
+   70
+  ],
+  "src": "author_furniture_v12"
  },
  "f_banner_lion_wl": {
   "anchor": [
@@ -919,6 +943,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_barrel_f": {
+  "anchor": [
+   16,
+   44
+  ],
+  "kind": "furniture",
+  "size": [
+   32,
+   45
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_barrel_lying": {
   "anchor": [
    23,
@@ -943,6 +979,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_bear_rug_f": {
+  "anchor": [
+   43,
+   56
+  ],
+  "kind": "furniture",
+  "size": [
+   86,
+   57
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_bed_canopy": {
   "anchor": [
    53,
@@ -955,6 +1003,30 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_bed_canopy_d45": {
+  "anchor": [
+   69,
+   166
+  ],
+  "kind": "furniture",
+  "size": [
+   139,
+   167
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_bed_canopy_f": {
+  "anchor": [
+   38,
+   107
+  ],
+  "kind": "furniture",
+  "size": [
+   77,
+   108
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_bed_canopy_red": {
   "anchor": [
    52,
@@ -966,6 +1038,18 @@
    112
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_bed_canopy_red_f": {
+  "anchor": [
+   52,
+   111
+  ],
+  "kind": "furniture",
+  "size": [
+   105,
+   112
+  ],
+  "src": "author_furniture_v12"
  },
  "f_bed_canopy_side": {
   "anchor": [
@@ -991,6 +1075,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_bed_green_d45": {
+  "anchor": [
+   55,
+   121
+  ],
+  "kind": "furniture",
+  "size": [
+   111,
+   122
+  ],
+  "src": "author_furniture_45"
+ },
  "f_bed_ornate": {
   "anchor": [
    47,
@@ -1003,6 +1099,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_bed_ornate_f": {
+  "anchor": [
+   38,
+   83
+  ],
+  "kind": "furniture",
+  "size": [
+   76,
+   84
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_bed_quilt": {
   "anchor": [
    44,
@@ -1014,6 +1122,30 @@
    77
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_bed_quilt_d45": {
+  "anchor": [
+   54,
+   123
+  ],
+  "kind": "furniture",
+  "size": [
+   109,
+   124
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_bed_quilt_f": {
+  "anchor": [
+   29,
+   76
+  ],
+  "kind": "furniture",
+  "size": [
+   58,
+   77
+  ],
+  "src": "author_furniture_v12"
  },
  "f_bed_quilt_side": {
   "anchor": [
@@ -1039,6 +1171,30 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_bed_red_d45": {
+  "anchor": [
+   55,
+   123
+  ],
+  "kind": "furniture",
+  "size": [
+   111,
+   124
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_bed_red_f": {
+  "anchor": [
+   29,
+   76
+  ],
+  "kind": "furniture",
+  "size": [
+   59,
+   77
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_bed_red_side": {
   "anchor": [
    43,
@@ -1062,6 +1218,30 @@
    70
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_bed_simple_d45": {
+  "anchor": [
+   51,
+   115
+  ],
+  "kind": "furniture",
+  "size": [
+   102,
+   116
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_bed_simple_f": {
+  "anchor": [
+   26,
+   69
+  ],
+  "kind": "furniture",
+  "size": [
+   53,
+   70
+  ],
+  "src": "author_furniture_v12"
  },
  "f_bench": {
   "anchor": [
@@ -1099,6 +1279,30 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_bookshelf_d45": {
+  "anchor": [
+   24,
+   97
+  ],
+  "kind": "furniture",
+  "size": [
+   49,
+   98
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_bookshelf_f": {
+  "anchor": [
+   23,
+   64
+  ],
+  "kind": "furniture",
+  "size": [
+   47,
+   65
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_bookshelf_side": {
   "anchor": [
    10,
@@ -1122,6 +1326,18 @@
    92
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_bookshelf_tall_f": {
+  "anchor": [
+   33,
+   91
+  ],
+  "kind": "furniture",
+  "size": [
+   67,
+   92
+  ],
+  "src": "author_furniture_v12"
  },
  "f_brazier": {
   "anchor": [
@@ -1147,6 +1363,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_bread_oven_f": {
+  "anchor": [
+   28,
+   64
+  ],
+  "kind": "furniture",
+  "size": [
+   56,
+   65
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_bunk_bed": {
   "anchor": [
    47,
@@ -1158,6 +1386,18 @@
    105
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_bunk_bed_f": {
+  "anchor": [
+   51,
+   104
+  ],
+  "kind": "furniture",
+  "size": [
+   103,
+   105
+  ],
+  "src": "author_furniture_v12"
  },
  "f_bunk_bed_side": {
   "anchor": [
@@ -1195,6 +1435,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_camp_pot_f": {
+  "anchor": [
+   26,
+   59
+  ],
+  "kind": "furniture",
+  "size": [
+   52,
+   60
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_candelabra": {
   "anchor": [
    14,
@@ -1207,6 +1459,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_candelabra_f": {
+  "anchor": [
+   14,
+   59
+  ],
+  "kind": "furniture",
+  "size": [
+   29,
+   60
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_chair": {
   "anchor": [
    16,
@@ -1218,6 +1482,18 @@
    52
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_chair_f": {
+  "anchor": [
+   13,
+   51
+  ],
+  "kind": "furniture",
+  "size": [
+   26,
+   52
+  ],
+  "src": "author_furniture_v12"
  },
  "f_chair_l": {
   "anchor": [
@@ -1279,6 +1555,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_chandelier_f": {
+  "anchor": [
+   22,
+   49
+  ],
+  "kind": "furniture",
+  "size": [
+   44,
+   50
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_chest_gold": {
   "anchor": [
    22,
@@ -1291,6 +1579,30 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_chest_gold_d45": {
+  "anchor": [
+   32,
+   77
+  ],
+  "kind": "furniture",
+  "size": [
+   65,
+   78
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_chest_gold_f": {
+  "anchor": [
+   25,
+   41
+  ],
+  "kind": "furniture",
+  "size": [
+   51,
+   42
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_chest_iron": {
   "anchor": [
    22,
@@ -1302,6 +1614,30 @@
    40
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_chest_iron_d45": {
+  "anchor": [
+   30,
+   73
+  ],
+  "kind": "furniture",
+  "size": [
+   61,
+   74
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_chest_iron_f": {
+  "anchor": [
+   24,
+   39
+  ],
+  "kind": "furniture",
+  "size": [
+   48,
+   40
+  ],
+  "src": "author_furniture_v12"
  },
  "f_chest_side": {
   "anchor": [
@@ -1327,6 +1663,30 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_chest_strong_d45": {
+  "anchor": [
+   31,
+   74
+  ],
+  "kind": "furniture",
+  "size": [
+   62,
+   75
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_chest_strong_f": {
+  "anchor": [
+   24,
+   39
+  ],
+  "kind": "furniture",
+  "size": [
+   48,
+   40
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_china_cabinet": {
   "anchor": [
    31,
@@ -1338,6 +1698,30 @@
    90
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_china_cabinet_d45": {
+  "anchor": [
+   37,
+   132
+  ],
+  "kind": "furniture",
+  "size": [
+   75,
+   133
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_china_cabinet_f": {
+  "anchor": [
+   30,
+   89
+  ],
+  "kind": "furniture",
+  "size": [
+   61,
+   90
+  ],
+  "src": "author_furniture_v12"
  },
  "f_clock_side": {
   "anchor": [
@@ -1423,6 +1807,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_crates_f": {
+  "anchor": [
+   29,
+   51
+  ],
+  "kind": "furniture",
+  "size": [
+   59,
+   52
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_crates_sacks": {
   "anchor": [
    27,
@@ -1447,6 +1843,18 @@
   ],
   "src": "author_furniture_v12"
  },
+ "f_crib_f": {
+  "anchor": [
+   22,
+   37
+  ],
+  "kind": "furniture",
+  "size": [
+   44,
+   38
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_curtains": {
   "anchor": [
    36,
@@ -1458,6 +1866,18 @@
    68
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_curtains_f": {
+  "anchor": [
+   31,
+   67
+  ],
+  "kind": "furniture",
+  "size": [
+   63,
+   68
+  ],
+  "src": "author_furniture_v12"
  },
  "f_curtains_wl": {
   "anchor": [
@@ -1495,6 +1915,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_desk_f": {
+  "anchor": [
+   27,
+   47
+  ],
+  "kind": "furniture",
+  "size": [
+   55,
+   48
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_desk_scroll": {
   "anchor": [
    34,
@@ -1506,6 +1938,18 @@
    48
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_desk_scroll_f": {
+  "anchor": [
+   28,
+   47
+  ],
+  "kind": "furniture",
+  "size": [
+   57,
+   48
+  ],
+  "src": "author_furniture_v12"
  },
  "f_dish_cupboard": {
   "anchor": [
@@ -1555,6 +1999,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_display_case_f": {
+  "anchor": [
+   29,
+   79
+  ],
+  "kind": "furniture",
+  "size": [
+   58,
+   80
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_dresser": {
   "anchor": [
    25,
@@ -1566,6 +2022,30 @@
    52
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_dresser_d45": {
+  "anchor": [
+   29,
+   93
+  ],
+  "kind": "furniture",
+  "size": [
+   58,
+   94
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_dresser_f": {
+  "anchor": [
+   30,
+   51
+  ],
+  "kind": "furniture",
+  "size": [
+   60,
+   52
+  ],
+  "src": "author_furniture_v12"
  },
  "f_fern": {
   "anchor": [
@@ -1615,6 +2095,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_flour_sacks_f": {
+  "anchor": [
+   22,
+   41
+  ],
+  "kind": "furniture",
+  "size": [
+   45,
+   42
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_folding_screen": {
   "anchor": [
    34,
@@ -1626,6 +2118,18 @@
    70
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_folding_screen_f": {
+  "anchor": [
+   34,
+   69
+  ],
+  "kind": "furniture",
+  "size": [
+   69,
+   70
+  ],
+  "src": "author_furniture_v12"
  },
  "f_fountain": {
   "anchor": [
@@ -1639,6 +2143,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_fountain_f": {
+  "anchor": [
+   31,
+   67
+  ],
+  "kind": "furniture",
+  "size": [
+   63,
+   68
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_grandfather_clock": {
   "anchor": [
    20,
@@ -1650,6 +2166,30 @@
    95
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_grandfather_clock_d45": {
+  "anchor": [
+   26,
+   120
+  ],
+  "kind": "furniture",
+  "size": [
+   52,
+   121
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_grandfather_clock_f": {
+  "anchor": [
+   18,
+   94
+  ],
+  "kind": "furniture",
+  "size": [
+   37,
+   95
+  ],
+  "src": "author_furniture_v12"
  },
  "f_hammock": {
   "anchor": [
@@ -1663,6 +2203,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_hammock_f": {
+  "anchor": [
+   49,
+   59
+  ],
+  "kind": "furniture",
+  "size": [
+   98,
+   60
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_hanging_plant": {
   "anchor": [
    16,
@@ -1674,6 +2226,18 @@
    55
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_hanging_plant_f": {
+  "anchor": [
+   16,
+   54
+  ],
+  "kind": "furniture",
+  "size": [
+   32,
+   55
+  ],
+  "src": "author_furniture_v12"
  },
  "f_hanging_sign": {
   "anchor": [
@@ -1723,6 +2287,30 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_hutch_d45": {
+  "anchor": [
+   30,
+   106
+  ],
+  "kind": "furniture",
+  "size": [
+   60,
+   107
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_hutch_f": {
+  "anchor": [
+   29,
+   81
+  ],
+  "kind": "furniture",
+  "size": [
+   58,
+   82
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_keg": {
   "anchor": [
    19,
@@ -1758,6 +2346,18 @@
    50
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_kitchen_counter_f": {
+  "anchor": [
+   36,
+   49
+  ],
+  "kind": "furniture",
+  "size": [
+   72,
+   50
+  ],
+  "src": "author_furniture_v12"
  },
  "f_laundry": {
   "anchor": [
@@ -1819,6 +2419,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_market_stall_f": {
+  "anchor": [
+   38,
+   77
+  ],
+  "kind": "furniture",
+  "size": [
+   77,
+   78
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_mirror": {
   "anchor": [
    19,
@@ -1831,6 +2443,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_mirror_f": {
+  "anchor": [
+   19,
+   54
+  ],
+  "kind": "furniture",
+  "size": [
+   39,
+   55
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_mirror_stand": {
   "anchor": [
    20,
@@ -1842,6 +2466,18 @@
    72
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_mirror_stand_f": {
+  "anchor": [
+   21,
+   71
+  ],
+  "kind": "furniture",
+  "size": [
+   42,
+   72
+  ],
+  "src": "author_furniture_v12"
  },
  "f_mirror_stand_side": {
   "anchor": [
@@ -1879,6 +2515,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_oil_lamp_f": {
+  "anchor": [
+   8,
+   31
+  ],
+  "kind": "furniture",
+  "size": [
+   16,
+   32
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_painting": {
   "anchor": [
    31,
@@ -1890,6 +2538,18 @@
    50
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_painting_f": {
+  "anchor": [
+   29,
+   49
+  ],
+  "kind": "furniture",
+  "size": [
+   58,
+   50
+  ],
+  "src": "author_furniture_v12"
  },
  "f_painting_wl": {
   "anchor": [
@@ -2011,6 +2671,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_rug_persian_f": {
+  "anchor": [
+   34,
+   56
+  ],
+  "kind": "furniture",
+  "size": [
+   69,
+   57
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_rug_round": {
   "anchor": [
    47,
@@ -2083,6 +2755,30 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_secretary_d45": {
+  "anchor": [
+   44,
+   118
+  ],
+  "kind": "furniture",
+  "size": [
+   88,
+   119
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_secretary_f": {
+  "anchor": [
+   36,
+   67
+  ],
+  "kind": "furniture",
+  "size": [
+   73,
+   68
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_secretary_side": {
   "anchor": [
    16,
@@ -2143,6 +2839,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_sofa_f": {
+  "anchor": [
+   38,
+   51
+  ],
+  "kind": "furniture",
+  "size": [
+   76,
+   52
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_sofa_up": {
   "anchor": [
    36,
@@ -2191,6 +2899,18 @@
   ],
   "src": "author_furniture_v12"
  },
+ "f_stone_bench_f": {
+  "anchor": [
+   28,
+   35
+  ],
+  "kind": "furniture",
+  "size": [
+   57,
+   36
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_stool": {
   "anchor": [
    12,
@@ -2203,6 +2923,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_stool_f": {
+  "anchor": [
+   11,
+   30
+  ],
+  "kind": "furniture",
+  "size": [
+   23,
+   31
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_stove": {
   "anchor": [
    23,
@@ -2214,6 +2946,18 @@
    60
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_stove_f": {
+  "anchor": [
+   21,
+   59
+  ],
+  "kind": "furniture",
+  "size": [
+   43,
+   60
+  ],
+  "src": "author_furniture_v12"
  },
  "f_stove_side": {
   "anchor": [
@@ -2239,6 +2983,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_sword_rack_f": {
+  "anchor": [
+   24,
+   54
+  ],
+  "kind": "furniture",
+  "size": [
+   49,
+   55
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_table_end": {
   "anchor": [
    20,
@@ -2263,6 +3019,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_table_feast_f": {
+  "anchor": [
+   40,
+   53
+  ],
+  "kind": "furniture",
+  "size": [
+   80,
+   54
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_table_long": {
   "anchor": [
    32,
@@ -2274,6 +3042,30 @@
    46
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_table_long_d45": {
+  "anchor": [
+   40,
+   89
+  ],
+  "kind": "furniture",
+  "size": [
+   80,
+   90
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_table_long_f": {
+  "anchor": [
+   31,
+   45
+  ],
+  "kind": "furniture",
+  "size": [
+   63,
+   46
+  ],
+  "src": "author_furniture_v12"
  },
  "f_table_low": {
   "anchor": [
@@ -2298,6 +3090,18 @@
    43
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_table_round_f": {
+  "anchor": [
+   24,
+   42
+  ],
+  "kind": "furniture",
+  "size": [
+   48,
+   43
+  ],
+  "src": "author_furniture_v12"
  },
  "f_table_runner": {
   "anchor": [
@@ -2359,6 +3163,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_throne_f": {
+  "anchor": [
+   20,
+   67
+  ],
+  "kind": "furniture",
+  "size": [
+   40,
+   68
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_throne_l": {
   "anchor": [
    18,
@@ -2407,6 +3223,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_trunk_f": {
+  "anchor": [
+   23,
+   37
+  ],
+  "kind": "furniture",
+  "size": [
+   47,
+   38
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_trunk_long": {
   "anchor": [
    22,
@@ -2430,6 +3258,18 @@
    38
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_wall_lantern_f": {
+  "anchor": [
+   13,
+   37
+  ],
+  "kind": "furniture",
+  "size": [
+   26,
+   38
+  ],
+  "src": "author_furniture_v12"
  },
  "f_wardrobe": {
   "anchor": [
@@ -2455,6 +3295,42 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_wardrobe_carved_f": {
+  "anchor": [
+   32,
+   91
+  ],
+  "kind": "furniture",
+  "size": [
+   64,
+   92
+  ],
+  "src": "author_furniture_v12"
+ },
+ "f_wardrobe_d45": {
+  "anchor": [
+   40,
+   135
+  ],
+  "kind": "furniture",
+  "size": [
+   81,
+   136
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_wardrobe_f": {
+  "anchor": [
+   32,
+   89
+  ],
+  "kind": "furniture",
+  "size": [
+   65,
+   90
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_wardrobe_side": {
   "anchor": [
    18,
@@ -2478,6 +3354,30 @@
    90
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_wardrobe_white_d45": {
+  "anchor": [
+   40,
+   136
+  ],
+  "kind": "furniture",
+  "size": [
+   80,
+   137
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_wardrobe_white_f": {
+  "anchor": [
+   33,
+   89
+  ],
+  "kind": "furniture",
+  "size": [
+   66,
+   90
+  ],
+  "src": "author_furniture_v12"
  },
  "f_weapon_rack": {
   "anchor": [
@@ -2515,6 +3415,18 @@
   ],
   "src": "author_furniture_sheet"
  },
+ "f_wine_barrel_f": {
+  "anchor": [
+   19,
+   49
+  ],
+  "kind": "furniture",
+  "size": [
+   39,
+   50
+  ],
+  "src": "author_furniture_v12"
+ },
  "f_workbench": {
   "anchor": [
    28,
@@ -2526,6 +3438,30 @@
    58
   ],
   "src": "author_furniture_sheet"
+ },
+ "f_workbench_d45": {
+  "anchor": [
+   41,
+   102
+  ],
+  "kind": "furniture",
+  "size": [
+   83,
+   103
+  ],
+  "src": "author_furniture_45"
+ },
+ "f_workbench_f": {
+  "anchor": [
+   32,
+   57
+  ],
+  "kind": "furniture",
+  "size": [
+   64,
+   58
+  ],
+  "src": "author_furniture_v12"
  },
  "f_workbench_side": {
   "anchor": [
@@ -3646,6 +4582,28 @@
   ],
   "src": "author_house_shell"
  },
+ "int8_a_b0": {
+  "anchor": [
+   0,
+   260
+  ],
+  "kind": "overlay",
+  "size": [
+   75,
+   261
+  ]
+ },
+ "int8_a_o0": {
+  "anchor": [
+   0,
+   83
+  ],
+  "kind": "overlay",
+  "size": [
+   118,
+   84
+  ]
+ },
  "int8_a_p0": {
   "anchor": [
    0,
@@ -3702,6 +4660,39 @@
    623
   ],
   "src": "author_house_shell"
+ },
+ "int8_b_b0": {
+  "anchor": [
+   0,
+   225
+  ],
+  "kind": "overlay",
+  "size": [
+   23,
+   226
+  ]
+ },
+ "int8_b_b1": {
+  "anchor": [
+   0,
+   225
+  ],
+  "kind": "overlay",
+  "size": [
+   23,
+   226
+  ]
+ },
+ "int8_b_o0": {
+  "anchor": [
+   0,
+   85
+  ],
+  "kind": "overlay",
+  "size": [
+   110,
+   86
+  ]
  },
  "int8_b_p0": {
   "anchor": [
@@ -3793,6 +4784,28 @@
   ],
   "src": "author_house_shell"
  },
+ "int8_c_b0": {
+  "anchor": [
+   0,
+   261
+  ],
+  "kind": "overlay",
+  "size": [
+   67,
+   262
+  ]
+ },
+ "int8_c_o0": {
+  "anchor": [
+   0,
+   109
+  ],
+  "kind": "overlay",
+  "size": [
+   145,
+   110
+  ]
+ },
  "int8_c_p0": {
   "anchor": [
    0,
@@ -3861,6 +4874,28 @@
   ],
   "src": "author_house_shell"
  },
+ "int8_d_b0": {
+  "anchor": [
+   0,
+   294
+  ],
+  "kind": "overlay",
+  "size": [
+   92,
+   295
+  ]
+ },
+ "int8_d_o0": {
+  "anchor": [
+   0,
+   84
+  ],
+  "kind": "overlay",
+  "size": [
+   119,
+   85
+  ]
+ },
  "int8_d_p0": {
   "anchor": [
    0,
@@ -3906,6 +4941,39 @@
    623
   ],
   "src": "author_house_shell"
+ },
+ "int8_e_b0": {
+  "anchor": [
+   0,
+   257
+  ],
+  "kind": "overlay",
+  "size": [
+   70,
+   258
+  ]
+ },
+ "int8_e_o0": {
+  "anchor": [
+   0,
+   74
+  ],
+  "kind": "overlay",
+  "size": [
+   96,
+   75
+  ]
+ },
+ "int8_e_o1": {
+  "anchor": [
+   0,
+   74
+  ],
+  "kind": "overlay",
+  "size": [
+   94,
+   75
+  ]
  },
  "int8_e_p0": {
   "anchor": [

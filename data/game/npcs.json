@@ -50,7 +50,8 @@
    "flax",
    "hat_w_12",
    "hat_w_13",
-   "hat_w_14"
+   "hat_w_14",
+   "fn_fern"
   ],
   "schedule": [
    {
@@ -95,7 +96,24 @@
    "hat_a_15",
    "hat_a_16",
    "hat_a_17",
-   "hat_a_18"
+   "hat_a_18",
+   "fn_chair",
+   "fn_table_round",
+   "fn_bookshelf",
+   "fn_wardrobe",
+   "fn_dresser",
+   "fn_chest_iron",
+   "fn_bed_quilt",
+   "fn_armchair",
+   "fn_sofa",
+   "fn_painting",
+   "fn_mirror",
+   "fn_candelabra",
+   "fn_grandfather_clock",
+   "fn_china_cabinet",
+   "fn_plant",
+   "fn_throne",
+   "fn_bed_canopy"
   ],
   "schedule": [
    {
@@ -138,7 +156,8 @@
    "hat_a_1",
    "hat_a_2",
    "hat_a_4",
-   "hat_a_19"
+   "hat_a_19",
+   "fn_wall_lantern"
   ],
   "schedule": [
    {
@@ -192,7 +211,13 @@
    "hat_w_20",
    "hat_a_5",
    "hat_a_6",
-   "hat_a_10"
+   "hat_a_10",
+   "fn_rug_round",
+   "fn_rug_persian",
+   "fn_curtains",
+   "fn_banner",
+   "fn_mirror_stand",
+   "fn_spinning_wheel"
   ],
   "schedule": [
    {
@@ -291,7 +316,8 @@
    "bow_simple",
    "spear_iron",
    "hat_a_7",
-   "hat_a_8"
+   "hat_a_8",
+   "fn_bear_rug"
   ],
   "schedule": [
    {

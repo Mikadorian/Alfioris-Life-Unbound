@@ -71,6 +71,7 @@ func _ready() -> void:
 	_build_journal()
 	_build_mirror()
 	_build_tracker()
+	_build_build()
 	_build_skills()
 	_build_map()
 	_build_cook()
@@ -555,6 +556,72 @@ func _build_tracker() -> void:
 	tracker_box.add_constant_override("separation", 0)
 	tracker_panel.add_child(tracker_box)
 	refresh_tracker()
+
+# ---------------------------------------------------------------- облаштування дому (B)
+var build_panel: PanelContainer
+var build_items: HBoxContainer
+
+func _world():
+	var w = get_parent()
+	while w and not w.has_method("on_take_from_container"):
+		w = w.get_parent()
+	return w
+
+func _build_build() -> void:
+	build_panel = PanelContainer.new()
+	build_panel.anchor_left = 0.5
+	build_panel.anchor_right = 0.5
+	build_panel.anchor_top = 1.0
+	build_panel.anchor_bottom = 1.0
+	build_panel.margin_left = -330
+	build_panel.margin_right = 330
+	build_panel.margin_top = -196
+	build_panel.margin_bottom = -96
+	build_panel.add_stylebox_override("panel", UITheme.flat(Color(0.07, 0.05, 0.04, 0.88), Color(0.55, 0.42, 0.22), 1, 6, 8))
+	build_panel.visible = false
+	root.add_child(build_panel)
+	var vb = VBoxContainer.new()
+	vb.add_constant_override("separation", 4)
+	build_panel.add_child(vb)
+	vb.add_child(UITheme.label(I18n.t("build_title"), 18, "caps", UITheme.GOLD))
+	var hint = UITheme.label(I18n.t("build_hint"), 13, "body", Color(0.85, 0.82, 0.74))
+	hint.autowrap = true
+	vb.add_child(hint)
+	var sc = ScrollContainer.new()
+	sc.rect_min_size = Vector2(640, 46)
+	vb.add_child(sc)
+	build_items = HBoxContainer.new()
+	build_items.add_constant_override("separation", 4)
+	sc.add_child(build_items)
+
+func show_build(on: bool) -> void:
+	build_panel.visible = on
+	if on:
+		refresh_build()
+
+func refresh_build() -> void:
+	if build_items == null:
+		return
+	for c in build_items.get_children():
+		c.queue_free()
+	var n = 0
+	for id in Game.inventory_order:
+		if Data.items.get(id, {}).has("furniture") and Game.inventory.get(id, 0) > 0:
+			var b = Button.new()
+			b.rect_min_size = Vector2(44, 44)
+			b.icon = Data.item_icon(id)
+			b.expand_icon = true
+			b.hint_tooltip = "%s ×%d" % [Data.item_name(id), Game.inventory[id]]
+			b.connect("pressed", self, "_on_build_item", [id])
+			build_items.add_child(b)
+			n += 1
+	if n == 0:
+		build_items.add_child(UITheme.label(I18n.t("build_no_items"), 13, "body", Color(0.7, 0.68, 0.62)))
+
+func _on_build_item(id: String) -> void:
+	var w = _world()
+	if w and w.build:
+		w.build.take_item(id)
 
 var cold_label: Label
 

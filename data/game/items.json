@@ -815,5 +815,889 @@
   "uk": "Тепла в'язана шапка",
   "en": "Warm knitted hat",
   "warm": true
+ },
+ "fn_chair": {
+  "icon": "fn_chair",
+  "rarity": "common",
+  "price": 20,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_chair_f",
+    false
+   ],
+   [
+    "f_chair_up",
+    false
+   ],
+   [
+    "f_chair_l",
+    false
+   ],
+   [
+    "f_chair_r",
+    false
+   ],
+   [
+    "f_chair",
+    false
+   ],
+   [
+    "f_chair",
+    true
+   ]
+  ],
+  "uk": "Стілець",
+  "en": "Chair"
+ },
+ "fn_stool": {
+  "icon": "fn_stool",
+  "rarity": "common",
+  "price": 10,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_stool_f",
+    false
+   ],
+   [
+    "f_stool",
+    false
+   ],
+   [
+    "f_stool",
+    true
+   ]
+  ],
+  "uk": "Табурет",
+  "en": "Stool"
+ },
+ "fn_table_round": {
+  "icon": "fn_table_round",
+  "rarity": "common",
+  "price": 35,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_table_round_f",
+    false
+   ],
+   [
+    "f_table_round",
+    false
+   ],
+   [
+    "f_table_round",
+    true
+   ]
+  ],
+  "uk": "Круглий стіл",
+  "en": "Round table"
+ },
+ "fn_table_long": {
+  "icon": "fn_table_long",
+  "rarity": "common",
+  "price": 45,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_table_long_f",
+    false
+   ],
+   [
+    "f_table_end",
+    false
+   ],
+   [
+    "f_table_long",
+    false
+   ],
+   [
+    "f_table_long",
+    true
+   ]
+  ],
+  "uk": "Довгий стіл",
+  "en": "Long table"
+ },
+ "fn_desk": {
+  "icon": "fn_desk",
+  "rarity": "common",
+  "price": 50,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_desk_f",
+    false
+   ],
+   [
+    "f_desk",
+    false
+   ],
+   [
+    "f_desk",
+    true
+   ]
+  ],
+  "uk": "Письмовий стіл",
+  "en": "Desk"
+ },
+ "fn_bookshelf": {
+  "icon": "fn_bookshelf",
+  "rarity": "common",
+  "price": 55,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_bookshelf_f",
+    false
+   ],
+   [
+    "f_bookshelf_side",
+    false
+   ],
+   [
+    "f_bookshelf",
+    false
+   ],
+   [
+    "f_bookshelf",
+    true
+   ]
+  ],
+  "uk": "Книжкова полиця",
+  "en": "Bookshelf"
+ },
+ "fn_wardrobe": {
+  "icon": "fn_wardrobe",
+  "rarity": "uncommon",
+  "price": 70,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_wardrobe_f",
+    false
+   ],
+   [
+    "f_wardrobe_side",
+    false
+   ],
+   [
+    "f_wardrobe",
+    false
+   ],
+   [
+    "f_wardrobe",
+    true
+   ]
+  ],
+  "uk": "Шафа",
+  "en": "Wardrobe"
+ },
+ "fn_dresser": {
+  "icon": "fn_dresser",
+  "rarity": "common",
+  "price": 50,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_dresser_f",
+    false
+   ],
+   [
+    "f_dresser",
+    false
+   ],
+   [
+    "f_dresser",
+    true
+   ]
+  ],
+  "uk": "Комод",
+  "en": "Chest of drawers"
+ },
+ "fn_chest_iron": {
+  "icon": "fn_chest_iron",
+  "rarity": "common",
+  "price": 40,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_chest_iron_f",
+    false
+   ],
+   [
+    "f_chest_side",
+    false
+   ],
+   [
+    "f_chest_iron",
+    false
+   ],
+   [
+    "f_chest_iron",
+    true
+   ]
+  ],
+  "uk": "Скриня",
+  "en": "Chest"
+ },
+ "fn_trunk": {
+  "icon": "fn_trunk",
+  "rarity": "common",
+  "price": 30,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_trunk_f",
+    false
+   ],
+   [
+    "f_trunk",
+    false
+   ],
+   [
+    "f_trunk",
+    true
+   ]
+  ],
+  "uk": "Дорожня скриня",
+  "en": "Trunk"
+ },
+ "fn_bed_simple": {
+  "icon": "fn_bed_simple",
+  "rarity": "common",
+  "price": 50,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_bed_simple_f",
+    false
+   ],
+   [
+    "f_bed_simple",
+    false
+   ],
+   [
+    "f_bed_simple",
+    true
+   ]
+  ],
+  "uk": "Просте ліжко",
+  "en": "Simple bed"
+ },
+ "fn_bed_quilt": {
+  "icon": "fn_bed_quilt",
+  "rarity": "uncommon",
+  "price": 70,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_bed_quilt_f",
+    false
+   ],
+   [
+    "f_bed_quilt_side",
+    false
+   ],
+   [
+    "f_bed_quilt",
+    false
+   ],
+   [
+    "f_bed_quilt",
+    true
+   ]
+  ],
+  "uk": "Ліжко з ковдрою",
+  "en": "Quilted bed"
+ },
+ "fn_bed_red": {
+  "icon": "fn_bed_red",
+  "rarity": "uncommon",
+  "price": 75,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_bed_red_f",
+    false
+   ],
+   [
+    "f_bed_red_side",
+    false
+   ],
+   [
+    "f_bed_red",
+    false
+   ],
+   [
+    "f_bed_red",
+    true
+   ]
+  ],
+  "uk": "Ліжко з червоною ковдрою",
+  "en": "Red bed"
+ },
+ "fn_armchair": {
+  "icon": "fn_armchair",
+  "rarity": "common",
+  "price": 45,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_armchair_cream_r",
+    false
+   ],
+   [
+    "f_armchair_cream_l",
+    false
+   ],
+   [
+    "f_armchair",
+    false
+   ],
+   [
+    "f_armchair",
+    true
+   ]
+  ],
+  "uk": "Крісло",
+  "en": "Armchair"
+ },
+ "fn_sofa": {
+  "icon": "fn_sofa",
+  "rarity": "uncommon",
+  "price": 90,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_sofa_f",
+    false
+   ],
+   [
+    "f_sofa_up",
+    false
+   ],
+   [
+    "f_sofa",
+    false
+   ],
+   [
+    "f_sofa",
+    true
+   ]
+  ],
+  "uk": "Диван",
+  "en": "Sofa"
+ },
+ "fn_barrel": {
+  "icon": "fn_barrel",
+  "rarity": "common",
+  "price": 15,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_barrel_f",
+    false
+   ],
+   [
+    "f_keg",
+    false
+   ],
+   [
+    "f_keg_side",
+    false
+   ],
+   [
+    "f_wine_barrel_f",
+    false
+   ],
+   [
+    "f_barrel_lying",
+    false
+   ],
+   [
+    "f_barrel",
+    false
+   ],
+   [
+    "f_barrel",
+    true
+   ]
+  ],
+  "uk": "Бочка",
+  "en": "Barrel"
+ },
+ "fn_crates": {
+  "icon": "fn_crates",
+  "rarity": "common",
+  "price": 15,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_crates_f",
+    false
+   ],
+   [
+    "f_crates_stack",
+    false
+   ],
+   [
+    "f_crates_sacks",
+    false
+   ],
+   [
+    "f_crates",
+    false
+   ],
+   [
+    "f_crates",
+    true
+   ]
+  ],
+  "uk": "Ящики",
+  "en": "Crates"
+ },
+ "fn_candelabra": {
+  "icon": "fn_candelabra",
+  "rarity": "common",
+  "price": 25,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_candelabra_f",
+    false
+   ],
+   [
+    "f_candelabra",
+    false
+   ]
+  ],
+  "uk": "Канделябр",
+  "en": "Candelabra"
+ },
+ "fn_painting": {
+  "icon": "fn_painting",
+  "rarity": "uncommon",
+  "price": 60,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_painting_f",
+    false
+   ],
+   [
+    "f_painting",
+    false
+   ]
+  ],
+  "uk": "Картина",
+  "en": "Painting",
+  "wall": true
+ },
+ "fn_mirror": {
+  "icon": "fn_mirror",
+  "rarity": "common",
+  "price": 40,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_mirror_f",
+    false
+   ],
+   [
+    "f_mirror",
+    false
+   ]
+  ],
+  "uk": "Дзеркало",
+  "en": "Mirror",
+  "wall": true
+ },
+ "fn_mirror_stand": {
+  "icon": "fn_mirror_stand",
+  "rarity": "common",
+  "price": 55,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_mirror_stand_f",
+    false
+   ],
+   [
+    "f_mirror_stand_side",
+    false
+   ],
+   [
+    "f_mirror_stand",
+    false
+   ],
+   [
+    "f_mirror_stand",
+    true
+   ]
+  ],
+  "uk": "Дзеркало на ніжці",
+  "en": "Standing mirror"
+ },
+ "fn_rug_round": {
+  "icon": "fn_rug_round",
+  "rarity": "common",
+  "price": 25,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_rug_round",
+    false
+   ]
+  ],
+  "uk": "Круглий килим",
+  "en": "Round rug",
+  "rug": true
+ },
+ "fn_rug_persian": {
+  "icon": "fn_rug_persian",
+  "rarity": "uncommon",
+  "price": 60,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_rug_persian_f",
+    false
+   ],
+   [
+    "f_rug_persian",
+    false
+   ]
+  ],
+  "uk": "Перський килим",
+  "en": "Persian rug",
+  "rug": true
+ },
+ "fn_bear_rug": {
+  "icon": "fn_bear_rug",
+  "rarity": "uncommon",
+  "price": 80,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_bear_rug_f",
+    false
+   ],
+   [
+    "f_bear_rug",
+    false
+   ],
+   [
+    "f_bear_rug",
+    true
+   ]
+  ],
+  "uk": "Ведмежа шкура",
+  "en": "Bear rug",
+  "rug": true
+ },
+ "fn_plant": {
+  "icon": "fn_plant",
+  "rarity": "common",
+  "price": 12,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_plant",
+    false
+   ]
+  ],
+  "uk": "Вазон",
+  "en": "Potted plant"
+ },
+ "fn_fern": {
+  "icon": "fn_fern",
+  "rarity": "common",
+  "price": 10,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_fern",
+    false
+   ]
+  ],
+  "uk": "Папороть",
+  "en": "Fern"
+ },
+ "fn_banner": {
+  "icon": "fn_banner",
+  "rarity": "common",
+  "price": 40,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_banner_f",
+    false
+   ],
+   [
+    "f_banner",
+    false
+   ]
+  ],
+  "uk": "Гобелен",
+  "en": "Banner",
+  "wall": true
+ },
+ "fn_curtains": {
+  "icon": "fn_curtains",
+  "rarity": "common",
+  "price": 25,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_curtains_f",
+    false
+   ],
+   [
+    "f_curtains",
+    false
+   ]
+  ],
+  "uk": "Штори",
+  "en": "Curtains",
+  "wall": true
+ },
+ "fn_grandfather_clock": {
+  "icon": "fn_grandfather_clock",
+  "rarity": "uncommon",
+  "price": 120,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_grandfather_clock_f",
+    false
+   ],
+   [
+    "f_clock_side",
+    false
+   ],
+   [
+    "f_grandfather_clock",
+    false
+   ],
+   [
+    "f_grandfather_clock",
+    true
+   ]
+  ],
+  "uk": "Годинник",
+  "en": "Grandfather clock"
+ },
+ "fn_china_cabinet": {
+  "icon": "fn_china_cabinet",
+  "rarity": "uncommon",
+  "price": 90,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_china_cabinet_f",
+    false
+   ],
+   [
+    "f_cabinet_side",
+    false
+   ],
+   [
+    "f_china_cabinet",
+    false
+   ],
+   [
+    "f_china_cabinet",
+    true
+   ]
+  ],
+  "uk": "Буфет зі склом",
+  "en": "Glass cabinet"
+ },
+ "fn_hutch": {
+  "icon": "fn_hutch",
+  "rarity": "uncommon",
+  "price": 70,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_hutch_f",
+    false
+   ],
+   [
+    "f_dish_cupboard",
+    false
+   ],
+   [
+    "f_dish_cupboard_side",
+    false
+   ],
+   [
+    "f_hutch",
+    false
+   ],
+   [
+    "f_hutch",
+    true
+   ]
+  ],
+  "uk": "Буфет з посудом",
+  "en": "Dish cupboard"
+ },
+ "fn_workbench": {
+  "icon": "fn_workbench",
+  "rarity": "uncommon",
+  "price": 60,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_workbench_f",
+    false
+   ],
+   [
+    "f_workbench_side",
+    false
+   ],
+   [
+    "f_workbench",
+    false
+   ],
+   [
+    "f_workbench",
+    true
+   ]
+  ],
+  "uk": "Верстак",
+  "en": "Workbench"
+ },
+ "fn_spinning_wheel": {
+  "icon": "fn_spinning_wheel",
+  "rarity": "uncommon",
+  "price": 60,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_spinning_wheel",
+    false
+   ],
+   [
+    "f_spinning_wheel",
+    true
+   ]
+  ],
+  "uk": "Прядка",
+  "en": "Spinning wheel"
+ },
+ "fn_log_pile": {
+  "icon": "fn_log_pile",
+  "rarity": "common",
+  "price": 8,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_log_pile",
+    false
+   ]
+  ],
+  "uk": "Дрова",
+  "en": "Log pile"
+ },
+ "fn_rocking_chair": {
+  "icon": "fn_rocking_chair",
+  "rarity": "common",
+  "price": 45,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_rocking_chair",
+    false
+   ],
+   [
+    "f_rocking_chair",
+    true
+   ]
+  ],
+  "uk": "Крісло-гойдалка",
+  "en": "Rocking chair"
+ },
+ "fn_throne": {
+  "icon": "fn_throne",
+  "rarity": "uncommon",
+  "price": 150,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_throne_f",
+    false
+   ],
+   [
+    "f_throne_up",
+    false
+   ],
+   [
+    "f_throne_r",
+    false
+   ],
+   [
+    "f_throne_l",
+    false
+   ],
+   [
+    "f_throne",
+    false
+   ],
+   [
+    "f_throne",
+    true
+   ]
+  ],
+  "uk": "Різьблене крісло",
+  "en": "Carved armchair"
+ },
+ "fn_bed_canopy": {
+  "icon": "fn_bed_canopy",
+  "rarity": "uncommon",
+  "price": 160,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_bed_canopy_f",
+    false
+   ],
+   [
+    "f_bed_canopy_side",
+    false
+   ],
+   [
+    "f_bed_canopy",
+    false
+   ],
+   [
+    "f_bed_canopy",
+    true
+   ]
+  ],
+  "uk": "Ліжко з балдахіном",
+  "en": "Canopy bed"
+ },
+ "fn_wall_lantern": {
+  "icon": "fn_wall_lantern",
+  "rarity": "common",
+  "price": 20,
+  "weight": 0.5,
+  "furniture": [
+   [
+    "f_wall_lantern_f",
+    false
+   ],
+   [
+    "f_wall_lantern",
+    false
+   ]
+  ],
+  "uk": "Бра",
+  "en": "Wall lantern",
+  "wall": true
  }
 }

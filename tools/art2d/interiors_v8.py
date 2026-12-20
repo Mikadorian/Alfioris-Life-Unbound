@@ -36,6 +36,16 @@ def main():
             continue
         for key in ("walk0", "walk1", "stairs0", "arrive0", "stairs1", "arrive1", "door", "spawn", "pillars", "rails", "fires", "blocks"):
             s[key] = sc(s[key])
+        s["wall_vis"] = {sd: sc(v) for sd, v in s.get("wall_vis", {}).items()}
+        s["stairs_poly"] = sc(s.get("stairs_poly", []))
+        s["landing"] = sc(s.get("landing", []))
+        s["banisters"] = [sc(b) for b in s.get("banisters", [])]
+        s["occluders"] = [{"poly": sc(o["poly"]), "y": sc(o["y"])} for o in s.get("occluders", [])]
+        s["gallery_no"] = [sc(r) for r in s.get("gallery_no", [])]
+        if s.get("replace_blocks"):
+            old, new = s["replace_blocks"]
+            old = sc(old)
+            s["blocks"] = [b for b in s["blocks"] if b != old] + [sc(b) for b in new]
         im = Image.open(os.path.join(SRC, s["src"] + ".jpg")).convert("RGB").resize((W, H), Image.LANCZOS)
         name = "int8_" + k
         im.save(os.path.join(OUT, name + ".png"))
@@ -56,6 +66,24 @@ def main():
             c.save(os.path.join(OUT, n + ".png"))
             man[n] = {"size": list(c.size), "anchor": [0, y1 - y0], "kind": "overlay"}
             ov.append({"sprite": n, "pos": [x0, y1]})
+        # поруччя сходів і каміни/печі: вирізані з малюнка за контуром, сортуються за глибиною
+        from PIL import ImageDraw
+        def cut(poly, n, sort_y):
+            xs = [q[0] for q in poly]; ys = [q[1] for q in poly]
+            x0, y0, x1, y1 = int(min(xs)), int(min(ys)), int(max(xs)) + 1, int(max(ys)) + 1
+            c = rgba.crop((x0, y0, x1, y1))
+            m = Image.new("L", c.size, 0)
+            ImageDraw.Draw(m).polygon([(q[0] - x0, q[1] - y0) for q in poly], fill=255)
+            c.putalpha(m)
+            c.save(os.path.join(OUT, n + ".png"))
+            man[n] = {"size": list(c.size), "anchor": [0, sort_y - y0], "kind": "overlay"}
+            return {"sprite": n, "pos": [x0, sort_y]}
+        for i, b in enumerate(s["banisters"]):
+            e = cut(b, "%s_b%d" % (name, i), int(max(q[1] for q in b)))
+            e["banister"] = True
+            ov.append(e)
+        for i, o in enumerate(s["occluders"]):
+            ov.append(cut(o["poly"], "%s_o%d" % (name, i), int(o["y"])))
         s["_ov"] = ov
     # 2. будинки
     origin = mp.get("interior_origin", [3200, 400])
@@ -77,7 +105,8 @@ def main():
             cols.append([x0 + 2, by - 12, x1 - x0 - 4, 12])
         main_chest = None
         store_n = 0
-        for row in lay[lk]:
+        rows = [(r, 0) for r in lay[lk]] + [(r, 1) for r in lay.get(lk + "@1", [])]
+        for row, flr in rows:
             sp, x, y = row[0], sc(row[1]), sc(row[2])
             opts = row[3:]
             if "skip" in opts:
@@ -100,7 +129,13 @@ def main():
                 p["layer"] = "rug"
             else:
                 cw = int(fm["w"] * 0.8); ch = int(min(14, max(6, fm["h"] * 0.3)))
-                cols.append([x - cw // 2, y - ch, cw, ch])
+                if flr == 1:
+                    ch = 4          # галерея вузька: предмет під стіною займає лише смужку біля неї
+                if fm.get("foot"):
+                    sg = -1 if "flip" in opts else 1
+                    p["colpoly"] = [[round(x + sg * q[0], 1), round(y + q[1], 1)] for q in fm["foot"]]
+                else:
+                    p["col"] = [x - cw // 2, y - ch, cw, ch]      # окремо від стін: меблі в домі можна переставляти
             if fm["act"] == "store":
                 if "main" in opts and main_chest is None:
                     p["id"] = "chest_h%d_f0" % hi
@@ -109,15 +144,37 @@ def main():
                     p["id"] = "store_h%d_%d" % (hi, store_n); store_n += 1
             else:
                 p["id"] = "%s_h%d_%d" % (fm["act"], hi, len(props))
+            if flr == 1:
+                p["floor"] = 1
             props.append(p)
         base = {"id": "int8_" + sk, "house": hi, "floors": 2, "role": role, "variant": h["variant"], "shell": sk,
                 "origin": o, "size": [W, H]}
-        e0 = dict(base, floor=0, draw=True, walk=s["walk0"], colliders=cols, door=s["door"], spawn=s["spawn"],
-                  stairs=s["stairs0"], arrive=s["arrive0"], props=props, overlays=s["_ov"], fires=s["fires"])
+        # увесь будинок фізичний: підлога + сходи + майданчик + галерея — одна зона ходьби
+        from shapely.geometry import Polygon
+        from shapely.ops import unary_union
+        parts = [Polygon(s["walk0"]), Polygon(s["walk1"])]
+        if len(s["stairs_poly"]) >= 3:
+            parts.append(Polygon(s["stairs_poly"]))
+        if len(s["landing"]) >= 3:
+            parts.append(Polygon(s["landing"]))
+        u = unary_union([q.buffer(0.5, join_style=2) for q in parts])
+        if u.geom_type != "Polygon":
+            print("WARN walk union not connected", sk, u.geom_type)
+            u = max(u.geoms, key=lambda g: g.area)
+        walk = [[int(round(x)), int(round(y))] for x, y in list(u.exterior.coords)[:-1]]
+        fire_sort = []
+        for fp in s["fires"]:
+            fy = 0
+            for o in s["occluders"]:
+                if Polygon(o["poly"]).buffer(4).contains(__import__("shapely.geometry", fromlist=["Point"]).Point(fp[0], fp[1])):
+                    fy = int(o["y"]) + 1
+            fire_sort.append(fy)
+        e0 = dict(base, floor=0, draw=True, walk=walk, walk_ground=s["walk0"], gallery=s["walk1"], colliders=cols, door=s["door"],
+                  spawn=s["spawn"], stairs_poly=s["stairs_poly"], props=props, overlays=s["_ov"], fires=s["fires"], fire_sort=fire_sort,
+                  wall_vis=s["wall_vis"], back_y=s["walk0"][0][1], gallery_no=s["gallery_no"])
         if main_chest:
             e0["chest_main"] = main_chest["id"]
-        e1 = dict(base, floor=1, draw=False, walk=s["walk1"], colliders=[], spawn=s["arrive1"], stairs=s["stairs1"], arrive=s["arrive1"])
-        out += [e0, e1]
+        out += [e0]
     json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1, sort_keys=True)
     json.dump({"interiors": out, "_variant": "v8_shells"}, open(os.path.join(ROOT, "data", "world2d", "interiors.json"), "w"), ensure_ascii=False, indent=1)
     print("interiors", len(out))

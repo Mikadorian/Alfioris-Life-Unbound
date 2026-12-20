@@ -1,25 +1,269 @@
 {
  "_note": "Ремесло на станціях (DRAFT поверх канону). Їжа — з аркуша Рецепти канону (станція «hearth»); тут — ковальство, столярство, кравецтво та риба на вогні. aliases — як інгредієнти канону відповідають предметам гри. book — рецепт відкривається, коли прочитаєш цю книгу.",
- "aliases": {"fish_river": ["fish_carp", "fish_perch", "fish_trout", "fish_pike", "fish_catfish"], "meat_hare": ["meat"]},
+ "aliases": {
+  "fish_river": [
+   "fish_carp",
+   "fish_perch",
+   "fish_trout",
+   "fish_pike",
+   "fish_catfish"
+  ],
+  "meat_hare": [
+   "meat"
+  ]
+ },
  "stations": {
-  "anvil_stump": {"skill": "smithing", "uk": "Ковадло", "en": "Anvil", "verb_uk": "Кувати", "verb_en": "Forge", "minutes": 60},
-  "workbench": {"skill": "carpentry", "uk": "Верстак", "en": "Workbench", "verb_uk": "Зробити", "verb_en": "Craft", "minutes": 45},
-  "spinning_wheel": {"skill": "tailoring", "uk": "Прядка", "en": "Spinning wheel", "verb_uk": "Спрясти", "verb_en": "Spin", "minutes": 60}
+  "anvil_stump": {
+   "skill": "smithing",
+   "uk": "Ковадло",
+   "en": "Anvil",
+   "verb_uk": "Кувати",
+   "verb_en": "Forge",
+   "minutes": 60
+  },
+  "workbench": {
+   "skill": "carpentry",
+   "uk": "Верстак",
+   "en": "Workbench",
+   "verb_uk": "Зробити",
+   "verb_en": "Craft",
+   "minutes": 45
+  },
+  "spinning_wheel": {
+   "skill": "tailoring",
+   "uk": "Прядка",
+   "en": "Spinning wheel",
+   "verb_uk": "Спрясти",
+   "verb_en": "Spin",
+   "minutes": 60
+  }
  },
  "recipes": [
-  {"id": "nails", "station": "anvil_stump", "ings": {"ingot_iron": 1, "coal": 1}, "out": 5, "lvl": 0},
-  {"id": "knife_hunting", "station": "anvil_stump", "ings": {"ingot_iron": 1, "coal": 1, "leather": 1}, "lvl": 3},
-  {"id": "axe", "station": "anvil_stump", "ings": {"ingot_iron": 1, "coal": 1, "wood": 1}, "lvl": 5},
-  {"id": "pickaxe", "station": "anvil_stump", "ings": {"ingot_iron": 2, "coal": 1, "wood": 1}, "lvl": 6},
-  {"id": "spear_iron", "station": "anvil_stump", "ings": {"ingot_iron": 1, "coal": 1, "wood": 2}, "lvl": 8},
-  {"id": "sword_iron", "station": "anvil_stump", "ings": {"ingot_iron": 2, "coal": 2, "leather": 1}, "lvl": 12, "book": "smithing"},
-  {"id": "staff_wood", "station": "workbench", "ings": {"wood": 2}, "lvl": 0},
-  {"id": "club_stone", "station": "workbench", "ings": {"wood": 1, "stone": 1}, "lvl": 1},
-  {"id": "fishing_rod", "station": "workbench", "ings": {"wood": 2, "cloth": 1}, "lvl": 3, "book": "fishing"},
-  {"id": "bow_simple", "station": "workbench", "ings": {"wood": 3, "leather": 1}, "lvl": 8},
-  {"id": "lockpick", "station": "workbench", "ings": {"nails": 2}, "lvl": 4},
-  {"id": "cloth", "station": "spinning_wheel", "ings": {"flax": 3}, "lvl": 0},
-  {"id": "leather", "station": "spinning_wheel", "ings": {"meat": 2, "salt_i": 1}, "lvl": 5},
-  {"id": "grilled_fish", "station": "hearth", "ings": {"fish_river": 1, "salt_i": 1}, "lvl": 0, "skill": "cooking", "book": "fishing"}
+  {
+   "id": "nails",
+   "station": "anvil_stump",
+   "ings": {
+    "ingot_iron": 1,
+    "coal": 1
+   },
+   "out": 5,
+   "lvl": 0
+  },
+  {
+   "id": "knife_hunting",
+   "station": "anvil_stump",
+   "ings": {
+    "ingot_iron": 1,
+    "coal": 1,
+    "leather": 1
+   },
+   "lvl": 3
+  },
+  {
+   "id": "axe",
+   "station": "anvil_stump",
+   "ings": {
+    "ingot_iron": 1,
+    "coal": 1,
+    "wood": 1
+   },
+   "lvl": 5
+  },
+  {
+   "id": "pickaxe",
+   "station": "anvil_stump",
+   "ings": {
+    "ingot_iron": 2,
+    "coal": 1,
+    "wood": 1
+   },
+   "lvl": 6
+  },
+  {
+   "id": "spear_iron",
+   "station": "anvil_stump",
+   "ings": {
+    "ingot_iron": 1,
+    "coal": 1,
+    "wood": 2
+   },
+   "lvl": 8
+  },
+  {
+   "id": "sword_iron",
+   "station": "anvil_stump",
+   "ings": {
+    "ingot_iron": 2,
+    "coal": 2,
+    "leather": 1
+   },
+   "lvl": 12,
+   "book": "smithing"
+  },
+  {
+   "id": "staff_wood",
+   "station": "workbench",
+   "ings": {
+    "wood": 2
+   },
+   "lvl": 0
+  },
+  {
+   "id": "club_stone",
+   "station": "workbench",
+   "ings": {
+    "wood": 1,
+    "stone": 1
+   },
+   "lvl": 1
+  },
+  {
+   "id": "fishing_rod",
+   "station": "workbench",
+   "ings": {
+    "wood": 2,
+    "cloth": 1
+   },
+   "lvl": 3,
+   "book": "fishing"
+  },
+  {
+   "id": "bow_simple",
+   "station": "workbench",
+   "ings": {
+    "wood": 3,
+    "leather": 1
+   },
+   "lvl": 8
+  },
+  {
+   "id": "lockpick",
+   "station": "workbench",
+   "ings": {
+    "nails": 2
+   },
+   "lvl": 4
+  },
+  {
+   "id": "cloth",
+   "station": "spinning_wheel",
+   "ings": {
+    "flax": 3
+   },
+   "lvl": 0
+  },
+  {
+   "id": "leather",
+   "station": "spinning_wheel",
+   "ings": {
+    "meat": 2,
+    "salt_i": 1
+   },
+   "lvl": 5
+  },
+  {
+   "id": "grilled_fish",
+   "station": "hearth",
+   "ings": {
+    "fish_river": 1,
+    "salt_i": 1
+   },
+   "lvl": 0,
+   "skill": "cooking",
+   "book": "fishing"
+  },
+  {
+   "id": "fn_stool",
+   "station": "workbench",
+   "ings": {
+    "wood": 1
+   }
+  },
+  {
+   "id": "fn_chair",
+   "station": "workbench",
+   "ings": {
+    "wood": 2,
+    "nails": 1
+   },
+   "lvl": 2
+  },
+  {
+   "id": "fn_crates",
+   "station": "workbench",
+   "ings": {
+    "wood": 2
+   }
+  },
+  {
+   "id": "fn_barrel",
+   "station": "workbench",
+   "ings": {
+    "wood": 3,
+    "nails": 1
+   },
+   "lvl": 3
+  },
+  {
+   "id": "fn_table_round",
+   "station": "workbench",
+   "ings": {
+    "wood": 3,
+    "nails": 2
+   },
+   "lvl": 4
+  },
+  {
+   "id": "fn_chest_iron",
+   "station": "workbench",
+   "ings": {
+    "wood": 3,
+    "ingot_iron": 1
+   },
+   "lvl": 5
+  },
+  {
+   "id": "fn_bookshelf",
+   "station": "workbench",
+   "ings": {
+    "wood": 4,
+    "nails": 2
+   },
+   "lvl": 6
+  },
+  {
+   "id": "fn_bed_simple",
+   "station": "workbench",
+   "ings": {
+    "wood": 4,
+    "cloth": 2
+   },
+   "lvl": 6
+  },
+  {
+   "id": "fn_table_long",
+   "station": "workbench",
+   "ings": {
+    "wood": 5,
+    "nails": 2
+   },
+   "lvl": 8
+  },
+  {
+   "id": "fn_wardrobe",
+   "station": "workbench",
+   "ings": {
+    "wood": 6,
+    "nails": 3
+   },
+   "lvl": 10
+  },
+  {
+   "id": "fn_log_pile",
+   "station": "workbench",
+   "ings": {
+    "wood": 4
+   }
+  }
  ]
 }

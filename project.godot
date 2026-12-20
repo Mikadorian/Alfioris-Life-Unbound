@@ -34,6 +34,7 @@ Economy="*res://scripts/systems/economy.gd"
 Quests="*res://scripts/systems/quests.gd"
 Climate="*res://scripts/systems/climate.gd"
 Look="*res://scripts/systems/look.gd"
+HomeDeco="*res://scripts/systems/home_deco.gd"
 
 [debug]
 
@@ -121,6 +122,11 @@ sneak={
 lie={
 "deadzone": 0.5,
 "events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":76,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+build={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":66,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
  ]
 }
 journal={

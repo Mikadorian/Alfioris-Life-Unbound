@@ -333,9 +333,9 @@ func _run() -> void:
 	check(doors == world.houses.size() and doors >= 7, "every house has a door", str(doors))
 	var two = 0
 	for it in world.interiors:
-		if it["floor"] == 1:
+		if it["e"].get("gallery", []).size() > 2 and it["e"].get("stairs_poly", []).size() > 2:
 			two += 1
-	check(two >= 3 and world.interiors.size() == world.houses.size() + two, "two-story houses have 2 floors", "%d/%d" % [two, world.interiors.size()])
+	check(two == world.houses.size() and world.interiors.size() == world.houses.size(), "every house has stairs to a gallery", "%d/%d" % [two, world.interiors.size()])
 	var far_i = -1
 	for i in range(world.houses.size()):
 		if str(world.houses[i].get("role", "")) == "far":
@@ -356,12 +356,32 @@ func _run() -> void:
 	world._exit_house()
 	yield(frames(40), "completed")
 	check(not world.in_interior, "left the house")
-	# сходи на 2-й поверх у домі
+	# сходи на галерею — фізичні: одна зона ходьби від дверей через сходи нагору
 	world._enter_house(0)
 	yield(frames(40), "completed")
-	world._enter_house(0, 1)
-	yield(frames(40), "completed")
-	check(world.cur_int["floor"] == 1 and world.interior_rect.has_point(p.position), "stairs lead upstairs")
+	var ee = world.cur_int["e"]
+	var oo = world.cur_int["rect"].position
+	var wpoly = PoolVector2Array()
+	for q in ee["walk"]:
+		wpoly.append(Vector2(q[0], q[1]))
+	var sp0 = ee["stairs_poly"]
+	var smid = Vector2((sp0[0][0] + sp0[1][0] + sp0[2][0] + sp0[3][0]) / 4.0, (sp0[0][1] + sp0[1][1] + sp0[2][1] + sp0[3][1]) / 4.0)
+	var gmid = Vector2((ee["gallery"][0][0] + ee["gallery"][1][0]) / 2.0, (ee["gallery"][0][1] + ee["gallery"][2][1]) / 2.0)
+	check(Geometry.is_point_in_polygon(smid, wpoly) and Geometry.is_point_in_polygon(gmid, wpoly), "stairs and gallery are walkable floor")
+	p.position = oo + smid
+	yield(frames(3), "completed")
+	world._update_banisters()
+	var bz = 0
+	for bb in world.banisters:
+		bz = max(bz, bb["spr"].z_index)
+	check(bz > 0, "banister is drawn over the hero on the stairs")
+	p.position = oo + Vector2(ee["spawn"][0], ee["spawn"][1])
+	world._update_banisters()
+	var gal_items = 0
+	for pr in ee["props"]:
+		if int(pr.get("floor", 0)) == 1:
+			gal_items += 1
+	check(gal_items >= 3, "the gallery has furniture", str(gal_items))
 	world._exit_house()
 	yield(frames(40), "completed")
 	# скриня-склад
@@ -849,6 +869,94 @@ func _run() -> void:
 	check(world.kids["kid_den"].bubble_box.visible and world.kids["kid_den"].bubble.text != "", "talking to a kid shows a line")
 	Game.set_time(float(oldh))
 	world._kids_reconsider()
+	# 25. Облаштування дому (конструктор)
+	var bm = world.build
+	world._enter_house_instant(0)
+	yield(frames(2), "completed")
+	check(bm.can_enter(), "furnishing is allowed inside your home")
+	bm.enter()
+	check(bm.active and not world.player.input_enabled, "furnishing mode on, hero stands still")
+	var hpz = world.home_props.size()
+	check(hpz >= 12, "home props are tracked", str(hpz))
+	var chair_rec = null
+	for rec in world.home_props:
+		if str(rec["pr"].get("base", "")) == "chair":
+			chair_rec = rec
+			break
+	check(chair_rec != null, "home has a chair to move")
+	if chair_rec:
+		bm.pick(chair_rec)
+		check(bm.held != null and not chair_rec["spr"].visible, "picking a chair lifts it")
+		bm.turn(1)
+		var o0_b = bm.origin()
+		var bad_b = bm._pr_from_view(bm.held["views"][bm.held["vi"]], Vector2(-50, -50), chair_rec["pr"])
+		check(bm.check(bad_b, chair_rec) != "", "cannot place outside the floor")
+		var door_b = room_door(world)
+		var blk_b = bm._pr_from_view(bm.held["views"][bm.held["vi"]], door_b + Vector2(0, -4), chair_rec["pr"])
+		check(bm.check(blk_b, chair_rec) != "", "cannot block the door")
+		var good_b = null
+		for yy in range(470, 560, 8):
+			for xx in range(300, 900, 16):
+				var cand_b = bm._pr_from_view(bm.held["views"][bm.held["vi"]], Vector2(xx, yy), chair_rec["pr"])
+				if bm.check(cand_b, chair_rec) == "":
+					good_b = cand_b
+					break
+			if good_b != null:
+				break
+		if good_b == null:
+			var dbg = {}
+			for yy in range(470, 560, 16):
+				for xx in range(300, 900, 64):
+					var cdx = bm._pr_from_view(bm.held["views"][bm.held["vi"]], Vector2(xx, yy), chair_rec["pr"])
+					var why = bm.check(cdx, chair_rec)
+					dbg[why] = dbg.get(why, 0) + 1
+			print("DBG spots ", dbg, " views ", bm.held["views"][bm.held["vi"]])
+			print("DBG same place reachable: ", bm._reachable(chair_rec["pr"], chair_rec), " check: ", bm.check(chair_rec["pr"], chair_rec))
+		check(good_b != null, "found a free spot for the chair")
+		bm._cancel()
+		check(chair_rec["spr"].visible, "cancel puts the chair back")
+		check(bm.store(chair_rec) and Game.has_item("fn_chair") and world.home_props.size() == hpz - 1, "chair goes into the bag")
+		check(root.get_node("HomeDeco").layout != null and root.get_node("HomeDeco").layout.size() == hpz - 1, "home layout saved after change")
+		bm.take_item("fn_chair")
+		check(bm.held != null and bm.held["item"] == "fn_chair", "furniture from the bag can be placed")
+		if good_b != null:
+			var pp_b = bm._pr_from_view(bm.held["views"][bm.held["vi"]], Vector2(good_b["pos"][0], good_b["pos"][1]))
+			var ok_place_b = bm.check(pp_b, null) == ""
+			bm._cancel()
+			bm.take_item("fn_chair")
+			if ok_place_b:
+				var rec_new_b = world._spawn_prop(bm.origin(), pp_b, 0, true, 0)
+				world.home_props.append(rec_new_b)
+				Game.remove_item("fn_chair", 1)
+				bm._save()
+				check(world.home_props.size() == hpz and not Game.has_item("fn_chair"), "chair placed back from the bag")
+			bm._cancel()
+	var main_rec = null
+	var bed_rec = null
+	for rec in world.home_props:
+		if str(rec["pr"].get("id", "")) == "chest_h0_f0":
+			main_rec = rec
+		if str(rec["pr"].get("act", "")) == "bed":
+			bed_rec = rec
+	check(main_rec != null and not bm.store(main_rec), "main chest cannot be put away")
+	check(bed_rec != null and not bm.store(bed_rec), "the only bed cannot be put away")
+	var lay_saved = Game.to_dict()["ext"].get("home_deco", {}).get("layout", null)
+	check(lay_saved != null and lay_saved.size() == world.home_props.size(), "home layout is in the save")
+	bm.exit()
+	var snap_e = world.interiors[0]["e"] if world.cur_int == null else world.cur_int["e"]
+	bm.room = world.cur_int
+	var sv = bm.wall_snap(["f_wardrobe_f", false], Vector2(700, float(snap_e["back_y"]) + 20))
+	check(abs(sv.y - (float(snap_e["back_y"]) + float(world.furniture_meta()["f_wardrobe_f"]["dz"]))) < 0.5, "straight furniture snaps flush to the back wall")
+	var sr = bm.wall_snap(["f_wardrobe", false], Vector2(860, float(snap_e["back_y"]) + 60))
+	check(sr.x > 860, "angled furniture snaps to the side wall it faces away from")
+	check(not bm.active and world.player.input_enabled, "furnishing mode off")
+	check(Data.items.has("fn_wardrobe") and Data.items["fn_wardrobe"]["furniture"].size() >= 3, "furniture items have several views")
+	var fn_recipes = 0
+	for rcp in world.craft_data()["recipes"]:
+		if str(rcp["id"]).begins_with("fn_"):
+			fn_recipes += 1
+	check(fn_recipes >= 8, "furniture recipes at the workbench", str(fn_recipes))
+	root.get_node("HomeDeco").reset_state()
 	Game.profile["gender"] = "m"
 	check(I18n.t("sit_on").begins_with("Сів"), "male hero gets masculine verbs", I18n.t("sit_on"))
 	Game.profile["gender"] = "f"
@@ -875,9 +983,9 @@ func _run() -> void:
 	Game.money = 1
 	v1["money"] = 66
 	check(Game.from_dict(v1) and Game.money == 66, "v1 save migrates")
-	var bad = {"version": 2, "money": 3}
+	var bad_b = {"version": 2, "money": 3}
 	Game.money = 9
-	check(not Game.from_dict(bad) and Game.money == 9, "incomplete save rejected without changes")
+	check(not Game.from_dict(bad_b) and Game.money == 9, "incomplete save rejected without changes")
 	# 12. Збереження/завантаження
 	Game.money = 123
 	Game.add_item("stone", 5, false)
@@ -963,6 +1071,10 @@ func Art2D_load(p: String):
 	var r = JSON.parse(f.get_as_text())
 	f.close()
 	return r.result if r.error == OK else {}
+
+func room_door(world) -> Vector2:
+	var e = world.cur_int["e"]
+	return Vector2(e["door"][0], e["door"][1])
 
 func clim():
 	return root.get_node("Climate")

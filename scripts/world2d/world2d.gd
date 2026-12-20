@@ -107,6 +107,10 @@ func _ready() -> void:
 	add_child(camera)
 	_spawn_npcs()
 	_spawn_kids()
+	build = Node2D.new()
+	build.set_script(BuildMode)
+	add_child(build)
+	build.setup(self)
 	_spawn_creatures()
 	_build_exits()
 	_build_ambience()
@@ -456,17 +460,14 @@ func _build_interior() -> void:
 		var home0 = str(e["role"]) == "home"
 		# меблі (v0.8): окремі спрайти; на стіні й килими — під гравцем, решта — у YSort разом із гравцем
 		var k_store = 0
-		for pr in e.get("props", []):
-			var fs = Art2D.make_sprite(str(pr["sprite"]))
-			fs.position = o + Vector2(pr["pos"][0], pr["pos"][1])
-			fs.flip_h = pr.get("flip", false)
-			var layer = str(pr.get("layer", ""))
-			if layer == "wall" or layer == "rug":
-				fs.z_index = -8
-				add_child(fs)
-			else:
-				ysort.add_child(fs)
-			_furniture_interactable(pr, fs, hi0, home0, k_store)
+		var plist = e.get("props", [])
+		var deco = get_node_or_null("/root/HomeDeco")
+		if home0 and int(e.get("floor", 0)) == 0 and deco != null and deco.layout != null:
+			plist = deco.layout          # дім, облаштований гравцем
+		for pr in plist:
+			var rec = _spawn_prop(o, pr, hi0, home0, k_store)
+			if home0 and int(e.get("floor", 0)) == 0:
+				home_props.append(rec)
 			if str(pr["act"]) == "store":
 				k_store += 1
 		# стовпи й поруччя галереї: закривають гравця, коли він за ними
@@ -474,25 +475,38 @@ func _build_interior() -> void:
 			var os_ = Art2D.make_sprite(str(ov["sprite"]))
 			os_.position = o + Vector2(ov["pos"][0], ov["pos"][1])
 			ysort.add_child(os_)
-		for fp in e.get("fires", []):
+			if ov.get("banister", false):
+				banisters.append({"spr": os_, "rect": it_rect_of(e, o)})
+		var fsorts: Array = e.get("fire_sort", [])
+		for fi in range(e.get("fires", []).size()):
+			var fp = e["fires"][fi]
 			var fire = Art2D.make_sprite("fire_anim")
-			fire.position = o + Vector2(fp[0], fp[1])
 			fire.set_meta("sway", false)
-			fire.z_index = -7
-			add_child(fire)
+			var sy = int(fsorts[fi]) if fi < fsorts.size() else 0
+			if sy > 0:
+				# вогонь у каміні: сортується одразу після каміна (накладки), щоб не ховатися під ним
+				var wrap = Node2D.new()
+				wrap.position = o + Vector2(fp[0], sy)
+				ysort.add_child(wrap)
+				fire.position = Vector2(0, fp[1] - sy)
+				wrap.add_child(fire)
+			else:
+				fire.position = o + Vector2(fp[0], fp[1])
+				fire.z_index = -7
+				add_child(fire)
 			fires.append(fire)
 			var g = Sprite.new()
 			g.texture = _soft_tex()
-			g.position = fire.position + Vector2(0, -10)
+			g.position = fire.global_position + Vector2(0, -10)
 			g.scale = Vector2(1.6, 1.3)
 			g.material = _add_mat()
 			g.modulate = Color(1.0, 0.62, 0.3, 0.55)
 			glow_root.add_child(g)
 			fire_glows.append(g)
 			if home0 and e.get("floor", 0) == 0:
-				_interactable("hearth", "hearth_h%d" % hi0, "hearth", fire.position + Vector2(0, 26), {}, null, 44.0)
+				_interactable("hearth", "hearth_h%d" % hi0, "hearth", fire.global_position + Vector2(0, 26), {}, null, 44.0)
 			else:
-				_interactable("warm", "warm_h%d_%d" % [hi0, fires.size()], "hearth", fire.position + Vector2(0, 26), {}, null, 44.0)
+				_interactable("warm", "warm_h%d_%d" % [hi0, fires.size()], "hearth", fire.global_position + Vector2(0, 26), {}, null, 44.0)
 		var hi = int(e["house"])
 		var f = int(e["floor"])
 		var home = str(e["role"]) == "home"
@@ -519,6 +533,70 @@ func _build_interior() -> void:
 			info["interior_spawn"] = it["rect"].position + Vector2(it["e"]["spawn"][0], it["e"]["spawn"][1])
 			cur_int = it
 	_refresh_locks()
+
+const BuildMode = preload("res://scripts/world2d/build_mode.gd")
+var build = null
+var _furn_meta = null
+
+func furniture_meta() -> Dictionary:
+	if _furn_meta == null:
+		_furn_meta = Art2D.load_json("res://data/world2d/furniture.json")
+	return _furn_meta
+
+var banisters = []            # поруччя сходів: над героєм, коли він на сходах
+
+func it_rect_of(e: Dictionary, o: Vector2) -> Dictionary:
+	var pts = PoolVector2Array()
+	for q in e.get("stairs_poly", []):
+		pts.append(o + Vector2(q[0], q[1]))
+	return {"poly": pts}
+
+func _update_banisters() -> void:
+	if banisters.empty() or player == null:
+		return
+	for b in banisters:
+		var on = b["rect"]["poly"].size() > 2 and Geometry.is_point_in_polygon(player.position, b["rect"]["poly"])
+		b["spr"].z_index = 2 if on else 0
+
+var home_props = []           # предмети в домі героя (перший поверх): {pr, spr, shape, it}
+
+func _spawn_prop(o: Vector2, pr: Dictionary, hi: int, home: bool, k_store: int) -> Dictionary:
+	var fs = Art2D.make_sprite(str(pr["sprite"]))
+	fs.position = o + Vector2(pr["pos"][0], pr["pos"][1])
+	fs.flip_h = pr.get("flip", false)
+	var layer = str(pr.get("layer", ""))
+	if layer == "wall" or layer == "rug":
+		fs.z_index = -8
+		add_child(fs)
+	else:
+		ysort.add_child(fs)
+	var shape = null
+	if pr.has("col"):
+		var c: Array = pr["col"]
+		shape = _rect_shape(Rect2(o.x + c[0], o.y + c[1], c[2], c[3]))
+	elif pr.has("colpoly"):
+		# меблі під скошеною стіною: слід на підлозі — паралелограм уздовж стіни
+		var cp = CollisionPolygon2D.new()
+		var pts = PoolVector2Array()
+		for q in pr["colpoly"]:
+			pts.append(o + Vector2(q[0], q[1]))
+		cp.polygon = pts
+		colliders.add_child(cp)
+		shape = cp
+	var it = _furniture_interactable(pr, fs, hi, home, k_store)
+	return {"pr": pr, "spr": fs, "shape": shape, "it": it}
+
+func _remove_prop(rec: Dictionary) -> void:
+	if rec.get("spr") and is_instance_valid(rec["spr"]):
+		rec["spr"].queue_free()
+	if rec.get("shape") and is_instance_valid(rec["shape"]):
+		rec["shape"].queue_free()
+	var it = rec.get("it")
+	if it and is_instance_valid(it):
+		interactables.erase(it)
+		if current_interactable == it:
+			current_interactable = null
+		it.queue_free()
 
 func interior_at(p: Vector2):
 	for it in interiors:
@@ -717,10 +795,10 @@ func _perks() -> Dictionary:
 		perks = Progression.data()
 	return perks
 
-func _furniture_interactable(pr: Dictionary, spr: Sprite, hi: int, home: bool, k_store: int) -> void:
+func _furniture_interactable(pr: Dictionary, spr: Sprite, hi: int, home: bool, k_store: int):
 	var act = str(pr["act"])
 	if act == "rug" or not FURN_KIND.has(act):
-		return
+		return null
 	var kind: String = FURN_KIND[act]
 	var name = str(pr.get("base", str(pr["sprite"]).substr(2)))
 	var params = {"furn": name, "house": hi, "home": home}
@@ -728,9 +806,9 @@ func _furniture_interactable(pr: Dictionary, spr: Sprite, hi: int, home: bool, k
 	if pr.get("layer", "") == "wall":
 		var sn = str(pr["sprite"])
 		if sn.ends_with("_wl"):
-			pos = spr.position + Vector2(24, 62)       # на лівій бічній стіні
+			pos = spr.position + Vector2(60, 72)       # на лівій бічній стіні (перед меблями під нею)
 		elif sn.ends_with("_wr"):
-			pos = spr.position + Vector2(-24, 62)      # на правій бічній стіні
+			pos = spr.position + Vector2(-60, 72)      # на правій бічній стіні
 		else:
 			pos = Vector2(spr.position.x, interior_floor_y(spr.position))
 	if kind == "chest":
@@ -751,15 +829,18 @@ func _furniture_interactable(pr: Dictionary, spr: Sprite, hi: int, home: bool, k
 		params["face"] = {"l": Vector2.LEFT, "r": Vector2.RIGHT, "up": Vector2.UP}.get(str(pr.get("face", "")), Vector2.DOWN)
 	elif kind == "read":
 		params["book_seed"] = abs(hash(str(pr["id"])))
-	_interactable(kind, str(pr["id"]), "f_" + name, pos, params, spr, 30.0)
+	return _interactable(kind, str(pr["id"]), "f_" + name, pos, params, spr, 30.0)
 
 func interior_floor_y(p: Vector2) -> float:
-	# предмет на стіні: точка взаємодії — на підлозі під ним
+	# предмет на стіні: точка взаємодії — на підлозі під ним (перший поверх або галерея)
 	for it in interiors:
 		if it["rect"].has_point(p):
-			var w = it["e"].get("walk", [])
-			if w.size() > 0:
-				return it["rect"].position.y + float(w[0][1]) + 16.0
+			var e = it["e"]
+			var back = float(e.get("back_y", 0))
+			var gal = e.get("gallery", [])
+			if gal.size() > 0 and p.y - it["rect"].position.y < back - 90.0:
+				return it["rect"].position.y + float(gal[0][1]) + 14.0
+			return it["rect"].position.y + back + 16.0
 	return p.y + 40.0
 
 func _books() -> Array:
@@ -1572,6 +1653,7 @@ func _process(delta: float) -> void:
 	_update_fx(delta)
 	_update_social(delta)
 	_update_kids()
+	_update_banisters()
 	_frame_n += 1
 	if _frame_n % 3 == 0:
 		_update_cursor()
@@ -1653,6 +1735,8 @@ func _update_prompt() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if menu_mode or hud == null:
 		return
+	if build != null and build.active:
+		return
 	if event.is_action_pressed("pause"):
 		if hud.dialogue_panel.visible:
 			_end_dialogue()
@@ -1672,6 +1756,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		hud.toggle_panel("inventory")
 	elif event.is_action_pressed("skills") and not hud.dialogue_panel.visible:
 		hud.toggle_panel("skills")
+	elif event.is_action_pressed("build") and not hud.dialogue_panel.visible and not hud.any_panel_open():
+		build.toggle()
 	elif event.is_action_pressed("journal") and not hud.dialogue_panel.visible:
 		hud.toggle_panel("journal")
 	elif event.is_action_pressed("map") and not hud.dialogue_panel.visible:

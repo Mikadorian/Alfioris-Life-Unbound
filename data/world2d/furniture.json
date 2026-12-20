@@ -2,792 +2,2183 @@
  "f_bed_simple": {
   "act": "bed",
   "w": 89,
-  "h": 70
+  "h": 70,
+  "angled": true,
+  "dz": 22,
+  "dside": 12,
+  "skew15": true
  },
  "f_bed_quilt": {
   "act": "bed",
   "w": 89,
-  "h": 77
+  "h": 77,
+  "angled": true,
+  "dz": 25,
+  "dside": 15,
+  "skew15": true
  },
  "f_bed_red": {
   "act": "bed",
   "w": 93,
-  "h": 77
+  "h": 77,
+  "angled": true,
+  "dz": 25,
+  "dside": 18,
+  "skew15": true
  },
  "f_bed_canopy": {
   "act": "bed",
   "w": 106,
-  "h": 108
+  "h": 108,
+  "angled": true,
+  "dz": 35,
+  "dside": 19,
+  "skew15": true
  },
  "f_bed_ornate": {
   "act": "bed",
   "w": 95,
-  "h": 84
+  "h": 84,
+  "angled": true,
+  "dz": 27,
+  "dside": 17
  },
  "f_bed_canopy_red": {
   "act": "bed",
   "w": 105,
-  "h": 112
+  "h": 112,
+  "angled": true,
+  "dz": 36,
+  "dside": 19
  },
  "f_bunk_bed": {
   "act": "bed",
   "w": 95,
-  "h": 105
+  "h": 105,
+  "angled": true,
+  "dz": 34,
+  "dside": 23
  },
  "f_bed_green": {
   "act": "bed",
   "w": 90,
-  "h": 77
+  "h": 77,
+  "angled": true,
+  "dz": 25,
+  "dside": 14,
+  "skew15": true
  },
  "f_hammock": {
   "act": "bed",
   "w": 71,
-  "h": 60
+  "h": 60,
+  "angled": true,
+  "dz": 19,
+  "dside": 47
  },
  "f_cradle": {
   "act": "look",
   "w": 44,
-  "h": 38
+  "h": 38,
+  "angled": true,
+  "dz": 12,
+  "dside": 10
  },
  "f_wardrobe": {
   "act": "store",
   "w": 61,
-  "h": 90
+  "h": 90,
+  "angled": true,
+  "dz": 5,
+  "dside": 16,
+  "skew15": true
  },
  "f_wardrobe_carved": {
   "act": "store",
   "w": 63,
-  "h": 92
+  "h": 92,
+  "angled": true,
+  "dz": 5,
+  "dside": 17
  },
  "f_dresser": {
   "act": "store",
   "w": 50,
-  "h": 52
+  "h": 52,
+  "angled": true,
+  "dz": 11,
+  "dside": 13,
+  "skew15": true
  },
  "f_wardrobe_white": {
   "act": "store",
   "w": 59,
-  "h": 90
+  "h": 90,
+  "angled": true,
+  "dz": 5,
+  "dside": 15,
+  "skew15": true
  },
  "f_china_cabinet": {
   "act": "store",
   "w": 62,
-  "h": 90
+  "h": 90,
+  "angled": true,
+  "dz": 5,
+  "dside": 16,
+  "skew15": true
  },
  "f_corner_cupboard": {
   "act": "store",
   "w": 60,
-  "h": 88
+  "h": 88,
+  "angled": true,
+  "dz": 16,
+  "dside": 3
  },
  "f_hutch": {
   "act": "store",
   "w": 53,
-  "h": 82
+  "h": 82,
+  "angled": true,
+  "dz": 5,
+  "dside": 13,
+  "skew15": true
  },
  "f_herb_dresser": {
   "act": "store",
   "w": 49,
-  "h": 58
+  "h": 58,
+  "angled": true,
+  "dz": 13,
+  "dside": 13
  },
  "f_nightstand": {
   "act": "store",
   "w": 29,
-  "h": 35
+  "h": 35,
+  "angled": true,
+  "dz": 8,
+  "dside": 6
  },
  "f_coat_rack": {
   "act": "look",
   "w": 33,
-  "h": 70
+  "h": 70,
+  "angled": true,
+  "dz": 3,
+  "dside": 21
  },
  "f_table_round": {
   "act": "table",
   "w": 45,
-  "h": 43
+  "h": 43,
+  "angled": true,
+  "dz": 9,
+  "dside": 26
  },
  "f_table_small": {
   "act": "table",
   "w": 50,
-  "h": 43
+  "h": 43,
+  "angled": true,
+  "dz": 9,
+  "dside": 10
  },
  "f_table_long": {
   "act": "table",
   "w": 64,
-  "h": 46
+  "h": 46,
+  "angled": true,
+  "dz": 10,
+  "dside": 32,
+  "skew15": true
  },
  "f_desk": {
   "act": "read",
   "w": 51,
-  "h": 48
+  "h": 48,
+  "angled": true,
+  "dz": 11,
+  "dside": 12
  },
  "f_desk_scroll": {
   "act": "read",
   "w": 68,
-  "h": 48
+  "h": 48,
+  "angled": true,
+  "dz": 11,
+  "dside": 33
  },
  "f_secretary": {
   "act": "read",
   "w": 62,
-  "h": 68
+  "h": 68,
+  "angled": true,
+  "dz": 5,
+  "dside": 15,
+  "skew15": true
  },
  "f_table_low": {
   "act": "table",
   "w": 48,
-  "h": 35
+  "h": 35,
+  "angled": true,
+  "dz": 8,
+  "dside": 12
  },
  "f_table_stone": {
   "act": "table",
   "w": 65,
-  "h": 49
+  "h": 49,
+  "angled": true,
+  "dz": 11,
+  "dside": 33
  },
  "f_table_feast": {
   "act": "eat",
   "w": 75,
-  "h": 54
+  "h": 54,
+  "angled": true,
+  "dz": 12,
+  "dside": 33
  },
  "f_side_table": {
   "act": "lamp",
   "w": 29,
-  "h": 42
+  "h": 42,
+  "angled": true,
+  "dz": 9,
+  "dside": 5
  },
  "f_chair": {
   "act": "sit",
   "w": 33,
-  "h": 52
+  "h": 52,
+  "angled": true,
+  "dz": 11,
+  "dside": 6
  },
  "f_chair_tall": {
   "act": "sit",
   "w": 37,
-  "h": 60
+  "h": 60,
+  "angled": true,
+  "dz": 13,
+  "dside": 7
  },
  "f_stool": {
   "act": "sit",
   "w": 24,
-  "h": 31
+  "h": 31,
+  "angled": true,
+  "dz": 7,
+  "dside": 5
  },
  "f_armchair": {
   "act": "sit",
   "w": 48,
-  "h": 55
+  "h": 55,
+  "angled": true,
+  "dz": 12,
+  "dside": 14
  },
  "f_throne": {
   "act": "sit",
   "w": 48,
-  "h": 68
+  "h": 68,
+  "angled": true,
+  "dz": 15,
+  "dside": 10
  },
  "f_bench": {
   "act": "sit",
   "w": 42,
-  "h": 39
+  "h": 39,
+  "angled": true,
+  "dz": 9,
+  "dside": 11
  },
  "f_sofa": {
   "act": "sit",
   "w": 64,
-  "h": 52
+  "h": 52,
+  "angled": true,
+  "dz": 11,
+  "dside": 24
  },
  "f_rocking_chair": {
   "act": "sit",
   "w": 45,
-  "h": 55
+  "h": 55,
+  "angled": true,
+  "dz": 12,
+  "dside": 8
  },
  "f_bar_stool": {
   "act": "sit",
   "w": 28,
-  "h": 42
+  "h": 42,
+  "angled": true,
+  "dz": 9,
+  "dside": 5
  },
  "f_stone_bench": {
   "act": "sit",
   "w": 41,
-  "h": 36
+  "h": 36,
+  "angled": true,
+  "dz": 8,
+  "dside": 12
  },
  "f_chest_iron": {
   "act": "store",
   "w": 44,
-  "h": 40
+  "h": 40,
+  "angled": true,
+  "dz": 9,
+  "dside": 10,
+  "skew15": true
  },
  "f_chest_gold": {
   "act": "store",
   "w": 45,
-  "h": 42
+  "h": 42,
+  "angled": true,
+  "dz": 9,
+  "dside": 11,
+  "skew15": true
  },
  "f_trunk": {
   "act": "store",
   "w": 42,
-  "h": 38
+  "h": 38,
+  "angled": true,
+  "dz": 8,
+  "dside": 10
  },
  "f_crates": {
   "act": "store",
   "w": 61,
-  "h": 52
+  "h": 52,
+  "angled": true,
+  "dz": 11,
+  "dside": 8
  },
  "f_barrel": {
   "act": "drink",
   "w": 33,
-  "h": 45
+  "h": 45,
+  "angled": true,
+  "dz": 10,
+  "dside": 9
  },
  "f_wine_barrel": {
   "act": "drink",
   "w": 50,
-  "h": 50
+  "h": 50,
+  "angled": true,
+  "dz": 11,
+  "dside": 9
  },
  "f_flour_sacks": {
   "act": "store",
   "w": 43,
-  "h": 42
+  "h": 42,
+  "angled": true,
+  "dz": 9,
+  "dside": 2
  },
  "f_trunk_long": {
   "act": "store",
   "w": 45,
-  "h": 38
+  "h": 38,
+  "angled": true,
+  "dz": 8,
+  "dside": 11
  },
  "f_laundry": {
   "act": "wash",
   "w": 34,
-  "h": 38
+  "h": 38,
+  "angled": true,
+  "dz": 8,
+  "dside": 16
  },
  "f_chest_strong": {
   "act": "store",
   "w": 44,
-  "h": 40
+  "h": 40,
+  "angled": true,
+  "dz": 9,
+  "dside": 10,
+  "skew15": true
  },
  "f_bookshelf": {
   "act": "read",
   "w": 51,
-  "h": 65
+  "h": 65,
+  "angled": true,
+  "dz": 5,
+  "dside": 14,
+  "skew15": true
  },
  "f_bookshelf_tall": {
   "act": "read",
   "w": 60,
-  "h": 92
+  "h": 92,
+  "angled": true,
+  "dz": 5,
+  "dside": 17
  },
  "f_book_ledge": {
   "act": "read",
   "w": 46,
-  "h": 35
+  "h": 35,
+  "angled": true,
+  "dz": 8,
+  "dside": 19
  },
  "f_map_easel": {
   "act": "map",
   "w": 56,
-  "h": 68
+  "h": 68,
+  "angled": true,
+  "dz": 3,
+  "dside": 16
  },
  "f_sword_rack": {
   "act": "look",
   "w": 52,
-  "h": 55
+  "h": 55,
+  "angled": true,
+  "dz": 3,
+  "dside": 24
  },
  "f_dish_rack": {
   "act": "look",
   "w": 50,
-  "h": 50
+  "h": 50,
+  "angled": true,
+  "dz": 11,
+  "dside": 14
  },
  "f_hat_stand": {
   "act": "look",
   "w": 36,
-  "h": 68
+  "h": 68,
+  "angled": true,
+  "dz": 3,
+  "dside": 21
  },
  "f_display_case": {
   "act": "store",
   "w": 57,
-  "h": 80
+  "h": 80,
+  "angled": true,
+  "dz": 5,
+  "dside": 15
  },
  "f_plant_stand": {
   "act": "plant",
   "w": 41,
-  "h": 58
+  "h": 58,
+  "angled": true,
+  "dz": 3,
+  "dside": 12
  },
  "f_pot_rack": {
   "act": "cook",
   "w": 53,
-  "h": 50
+  "h": 50,
+  "angled": true,
+  "dz": 11,
+  "dside": 14
  },
  "f_fireplace": {
   "act": "fire",
   "w": 58,
-  "h": 70
+  "h": 70,
+  "angled": true,
+  "dz": 15,
+  "dside": 15
  },
  "f_stove": {
   "act": "cook",
   "w": 46,
-  "h": 60
+  "h": 60,
+  "angled": true,
+  "dz": 13,
+  "dside": 11
  },
  "f_bread_oven": {
   "act": "cook",
   "w": 70,
-  "h": 65
+  "h": 65,
+  "angled": true,
+  "dz": 14,
+  "dside": 8
  },
  "f_brazier": {
   "act": "fire",
   "w": 44,
-  "h": 42
+  "h": 42,
+  "angled": true,
+  "dz": 3,
+  "dside": 8
  },
  "f_sink": {
   "act": "wash",
   "w": 68,
-  "h": 55
+  "h": 55,
+  "angled": true,
+  "dz": 12,
+  "dside": 20
  },
  "f_kitchen_counter": {
   "act": "cook",
   "w": 61,
-  "h": 50
+  "h": 50,
+  "angled": true,
+  "dz": 11,
+  "dside": 18
  },
  "f_bar_counter": {
   "act": "drink",
   "w": 65,
-  "h": 55
+  "h": 55,
+  "angled": true,
+  "dz": 12,
+  "dside": 11
  },
  "f_camp_pot": {
   "act": "cook",
   "w": 53,
-  "h": 60
+  "h": 60,
+  "angled": true,
+  "dz": 13,
+  "dside": 5
  },
  "f_corner_shelf": {
   "act": "store",
   "w": 64,
-  "h": 78
+  "h": 78,
+  "angled": true,
+  "dz": 16,
+  "dside": 3
  },
  "f_fireplace_brick": {
   "act": "fire",
   "w": 64,
-  "h": 72
+  "h": 72,
+  "angled": true,
+  "dz": 16,
+  "dside": 0
  },
  "f_candelabra": {
   "act": "lamp",
   "w": 29,
-  "h": 60
+  "h": 60,
+  "angled": true,
+  "dz": 3,
+  "dside": 36
  },
  "f_chandelier": {
   "act": "lamp",
   "w": 76,
-  "h": 50
+  "h": 50,
+  "angled": true,
+  "dz": 11,
+  "dside": 19
  },
  "f_wall_lantern": {
   "act": "lamp",
   "w": 26,
-  "h": 38
+  "h": 38,
+  "angled": true,
+  "dz": 8,
+  "dside": 16
  },
  "f_oil_lamp": {
   "act": "lamp",
   "w": 25,
-  "h": 32
+  "h": 32,
+  "angled": true,
+  "dz": 3,
+  "dside": 10
  },
  "f_grandfather_clock": {
   "act": "clock",
   "w": 41,
-  "h": 95
+  "h": 95,
+  "angled": true,
+  "dz": 3,
+  "dside": 9,
+  "skew15": true
  },
  "f_mantel_clock": {
   "act": "clock",
   "w": 30,
-  "h": 38
+  "h": 38,
+  "angled": true,
+  "dz": 3,
+  "dside": 7
  },
  "f_painting": {
   "act": "look",
   "w": 63,
-  "h": 50
+  "h": 50,
+  "angled": true,
+  "dz": 11,
+  "dside": 0
  },
  "f_mirror": {
   "act": "mirror",
   "w": 39,
-  "h": 55
+  "h": 55,
+  "angled": true,
+  "dz": 12,
+  "dside": 10
  },
  "f_mirror_stand": {
   "act": "mirror",
   "w": 41,
-  "h": 72
+  "h": 72,
+  "angled": true,
+  "dz": 3,
+  "dside": 9
  },
  "f_rug_small": {
   "act": "rug",
   "w": 79,
-  "h": 42
+  "h": 42,
+  "angled": true,
+  "dz": 9,
+  "dside": 23
  },
  "f_rug_round": {
   "act": "rug",
   "w": 95,
-  "h": 53
+  "h": 53,
+  "angled": true,
+  "dz": 12,
+  "dside": 18
  },
  "f_rug_persian": {
   "act": "rug",
   "w": 113,
-  "h": 57
+  "h": 57,
+  "angled": true,
+  "dz": 13,
+  "dside": 33
  },
  "f_bear_rug": {
   "act": "rug",
   "w": 93,
-  "h": 57
+  "h": 57,
+  "angled": true,
+  "dz": 13,
+  "dside": 27
  },
  "f_tapestry": {
   "act": "look",
   "w": 67,
-  "h": 68
+  "h": 68,
+  "angled": true,
+  "dz": 15,
+  "dside": 63
  },
  "f_banner": {
   "act": "look",
   "w": 46,
-  "h": 70
+  "h": 70,
+  "angled": true,
+  "dz": 15,
+  "dside": 54
  },
  "f_curtains": {
   "act": "look",
   "w": 72,
-  "h": 68
+  "h": 68,
+  "angled": true,
+  "dz": 15,
+  "dside": 63
  },
  "f_hanging_sign": {
   "act": "look",
   "w": 43,
-  "h": 48
+  "h": 48,
+  "angled": true,
+  "dz": 11,
+  "dside": 41
  },
  "f_table_runner": {
   "act": "rug",
   "w": 69,
-  "h": 46
+  "h": 46,
+  "angled": true,
+  "dz": 10,
+  "dside": 30
  },
  "f_quilt_wall": {
   "act": "look",
   "w": 63,
-  "h": 55
+  "h": 55,
+  "angled": true,
+  "dz": 12,
+  "dside": 50
  },
  "f_fern": {
   "act": "plant",
   "w": 50,
-  "h": 50
+  "h": 50,
+  "angled": true,
+  "dz": 3,
+  "dside": 31
  },
  "f_plant": {
   "act": "plant",
   "w": 35,
-  "h": 58
+  "h": 58,
+  "angled": true,
+  "dz": 3,
+  "dside": 38
  },
  "f_hanging_plant": {
   "act": "plant",
   "w": 33,
-  "h": 55
+  "h": 55,
+  "angled": true,
+  "dz": 3,
+  "dside": 12
  },
  "f_workbench": {
   "act": "craft",
   "w": 57,
-  "h": 58
+  "h": 58,
+  "angled": true,
+  "dz": 13,
+  "dside": 15,
+  "skew15": true
  },
  "f_anvil_stump": {
   "act": "craft",
   "w": 42,
-  "h": 48
+  "h": 48,
+  "angled": true,
+  "dz": 11,
+  "dside": 5
  },
  "f_spinning_wheel": {
   "act": "craft",
   "w": 52,
-  "h": 60
+  "h": 60,
+  "angled": true,
+  "dz": 3,
+  "dside": 36
  },
  "f_fountain": {
   "act": "drink",
   "w": 63,
-  "h": 68
+  "h": 68,
+  "angled": true,
+  "dz": 15,
+  "dside": 9
  },
  "f_folding_screen": {
   "act": "look",
   "w": 68,
-  "h": 70
+  "h": 70,
+  "angled": true,
+  "dz": 3,
+  "dside": 6
  },
  "f_market_stall": {
   "act": "look",
   "w": 78,
-  "h": 78
+  "h": 78,
+  "angled": true,
+  "dz": 16,
+  "dside": 56
  },
  "f_log_pile": {
   "act": "wood",
   "w": 54,
-  "h": 40
+  "h": 40,
+  "angled": true,
+  "dz": 3,
+  "dside": 8
  },
  "f_wardrobe_side": {
   "act": "store",
   "w": 36,
   "h": 93,
-  "base": "wardrobe"
+  "base": "wardrobe",
+  "dz": 5,
+  "dside": 5
  },
  "f_cabinet_side": {
   "act": "store",
   "w": 31,
   "h": 88,
-  "base": "china_cabinet"
+  "base": "china_cabinet",
+  "dz": 5,
+  "dside": 5
  },
  "f_table_end": {
   "act": "table",
   "w": 41,
   "h": 54,
-  "base": "table_long"
+  "base": "table_long",
+  "dz": 12,
+  "dside": 18
  },
  "f_secretary_side": {
   "act": "read",
   "w": 32,
   "h": 47,
   "base": "secretary",
-  "face": "l"
+  "face": "l",
+  "dz": 5,
+  "dside": 0
  },
  "f_secretary_side_r": {
   "act": "read",
   "w": 32,
   "h": 50,
   "base": "secretary",
-  "face": "r"
+  "face": "r",
+  "dz": 5,
+  "dside": 0
  },
  "f_chair_up": {
   "act": "sit",
   "w": 24,
   "h": 45,
   "base": "chair",
-  "face": "up"
+  "face": "up",
+  "dz": 10,
+  "dside": 0
  },
  "f_chair_l": {
   "act": "sit",
   "w": 27,
   "h": 50,
   "base": "chair",
-  "face": "l"
+  "face": "l",
+  "dz": 11,
+  "dside": 26
  },
  "f_chair_r": {
   "act": "sit",
   "w": 27,
   "h": 50,
   "base": "chair",
-  "face": "r"
+  "face": "r",
+  "dz": 11,
+  "dside": 0
  },
  "f_throne_up": {
   "act": "sit",
   "w": 39,
   "h": 62,
   "base": "throne",
-  "face": "up"
+  "face": "up",
+  "dz": 14,
+  "dside": 10
  },
  "f_throne_r": {
   "act": "sit",
   "w": 37,
   "h": 63,
   "base": "throne",
-  "face": "r"
+  "face": "r",
+  "dz": 14,
+  "dside": 0
  },
  "f_throne_l": {
   "act": "sit",
   "w": 37,
   "h": 63,
   "base": "throne",
-  "face": "l"
+  "face": "l",
+  "dz": 14,
+  "dside": 37
  },
  "f_chest_side": {
   "act": "store",
   "w": 34,
   "h": 49,
-  "base": "chest_iron"
+  "base": "chest_iron",
+  "dz": 11,
+  "dside": 0
  },
  "f_barrel_lying": {
   "act": "drink",
   "w": 46,
   "h": 46,
-  "base": "wine_barrel"
+  "base": "wine_barrel",
+  "dz": 10,
+  "dside": 16
  },
  "f_bookshelf_side": {
   "act": "read",
   "w": 20,
   "h": 64,
-  "base": "bookshelf"
+  "base": "bookshelf",
+  "dz": 5,
+  "dside": 0
  },
  "f_dish_cupboard": {
   "act": "store",
   "w": 49,
   "h": 70,
-  "base": "dish_cupboard"
+  "base": "dish_cupboard",
+  "dz": 5,
+  "dside": 0
  },
  "f_dish_cupboard_side": {
   "act": "store",
   "w": 25,
   "h": 72,
-  "base": "dish_cupboard"
+  "base": "dish_cupboard",
+  "dz": 5,
+  "dside": 0
  },
  "f_bed_quilt_side": {
   "act": "bed",
   "w": 87,
   "h": 61,
-  "base": "bed_quilt"
+  "base": "bed_quilt",
+  "dz": 20,
+  "dside": 1
  },
  "f_bed_red_side": {
   "act": "bed",
   "w": 87,
   "h": 61,
-  "base": "bed_red"
+  "base": "bed_red",
+  "dz": 20,
+  "dside": 1
  },
  "f_bed_canopy_side": {
   "act": "bed",
   "w": 95,
   "h": 100,
-  "base": "bed_canopy"
+  "base": "bed_canopy",
+  "dz": 32,
+  "dside": 5
  },
  "f_sofa_up": {
   "act": "sit",
   "w": 72,
   "h": 46,
   "base": "sofa",
-  "face": "up"
+  "face": "up",
+  "dz": 10,
+  "dside": 20
  },
  "f_armchair_cream_r": {
   "act": "sit",
   "w": 35,
   "h": 54,
   "base": "armchair",
-  "face": "r"
+  "face": "r",
+  "dz": 12,
+  "dside": 0
  },
  "f_armchair_cream_l": {
   "act": "sit",
   "w": 36,
   "h": 54,
   "base": "armchair",
-  "face": "l"
+  "face": "l",
+  "dz": 12,
+  "dside": 21
  },
  "f_bunk_bed_side": {
   "act": "bed",
   "w": 58,
   "h": 105,
-  "base": "bunk_bed"
+  "base": "bunk_bed",
+  "dz": 34,
+  "dside": 4
  },
  "f_prep_counter": {
   "act": "cook",
   "w": 69,
   "h": 48,
-  "base": "kitchen_counter"
+  "base": "kitchen_counter",
+  "dz": 11,
+  "dside": 0
  },
  "f_prep_counter_side": {
   "act": "cook",
   "w": 29,
   "h": 52,
-  "base": "kitchen_counter"
+  "base": "kitchen_counter",
+  "dz": 11,
+  "dside": 0
  },
  "f_keg": {
   "act": "drink",
   "w": 38,
   "h": 49,
-  "base": "barrel"
+  "base": "barrel",
+  "dz": 11,
+  "dside": 0
  },
  "f_keg_side": {
   "act": "drink",
   "w": 48,
   "h": 47,
-  "base": "barrel"
+  "base": "barrel",
+  "dz": 10,
+  "dside": 15
  },
  "f_crates_stack": {
   "act": "store",
   "w": 49,
   "h": 47,
-  "base": "crates"
+  "base": "crates",
+  "dz": 10,
+  "dside": 2
  },
  "f_crates_sacks": {
   "act": "store",
   "w": 54,
   "h": 51,
-  "base": "flour_sacks"
+  "base": "flour_sacks",
+  "dz": 11,
+  "dside": 3
  },
  "f_stove_side": {
   "act": "cook",
   "w": 31,
   "h": 59,
-  "base": "stove"
+  "base": "stove",
+  "dz": 13,
+  "dside": 0
  },
  "f_clock_side": {
   "act": "clock",
   "w": 25,
   "h": 93,
-  "base": "grandfather_clock"
+  "base": "grandfather_clock",
+  "dz": 3,
+  "dside": 0
  },
  "f_workbench_side": {
   "act": "craft",
   "w": 37,
   "h": 57,
   "base": "workbench",
-  "face": "l"
+  "face": "l",
+  "dz": 13,
+  "dside": 0
  },
  "f_mirror_stand_side": {
   "act": "mirror",
   "w": 21,
   "h": 69,
-  "base": "mirror_stand"
+  "base": "mirror_stand",
+  "dz": 3,
+  "dside": 0
  },
  "f_weapon_rack": {
   "act": "look",
   "w": 48,
   "h": 54,
-  "base": "sword_rack"
+  "base": "sword_rack",
+  "dz": 3,
+  "dside": 0
  },
  "f_weapon_rack_side": {
   "act": "look",
   "w": 20,
   "h": 54,
-  "base": "sword_rack"
+  "base": "sword_rack",
+  "dz": 3,
+  "dside": 0
  },
  "f_screen_side": {
   "act": "look",
   "w": 20,
   "h": 72,
-  "base": "folding_screen"
+  "base": "folding_screen",
+  "dz": 3,
+  "dside": 7
  },
  "f_cradle_rock": {
   "act": "look",
   "w": 29,
   "h": 39,
-  "base": "cradle"
+  "base": "cradle",
+  "dz": 12,
+  "dside": 2
  },
  "f_stone_bench_carved": {
   "act": "sit",
   "w": 53,
   "h": 36,
-  "base": "stone_bench"
+  "base": "stone_bench",
+  "dz": 8,
+  "dside": 0
  },
  "f_painting_wr": {
   "act": "look",
   "w": 39,
   "h": 61,
   "base": "painting",
-  "wall": true
+  "wall": true,
+  "dz": 13,
+  "dside": 0
  },
  "f_painting_wl": {
   "act": "look",
   "w": 39,
   "h": 59,
   "base": "painting",
-  "wall": true
+  "wall": true,
+  "dz": 13,
+  "dside": 16
  },
  "f_banner_wr": {
   "act": "look",
   "w": 43,
   "h": 80,
   "base": "banner",
-  "wall": true
+  "wall": true,
+  "dz": 16,
+  "dside": 53
  },
  "f_banner_lion_wl": {
   "act": "look",
   "w": 44,
   "h": 81,
   "base": "banner",
-  "wall": true
+  "wall": true,
+  "dz": 16,
+  "dside": 69
  },
  "f_curtains_wr": {
   "act": "look",
   "w": 47,
   "h": 79,
   "base": "curtains",
-  "wall": true
+  "wall": true,
+  "dz": 16,
+  "dside": 53
  },
  "f_curtains_wl": {
   "act": "look",
   "w": 46,
   "h": 78,
   "base": "curtains",
-  "wall": true
+  "wall": true,
+  "dz": 16,
+  "dside": 72
  },
  "f_sconce_wr": {
   "act": "lamp",
   "w": 26,
   "h": 37,
   "base": "wall_lantern",
-  "wall": true
+  "wall": true,
+  "dz": 8,
+  "dside": 19
  },
  "f_sconce_wl": {
   "act": "lamp",
   "w": 26,
   "h": 37,
   "base": "wall_lantern",
-  "wall": true
+  "wall": true,
+  "dz": 8,
+  "dside": 4
+ },
+ "f_bed_simple_f": {
+  "act": "bed",
+  "w": 53,
+  "h": 70,
+  "base": "bed_simple",
+  "dz": 22,
+  "dside": 0
+ },
+ "f_bed_quilt_f": {
+  "act": "bed",
+  "w": 58,
+  "h": 77,
+  "base": "bed_quilt",
+  "dz": 25,
+  "dside": 1
+ },
+ "f_bed_red_f": {
+  "act": "bed",
+  "w": 59,
+  "h": 77,
+  "base": "bed_red",
+  "dz": 25,
+  "dside": 1
+ },
+ "f_bed_canopy_f": {
+  "act": "bed",
+  "w": 77,
+  "h": 108,
+  "base": "bed_canopy",
+  "dz": 35,
+  "dside": 6
+ },
+ "f_bed_ornate_f": {
+  "act": "bed",
+  "w": 76,
+  "h": 84,
+  "base": "bed_ornate",
+  "dz": 27,
+  "dside": 0
+ },
+ "f_bed_canopy_red_f": {
+  "act": "bed",
+  "w": 105,
+  "h": 112,
+  "base": "bed_canopy_red",
+  "dz": 36,
+  "dside": 6
+ },
+ "f_bunk_bed_f": {
+  "act": "bed",
+  "w": 103,
+  "h": 105,
+  "base": "bunk_bed",
+  "dz": 34,
+  "dside": 0
+ },
+ "f_hammock_f": {
+  "act": "bed",
+  "w": 98,
+  "h": 60,
+  "base": "hammock",
+  "dz": 19,
+  "dside": 48
+ },
+ "f_crib_f": {
+  "act": "look",
+  "w": 44,
+  "h": 38,
+  "base": "cradle",
+  "dz": 12,
+  "dside": 0
+ },
+ "f_wardrobe_f": {
+  "act": "store",
+  "w": 65,
+  "h": 90,
+  "base": "wardrobe",
+  "dz": 5,
+  "dside": 4
+ },
+ "f_wardrobe_carved_f": {
+  "act": "store",
+  "w": 64,
+  "h": 92,
+  "base": "wardrobe_carved",
+  "dz": 5,
+  "dside": 5
+ },
+ "f_dresser_f": {
+  "act": "store",
+  "w": 60,
+  "h": 52,
+  "base": "dresser",
+  "dz": 11,
+  "dside": 37
+ },
+ "f_wardrobe_white_f": {
+  "act": "store",
+  "w": 66,
+  "h": 90,
+  "base": "wardrobe_white",
+  "dz": 5,
+  "dside": 1
+ },
+ "f_china_cabinet_f": {
+  "act": "store",
+  "w": 61,
+  "h": 90,
+  "base": "china_cabinet",
+  "dz": 5,
+  "dside": 1
+ },
+ "f_hutch_f": {
+  "act": "store",
+  "w": 58,
+  "h": 82,
+  "base": "hutch",
+  "dz": 5,
+  "dside": 3
+ },
+ "f_table_long_f": {
+  "act": "table",
+  "w": 63,
+  "h": 46,
+  "base": "table_long",
+  "dz": 10,
+  "dside": 21
+ },
+ "f_table_round_f": {
+  "act": "table",
+  "w": 48,
+  "h": 43,
+  "base": "table_round",
+  "dz": 9,
+  "dside": 24
+ },
+ "f_table_feast_f": {
+  "act": "eat",
+  "w": 80,
+  "h": 54,
+  "base": "table_feast",
+  "dz": 12,
+  "dside": 25
+ },
+ "f_desk_f": {
+  "act": "read",
+  "w": 55,
+  "h": 48,
+  "base": "desk",
+  "dz": 11,
+  "dside": 0
+ },
+ "f_desk_scroll_f": {
+  "act": "read",
+  "w": 57,
+  "h": 48,
+  "base": "desk_scroll",
+  "dz": 11,
+  "dside": 0
+ },
+ "f_secretary_f": {
+  "act": "read",
+  "w": 73,
+  "h": 68,
+  "base": "secretary",
+  "dz": 5,
+  "dside": 0
+ },
+ "f_chair_f": {
+  "act": "sit",
+  "w": 26,
+  "h": 52,
+  "base": "chair",
+  "dz": 11,
+  "dside": 0
+ },
+ "f_stool_f": {
+  "act": "sit",
+  "w": 23,
+  "h": 31,
+  "base": "stool",
+  "dz": 7,
+  "dside": 4
+ },
+ "f_throne_f": {
+  "act": "sit",
+  "w": 40,
+  "h": 68,
+  "base": "throne",
+  "dz": 15,
+  "dside": 2
+ },
+ "f_sofa_f": {
+  "act": "sit",
+  "w": 76,
+  "h": 52,
+  "base": "sofa",
+  "dz": 11,
+  "dside": 20
+ },
+ "f_chest_iron_f": {
+  "act": "store",
+  "w": 48,
+  "h": 40,
+  "base": "chest_iron",
+  "dz": 9,
+  "dside": 0
+ },
+ "f_chest_gold_f": {
+  "act": "store",
+  "w": 51,
+  "h": 42,
+  "base": "chest_gold",
+  "dz": 9,
+  "dside": 1
+ },
+ "f_trunk_f": {
+  "act": "store",
+  "w": 47,
+  "h": 38,
+  "base": "trunk",
+  "dz": 8,
+  "dside": 0
+ },
+ "f_chest_strong_f": {
+  "act": "store",
+  "w": 48,
+  "h": 40,
+  "base": "chest_strong",
+  "dz": 9,
+  "dside": 0
+ },
+ "f_barrel_f": {
+  "act": "drink",
+  "w": 32,
+  "h": 45,
+  "base": "barrel",
+  "dz": 10,
+  "dside": 0
+ },
+ "f_wine_barrel_f": {
+  "act": "drink",
+  "w": 39,
+  "h": 50,
+  "base": "wine_barrel",
+  "dz": 11,
+  "dside": 0
+ },
+ "f_crates_f": {
+  "act": "store",
+  "w": 59,
+  "h": 52,
+  "base": "crates",
+  "dz": 11,
+  "dside": 4
+ },
+ "f_flour_sacks_f": {
+  "act": "store",
+  "w": 45,
+  "h": 42,
+  "base": "flour_sacks",
+  "dz": 9,
+  "dside": 3
+ },
+ "f_bookshelf_f": {
+  "act": "read",
+  "w": 47,
+  "h": 65,
+  "base": "bookshelf",
+  "dz": 5,
+  "dside": 0
+ },
+ "f_bookshelf_tall_f": {
+  "act": "read",
+  "w": 67,
+  "h": 92,
+  "base": "bookshelf_tall",
+  "dz": 5,
+  "dside": 1
+ },
+ "f_display_case_f": {
+  "act": "store",
+  "w": 58,
+  "h": 80,
+  "base": "display_case",
+  "dz": 5,
+  "dside": 5
+ },
+ "f_sword_rack_f": {
+  "act": "look",
+  "w": 49,
+  "h": 55,
+  "base": "sword_rack",
+  "dz": 3,
+  "dside": 0
+ },
+ "f_stove_f": {
+  "act": "cook",
+  "w": 43,
+  "h": 60,
+  "base": "stove",
+  "dz": 13,
+  "dside": 0
+ },
+ "f_bread_oven_f": {
+  "act": "cook",
+  "w": 56,
+  "h": 65,
+  "base": "bread_oven",
+  "dz": 14,
+  "dside": 1
+ },
+ "f_kitchen_counter_f": {
+  "act": "cook",
+  "w": 72,
+  "h": 50,
+  "base": "kitchen_counter",
+  "dz": 11,
+  "dside": 0
+ },
+ "f_camp_pot_f": {
+  "act": "cook",
+  "w": 52,
+  "h": 60,
+  "base": "camp_pot",
+  "dz": 13,
+  "dside": 5
+ },
+ "f_grandfather_clock_f": {
+  "act": "clock",
+  "w": 37,
+  "h": 95,
+  "base": "grandfather_clock",
+  "dz": 3,
+  "dside": 0
+ },
+ "f_workbench_f": {
+  "act": "craft",
+  "w": 64,
+  "h": 58,
+  "base": "workbench",
+  "dz": 13,
+  "dside": 19
+ },
+ "f_anvil_stump_f": {
+  "act": "craft",
+  "w": 47,
+  "h": 48,
+  "base": "anvil_stump",
+  "dz": 11,
+  "dside": 40
+ },
+ "f_fountain_f": {
+  "act": "drink",
+  "w": 63,
+  "h": 68,
+  "base": "fountain",
+  "dz": 15,
+  "dside": 9
+ },
+ "f_folding_screen_f": {
+  "act": "look",
+  "w": 69,
+  "h": 70,
+  "base": "folding_screen",
+  "dz": 3,
+  "dside": 4
+ },
+ "f_market_stall_f": {
+  "act": "look",
+  "w": 77,
+  "h": 78,
+  "base": "market_stall",
+  "dz": 16,
+  "dside": 2
+ },
+ "f_stone_bench_f": {
+  "act": "sit",
+  "w": 57,
+  "h": 36,
+  "base": "stone_bench",
+  "dz": 8,
+  "dside": 0
+ },
+ "f_mirror_f": {
+  "act": "mirror",
+  "w": 39,
+  "h": 55,
+  "base": "mirror",
+  "dz": 12,
+  "dside": 22
+ },
+ "f_mirror_stand_f": {
+  "act": "mirror",
+  "w": 42,
+  "h": 72,
+  "base": "mirror_stand",
+  "dz": 3,
+  "dside": 10
+ },
+ "f_candelabra_f": {
+  "act": "lamp",
+  "w": 29,
+  "h": 60,
+  "base": "candelabra",
+  "dz": 3,
+  "dside": 36
+ },
+ "f_chandelier_f": {
+  "act": "lamp",
+  "w": 44,
+  "h": 50,
+  "base": "chandelier",
+  "dz": 11,
+  "dside": 12
+ },
+ "f_wall_lantern_f": {
+  "act": "lamp",
+  "w": 26,
+  "h": 38,
+  "base": "wall_lantern",
+  "dz": 8,
+  "dside": 19
+ },
+ "f_oil_lamp_f": {
+  "act": "lamp",
+  "w": 16,
+  "h": 32,
+  "base": "oil_lamp",
+  "dz": 3,
+  "dside": 3
+ },
+ "f_painting_f": {
+  "act": "look",
+  "w": 58,
+  "h": 50,
+  "base": "painting",
+  "dz": 11,
+  "dside": 1
+ },
+ "f_rug_persian_f": {
+  "act": "rug",
+  "w": 69,
+  "h": 57,
+  "base": "rug_persian",
+  "dz": 13,
+  "dside": 1
+ },
+ "f_bear_rug_f": {
+  "act": "rug",
+  "w": 86,
+  "h": 57,
+  "base": "bear_rug",
+  "dz": 13,
+  "dside": 27
+ },
+ "f_banner_f": {
+  "act": "look",
+  "w": 62,
+  "h": 70,
+  "base": "banner",
+  "dz": 15,
+  "dside": 64
+ },
+ "f_curtains_f": {
+  "act": "look",
+  "w": 63,
+  "h": 68,
+  "base": "curtains",
+  "dz": 15,
+  "dside": 62
+ },
+ "f_hanging_plant_f": {
+  "act": "plant",
+  "w": 32,
+  "h": 55,
+  "base": "hanging_plant",
+  "dz": 3,
+  "dside": 7
+ },
+ "f_wardrobe_d45": {
+  "act": "store",
+  "w": 81,
+  "h": 136,
+  "base": "wardrobe",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -39.6,
+    -45.8
+   ],
+   [
+    -5.3,
+    -45.8
+   ],
+   [
+    40.5,
+    0.0
+   ],
+   [
+    6.2,
+    0.0
+   ]
+  ]
+ },
+ "f_wardrobe_white_d45": {
+  "act": "store",
+  "w": 80,
+  "h": 137,
+  "base": "wardrobe_white",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -39.2,
+    -46.5
+   ],
+   [
+    -6.5,
+    -46.5
+   ],
+   [
+    40.0,
+    0.0
+   ],
+   [
+    7.3,
+    0.0
+   ]
+  ]
+ },
+ "f_bookshelf_d45": {
+  "act": "read",
+  "w": 49,
+  "h": 98,
+  "base": "bookshelf",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -23.9,
+    -32.5
+   ],
+   [
+    -8.0,
+    -32.5
+   ],
+   [
+    24.5,
+    0.0
+   ],
+   [
+    8.6,
+    0.0
+   ]
+  ]
+ },
+ "f_china_cabinet_d45": {
+  "act": "store",
+  "w": 75,
+  "h": 133,
+  "base": "china_cabinet",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -36.7,
+    -43.1
+   ],
+   [
+    -5.6,
+    -43.1
+   ],
+   [
+    37.5,
+    0.0
+   ],
+   [
+    6.4,
+    0.0
+   ]
+  ]
+ },
+ "f_hutch_d45": {
+  "act": "store",
+  "w": 60,
+  "h": 107,
+  "base": "hutch",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -29.4,
+    -34.8
+   ],
+   [
+    -4.8,
+    -34.8
+   ],
+   [
+    30.0,
+    0.0
+   ],
+   [
+    5.4,
+    0.0
+   ]
+  ]
+ },
+ "f_dresser_d45": {
+  "act": "store",
+  "w": 58,
+  "h": 94,
+  "base": "dresser",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -28.4,
+    -42.3
+   ],
+   [
+    -13.3,
+    -42.3
+   ],
+   [
+    29.0,
+    0.0
+   ],
+   [
+    13.9,
+    0.0
+   ]
+  ]
+ },
+ "f_chest_iron_d45": {
+  "act": "store",
+  "w": 61,
+  "h": 74,
+  "base": "chest_iron",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -29.9,
+    -33.5
+   ],
+   [
+    -3.0,
+    -33.5
+   ],
+   [
+    30.5,
+    0.0
+   ],
+   [
+    3.6,
+    0.0
+   ]
+  ]
+ },
+ "f_chest_gold_d45": {
+  "act": "store",
+  "w": 65,
+  "h": 78,
+  "base": "chest_gold",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -31.9,
+    -35.9
+   ],
+   [
+    -3.4,
+    -35.9
+   ],
+   [
+    32.5,
+    0.0
+   ],
+   [
+    4.1,
+    0.0
+   ]
+  ]
+ },
+ "f_chest_strong_d45": {
+  "act": "store",
+  "w": 62,
+  "h": 75,
+  "base": "chest_strong",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -30.4,
+    -34.4
+   ],
+   [
+    -3.4,
+    -34.4
+   ],
+   [
+    31.0,
+    0.0
+   ],
+   [
+    4.0,
+    0.0
+   ]
+  ]
+ },
+ "f_bed_quilt_d45": {
+  "act": "bed",
+  "w": 109,
+  "h": 124,
+  "base": "bed_quilt",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -53.7,
+    -61.8
+   ],
+   [
+    -7.3,
+    -61.8
+   ],
+   [
+    54.5,
+    0.0
+   ],
+   [
+    8.1,
+    0.0
+   ]
+  ]
+ },
+ "f_bed_red_d45": {
+  "act": "bed",
+  "w": 111,
+  "h": 124,
+  "base": "bed_red",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -54.7,
+    -62.7
+   ],
+   [
+    -7.2,
+    -62.7
+   ],
+   [
+    55.5,
+    0.0
+   ],
+   [
+    8.0,
+    0.0
+   ]
+  ]
+ },
+ "f_bed_simple_d45": {
+  "act": "bed",
+  "w": 102,
+  "h": 116,
+  "base": "bed_simple",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -50.2,
+    -57.9
+   ],
+   [
+    -6.9,
+    -57.9
+   ],
+   [
+    51.0,
+    0.0
+   ],
+   [
+    7.6,
+    0.0
+   ]
+  ]
+ },
+ "f_bed_green_d45": {
+  "act": "bed",
+  "w": 111,
+  "h": 122,
+  "base": "bed_green",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -54.7,
+    -59.5
+   ],
+   [
+    -4.0,
+    -59.5
+   ],
+   [
+    55.5,
+    0.0
+   ],
+   [
+    4.8,
+    0.0
+   ]
+  ]
+ },
+ "f_bed_canopy_d45": {
+  "act": "bed",
+  "w": 139,
+  "h": 167,
+  "base": "bed_canopy",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -68.6,
+    -66.4
+   ],
+   [
+    3.1,
+    -66.4
+   ],
+   [
+    69.5,
+    0.0
+   ],
+   [
+    -2.1,
+    0.0
+   ]
+  ]
+ },
+ "f_table_long_d45": {
+  "act": "table",
+  "w": 80,
+  "h": 90,
+  "base": "table_long",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -39.4,
+    -44.4
+   ],
+   [
+    -4.4,
+    -44.4
+   ],
+   [
+    40.0,
+    0.0
+   ],
+   [
+    5.0,
+    0.0
+   ]
+  ]
+ },
+ "f_secretary_d45": {
+  "act": "read",
+  "w": 88,
+  "h": 119,
+  "base": "secretary",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -43.3,
+    -50.9
+   ],
+   [
+    -6.9,
+    -50.9
+   ],
+   [
+    44.0,
+    0.0
+   ],
+   [
+    7.5,
+    0.0
+   ]
+  ]
+ },
+ "f_grandfather_clock_d45": {
+  "act": "clock",
+  "w": 52,
+  "h": 121,
+  "base": "grandfather_clock",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -25.2,
+    -25.8
+   ],
+   [
+    0.2,
+    -25.8
+   ],
+   [
+    26.0,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ]
+  ]
+ },
+ "f_workbench_d45": {
+  "act": "craft",
+  "w": 83,
+  "h": 103,
+  "base": "workbench",
+  "angled": true,
+  "d45": true,
+  "dside": 0,
+  "dz": 4,
+  "foot": [
+   [
+    -40.9,
+    -44.9
+   ],
+   [
+    -3.4,
+    -44.9
+   ],
+   [
+    41.5,
+    0.0
+   ],
+   [
+    4.0,
+    0.0
+   ]
+  ]
  }
 }
