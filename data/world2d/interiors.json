@@ -145,6 +145,12 @@
      416,
      23,
      14
+    ],
+    [
+     752,
+     536,
+     45,
+     14
     ]
    ],
    "door": [
@@ -347,6 +353,16 @@
      "act": "read",
      "layer": "wall",
      "id": "read_h0_17"
+    },
+    {
+     "sprite": "f_workbench",
+     "pos": [
+      774,
+      550
+     ],
+     "flip": false,
+     "act": "craft",
+     "id": "craft_h0_18"
     }
    ],
    "overlays": [

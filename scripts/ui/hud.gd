@@ -907,8 +907,9 @@ func _on_skill(_id, _v) -> void:
 	if skills_panel.visible:
 		refresh_skills()
 
-func show_cook(recipes: Array) -> void:
+func show_cook(recipes: Array, title := "", verb := "") -> void:
 	close_panels()
+	cook_panel.get_meta("title_label").text = title if title != "" else I18n.t("cook")
 	while cook_list.get_child_count() > 2:
 		var c = cook_list.get_child(2)
 		cook_list.remove_child(c)
@@ -922,7 +923,7 @@ func show_cook(recipes: Array) -> void:
 		l.autowrap = true
 		hb.add_child(l)
 		var b = Button.new()
-		b.text = I18n.t("cook")
+		b.text = verb if verb != "" else I18n.t("cook")
 		b.disabled = not r["ok"]
 		b.connect("pressed", self, "_on_cook_btn", [r["id"]])
 		hb.add_child(b)

@@ -763,9 +763,14 @@ func _show_book() -> void:
 	var title = "%s (%d/%d)" % [b["title"], reading["page"] + 1, pages.size()]
 	hud.show_dialogue(title, "scroll", pages[reading["page"]], opts)
 	var key = "read_" + str(b["id"])
-	if not Game.world_flags.has(key):
+	if not Game.world_flags.has(key) and reading["page"] == pages.size() - 1:
 		Game.world_flags[key] = 1
 		Game.practice("literacy", 1.0)
+		if b.has("skill"):
+			Game.practice(str(b["skill"]), 3.0)
+		for rid in b.get("unlocks", []):
+			Game.world_flags["recipe_" + str(rid)] = 1
+			hud.show_toast(I18n.t("recipe_learned") % Data.item_name(str(rid)), "scroll")
 
 func _on_book_choice(id: String) -> void:
 	match id:
@@ -812,6 +817,13 @@ func _use_furniture(it) -> void:
 		"map_table":
 			hud.toggle_panel("map")
 		"craft":
+			if craft_data().get("stations", {}).has(n):
+				var owner = house_owner(int(it.params.get("house", -1)))
+				if not it.params.get("home", false) and owner != "" and Society.tier_index(owner) < 2:
+					hud.show_toast(I18n.t("ask_permission") % Data.npcs[owner].get("name", owner), "q_exclaim")
+					return
+				open_station(n)
+				return
 			var sk = {"spinning_wheel": "tailoring", "anvil_stump": "smithing", "workbench": "carpentry"}.get(n, "carpentry")
 			if Game.stats["stamina"] < 10.0:
 				hud.show_toast(I18n.t("too_tired"), "q_exclaim")
@@ -2265,8 +2277,97 @@ func cooking_options() -> Array:
 			"ings": ings, "skill": skill})
 	return out
 
+var _craft = null
+var craft_station = "hearth"
+
+func craft_data() -> Dictionary:
+	if _craft == null:
+		_craft = Art2D.load_json("res://data/game/crafting.json")
+		if _craft == null:
+			_craft = {}
+	return _craft
+
+func recipe_known(r: Dictionary) -> bool:
+	return not r.has("book") or Game.world_flags.has("recipe_" + str(r["id"]))
+
+func _ing_have(ing: String, n: int) -> String:
+	# повертає предмет, яким можна покрити інгредієнт (з урахуванням псевдонімів канону), або ""
+	var opts = craft_data().get("aliases", {}).get(ing, [ing])
+	for o in opts:
+		if Game.inventory.get(o, 0) >= n:
+			return o
+	return ""
+
+func _ing_name(ing: String) -> String:
+	if Data.items.has(ing):
+		return Data.item_name(ing)
+	var al = craft_data().get("aliases", {}).get(ing, [])
+	if al.size() > 0:
+		return "%s (%s)" % [Data.item_name(al[0]), I18n.t("any_kind")]
+	return str(Data.row("ingredients", ing).get("назва", ing))
+
+func craft_options(station: String) -> Array:
+	var out = []
+	if station == "hearth":
+		var own = []
+		for r0 in craft_data().get("recipes", []):
+			own.append(r0["id"])
+		for c in cooking_options():
+			if not own.has(c["id"]):
+				out.append(c)
+	var st = craft_data().get("stations", {}).get(station, {})
+	for r in craft_data().get("recipes", []):
+		if r["station"] != station or not recipe_known(r):
+			continue
+		var skill = str(r.get("skill", st.get("skill", "carpentry")))
+		var lvl_ok = float(Game.skills.get(skill, 0.0)) >= float(r.get("lvl", 0))
+		var needs = []
+		var missing = []
+		for ing in r["ings"].keys():
+			var n = int(r["ings"][ing])
+			needs.append("%s ×%d" % [_ing_name(ing), n])
+			if _ing_have(ing, n) == "":
+				missing.append(_ing_name(ing))
+		var line = ", ".join(needs)
+		if missing.size() > 0:
+			line += "  —  %s: %s" % [I18n.t("missing"), ", ".join(missing)]
+		if not lvl_ok:
+			line += "  —  %s %s %d" % [I18n.t("need_level"), Data.skill_name(skill), int(r.get("lvl", 0))]
+		var nm = Data.item_name(r["id"])
+		if int(r.get("out", 1)) > 1:
+			nm += " ×%d" % int(r["out"])
+		out.append({"id": r["id"], "name": nm, "needs": line, "ok": missing.empty() and lvl_ok, "skill": skill,
+			"craft": r, "minutes": int(st.get("minutes", 30))})
+	return out
+
+func open_station(station: String) -> void:
+	craft_station = station
+	var st = craft_data().get("stations", {}).get(station, {})
+	var title = str(st.get("en" if I18n.lang == "en" else "uk", I18n.t("cook")))
+	var verb = str(st.get("verb_en" if I18n.lang == "en" else "verb_uk", I18n.t("cook")))
+	hud.show_cook(craft_options(station), title if station != "hearth" else "", verb if station != "hearth" else "")
+
+func craft(station: String, recipe_id: String) -> bool:
+	for o in craft_options(station):
+		if o["id"] != recipe_id or not o["ok"]:
+			continue
+		if not o.has("craft"):
+			return cook(recipe_id)
+		var r: Dictionary = o["craft"]
+		if Game.stats["stamina"] < 8.0:
+			hud.show_toast(I18n.t("too_tired"), "q_exclaim")
+			return false
+		for ing in r["ings"].keys():
+			Game.remove_item(_ing_have(ing, int(r["ings"][ing])), int(r["ings"][ing]))
+		Game.add_item(recipe_id, int(r.get("out", 1)))
+		Game.change_stat("stamina", -6.0)
+		Game.practice(o["skill"], 1.5 + float(r.get("lvl", 0)) * 0.1)
+		Game.advance_minutes(o["minutes"])
+		return true
+	return false
+
 func _open_cooking() -> void:
-	hud.show_cook(cooking_options())
+	open_station("hearth")
 
 func cook(recipe_id: String) -> bool:
 	for o in cooking_options():
@@ -2280,9 +2381,9 @@ func cook(recipe_id: String) -> bool:
 	return false
 
 func _on_cook(recipe_id) -> void:
-	if cook(recipe_id):
-		hud.show_toast("%s: %s" % [I18n.t("cooked"), Data.item_name(recipe_id)], "soup")
-	_open_cooking()
+	if craft(craft_station, recipe_id):
+		hud.show_toast("%s: %s" % [I18n.t("crafted") if craft_station != "hearth" else I18n.t("cooked"), Data.item_name(recipe_id)], "soup")
+	open_station(craft_station)
 
 # ---------------------------------------------------------------- сон і двері
 func _sleep() -> void:

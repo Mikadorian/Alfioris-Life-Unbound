@@ -352,5 +352,23 @@
   "weapon": "spear",
   "uk": "Спис",
   "en": "Iron spear"
+ },
+ "flax": {
+  "icon": "wheat",
+  "rarity": "common",
+  "price": 5,
+  "weight": 0.3,
+  "uk": "Льон",
+  "en": "Flax"
+ },
+ "grilled_fish": {
+  "icon": "fish_trout",
+  "rarity": "common",
+  "price": 20,
+  "food": 30,
+  "stamina": 10,
+  "weight": 0.4,
+  "uk": "Риба на вогні",
+  "en": "Grilled fish"
  }
 }

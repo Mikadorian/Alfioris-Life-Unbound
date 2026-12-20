@@ -546,6 +546,34 @@ func _run() -> void:
 	yield(frames(3), "completed")
 	check(world.hud.shop_panel.visible and world.hud.shop_left.get_child_count() == 4, "shop window lists goods")
 	world.hud.close_panels()
+	# 15. Ремесло: станції, рецепти, книги відкривають рецепти
+	var co = world.craft_options("workbench")
+	var has_staff = false
+	for o in co:
+		if o["id"] == "staff_wood":
+			has_staff = true
+	check(has_staff, "workbench lists canon-based recipes")
+	Game.add_item("wood", 4, false)
+	var cst0 = int(Game.inventory.get("staff_wood", 0))
+	check(world.craft("workbench", "staff_wood") and int(Game.inventory.get("staff_wood", 0)) == cst0 + 1, "craft staff at workbench")
+	Game.world_flags.erase("recipe_grilled_fish")
+	var known_before = false
+	for o2 in world.craft_options("hearth"):
+		if o2["id"] == "grilled_fish":
+			known_before = true
+	check(not known_before, "book recipe hidden before reading")
+	Game.world_flags["recipe_grilled_fish"] = 1
+	Game.add_item("fish_perch", 1, false)
+	Game.add_item("salt_i", 1, false)
+	check(world.craft("hearth", "grilled_fish") and Game.has_item("grilled_fish"), "learned recipe cooks with any river fish")
+	Game.add_item("ingot_iron", 1, false)
+	Game.add_item("coal", 1, false)
+	var n0 = int(Game.inventory.get("nails", 0))
+	check(world.craft("anvil_stump", "nails") and int(Game.inventory.get("nails", 0)) == n0 + 5, "anvil forges 5 nails")
+	world.open_station("anvil_stump")
+	yield(frames(2), "completed")
+	check(world.hud.cook_panel.visible and world.hud.cook_panel.get_meta("title_label").text != "", "station window opens")
+	world.hud.close_panels()
 	# 12a. Безпечне збереження: резервна копія, пошкоджений файл, міграція v1
 	Game.money = 77
 	check(Game.save_game(), "save ok")

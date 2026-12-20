@@ -58,4 +58,12 @@ func _run() -> void:
 	world.hud.show_shop("fisher_ravenar")
 	yield(wait(10), "completed")
 	shot("shop")
+	world.hud.close_panels()
+	Game.add_item("wood", 5, false)
+	Game.add_item("ingot_iron", 2, false)
+	Game.add_item("coal", 2, false)
+	Game.skills["smithing"] = 6.0
+	world.open_station("anvil_stump")
+	yield(wait(10), "completed")
+	shot("anvil")
 	quit()
