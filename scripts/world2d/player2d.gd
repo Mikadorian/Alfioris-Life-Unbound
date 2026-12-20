@@ -112,14 +112,15 @@ func facing_name() -> String:
 	return str(actor.meta["directions"][actor.facing])
 
 # Сісти на стілець/лаву/крісло: героїня стає на сидіння, обличчям до глядача; рух — встати.
-func set_sitting(on: bool, seat := Vector2.ZERO) -> void:
+func set_sitting(on: bool, seat := Vector2.ZERO, face := Vector2.DOWN) -> void:
 	if on == sitting:
 		return
 	sitting = on
 	if on:
 		stand_pos = position
-		position = seat + Vector2(0, 3)      # трохи перед сидінням, щоб фігура була поверх стільця
-		actor.face_vector(Vector2.DOWN)
+		# трохи перед сидінням, щоб фігура була поверх стільця; на стільці спинкою до нас — за спинкою
+		position = seat + (Vector2(0, -6) if face == Vector2.UP else Vector2(0, 3))
+		actor.face_vector(face)
 		actor.position = Vector2(0, 2) if actor.has_anim("pose_sit") else Vector2(0, -10)
 		actor.hold_anim = "pose_sit"
 		collision_layer = 0

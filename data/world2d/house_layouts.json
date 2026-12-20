@@ -1,5 +1,5 @@
 {
- "_note": "Меблі в будинках: [спрайт без f_, x, y(низ), опції]. Опції: flip, wall (на стіні, без колізії), rug (на підлозі), main (головна скриня дому).",
+ "_note": "Меблі в будинках: [спрайт без f_, x, y(низ), опції]. Опції: flip, wall (на стіні, без колізії), rug (на підлозі), main (головна скриня дому). v1.2: f_*_side/_l/_r/_up — вигляди збоку/ззаду; *_wl/_wr — декор на лівій/правій бічній стіні (див. tools/art2d/layouts_v12.py).",
  "shell_for_role": {
   "home": "d",
   "bakery": "c",
@@ -45,15 +45,14 @@
    566
   ],
   [
-   "chair",
+   "chair_r",
    598,
    570
   ],
   [
-   "chair",
+   "chair_l",
    682,
-   570,
-   "flip"
+   570
   ],
   [
    "rocking_chair",
@@ -116,8 +115,36 @@
   ],
   [
    "workbench",
-   900,
-   640
+   860,
+   628
+  ],
+  [
+   "chair_up",
+   640,
+   600
+  ],
+  [
+   "painting_wr",
+   1093,
+   450,
+   "wall"
+  ],
+  [
+   "sconce_wr",
+   1164,
+   520,
+   "wall"
+  ],
+  [
+   "dish_cupboard",
+   470,
+   480
+  ],
+  [
+   "barrel_lying",
+   1000,
+   470,
+   "skip"
   ]
  ],
  "tailor": [
@@ -193,6 +220,29 @@
    "armchair",
    900,
    546
+  ],
+  [
+   "wardrobe_side",
+   1052,
+   520
+  ],
+  [
+   "curtains_wr",
+   1164,
+   530,
+   "wall"
+  ],
+  [
+   "screen_side",
+   360,
+   540,
+   "skip"
+  ],
+  [
+   "mirror_stand_side",
+   340,
+   560,
+   "skip"
   ]
  ],
  "bakery": [
@@ -275,6 +325,32 @@
    640,
    430,
    "wall"
+  ],
+  [
+   "dish_cupboard_side",
+   218,
+   520
+  ],
+  [
+   "prep_counter",
+   520,
+   490
+  ],
+  [
+   "keg",
+   1000,
+   560
+  ],
+  [
+   "crates_sacks",
+   860,
+   600
+  ],
+  [
+   "chair_up",
+   610,
+   620,
+   "skip"
   ]
  ],
  "smith": [
@@ -344,6 +420,28 @@
    "stool",
    1040,
    570
+  ],
+  [
+   "weapon_rack_side",
+   216,
+   515
+  ],
+  [
+   "weapon_rack",
+   540,
+   484
+  ],
+  [
+   "keg_side",
+   1040,
+   470,
+   "skip"
+  ],
+  [
+   "chest_side",
+   1080,
+   600,
+   "skip"
   ]
  ],
  "miner": [
@@ -407,6 +505,21 @@
   [
    "trunk",
    1010,
+   600
+  ],
+  [
+   "chest_side",
+   223,
+   520
+  ],
+  [
+   "crates_stack",
+   880,
+   500
+  ],
+  [
+   "barrel_lying",
+   500,
    600
   ]
  ],
@@ -488,6 +601,27 @@
    "laundry",
    330,
    520
+  ],
+  [
+   "dish_cupboard_side",
+   1027,
+   520
+  ],
+  [
+   "curtains_wr",
+   1140,
+   530,
+   "wall"
+  ],
+  [
+   "chair_up",
+   700,
+   616
+  ],
+  [
+   "crates_sacks",
+   470,
+   500
   ]
  ],
  "fisher": [
@@ -507,9 +641,9 @@
    570
   ],
   [
-   "stool",
-   660,
-   576
+   "chair_r",
+   655,
+   574
   ],
   [
    "barrel",
@@ -553,6 +687,27 @@
    640,
    430,
    "wall"
+  ],
+  [
+   "chest_side",
+   1022,
+   520
+  ],
+  [
+   "sconce_wr",
+   1130,
+   510,
+   "wall"
+  ],
+  [
+   "barrel_lying",
+   470,
+   600
+  ],
+  [
+   "chair_l",
+   745,
+   574
   ]
  ],
  "trader_home": [
@@ -577,15 +732,14 @@
    560
   ],
   [
-   "chair",
-   850,
+   "chair_r",
+   845,
    566
   ],
   [
-   "chair",
-   950,
-   566,
-   "flip"
+   "chair_l",
+   955,
+   566
   ],
   [
    "wine_barrel",
@@ -620,7 +774,7 @@
   ],
   [
    "banner",
-   640,
+   790,
    420,
    "wall"
   ],
@@ -646,6 +800,39 @@
    "candelabra",
    1000,
    620
+  ],
+  [
+   "cabinet_side",
+   1064,
+   520
+  ],
+  [
+   "bookshelf_side",
+   185,
+   560
+  ],
+  [
+   "painting_wr",
+   1174,
+   530,
+   "wall"
+  ],
+  [
+   "banner_lion_wl",
+   205,
+   420,
+   "wall"
+  ],
+  [
+   "throne_up",
+   900,
+   600
+  ],
+  [
+   "keg",
+   380,
+   470,
+   "skip"
   ]
  ],
  "alchemist": [
@@ -726,6 +913,29 @@
    402,
    368,
    "wall"
+  ],
+  [
+   "bookshelf_side",
+   1045,
+   520
+  ],
+  [
+   "sconce_wr",
+   1117,
+   480,
+   "wall"
+  ],
+  [
+   "armchair_cream_l",
+   760,
+   600,
+   "skip"
+  ],
+  [
+   "throne_l",
+   680,
+   560,
+   "skip"
   ]
  ],
  "hunter": [
@@ -786,6 +996,27 @@
    640,
    430,
    "wall"
+  ],
+  [
+   "weapon_rack_side",
+   1045,
+   520
+  ],
+  [
+   "banner_wr",
+   1148,
+   510,
+   "wall"
+  ],
+  [
+   "chair_r",
+   590,
+   596
+  ],
+  [
+   "keg",
+   760,
+   476
   ]
  ],
  "far_e": [
@@ -800,15 +1031,14 @@
    570
   ],
   [
-   "chair",
-   600,
+   "chair_r",
+   598,
    575
   ],
   [
-   "chair",
-   680,
-   575,
-   "flip"
+   "chair_l",
+   682,
+   575
   ],
   [
    "chest_iron",
@@ -842,6 +1072,22 @@
    640,
    430,
    "wall"
+  ],
+  [
+   "wardrobe_side",
+   1036,
+   520
+  ],
+  [
+   "painting_wr",
+   1148,
+   520,
+   "wall"
+  ],
+  [
+   "chair_up",
+   640,
+   606
   ]
  ],
  "far_a": [
@@ -856,8 +1102,8 @@
    570
   ],
   [
-   "chair",
-   660,
+   "chair_r",
+   655,
    576
   ],
   [
@@ -891,6 +1137,22 @@
    "candelabra",
    480,
    500
+  ],
+  [
+   "dish_cupboard_side",
+   1027,
+   520
+  ],
+  [
+   "curtains_wr",
+   1130,
+   520,
+   "wall"
+  ],
+  [
+   "chair_l",
+   745,
+   576
   ]
  ],
  "far_d": [
@@ -905,7 +1167,7 @@
    566
   ],
   [
-   "chair",
+   "chair_r",
    598,
    570
   ],
@@ -940,6 +1202,27 @@
    "plant",
    370,
    620
+  ],
+  [
+   "chair_l",
+   682,
+   570
+  ],
+  [
+   "painting_wr",
+   1093,
+   450,
+   "wall"
+  ],
+  [
+   "chair_up",
+   640,
+   600
+  ],
+  [
+   "dish_cupboard",
+   560,
+   480
   ]
  ]
 }

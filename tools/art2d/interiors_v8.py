@@ -87,7 +87,14 @@ def main():
                 print("no sprite", fn); continue
             fm = furn[fn]
             p = {"sprite": fn, "pos": [x, y], "flip": "flip" in opts, "act": fm["act"]}
-            if "wall" in opts:
+            if fm.get("base"):
+                p["base"] = fm["base"]
+            if fm.get("face"):
+                f = fm["face"]
+                if "flip" in opts and f in ("l", "r"):
+                    f = "r" if f == "l" else "l"
+                p["face"] = f
+            if "wall" in opts or fm.get("wall"):
                 p["layer"] = "wall"
             elif "rug" in opts or fm["act"] == "rug":
                 p["layer"] = "rug"

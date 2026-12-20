@@ -809,6 +809,26 @@ func _run() -> void:
 	check(world.player.actor.texture != null, "player sprite still has a texture after look change")
 	lk.reset_state()
 	Game.remove_item("hat_w_12", 1)
+	# 23. Меблі v1.2: вигляди збоку/ззаду, декор на бічних стінах
+	var side_chair = null
+	var wall_decor = 0
+	for it in world.interactables:
+		if is_instance_valid(it) and it.kind == "sit" and it.params.get("face", Vector2.DOWN) != Vector2.DOWN and side_chair == null:
+			side_chair = it
+		if is_instance_valid(it) and str(it.label_key) in ["f_painting", "f_banner", "f_curtains", "f_wall_lantern"]:
+			wall_decor += 1
+	check(side_chair != null, "rooms have chairs turned towards the table")
+	check(wall_decor >= 8, "rooms have decor on the walls", str(wall_decor))
+	if side_chair:
+		world.player.set_sitting(true, side_chair.params["seat"], side_chair.params["face"])
+		check(world.player.actor.facing == world.player.actor.dir_index("left" if side_chair.params["face"] == Vector2.LEFT else ("right" if side_chair.params["face"] == Vector2.RIGHT else "up")), "hero sits facing the way the chair faces")
+		world.player.set_sitting(false)
+	var fjson = Art2D_load("res://data/world2d/furniture.json")
+	var fmiss = 0
+	for fk in fjson.keys():
+		if fk.begins_with("f_") and not ResourceLoader.exists("res://assets/art2d/sprites/%s.png" % fk):
+			fmiss += 1
+	check(fmiss == 0, "every furniture entry has a sprite", str(fmiss))
 	Game.profile["gender"] = "m"
 	check(I18n.t("sit_on").begins_with("Сів"), "male hero gets masculine verbs", I18n.t("sit_on"))
 	Game.profile["gender"] = "f"
@@ -915,6 +935,14 @@ func _find(world, kind: String):
 		if is_instance_valid(it) and it.kind == kind:
 			return it
 	return null
+
+func Art2D_load(p: String):
+	var f = File.new()
+	if f.open(p, File.READ) != OK:
+		return {}
+	var r = JSON.parse(f.get_as_text())
+	f.close()
+	return r.result if r.error == OK else {}
 
 func clim():
 	return root.get_node("Climate")

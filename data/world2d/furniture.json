@@ -493,5 +493,301 @@
   "act": "wood",
   "w": 54,
   "h": 40
+ },
+ "f_wardrobe_side": {
+  "act": "store",
+  "w": 36,
+  "h": 93,
+  "base": "wardrobe"
+ },
+ "f_cabinet_side": {
+  "act": "store",
+  "w": 31,
+  "h": 88,
+  "base": "china_cabinet"
+ },
+ "f_table_end": {
+  "act": "table",
+  "w": 41,
+  "h": 54,
+  "base": "table_long"
+ },
+ "f_secretary_side": {
+  "act": "read",
+  "w": 32,
+  "h": 47,
+  "base": "secretary",
+  "face": "l"
+ },
+ "f_secretary_side_r": {
+  "act": "read",
+  "w": 32,
+  "h": 50,
+  "base": "secretary",
+  "face": "r"
+ },
+ "f_chair_up": {
+  "act": "sit",
+  "w": 24,
+  "h": 45,
+  "base": "chair",
+  "face": "up"
+ },
+ "f_chair_l": {
+  "act": "sit",
+  "w": 27,
+  "h": 50,
+  "base": "chair",
+  "face": "l"
+ },
+ "f_chair_r": {
+  "act": "sit",
+  "w": 27,
+  "h": 50,
+  "base": "chair",
+  "face": "r"
+ },
+ "f_throne_up": {
+  "act": "sit",
+  "w": 39,
+  "h": 62,
+  "base": "throne",
+  "face": "up"
+ },
+ "f_throne_r": {
+  "act": "sit",
+  "w": 37,
+  "h": 63,
+  "base": "throne",
+  "face": "r"
+ },
+ "f_throne_l": {
+  "act": "sit",
+  "w": 37,
+  "h": 63,
+  "base": "throne",
+  "face": "l"
+ },
+ "f_chest_side": {
+  "act": "store",
+  "w": 34,
+  "h": 49,
+  "base": "chest_iron"
+ },
+ "f_barrel_lying": {
+  "act": "drink",
+  "w": 46,
+  "h": 46,
+  "base": "wine_barrel"
+ },
+ "f_bookshelf_side": {
+  "act": "read",
+  "w": 20,
+  "h": 64,
+  "base": "bookshelf"
+ },
+ "f_dish_cupboard": {
+  "act": "store",
+  "w": 49,
+  "h": 70,
+  "base": "dish_cupboard"
+ },
+ "f_dish_cupboard_side": {
+  "act": "store",
+  "w": 25,
+  "h": 72,
+  "base": "dish_cupboard"
+ },
+ "f_bed_quilt_side": {
+  "act": "bed",
+  "w": 87,
+  "h": 61,
+  "base": "bed_quilt"
+ },
+ "f_bed_red_side": {
+  "act": "bed",
+  "w": 87,
+  "h": 61,
+  "base": "bed_red"
+ },
+ "f_bed_canopy_side": {
+  "act": "bed",
+  "w": 95,
+  "h": 100,
+  "base": "bed_canopy"
+ },
+ "f_sofa_up": {
+  "act": "sit",
+  "w": 72,
+  "h": 46,
+  "base": "sofa",
+  "face": "up"
+ },
+ "f_armchair_cream_r": {
+  "act": "sit",
+  "w": 35,
+  "h": 54,
+  "base": "armchair",
+  "face": "r"
+ },
+ "f_armchair_cream_l": {
+  "act": "sit",
+  "w": 36,
+  "h": 54,
+  "base": "armchair",
+  "face": "l"
+ },
+ "f_bunk_bed_side": {
+  "act": "bed",
+  "w": 58,
+  "h": 105,
+  "base": "bunk_bed"
+ },
+ "f_prep_counter": {
+  "act": "cook",
+  "w": 69,
+  "h": 48,
+  "base": "kitchen_counter"
+ },
+ "f_prep_counter_side": {
+  "act": "cook",
+  "w": 29,
+  "h": 52,
+  "base": "kitchen_counter"
+ },
+ "f_keg": {
+  "act": "drink",
+  "w": 38,
+  "h": 49,
+  "base": "barrel"
+ },
+ "f_keg_side": {
+  "act": "drink",
+  "w": 48,
+  "h": 47,
+  "base": "barrel"
+ },
+ "f_crates_stack": {
+  "act": "store",
+  "w": 49,
+  "h": 47,
+  "base": "crates"
+ },
+ "f_crates_sacks": {
+  "act": "store",
+  "w": 54,
+  "h": 51,
+  "base": "flour_sacks"
+ },
+ "f_stove_side": {
+  "act": "cook",
+  "w": 31,
+  "h": 59,
+  "base": "stove"
+ },
+ "f_clock_side": {
+  "act": "clock",
+  "w": 25,
+  "h": 93,
+  "base": "grandfather_clock"
+ },
+ "f_workbench_side": {
+  "act": "craft",
+  "w": 37,
+  "h": 57,
+  "base": "workbench",
+  "face": "l"
+ },
+ "f_mirror_stand_side": {
+  "act": "mirror",
+  "w": 21,
+  "h": 69,
+  "base": "mirror_stand"
+ },
+ "f_weapon_rack": {
+  "act": "look",
+  "w": 48,
+  "h": 54,
+  "base": "sword_rack"
+ },
+ "f_weapon_rack_side": {
+  "act": "look",
+  "w": 20,
+  "h": 54,
+  "base": "sword_rack"
+ },
+ "f_screen_side": {
+  "act": "look",
+  "w": 20,
+  "h": 72,
+  "base": "folding_screen"
+ },
+ "f_cradle_rock": {
+  "act": "look",
+  "w": 29,
+  "h": 39,
+  "base": "cradle"
+ },
+ "f_stone_bench_carved": {
+  "act": "sit",
+  "w": 53,
+  "h": 36,
+  "base": "stone_bench"
+ },
+ "f_painting_wr": {
+  "act": "look",
+  "w": 39,
+  "h": 61,
+  "base": "painting",
+  "wall": true
+ },
+ "f_painting_wl": {
+  "act": "look",
+  "w": 39,
+  "h": 59,
+  "base": "painting",
+  "wall": true
+ },
+ "f_banner_wr": {
+  "act": "look",
+  "w": 43,
+  "h": 80,
+  "base": "banner",
+  "wall": true
+ },
+ "f_banner_lion_wl": {
+  "act": "look",
+  "w": 44,
+  "h": 81,
+  "base": "banner",
+  "wall": true
+ },
+ "f_curtains_wr": {
+  "act": "look",
+  "w": 47,
+  "h": 79,
+  "base": "curtains",
+  "wall": true
+ },
+ "f_curtains_wl": {
+  "act": "look",
+  "w": 46,
+  "h": 78,
+  "base": "curtains",
+  "wall": true
+ },
+ "f_sconce_wr": {
+  "act": "lamp",
+  "w": 26,
+  "h": 37,
+  "base": "wall_lantern",
+  "wall": true
+ },
+ "f_sconce_wl": {
+  "act": "lamp",
+  "w": 26,
+  "h": 37,
+  "base": "wall_lantern",
+  "wall": true
  }
 }

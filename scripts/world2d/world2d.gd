@@ -721,11 +721,17 @@ func _furniture_interactable(pr: Dictionary, spr: Sprite, hi: int, home: bool, k
 	if act == "rug" or not FURN_KIND.has(act):
 		return
 	var kind: String = FURN_KIND[act]
-	var name = str(pr["sprite"]).substr(2)
+	var name = str(pr.get("base", str(pr["sprite"]).substr(2)))
 	var params = {"furn": name, "house": hi, "home": home}
 	var pos = spr.position + Vector2(0, 12)
 	if pr.get("layer", "") == "wall":
-		pos = Vector2(spr.position.x, interior_floor_y(spr.position))
+		var sn = str(pr["sprite"])
+		if sn.ends_with("_wl"):
+			pos = spr.position + Vector2(24, 62)       # на лівій бічній стіні
+		elif sn.ends_with("_wr"):
+			pos = spr.position + Vector2(-24, 62)      # на правій бічній стіні
+		else:
+			pos = Vector2(spr.position.x, interior_floor_y(spr.position))
 	if kind == "chest":
 		var cid = str(pr["id"])
 		var lvl = 0 if home else 1 + (hi + k_store) % 2
@@ -741,6 +747,7 @@ func _furniture_interactable(pr: Dictionary, spr: Sprite, hi: int, home: bool, k
 		kind = "warm" if act == "fire" else "cook_other"
 	elif kind == "sit":
 		params["seat"] = spr.position + Vector2(0, -2)
+		params["face"] = {"l": Vector2.LEFT, "r": Vector2.RIGHT, "up": Vector2.UP}.get(str(pr.get("face", "")), Vector2.DOWN)
 	elif kind == "read":
 		params["book_seed"] = abs(hash(str(pr["id"])))
 	_interactable(kind, str(pr["id"]), "f_" + name, pos, params, spr, 30.0)
@@ -811,7 +818,7 @@ func _use_furniture(it) -> void:
 	var n = str(it.params.get("furn", ""))
 	match it.kind:
 		"sit":
-			player.set_sitting(true, it.params["seat"])
+			player.set_sitting(true, it.params["seat"], it.params.get("face", Vector2.DOWN))
 			hud.show_toast(I18n.t("sit_on"), "")
 		"read":
 			_read_book(it)

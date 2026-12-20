@@ -93,15 +93,15 @@
      12
     ],
     [
-     501,
+     504,
      476,
-     26,
+     21,
      14
     ],
     [
-     574,
+     577,
      476,
-     26,
+     21,
      14
     ],
     [
@@ -147,9 +147,21 @@
      14
     ],
     [
-     752,
-     536,
+     718,
+     526,
      45,
+     14
+    ],
+    [
+     541,
+     503,
+     19,
+     13
+    ],
+    [
+     385,
+     399,
+     39,
      14
     ]
    ],
@@ -221,23 +233,27 @@
      "id": "table_h0_4"
     },
     {
-     "sprite": "f_chair",
+     "sprite": "f_chair_r",
      "pos": [
       514,
       490
      ],
      "flip": false,
      "act": "sit",
+     "base": "chair",
+     "face": "r",
      "id": "sit_h0_5"
     },
     {
-     "sprite": "f_chair",
+     "sprite": "f_chair_l",
      "pos": [
       587,
       490
      ],
-     "flip": true,
+     "flip": false,
      "act": "sit",
+     "base": "chair",
+     "face": "l",
      "id": "sit_h0_6"
     },
     {
@@ -357,12 +373,59 @@
     {
      "sprite": "f_workbench",
      "pos": [
-      774,
-      550
+      740,
+      540
      ],
      "flip": false,
      "act": "craft",
      "id": "craft_h0_18"
+    },
+    {
+     "sprite": "f_chair_up",
+     "pos": [
+      550,
+      516
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "up",
+     "id": "sit_h0_19"
+    },
+    {
+     "sprite": "f_painting_wr",
+     "pos": [
+      940,
+      387
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "painting",
+     "layer": "wall",
+     "id": "look_h0_20"
+    },
+    {
+     "sprite": "f_sconce_wr",
+     "pos": [
+      1001,
+      447
+     ],
+     "flip": false,
+     "act": "lamp",
+     "base": "wall_lantern",
+     "layer": "wall",
+     "id": "lamp_h0_21"
+    },
+    {
+     "sprite": "f_dish_cupboard",
+     "pos": [
+      404,
+      413
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "dish_cupboard",
+     "id": "store_h0_1"
     }
    ],
    "overlays": [
@@ -578,6 +641,30 @@
      416,
      40,
      14
+    ],
+    [
+     177,
+     433,
+     20,
+     14
+    ],
+    [
+     420,
+     407,
+     55,
+     14
+    ],
+    [
+     845,
+     468,
+     30,
+     14
+    ],
+    [
+     719,
+     502,
+     43,
+     14
     ]
    ],
    "door": [
@@ -717,6 +804,50 @@
      "act": "lamp",
      "layer": "wall",
      "id": "lamp_h1_11"
+    },
+    {
+     "sprite": "f_dish_cupboard_side",
+     "pos": [
+      187,
+      447
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "dish_cupboard",
+     "id": "store_h1_3"
+    },
+    {
+     "sprite": "f_prep_counter",
+     "pos": [
+      447,
+      421
+     ],
+     "flip": false,
+     "act": "cook",
+     "base": "kitchen_counter",
+     "id": "cook_h1_13"
+    },
+    {
+     "sprite": "f_keg",
+     "pos": [
+      860,
+      482
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "id": "drink_h1_14"
+    },
+    {
+     "sprite": "f_crates_sacks",
+     "pos": [
+      740,
+      516
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "flour_sacks",
+     "id": "store_h1_4"
     }
    ],
    "overlays": [
@@ -958,6 +1089,24 @@
      436,
      27,
      11
+    ],
+    [
+     873,
+     433,
+     20,
+     14
+    ],
+    [
+     593,
+     517,
+     19,
+     13
+    ],
+    [
+     383,
+     416,
+     43,
+     14
     ]
    ],
    "door": [
@@ -1128,6 +1277,52 @@
      "flip": false,
      "act": "wash",
      "id": "wash_h2_14"
+    },
+    {
+     "sprite": "f_dish_cupboard_side",
+     "pos": [
+      883,
+      447
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "dish_cupboard",
+     "id": "store_h2_2"
+    },
+    {
+     "sprite": "f_curtains_wr",
+     "pos": [
+      980,
+      456
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "curtains",
+     "layer": "wall",
+     "id": "look_h2_16"
+    },
+    {
+     "sprite": "f_chair_up",
+     "pos": [
+      602,
+      530
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "up",
+     "id": "sit_h2_17"
+    },
+    {
+     "sprite": "f_crates_sacks",
+     "pos": [
+      404,
+      430
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "flour_sacks",
+     "id": "store_h2_3"
     }
    ],
    "overlays": [
@@ -1314,15 +1509,15 @@
      14
     ],
     [
-     718,
+     717,
      473,
-     26,
+     21,
      14
     ],
     [
-     804,
+     811,
      473,
-     26,
+     21,
      14
     ],
     [
@@ -1365,6 +1560,24 @@
      849,
      519,
      23,
+     14
+    ],
+    [
+     903,
+     433,
+     24,
+     14
+    ],
+    [
+     151,
+     468,
+     16,
+     14
+    ],
+    [
+     759,
+     502,
+     31,
      14
     ]
    ],
@@ -1426,23 +1639,27 @@
      "id": "eat_h3_3"
     },
     {
-     "sprite": "f_chair",
+     "sprite": "f_chair_r",
      "pos": [
-      731,
+      727,
       487
      ],
      "flip": false,
      "act": "sit",
+     "base": "chair",
+     "face": "r",
      "id": "sit_h3_4"
     },
     {
-     "sprite": "f_chair",
+     "sprite": "f_chair_l",
      "pos": [
-      817,
+      821,
       487
      ],
-     "flip": true,
+     "flip": false,
      "act": "sit",
+     "base": "chair",
+     "face": "l",
      "id": "sit_h3_5"
     },
     {
@@ -1508,7 +1725,7 @@
     {
      "sprite": "f_banner",
      "pos": [
-      550,
+      679,
       361
      ],
      "flip": false,
@@ -1547,6 +1764,64 @@
      "flip": false,
      "act": "lamp",
      "id": "lamp_h3_15"
+    },
+    {
+     "sprite": "f_cabinet_side",
+     "pos": [
+      915,
+      447
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "china_cabinet",
+     "id": "store_h3_2"
+    },
+    {
+     "sprite": "f_bookshelf_side",
+     "pos": [
+      159,
+      482
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "id": "read_h3_17"
+    },
+    {
+     "sprite": "f_painting_wr",
+     "pos": [
+      1010,
+      456
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "painting",
+     "layer": "wall",
+     "id": "look_h3_18"
+    },
+    {
+     "sprite": "f_banner_lion_wl",
+     "pos": [
+      176,
+      361
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "banner",
+     "layer": "wall",
+     "id": "look_h3_19"
+    },
+    {
+     "sprite": "f_throne_up",
+     "pos": [
+      774,
+      516
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "throne",
+     "face": "up",
+     "id": "sit_h3_20"
     }
    ],
    "overlays": [
@@ -1744,15 +2019,15 @@
      12
     ],
     [
-     503,
+     504,
      480,
-     26,
+     21,
      14
     ],
     [
-     572,
+     577,
      480,
-     26,
+     21,
      14
     ],
     [
@@ -1777,6 +2052,18 @@
      847,
      434,
      26,
+     13
+    ],
+    [
+     877,
+     433,
+     28,
+     14
+    ],
+    [
+     541,
+     508,
+     19,
      13
     ]
    ],
@@ -1818,23 +2105,27 @@
      "id": "table_h4_1"
     },
     {
-     "sprite": "f_chair",
+     "sprite": "f_chair_r",
      "pos": [
-      516,
+      514,
       494
      ],
      "flip": false,
      "act": "sit",
+     "base": "chair",
+     "face": "r",
      "id": "sit_h4_2"
     },
     {
-     "sprite": "f_chair",
+     "sprite": "f_chair_l",
      "pos": [
-      585,
+      587,
       494
      ],
-     "flip": true,
+     "flip": false,
      "act": "sit",
+     "base": "chair",
+     "face": "l",
      "id": "sit_h4_3"
     },
     {
@@ -1898,6 +2189,41 @@
      "act": "look",
      "layer": "wall",
      "id": "look_h4_9"
+    },
+    {
+     "sprite": "f_wardrobe_side",
+     "pos": [
+      891,
+      447
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "wardrobe",
+     "id": "store_h4_1"
+    },
+    {
+     "sprite": "f_painting_wr",
+     "pos": [
+      987,
+      447
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "painting",
+     "layer": "wall",
+     "id": "look_h4_11"
+    },
+    {
+     "sprite": "f_chair_up",
+     "pos": [
+      550,
+      521
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "up",
+     "id": "sit_h4_12"
     }
    ],
    "overlays": [
@@ -2079,9 +2405,9 @@
      12
     ],
     [
-     555,
+     553,
      481,
-     26,
+     21,
      14
     ],
     [
@@ -2112,6 +2438,18 @@
      402,
      416,
      23,
+     14
+    ],
+    [
+     873,
+     433,
+     20,
+     14
+    ],
+    [
+     631,
+     481,
+     21,
      14
     ]
    ],
@@ -2153,13 +2491,15 @@
      "id": "table_h5_1"
     },
     {
-     "sprite": "f_chair",
+     "sprite": "f_chair_r",
      "pos": [
-      568,
+      563,
       495
      ],
      "flip": false,
      "act": "sit",
+     "base": "chair",
+     "face": "r",
      "id": "sit_h5_2"
     },
     {
@@ -2222,6 +2562,41 @@
      "flip": false,
      "act": "lamp",
      "id": "lamp_h5_8"
+    },
+    {
+     "sprite": "f_dish_cupboard_side",
+     "pos": [
+      883,
+      447
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "dish_cupboard",
+     "id": "store_h5_1"
+    },
+    {
+     "sprite": "f_curtains_wr",
+     "pos": [
+      972,
+      447
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "curtains",
+     "layer": "wall",
+     "id": "look_h5_10"
+    },
+    {
+     "sprite": "f_chair_l",
+     "pos": [
+      641,
+      495
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "l",
+     "id": "sit_h5_11"
     }
    ],
    "overlays": [
@@ -2386,9 +2761,9 @@
      12
     ],
     [
-     501,
+     504,
      476,
-     26,
+     21,
      14
     ],
     [
@@ -2419,6 +2794,24 @@
      304,
      519,
      28,
+     14
+    ],
+    [
+     577,
+     476,
+     21,
+     14
+    ],
+    [
+     541,
+     503,
+     19,
+     13
+    ],
+    [
+     463,
+     399,
+     39,
      14
     ]
    ],
@@ -2460,13 +2853,15 @@
      "id": "table_h6_1"
     },
     {
-     "sprite": "f_chair",
+     "sprite": "f_chair_r",
      "pos": [
       514,
       490
      ],
      "flip": false,
      "act": "sit",
+     "base": "chair",
+     "face": "r",
      "id": "sit_h6_2"
     },
     {
@@ -2529,6 +2924,53 @@
      "flip": false,
      "act": "plant",
      "id": "plant_h6_8"
+    },
+    {
+     "sprite": "f_chair_l",
+     "pos": [
+      587,
+      490
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "l",
+     "id": "sit_h6_9"
+    },
+    {
+     "sprite": "f_painting_wr",
+     "pos": [
+      940,
+      387
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "painting",
+     "layer": "wall",
+     "id": "look_h6_10"
+    },
+    {
+     "sprite": "f_chair_up",
+     "pos": [
+      550,
+      516
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "up",
+     "id": "sit_h6_11"
+    },
+    {
+     "sprite": "f_dish_cupboard",
+     "pos": [
+      482,
+      413
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "dish_cupboard",
+     "id": "store_h6_1"
     }
    ],
    "overlays": [
@@ -2750,6 +3192,18 @@
      481,
      19,
      9
+    ],
+    [
+     178,
+     429,
+     16,
+     14
+    ],
+    [
+     445,
+     402,
+     38,
+     14
     ]
    ],
    "door": [
@@ -2899,6 +3353,28 @@
      "flip": false,
      "act": "sit",
      "id": "sit_h7_12"
+    },
+    {
+     "sprite": "f_weapon_rack_side",
+     "pos": [
+      186,
+      443
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "sword_rack",
+     "id": "look_h7_13"
+    },
+    {
+     "sprite": "f_weapon_rack",
+     "pos": [
+      464,
+      416
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "sword_rack",
+     "id": "look_h7_14"
     }
    ],
    "overlays": [
@@ -3128,6 +3604,12 @@
      456,
      38,
      14
+    ],
+    [
+     891,
+     433,
+     28,
+     14
     ]
    ],
    "door": [
@@ -3288,6 +3770,29 @@
      "flip": false,
      "act": "sit",
      "id": "sit_h8_13"
+    },
+    {
+     "sprite": "f_wardrobe_side",
+     "pos": [
+      905,
+      447
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "wardrobe",
+     "id": "store_h8_1"
+    },
+    {
+     "sprite": "f_curtains_wr",
+     "pos": [
+      1001,
+      456
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "curtains",
+     "layer": "wall",
+     "id": "look_h8_15"
     }
    ],
    "overlays": [
@@ -3457,10 +3962,10 @@
      12
     ],
     [
-     559,
-     486,
-     19,
-     9
+     553,
+     480,
+     21,
+     14
     ],
     [
      271,
@@ -3497,6 +4002,24 @@
      419,
      33,
      11
+    ],
+    [
+     866,
+     433,
+     27,
+     14
+    ],
+    [
+     386,
+     503,
+     36,
+     13
+    ],
+    [
+     631,
+     480,
+     21,
+     14
     ]
    ],
    "door": [
@@ -3547,13 +4070,15 @@
      "id": "table_h9_2"
     },
     {
-     "sprite": "f_stool",
+     "sprite": "f_chair_r",
      "pos": [
-      568,
-      495
+      563,
+      494
      ],
      "flip": false,
      "act": "sit",
+     "base": "chair",
+     "face": "r",
      "id": "sit_h9_3"
     },
     {
@@ -3637,6 +4162,52 @@
      "act": "lamp",
      "layer": "wall",
      "id": "lamp_h9_11"
+    },
+    {
+     "sprite": "f_chest_side",
+     "pos": [
+      879,
+      447
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "id": "store_h9_2"
+    },
+    {
+     "sprite": "f_sconce_wr",
+     "pos": [
+      972,
+      439
+     ],
+     "flip": false,
+     "act": "lamp",
+     "base": "wall_lantern",
+     "layer": "wall",
+     "id": "lamp_h9_13"
+    },
+    {
+     "sprite": "f_barrel_lying",
+     "pos": [
+      404,
+      516
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "wine_barrel",
+     "id": "drink_h9_14"
+    },
+    {
+     "sprite": "f_chair_l",
+     "pos": [
+      641,
+      494
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "l",
+     "id": "sit_h9_15"
     }
    ],
    "overlays": [
@@ -3853,6 +4424,24 @@
      505,
      33,
      11
+    ],
+    [
+     891,
+     433,
+     16,
+     14
+    ],
+    [
+     497,
+     499,
+     21,
+     14
+    ],
+    [
+     639,
+     395,
+     30,
+     14
     ]
    ],
    "door": [
@@ -3983,6 +4572,52 @@
      "act": "look",
      "layer": "wall",
      "id": "look_h10_10"
+    },
+    {
+     "sprite": "f_weapon_rack_side",
+     "pos": [
+      899,
+      447
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "sword_rack",
+     "id": "look_h10_11"
+    },
+    {
+     "sprite": "f_banner_wr",
+     "pos": [
+      987,
+      439
+     ],
+     "flip": false,
+     "act": "look",
+     "base": "banner",
+     "layer": "wall",
+     "id": "look_h10_12"
+    },
+    {
+     "sprite": "f_chair_r",
+     "pos": [
+      507,
+      513
+     ],
+     "flip": false,
+     "act": "sit",
+     "base": "chair",
+     "face": "r",
+     "id": "sit_h10_13"
+    },
+    {
+     "sprite": "f_keg",
+     "pos": [
+      654,
+      409
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "barrel",
+     "id": "drink_h10_14"
     }
    ],
    "overlays": [
@@ -4234,6 +4869,12 @@
      502,
      44,
      14
+    ],
+    [
+     891,
+     433,
+     16,
+     14
     ]
    ],
    "door": [
@@ -4404,6 +5045,29 @@
      "act": "clock",
      "layer": "wall",
      "id": "clock_h11_14"
+    },
+    {
+     "sprite": "f_bookshelf_side",
+     "pos": [
+      899,
+      447
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "bookshelf",
+     "id": "read_h11_15"
+    },
+    {
+     "sprite": "f_sconce_wr",
+     "pos": [
+      961,
+      413
+     ],
+     "flip": false,
+     "act": "lamp",
+     "base": "wall_lantern",
+     "layer": "wall",
+     "id": "lamp_h11_16"
     }
    ],
    "overlays": [
@@ -4637,6 +5301,24 @@
      505,
      33,
      11
+    ],
+    [
+     179,
+     433,
+     27,
+     14
+    ],
+    [
+     738,
+     416,
+     39,
+     14
+    ],
+    [
+     412,
+     503,
+     36,
+     13
     ]
    ],
    "door": [
@@ -4776,6 +5458,39 @@
      "flip": false,
      "act": "store",
      "id": "store_h12_1"
+    },
+    {
+     "sprite": "f_chest_side",
+     "pos": [
+      192,
+      447
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "chest_iron",
+     "id": "store_h12_2"
+    },
+    {
+     "sprite": "f_crates_stack",
+     "pos": [
+      757,
+      430
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "crates",
+     "id": "store_h12_3"
+    },
+    {
+     "sprite": "f_barrel_lying",
+     "pos": [
+      430,
+      516
+     ],
+     "flip": false,
+     "act": "drink",
+     "base": "wine_barrel",
+     "id": "drink_h12_14"
     }
    ],
    "overlays": [
