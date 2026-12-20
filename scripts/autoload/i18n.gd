@@ -295,7 +295,7 @@ const S = {
 	"fainted": ["Ти знепритомніла і прокинулася вдома. Загублено монет: %d", "You fainted and woke up at home. Coins lost: %d"],
 	"v_travel": ["у дорогу", "travel"],
 	"road_closed": ["%s — ця дорога ще не відкрита. Інші землі з'являться в наступних версіях.", "%s — this road isn't open yet. Other lands come in later versions."],
-	"version_line": ["v1.0 — 2D, арт автора • Godot 3.6 GLES2", "v1.0 — 2D, author's art • Godot 3.6 GLES2"],
+	"version_line": ["v1.2 — 2D, арт автора • Godot 3.6 GLES2", "v1.2 — 2D, author's art • Godot 3.6 GLES2"],
 	"preset_note": ["Low — кадр 1280×720, 30 FPS, без диму й згладжування. Medium — 45 FPS. High — 60 FPS.", "Low — 1280×720 frame, 30 FPS, no smoke or smoothing. Medium — 45 FPS. High — 60 FPS."],
 	"npc_listening": ["Слухаю.", "I'm listening."],
 	"nothing_new": ["Тихо в нас. Нічого особливого.", "All quiet here. Nothing special."],
@@ -363,6 +363,9 @@ const S = {
 	"hcolor_white": ["Сивий", "White"],
 	"put_on": ["Вдягнуто: %s", "Put on: %s"],
 	"took_off": ["Знято: %s", "Took off: %s"],
+	"v_kid": ["поговорити", "talk"],
+	"baby_name": ["Немовля", "Baby"],
+	"baby_coos": ["Немовля гугукає й тягне до тебе руки.", "The baby coos and reaches for you."],
 	"act_lie": ["Лягти / встати", "Lie down / get up"],
 	"rock_spent": ["Тут уже нічого не відколеш — завтра", "Nothing more to chip off — tomorrow"],
 	"river_frozen": ["Річка замерзла", "The river is frozen"],
@@ -460,6 +463,7 @@ const MASC_WORDS = {
 	"Вполювала": "Вполював", "Встала": "Встав", "Сіла": "Сів", "Закинула": "Закинув", "Погасила": "Погасив",
 	"Погрілася": "Погрівся", "Полила": "Полив", "виручила": "виручив", "дарувала": "дарував",
 	"знепритомніла": "знепритомнів", "поїла": "поїв", "прокинулася": "прокинувся", "Смачно поїла": "Смачно поїв",
+	"прийшла": "прийшов", "приїхала": "приїхав",
 }
 
 func t(key: String) -> String:

@@ -392,6 +392,18 @@
   ],
   "src": "nano_banana"
  },
+ "char_baby_crawl": {
+  "anchor": [
+   20,
+   63
+  ],
+  "kind": "character",
+  "size": [
+   200,
+   264
+  ],
+  "src": "author_kids_sheet"
+ },
  "char_fox": {
   "anchor": [
    18,
@@ -413,6 +425,78 @@
    26
   ],
   "src": "nano_banana"
+ },
+ "char_kid_0": {
+  "anchor": [
+   20,
+   63
+  ],
+  "kind": "character",
+  "size": [
+   200,
+   264
+  ],
+  "src": "author_kids_sheet"
+ },
+ "char_kid_1": {
+  "anchor": [
+   20,
+   63
+  ],
+  "kind": "character",
+  "size": [
+   200,
+   264
+  ],
+  "src": "author_kids_sheet"
+ },
+ "char_kid_2": {
+  "anchor": [
+   20,
+   63
+  ],
+  "kind": "character",
+  "size": [
+   200,
+   264
+  ],
+  "src": "author_kids_sheet"
+ },
+ "char_kid_3": {
+  "anchor": [
+   20,
+   63
+  ],
+  "kind": "character",
+  "size": [
+   200,
+   264
+  ],
+  "src": "author_kids_sheet"
+ },
+ "char_kid_4": {
+  "anchor": [
+   20,
+   63
+  ],
+  "kind": "character",
+  "size": [
+   200,
+   264
+  ],
+  "src": "author_kids_sheet"
+ },
+ "char_kid_5": {
+  "anchor": [
+   20,
+   63
+  ],
+  "kind": "character",
+  "size": [
+   200,
+   264
+  ],
+  "src": "author_kids_sheet"
  },
  "chips_stone": {
   "anchor": [

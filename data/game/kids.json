@@ -1,0 +1,114 @@
+{
+ "_note": "Діти села (DRAFT, v1.2): імена й репліки — чернетка, не канон. sprite = char_kid_<n> з аркуша автора; parent — id дорослого NPC.",
+ "kids": [
+  {
+   "id": "kid_myrko",
+   "name": "Мирко",
+   "name_en": "Myrko",
+   "sprite": "kid_0",
+   "gender": "m",
+   "parent": "baker_teobald",
+   "home": "bakery_door"
+  },
+  {
+   "id": "kid_yara",
+   "name": "Яра",
+   "name_en": "Yara",
+   "sprite": "kid_1",
+   "gender": "f",
+   "parent": "farmer_livia",
+   "home": "livia_home"
+  },
+  {
+   "id": "kid_tim",
+   "name": "Тім",
+   "name_en": "Tim",
+   "sprite": "kid_2",
+   "gender": "m",
+   "parent": "fisher_ravenar",
+   "home": "fisher_home"
+  },
+  {
+   "id": "kid_lina",
+   "name": "Ліна",
+   "name_en": "Lina",
+   "sprite": "kid_3",
+   "gender": "f",
+   "parent": "tailor_adelin",
+   "home": "tailor_shop"
+  },
+  {
+   "id": "kid_den",
+   "name": "Ден",
+   "name_en": "Den",
+   "sprite": "kid_4",
+   "gender": "m",
+   "parent": "trader_goran",
+   "home": "trader_home"
+  },
+  {
+   "id": "kid_sola",
+   "name": "Сола",
+   "name_en": "Sola",
+   "sprite": "kid_5",
+   "gender": "f",
+   "parent": "miner_lavren",
+   "home": "miner_home"
+  }
+ ],
+ "play_spot": "well",
+ "baby": {
+  "house_role": "livia",
+  "pos": [
+   700,
+   610
+  ],
+  "range": 90
+ },
+ "lines": [
+  [
+   "Ти теж прийшла гратися?",
+   "Did you come to play too?"
+  ],
+  [
+   "А в лісі живуть лисиці! Справжні!",
+   "There are foxes in the forest! Real ones!"
+  ],
+  [
+   "Мама каже, що до річки самим не можна.",
+   "Mum says we can't go to the river alone."
+  ],
+  [
+   "Я вже вмію рахувати до ста!",
+   "I can count to a hundred already!"
+  ],
+  [
+   "Наздоганяй!",
+   "Catch me!"
+  ],
+  [
+   "А ти звідки приїхала?",
+   "Where did you come from?"
+  ],
+  [
+   "Я знайшов блискучий камінчик!",
+   "I found a shiny pebble!"
+  ],
+  [
+   "Тсс! Ми граємося в схованки.",
+   "Shh! We're playing hide-and-seek."
+  ]
+ ],
+ "lines_rain": [
+  [
+   "Дощ! Можна стрибати по калюжах!",
+   "Rain! We can jump in puddles!"
+  ]
+ ],
+ "lines_winter": [
+  [
+   "Давай зліпимо сніговика!",
+   "Let's build a snowman!"
+  ]
+ ]
+}

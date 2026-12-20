@@ -1,0 +1,31 @@
+{
+ "_note": "Дитина з аркуша автора: 1 кадр на напрямок, хода = підстрибування.",
+ "directions": [
+  "down",
+  "left",
+  "right",
+  "up"
+ ],
+ "hframes": 5,
+ "vframes": 4,
+ "animations": {
+  "idle": {
+   "block": 0,
+   "start": 0,
+   "frames": 1,
+   "fps": 4,
+   "loop": true
+  },
+  "walk": {
+   "block": 0,
+   "start": 1,
+   "frames": 4,
+   "fps": 8,
+   "loop": true
+  }
+ },
+ "anchor": [
+  20,
+  63
+ ]
+}

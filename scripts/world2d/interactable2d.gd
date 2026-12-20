@@ -54,12 +54,16 @@ func prompt() -> String:
 			return "%s — %s" % [I18n.t("v_travel"), str(params.get("label", ""))]
 		"sit", "read", "drink", "wash", "lamp", "clock", "mirror", "look", "table", "map_table", "craft", "plant", "woodpile", "feast", "warm", "cook_other":
 			verb = I18n.t("v_" + kind)
+		"kid":
+			verb = I18n.t("v_kid")
 		_:
 			verb = I18n.t("interact")
 	var title = I18n.t(label_key) if label_key != "" else ""
 	if kind == "npc":
 		var n: Dictionary = Data.npcs.get(params.get("npc_id", ""), {})
 		title = n.get("name_en", "") if I18n.lang == "en" else n.get("name", "")
+	elif kind == "kid":
+		title = str(params.get("name", ""))
 	elif kind == "garden_bed":
 		title = Data.item_name(params.get("item", ""))
 	if not is_ready() and params.has("regrow_minutes"):

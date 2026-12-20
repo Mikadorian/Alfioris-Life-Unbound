@@ -829,6 +829,26 @@ func _run() -> void:
 		if fk.begins_with("f_") and not ResourceLoader.exists("res://assets/art2d/sprites/%s.png" % fk):
 			fmiss += 1
 	check(fmiss == 0, "every furniture entry has a sprite", str(fmiss))
+	# 24. Діти села
+	check(world.kids.size() == 7, "six village kids and a baby", str(world.kids.size()))
+	var oldh = Game.hour()
+	Game.set_time(10.0)
+	world._kids_reconsider()
+	check(world.kids["kid_yara"].visible, "kids play outside in the daytime")
+	Game.set_time(15.0)
+	world._kids_reconsider()
+	var wsp = world.info["spots"]["well"]
+	check(world.kids["kid_tim"].anchor.distance_to(Vector2(wsp[0], wsp[1])) < 90.0, "in the afternoon kids gather by the well")
+	Game.set_time(22.0)
+	world._kids_reconsider()
+	check(not world.kids["kid_yara"].visible and not world.kids["kid_yara"].interact_node.enabled, "kids are home at night")
+	check(world.kids["baby"].visible and world.kids["baby"].crawl, "baby crawls inside a house")
+	Game.set_time(11.0)
+	world._kids_reconsider()
+	world._talk_kid(world.kids["kid_den"].interact_node)
+	check(world.kids["kid_den"].bubble_box.visible and world.kids["kid_den"].bubble.text != "", "talking to a kid shows a line")
+	Game.set_time(float(oldh))
+	world._kids_reconsider()
 	Game.profile["gender"] = "m"
 	check(I18n.t("sit_on").begins_with("Сів"), "male hero gets masculine verbs", I18n.t("sit_on"))
 	Game.profile["gender"] = "f"

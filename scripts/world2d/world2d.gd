@@ -106,6 +106,7 @@ func _ready() -> void:
 	camera.smoothing_speed = 7.0
 	add_child(camera)
 	_spawn_npcs()
+	_spawn_kids()
 	_spawn_creatures()
 	_build_exits()
 	_build_ambience()
@@ -903,6 +904,74 @@ func _spawn_npcs() -> void:
 		interactables.append(it)
 		npcs[id] = n
 
+# ---- діти (v1.2)
+const Kid2D = preload("res://scripts/world2d/kid2d.gd")
+var kids = {}
+
+func _spawn_kids() -> void:
+	var d = Art2D.load_json("res://data/game/kids.json")
+	if d == null:
+		return
+	for k in d.get("kids", []):
+		var kd: Dictionary = k.duplicate()
+		kd["lines"] = d.get("lines", [])
+		kd["lines_rain"] = d.get("lines_rain", [])
+		kd["lines_winter"] = d.get("lines_winter", [])
+		kd["play_spot"] = d.get("play_spot", "well")
+		_add_kid(str(k["id"]), kd, false)
+	var b = d.get("baby", {})
+	if not b.empty():
+		for it in interiors:
+			if str(it["e"].get("role", "")) == str(b.get("house_role", "")) and int(it["floor"]) == 0:
+				var bd = {"name": I18n.t("baby_name"), "name_en": "Baby", "sprite": "baby_crawl", "range": b.get("range", 80), "lines": []}
+				var bn = _add_kid("baby", bd, true)
+				bn.position = it["rect"].position + Vector2(b["pos"][0], b["pos"][1]) * 0.86
+				bn.anchor = bn.position
+				bn.target = bn.position
+				break
+	Game.connect("hour_changed", self, "_kids_reconsider")
+	Game.connect("weather_changed", self, "_kids_reconsider")
+
+func _add_kid(id: String, kd: Dictionary, crawling: bool):
+	var n = Node2D.new()
+	n.set_script(Kid2D)
+	n.name = "KID_" + id
+	n.crawl = crawling
+	ysort.add_child(n)
+	n.setup(id, kd, info["spots"])
+	var it = Node2D.new()
+	it.set_script(Interactable2D)
+	it.kind = "kid"
+	it.params = {"kid": id, "name": kd.get("name_en", "") if I18n.lang == "en" else kd.get("name", "")}
+	it.radius = 36.0
+	n.add_child(it)
+	n.interact_node = it
+	interactables.append(it)
+	kids[id] = n
+	return n
+
+func _kids_reconsider(_a = null) -> void:
+	for k in kids.values():
+		k.update_place()
+
+func _update_kids() -> void:
+	if player == null or not is_instance_valid(player):
+		return
+	for k in kids.values():
+		if k.visible and k.chat_cd <= 0.0 and not k.crawl and k.position.distance_to(player.position) < 46.0 and randf() < 0.01:
+			k.say(k.line(), 2.6)
+			k.chat_cd = 25.0
+
+func _talk_kid(it) -> void:
+	var k = kids.get(str(it.params.get("kid", "")), null)
+	if k == null:
+		return
+	if k.crawl:
+		hud.show_toast(I18n.t("baby_coos"), "")
+		return
+	k.say(k.line(), 3.2)
+	k.chat_cd = 12.0
+
 func _on_sneak(on: bool) -> void:
 	if hud:
 		hud.show_toast(I18n.t("sneak_on" if on else "sneak_off"))
@@ -1502,6 +1571,7 @@ func _process(delta: float) -> void:
 	_update_fishing(delta)
 	_update_fx(delta)
 	_update_social(delta)
+	_update_kids()
 	_frame_n += 1
 	if _frame_n % 3 == 0:
 		_update_cursor()
@@ -1671,6 +1741,8 @@ func interact(it) -> void:
 			_use_furniture(it)
 		"npc":
 			_start_dialogue(it.params["npc_id"])
+		"kid":
+			_talk_kid(it)
 
 func _gather(it) -> void:
 	if not it.is_ready():
