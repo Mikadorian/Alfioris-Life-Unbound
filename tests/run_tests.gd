@@ -1667,6 +1667,26 @@ func _run() -> void:
 		if is_instance_valid(itp) and str(itp.params.get("furn", "")) in ["lectern", "donations"]:
 			pw += 1
 	check(pw == 2 and pseat == 4, "church has lectern, donation chest and 4 pew seats", "%d %d" % [pw, pseat])
+	# 13o. Придорожні вівтарі й благословення
+	check(world.shrines.size() == 3, "3 wayside shrines on the map", str(world.shrines.size()))
+	var shr0_sr = world.shrines[0]["it"]
+	Game.world_flags.erase("blessing_until")
+	Game.world_flags.erase("pray_" + str(world.shrines[0]["id"]))
+	var g_plain_sr = Game.skill_gain_amount("farming")
+	var m_before_sr = Game.minutes
+	world._use_shrine(shr0_sr)
+	check(Game.blessing_active() and abs(Game.skill_gain_amount("farming") / g_plain_sr - 1.15) < 0.001, "prayer gives +15% learning")
+	var bl_t_sr = int(Game.world_flags["blessing_until"])
+	world._use_shrine(shr0_sr)
+	check(int(Game.world_flags["blessing_until"]) == bl_t_sr, "shrine works once per day")
+	Game.advance_minutes(6 * 60 + 15)
+	check(not Game.blessing_active() and abs(Game.skill_gain_amount("farming") - g_plain_sr) < 0.0001, "blessing expires after 6 hours")
+	Game.world_flags.erase("blessing_until")
+	var has_statue_sr = false
+	for itn_sr in world.interactables:
+		if is_instance_valid(itn_sr) and itn_sr.node_id == "statue_main":
+			has_statue_sr = true
+	check(has_statue_sr, "statue stands on the church plaza")
 	Game.profile["gift"] = gbak2
 
 	# 13n. Епічні й легендарні книги: за довіру Мірани

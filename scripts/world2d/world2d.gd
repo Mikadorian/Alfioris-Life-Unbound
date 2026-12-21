@@ -218,6 +218,10 @@ func pattern_for(o: Dictionary) -> String:
 			return "leafpile%d" % ((x + y) % 3)
 		"grass":
 			return "grass%d_{s}" % ((x * 3 + y) % 2)
+		"statue":
+			return "deco_statue"
+		"shrine":
+			return "deco_shrine"
 		"lamp", "barrel", "crate", "sack", "tomato", "scarecrow", "well", "stall", "herb", "boat", "sign_bread":
 			return k + "_{s}"
 		"forge", "anvil", "quench", "weapon_rack", "coal_crate", "cloth_rack", "fish_dryer", "rod_rack", "fish_crates", "fish_traps", "sawhorse", "spice_barrels", "lumber_rack":
@@ -271,7 +275,7 @@ func _circle_shape(p: Vector2, r: float) -> void:
 	colliders.add_child(cs)
 
 func _build_objects() -> void:
-	var idx = {"apple": 0, "bed": 0, "rock": 0, "herb": 0, "house": 0}
+	var idx = {"shrine": 0, "apple": 0, "bed": 0, "rock": 0, "herb": 0, "house": 0}
 	for o in map["objects"]:
 		var k: String = o["kind"]
 		var pos = Vector2(o["x"], o["y"])
@@ -310,6 +314,9 @@ func _build_objects() -> void:
 					_circle_shape(pos + Vector2(0, -6), 22.0 if int(o.get("size", 1)) == 2 else 11.0)
 			"barrel", "crate", "sack":
 				_circle_shape(pos + Vector2(0, -4), 9.0)
+			"statue", "shrine":
+				var c3 = o.get("collide", [-17, -10, 17, 0])
+				_rect_shape(Rect2(pos + Vector2(c3[0], c3[1]), Vector2(c3[2] - c3[0], c3[3] - c3[1])))
 			"lamp", "scarecrow", "sign_bread":
 				_circle_shape(pos + Vector2(0, -2), 4.0)
 			"forge", "weapon_rack", "cloth_rack", "fish_dryer", "fish_crates", "fish_traps", "sawhorse", "spice_barrels", "lumber_rack":
@@ -336,6 +343,13 @@ func _build_objects() -> void:
 				idx["house"] += 1
 			"well":
 				_interactable("well", "well_main", "well", pos + Vector2(0, 8), {}, null, 46.0)
+			"statue":
+				_interactable("look", "statue_main", "f_statue", pos + Vector2(0, 10), {"furn": "statue"}, null, 48.0)
+			"shrine":
+				var shid = "shrine_%d" % idx["shrine"]
+				var shit = _interactable("shrine", shid, "f_shrine", pos + Vector2(0, 10), {"shrine_id": shid}, s, 46.0)
+				shrines.append({"s": s, "id": shid, "it": shit})
+				idx["shrine"] += 1
 			"tree":
 				if o.get("resource", false):
 					var it = _interactable("apple_tree", "apple_%d" % idx["apple"], "apple_tree", pos + Vector2(0, 6),
@@ -840,6 +854,27 @@ func _spawn_altar() -> void:
 	_circle_shape(pos + Vector2(0, -6), 12.0)
 	_interactable("altar", "affinity_altar", "f_altar", pos + Vector2(0, 10), {}, null, 52.0)
 
+# Придорожній вівтар: молитва (10 хв) дає тимчасове благословення; раз на день на вівтар.
+var shrines = []
+
+func _use_shrine(it) -> void:
+	var sid = str(it.params.get("shrine_id", ""))
+	if int(Game.world_flags.get("pray_" + sid, -1)) == Game.day_index():
+		hud.show_toast(I18n.t("shrine_done"), "")
+		return
+	Game.advance_minutes(10)
+	Game.world_flags["pray_" + sid] = Game.day_index()
+	Game.start_blessing()
+	hud.show_toast(I18n.t("bless_gain"), "crystal_blue")
+	_refresh_shrines()
+
+func _refresh_shrines(_a = null) -> void:
+	for r in shrines:
+		if not is_instance_valid(r["s"]):
+			continue
+		var on = Game.blessing_active() and int(Game.world_flags.get("pray_" + str(r["id"]), -1)) == Game.day_index()
+		r["s"].texture = Art2D.sprite_tex("deco_shrine_blessed" if on else "deco_shrine")
+
 func _use_altar() -> void:
 	if altar_t >= 0.0:
 		return
@@ -1150,6 +1185,7 @@ func _spawn_kids() -> void:
 				bn.target = bn.position
 				break
 	Game.connect("hour_changed", self, "_kids_reconsider")
+	Game.connect("hour_changed", self, "_refresh_shrines")
 	Game.connect("weather_changed", self, "_kids_reconsider")
 
 func _add_kid(id: String, kd: Dictionary, crawling: bool):
@@ -1491,7 +1527,7 @@ func _place_screen_fx() -> void:
 
 # ---------------------------------------------------------------- сонце й тіні
 const Sun = preload("res://scripts/systems/sun.gd")
-const SHADOW_KINDS = ["tree", "house", "well", "stall", "rock", "lamp", "barrel", "crate", "sack", "scarecrow", "sign_bread",
+const SHADOW_KINDS = ["statue", "shrine", "tree", "house", "well", "stall", "rock", "lamp", "barrel", "crate", "sack", "scarecrow", "sign_bread",
 	"forge", "weapon_rack", "cloth_rack", "fish_dryer", "fish_crates", "fish_traps", "sawhorse", "spice_barrels", "lumber_rack",
 	"anvil", "quench", "coal_crate", "rod_rack"]
 const BookReader = preload("res://scripts/ui/book_reader.gd")
@@ -2060,6 +2096,8 @@ func interact(it) -> void:
 			_gather(it)
 		"altar":
 			_use_altar()
+		"shrine":
+			_use_shrine(it)
 		"well":
 			Game.add_item("water_clean", 1)
 			Game.change_stat("cleanliness", 100.0)

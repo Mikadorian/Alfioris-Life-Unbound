@@ -524,12 +524,24 @@ func add_money(delta: int) -> void:
 const SKILL_STAT = {"farming": "endurance", "herbalism": "mind", "mining": "strength", "trading": "charisma",
 	"cooking": "mind", "baking": "mind", "persuasion": "charisma"}
 
+# Благословення (придорожні вівтарі): тимчасово +15% до навчання й відновлення витривалості.
+const BLESSING_HOURS = 6
+
+func start_blessing() -> void:
+	world_flags["blessing_until"] = absolute_minute() + BLESSING_HOURS * 60
+
+func blessing_active() -> bool:
+	return int(world_flags.get("blessing_until", -1)) > absolute_minute()
+
+func blessing_mult() -> float:
+	return 1.15 if blessing_active() else 1.0
+
 func skill_gain_amount(skill_id: String, difficulty := 1.0) -> float:
 	var level = float(skills.get(skill_id, 0.0))
 	var stat = float(attributes.get(SKILL_STAT.get(skill_id, "mind"), 5))
 	var stat_bonus = stat / 25.0      # 5 → 0.2 (припущення з Баланс_навичок)
 	var base = 0.02                   # «База приросту за дію»
-	return base * (1.0 + stat_bonus) * difficulty * age_learn_mult() / (1.0 + level / 50.0)
+	return base * (1.0 + stat_bonus) * difficulty * age_learn_mult() * blessing_mult() / (1.0 + level / 50.0)
 
 func practice(skill_id: String, difficulty := 1.0) -> float:
 	if not skills.has(skill_id):

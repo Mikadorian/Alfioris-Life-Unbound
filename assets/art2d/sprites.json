@@ -7131,5 +7131,41 @@
    40
   ],
   "src": "author_church_furniture"
+ },
+ "deco_statue": {
+  "anchor": [
+   18,
+   95
+  ],
+  "kind": "prop",
+  "size": [
+   37,
+   96
+  ],
+  "src": "nano_banana"
+ },
+ "deco_shrine": {
+  "anchor": [
+   21,
+   69
+  ],
+  "kind": "prop",
+  "size": [
+   42,
+   70
+  ],
+  "src": "nano_banana"
+ },
+ "deco_shrine_blessed": {
+  "anchor": [
+   21,
+   69
+  ],
+  "kind": "prop",
+  "size": [
+   43,
+   70
+  ],
+  "src": "nano_banana"
  }
 }

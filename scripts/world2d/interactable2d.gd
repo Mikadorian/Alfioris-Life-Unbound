@@ -32,6 +32,8 @@ func prompt() -> String:
 			verb = I18n.t("gather")
 		"altar":
 			verb = I18n.t("v_altar")
+		"shrine":
+			verb = I18n.t("v_pray")
 		"well":
 			verb = I18n.t("draw_water") + " / " + I18n.t("wash")
 		"door_in":
