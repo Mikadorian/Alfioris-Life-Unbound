@@ -38,6 +38,8 @@ func base_qty(item: String) -> int:
 	var it: Dictionary = Data.items.get(item, {})
 	if it.has("tool") or it.has("weapon"):
 		return int(E.get("tool_stock", 2))
+	if it.has("spellbook"):
+		return 2
 	return int(E.get("base_stock", {}).get(str(it.get("rarity", "common")), 6))
 
 func _ensure(npc: String) -> void:
@@ -79,6 +81,8 @@ func buys(npc: String, item: String) -> bool:
 		if b == "*" or b == item:
 			return true
 		if b == "@tool" and it.has("tool"):
+			return true
+		if b == "@spellbook" and it.has("spellbook"):
 			return true
 		if b == "@weapon" and it.has("weapon"):
 			return true

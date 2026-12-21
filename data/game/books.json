@@ -72,7 +72,8 @@
    "where": "world",
    "spot": "stash_north",
    "hand": true,
-   "site": "stash"
+   "site": "stash",
+   "loot": "sb_rockfall"
   },
   {
    "id": "bestiary",
@@ -90,7 +91,8 @@
    "where": "world",
    "spot": "camp_west",
    "skill": "hunting",
-   "site": "camp"
+   "site": "camp",
+   "loot": "sb_living_spring"
   },
   {
    "id": "tracks",
@@ -112,7 +114,8 @@
     "fishing_rod"
    ],
    "hand": true,
-   "site": "camp"
+   "site": "camp",
+   "loot": "sb_twister"
   },
   {
    "id": "silvamora_herbs",

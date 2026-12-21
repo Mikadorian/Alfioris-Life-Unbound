@@ -1191,6 +1191,37 @@ func _run() -> void:
 	else:
 		check(false, "a living creature exists for the status test")
 	Sp.reset_state()
+	# 13c. Книги заклинань
+	Sp.reset_state()
+	var sb_ok = true
+	for sid2 in Sp.order:
+		var bi = Data.items.get("sb_" + sid2, {})
+		if str(bi.get("spellbook", "")) != sid2 or bi.get("rarity") != Sp.defs[sid2]["rarity"] or int(bi.get("price", 0)) != int(Sp.defs[sid2]["price"]):
+			sb_ok = false
+	check(sb_ok, "30 spell books as items, rarity and price match the spell")
+	var mir = Data.npcs["alchemist_mirana"]["shop"]
+	check(mir.has("sb_fireball") and mir.has("sb_frost_ring") and not mir.has("sb_meteor"), "Mirana sells tier 1-2 books only")
+	check(root.get_node("/root/Economy").buys("alchemist_mirana", "sb_meteor") and not root.get_node("/root/Economy").buys("alchemist_mirana", "sb_nonexistent"), "Mirana buys spell books")
+	var inv_bak = Game.inventory.duplicate()
+	Game.add_item("sb_fireball", 2, false)
+	Game.add_item("sb_meteor", 1, false)
+	Game.skills["magic_fire"] = 0.0
+	check(not Game.use_item("sb_meteor") and Game.inventory.get("sb_meteor", 0) == 1 and not Sp.has("meteor"), "book is refused while magic skill is too low and not consumed")
+	check(Game.use_item("sb_fireball") and Sp.has("fireball") and Game.inventory.get("sb_fireball", 0) == 1, "reading a book learns the spell and consumes one copy")
+	check(not Game.use_item("sb_fireball") and Game.inventory.get("sb_fireball", 0) == 1, "known spell: duplicate book is kept for selling")
+	Game.skills["magic_fire"] = 20.0
+	check(Game.use_item("sb_meteor") and Sp.has("meteor") and not Game.inventory.has("sb_meteor"), "enough skill: rare book is read and removed")
+	check(world.hud.learn_overlay != null and is_instance_valid(world.hud.learn_overlay), "learning animation overlay shown")
+	world.hud._close_learn()
+	check(world.hud.learn_overlay == null, "overlay closes")
+	var loot_ok = 0
+	for bk2 in world._books():
+		if bk2.has("loot") and Data.items.has(str(bk2["loot"])):
+			loot_ok += 1
+	check(loot_ok == 3, "three hidden sites each hold a rare spell book")
+	Game.inventory = inv_bak
+	Sp.reset_state()
+
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")

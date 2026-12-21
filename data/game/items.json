@@ -1699,5 +1699,275 @@
   "uk": "Бра",
   "en": "Wall lantern",
   "wall": true
+ },
+ "sb_fireball": {
+  "icon": "scroll",
+  "rarity": "common",
+  "price": 60,
+  "weight": 0.5,
+  "spellbook": "fireball",
+  "uk": "Книга: Вогняна куля",
+  "en": "Spell book: Fireball"
+ },
+ "sb_fire_wall": {
+  "icon": "scroll",
+  "rarity": "uncommon",
+  "price": 120,
+  "weight": 0.5,
+  "spellbook": "fire_wall",
+  "uk": "Книга: Стіна полум'я",
+  "en": "Spell book: Wall of Flame"
+ },
+ "sb_meteor": {
+  "icon": "scroll",
+  "rarity": "rare",
+  "price": 260,
+  "weight": 0.5,
+  "spellbook": "meteor",
+  "uk": "Книга: Вогняний метеор",
+  "en": "Spell book: Fire Meteor"
+ },
+ "sb_flame_shield": {
+  "icon": "scroll",
+  "rarity": "epic",
+  "price": 520,
+  "weight": 0.5,
+  "spellbook": "flame_shield",
+  "uk": "Книга: Полум'яний щит",
+  "en": "Spell book: Flame Shield"
+ },
+ "sb_phoenix_breath": {
+  "icon": "scroll",
+  "rarity": "legendary",
+  "price": 1100,
+  "weight": 0.5,
+  "spellbook": "phoenix_breath",
+  "uk": "Книга: Подих фенікса",
+  "en": "Spell book: Phoenix Breath"
+ },
+ "sb_water_spear": {
+  "icon": "scroll",
+  "rarity": "common",
+  "price": 60,
+  "weight": 0.5,
+  "spellbook": "water_spear",
+  "uk": "Книга: Водяний спис",
+  "en": "Spell book: Water Spear"
+ },
+ "sb_frost_ring": {
+  "icon": "scroll",
+  "rarity": "uncommon",
+  "price": 120,
+  "weight": 0.5,
+  "spellbook": "frost_ring",
+  "uk": "Книга: Крижане коло",
+  "en": "Spell book: Frost Ring"
+ },
+ "sb_living_spring": {
+  "icon": "scroll",
+  "rarity": "rare",
+  "price": 260,
+  "weight": 0.5,
+  "spellbook": "living_spring",
+  "uk": "Книга: Живе джерело",
+  "en": "Spell book: Living Spring"
+ },
+ "sb_whirlpool": {
+  "icon": "scroll",
+  "rarity": "epic",
+  "price": 520,
+  "weight": 0.5,
+  "spellbook": "whirlpool",
+  "uk": "Книга: Водяний вир",
+  "en": "Spell book: Whirlpool"
+ },
+ "sb_cleansing_rain": {
+  "icon": "scroll",
+  "rarity": "legendary",
+  "price": 1100,
+  "weight": 0.5,
+  "spellbook": "cleansing_rain",
+  "uk": "Книга: Дощ очищення",
+  "en": "Spell book: Cleansing Rain"
+ },
+ "sb_air_blade": {
+  "icon": "scroll",
+  "rarity": "common",
+  "price": 60,
+  "weight": 0.5,
+  "spellbook": "air_blade",
+  "uk": "Книга: Повітряний клинок",
+  "en": "Spell book: Air Blade"
+ },
+ "sb_swift_gust": {
+  "icon": "scroll",
+  "rarity": "uncommon",
+  "price": 120,
+  "weight": 0.5,
+  "spellbook": "swift_gust",
+  "uk": "Книга: Стрімкий порив",
+  "en": "Spell book: Swift Gust"
+ },
+ "sb_twister": {
+  "icon": "scroll",
+  "rarity": "rare",
+  "price": 260,
+  "weight": 0.5,
+  "spellbook": "twister",
+  "uk": "Книга: Танок смерчу",
+  "en": "Spell book: Dance of the Twister"
+ },
+ "sb_air_barrier": {
+  "icon": "scroll",
+  "rarity": "epic",
+  "price": 520,
+  "weight": 0.5,
+  "spellbook": "air_barrier",
+  "uk": "Книга: Повітряний бар'єр",
+  "en": "Spell book: Air Barrier"
+ },
+ "sb_sky_step": {
+  "icon": "scroll",
+  "rarity": "legendary",
+  "price": 1100,
+  "weight": 0.5,
+  "spellbook": "sky_step",
+  "uk": "Книга: Крок небес",
+  "en": "Spell book: Step of the Skies"
+ },
+ "sb_stone_spikes": {
+  "icon": "scroll",
+  "rarity": "common",
+  "price": 60,
+  "weight": 0.5,
+  "spellbook": "stone_spikes",
+  "uk": "Книга: Кам'яні шипи",
+  "en": "Spell book: Stone Spikes"
+ },
+ "sb_stone_skin": {
+  "icon": "scroll",
+  "rarity": "uncommon",
+  "price": 120,
+  "weight": 0.5,
+  "spellbook": "stone_skin",
+  "uk": "Книга: Кам'яна шкіра",
+  "en": "Spell book: Stone Skin"
+ },
+ "sb_rockfall": {
+  "icon": "scroll",
+  "rarity": "rare",
+  "price": 260,
+  "weight": 0.5,
+  "spellbook": "rockfall",
+  "uk": "Книга: Кам'яний обвал",
+  "en": "Spell book: Rockfall"
+ },
+ "sb_root_trap": {
+  "icon": "scroll",
+  "rarity": "epic",
+  "price": 520,
+  "weight": 0.5,
+  "spellbook": "root_trap",
+  "uk": "Книга: Коріння пастки",
+  "en": "Spell book: Root Snare"
+ },
+ "sb_crystal_refuge": {
+  "icon": "scroll",
+  "rarity": "legendary",
+  "price": 1100,
+  "weight": 0.5,
+  "spellbook": "crystal_refuge",
+  "uk": "Книга: Кристальний прихисток",
+  "en": "Spell book: Crystal Refuge"
+ },
+ "sb_dawn_ray": {
+  "icon": "scroll",
+  "rarity": "common",
+  "price": 60,
+  "weight": 0.5,
+  "spellbook": "dawn_ray",
+  "uk": "Книга: Промінь світанку",
+  "en": "Spell book: Dawn Ray"
+ },
+ "sb_life_blessing": {
+  "icon": "scroll",
+  "rarity": "uncommon",
+  "price": 120,
+  "weight": 0.5,
+  "spellbook": "life_blessing",
+  "uk": "Книга: Благословення життя",
+  "en": "Spell book: Blessing of Life"
+ },
+ "sb_dawn_shield": {
+  "icon": "scroll",
+  "rarity": "rare",
+  "price": 260,
+  "weight": 0.5,
+  "spellbook": "dawn_shield",
+  "uk": "Книга: Щит світанку",
+  "en": "Spell book: Dawn Shield"
+ },
+ "sb_truth_flash": {
+  "icon": "scroll",
+  "rarity": "epic",
+  "price": 520,
+  "weight": 0.5,
+  "spellbook": "truth_flash",
+  "uk": "Книга: Спалах істини",
+  "en": "Spell book: Flash of Truth"
+ },
+ "sb_heavenly_judgment": {
+  "icon": "scroll",
+  "rarity": "legendary",
+  "price": 1100,
+  "weight": 0.5,
+  "spellbook": "heavenly_judgment",
+  "uk": "Книга: Небесний суд",
+  "en": "Spell book: Heavenly Judgment"
+ },
+ "sb_shadow_bolt": {
+  "icon": "scroll",
+  "rarity": "common",
+  "price": 60,
+  "weight": 0.5,
+  "spellbook": "shadow_bolt",
+  "uk": "Книга: Тіньовий снаряд",
+  "en": "Spell book: Shadow Bolt"
+ },
+ "sb_shadow_step": {
+  "icon": "scroll",
+  "rarity": "uncommon",
+  "price": 120,
+  "weight": 0.5,
+  "spellbook": "shadow_step",
+  "uk": "Книга: Крок тіні",
+  "en": "Spell book: Shadow Step"
+ },
+ "sb_dark_chains": {
+  "icon": "scroll",
+  "rarity": "rare",
+  "price": 260,
+  "weight": 0.5,
+  "spellbook": "dark_chains",
+  "uk": "Книга: Ланцюги мороку",
+  "en": "Spell book: Chains of Gloom"
+ },
+ "sb_essence_drain": {
+  "icon": "scroll",
+  "rarity": "epic",
+  "price": 520,
+  "weight": 0.5,
+  "spellbook": "essence_drain",
+  "uk": "Книга: Поглинання сутності",
+  "en": "Spell book: Essence Drain"
+ },
+ "sb_abyss_echo": {
+  "icon": "scroll",
+  "rarity": "legendary",
+  "price": 1100,
+  "weight": 0.5,
+  "spellbook": "abyss_echo",
+  "uk": "Книга: Відлуння безодні",
+  "en": "Spell book: Echo of the Abyss"
  }
 }

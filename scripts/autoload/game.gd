@@ -333,6 +333,9 @@ func use_item(id: String) -> bool:
 	if str(it.get("wear", "")) != "":
 		var lk = get_node_or_null("/root/Look")
 		return lk != null and lk.toggle_wear(id)
+	if it.has("spellbook"):
+		var sps = get_node_or_null("/root/Spells")
+		return sps != null and sps.read_book(id)
 	if not it.has("food") and not it.has("stamina"):
 		return false
 	if not remove_item(id, 1):

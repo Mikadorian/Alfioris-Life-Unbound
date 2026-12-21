@@ -937,6 +937,8 @@ func _on_book_end(bid: String) -> void:
 		Game.practice(str(b["skill"]), 3.0)
 	for sk in b.get("skills", []):
 		Game.practice(str(sk), 3.0)
+	if b.has("loot") and Data.items.has(str(b["loot"])):
+		Game.add_item(str(b["loot"]), 1, true)       # у схованці лежала й книга заклинання (раз)
 	for rid in b.get("unlocks", []):
 		Game.world_flags["recipe_" + str(rid)] = 1
 		hud.show_toast(I18n.t("recipe_learned") % Data.item_name(str(rid)), "scroll")

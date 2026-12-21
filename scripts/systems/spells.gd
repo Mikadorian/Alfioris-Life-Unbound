@@ -37,6 +37,24 @@ func _process(delta: float) -> void:
 	if any:
 		emit_signal("changed")
 
+# Прочитати книгу заклинання з інвентаря: вимагає навичку, вивчає, книга зникає (одноразова).
+# Вже відоме заклинання — книгу не витрачаємо (її можна продати). Повертає true, якщо книгу прочитано.
+func read_book(item_id: String) -> bool:
+	var it: Dictionary = Data.items.get(item_id, {})
+	var sid = str(it.get("spellbook", ""))
+	if sid == "" or not defs.has(sid):
+		return false
+	if known.has(sid):
+		Game.emit_signal("toast", I18n.t("spell_already"), "scroll")
+		return false
+	var s: Dictionary = defs[sid]
+	if skill_level(sid) < float(s.get("skill_req", 0)):
+		Game.emit_signal("toast", "%s (%d)" % [I18n.t("spell_skill"), int(s.get("skill_req", 0))], "scroll")
+		return false
+	if not Game.remove_item(item_id, 1):
+		return false
+	return learn(sid)
+
 # ---------------- Вивчені ----------------
 func has(id: String) -> bool:
 	return known.has(id)

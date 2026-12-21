@@ -113,7 +113,8 @@
    "herb_tea",
    "fish_eel",
    "water_clean",
-   "apple"
+   "apple",
+   "@spellbook"
   ],
   "miner_lavren": [
    "stone",

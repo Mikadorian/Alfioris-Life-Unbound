@@ -240,9 +240,84 @@ func _build_spell_label() -> void:
 	spell_label.visible = false
 	root.add_child(spell_label)
 	Spells.connect("changed", self, "_refresh_spell")
+	Spells.connect("learned", self, "_on_spell_learned")
 	_refresh_spell()
 
+const ELEMENT_COLOR = {"fire": Color(1.0, 0.45, 0.12), "water": Color(0.3, 0.62, 1.0), "air": Color(0.82, 0.96, 0.9),
+	"earth": Color(0.65, 0.48, 0.26), "light": Color(1.0, 0.94, 0.55), "dark": Color(0.55, 0.28, 0.78)}
+var learn_overlay = null
+
+# Анімація вивчення: затемнення, світіння кольору стихії, що розгортається, назва, рідкість, опис.
+func _on_spell_learned(id: String) -> void:
+	var s: Dictionary = Spells.spec(id)
+	if s.empty():
+		return
+	if learn_overlay != null and is_instance_valid(learn_overlay):
+		learn_overlay.queue_free()
+	var col: Color = ELEMENT_COLOR.get(str(s.get("element", "")), UITheme.GOLD)
+	var ov = Control.new()
+	ov.set_anchors_and_margins_preset(Control.PRESET_WIDE)
+	ov.mouse_filter = Control.MOUSE_FILTER_STOP
+	var dim = ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.7)
+	dim.set_anchors_and_margins_preset(Control.PRESET_WIDE)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ov.add_child(dim)
+	var glow = ColorRect.new()                           # м'яке коло світла без шейдерів (GLES2, слабкі ПК)
+	glow.color = Color(col.r, col.g, col.b, 0.0)
+	glow.rect_size = Vector2(10, 10)
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ov.add_child(glow)
+	var box = VBoxContainer.new()
+	box.set_anchors_and_margins_preset(Control.PRESET_CENTER)
+	box.rect_min_size = Vector2(560, 0)
+	box.margin_left = -280
+	box.margin_right = 280
+	box.margin_top = -120
+	box.margin_bottom = 120
+	box.add_constant_override("separation", 10)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var t1 = UITheme.label(I18n.t("spell_learned"), 20, "body", UITheme.GOLD_DIM)
+	var t2 = UITheme.label(Spells.name_of(id), 40, "title", col.lightened(0.25))
+	var t3 = UITheme.label(I18n.t("rarity_" + str(s.get("rarity", "common"))), 18, "body", col)
+	var t4 = UITheme.label(str(s.get("book_text", "")), 19)
+	var t5 = UITheme.label("%s %d  ·  %s" % [I18n.t("mana_short"), int(s.get("mana", 0)), I18n.t("spell_close_hint")], 15, "body", UITheme.GOLD_DIM)
+	for l in [t1, t2, t3, t4, t5]:
+		l.align = Label.ALIGN_CENTER
+		l.autowrap = true
+		l.modulate.a = 0.0
+		box.add_child(l)
+	ov.add_child(box)
+	add_child(ov)
+	learn_overlay = ov
+	var vs = get_viewport().get_visible_rect().size
+	glow.rect_position = vs * 0.5 - Vector2(5, 5)
+	var tw = Tween.new()
+	ov.add_child(tw)
+	tw.interpolate_property(glow, "rect_size", Vector2(10, 10), Vector2(460, 460), 1.3, Tween.TRANS_QUAD, Tween.EASE_OUT)
+	tw.interpolate_property(glow, "rect_position", vs * 0.5 - Vector2(5, 5), vs * 0.5 - Vector2(230, 230), 1.3, Tween.TRANS_QUAD, Tween.EASE_OUT)
+	tw.interpolate_property(glow, "color:a", 0.0, 0.22, 0.5, Tween.TRANS_LINEAR, Tween.EASE_IN)
+	tw.interpolate_property(glow, "color:a", 0.22, 0.07, 1.2, Tween.TRANS_LINEAR, Tween.EASE_OUT, 0.5)
+	var k = 0
+	for l in [t1, t2, t3, t4, t5]:
+		tw.interpolate_property(l, "modulate:a", 0.0, 1.0, 0.5, Tween.TRANS_LINEAR, Tween.EASE_IN, 0.35 + 0.4 * k)
+		k += 1
+	tw.interpolate_callback(self, 9.0, "_close_learn")
+	tw.start()
+	ov.connect("gui_input", self, "_learn_input")
+
+func _learn_input(ev) -> void:
+	if ev is InputEventMouseButton and ev.pressed:
+		_close_learn()
+
+func _close_learn() -> void:
+	if learn_overlay != null and is_instance_valid(learn_overlay):
+		learn_overlay.queue_free()
+	learn_overlay = null
+
 func _exit_tree() -> void:
+	if Spells.is_connected("learned", self, "_on_spell_learned"):
+		Spells.disconnect("learned", self, "_on_spell_learned")
 	if Spells.is_connected("changed", self, "_refresh_spell"):
 		Spells.disconnect("changed", self, "_refresh_spell")
 
