@@ -23,6 +23,8 @@ static func font(kind: String, size: int) -> DynamicFont:
 		path = "res://assets/fonts/AlegreyaSC-Bold.ttf"
 	elif kind == "kurale":
 		path = "res://assets/fonts/Kurale-Regular.ttf"
+	elif kind == "calli":
+		path = "res://assets/fonts/MarckScript-Regular.ttf"
 	elif kind == "pangolin":
 		path = "res://assets/fonts/Pangolin-Regular.ttf"
 	elif kind == "caps":

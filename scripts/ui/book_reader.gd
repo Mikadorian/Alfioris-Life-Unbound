@@ -129,9 +129,10 @@ func _apply_page(lab: Label, num: Label, i: int, alpha: float) -> void:
 	lab.text = _page_text(i)
 	var title = i == 0
 	var hand = bool(book.get("hand", false))   # щоденники, листи, нотатки — Pangolin; фоліанти й бестіарії — Kurale
-	var kind = "pangolin" if hand else "kurale"
-	lab.add_font_override("font", UITheme.font(kind, (30 if hand else 27) if title else (23 if hand else 19)))
-	lab.align = Label.ALIGN_CENTER if title else Label.ALIGN_FILL
+	# фоліанти, гримуари, бестіарії — каліграфічний Marck Script; щоденники й листи — Pangolin
+	var kind = "pangolin" if hand else "calli"
+	lab.add_font_override("font", UITheme.font(kind, (30 if hand else 34) if title else (23 if hand else 24)))
+	lab.align = Label.ALIGN_CENTER if title else (Label.ALIGN_LEFT if not hand else Label.ALIGN_FILL)
 	lab.modulate.a = alpha
 	num.text = _page_num(i)
 	num.modulate.a = alpha
