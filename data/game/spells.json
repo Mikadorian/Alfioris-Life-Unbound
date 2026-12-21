@@ -151,7 +151,7 @@
    "skill": "magic_water",
    "skill_req": 0,
    "price": 60,
-   "impl": false
+   "impl": true
   },
   {
    "id": "frost_ring",
@@ -166,12 +166,12 @@
    "mana": 14,
    "cooldown": 3.0,
    "power": 16,
-   "range": 70,
+   "range": 100,
    "duration": 3,
    "skill": "magic_water",
    "skill_req": 5,
    "price": 120,
-   "impl": false
+   "impl": true
   },
   {
    "id": "living_spring",
@@ -191,7 +191,7 @@
    "skill": "magic_water",
    "skill_req": 15,
    "price": 260,
-   "impl": false
+   "impl": true
   },
   {
    "id": "whirlpool",
@@ -211,7 +211,7 @@
    "skill": "magic_water",
    "skill_req": 30,
    "price": 520,
-   "impl": false
+   "impl": true
   },
   {
    "id": "cleansing_rain",
@@ -231,7 +231,7 @@
    "skill": "magic_water",
    "skill_req": 50,
    "price": 1100,
-   "impl": false
+   "impl": true
   },
   {
    "id": "air_blade",

@@ -109,6 +109,40 @@ func cast_phoenix_breath(spec: Dictionary, power: float) -> void:
 	live.append({"k": "breath", "s": s, "dir": dir, "t": 0.0, "dur": 1.0, "len": float(spec.get("range", 140)),
 		"power": power, "origin": world.player.position, "pulse": 0})
 
+# ---------------------------------------------------------------- ВОДА
+func cast_water_spear(spec: Dictionary, power: float) -> void:
+	var dir = _facing()
+	var s = _sprite("water_spear", _player_pos() + dir * 14.0, 0.5, 1)
+	s.rotation = dir.angle()
+	live.append({"k": "spear", "s": s, "dir": dir, "left": float(spec.get("range", 240)), "power": power, "hit": {}})
+
+func cast_frost_ring(spec: Dictionary, power: float) -> void:
+	var r = float(spec.get("range", 100))
+	var s = _sprite("frost_ring", world.player.position + Vector2(0, -2), 0.3, 0)
+	live.append({"k": "frost", "s": s, "t": 0.0, "r": r, "power": power, "slow": float(spec.get("duration", 3)), "hit": {}})
+
+func cast_living_spring(spec: Dictionary, power: float) -> void:
+	var s = _sprite("living_spring", world.player.position + Vector2(0, -22), 0.5, 0)
+	live.append({"k": "spring", "s": s, "p": world.player.position, "t": 0.0, "dur": float(spec.get("duration", 8)), "heal": power * 1.5})
+
+func cast_whirlpool(spec: Dictionary, power: float) -> void:
+	var dir = _facing()
+	var origin: Vector2 = world.player.position
+	var rng_ = float(spec.get("range", 160))
+	var target = origin + dir * rng_ * 0.6
+	var best = rng_
+	for c in world.spell_targets(origin, rng_):
+		var dd = origin.distance_to(c.position)
+		if dd < best and (c.position - origin).normalized().dot(dir) > 0.2:
+			best = dd
+			target = c.position
+	var s = _sprite("whirlpool", target + Vector2(0, -4), 0.8, 0)
+	live.append({"k": "vortex", "s": s, "p": target, "t": 0.0, "dur": float(spec.get("duration", 4)), "tick": 0.0, "power": power})
+
+func cast_cleansing_rain(spec: Dictionary, power: float) -> void:
+	var s = _sprite("cleansing_rain", world.player.position + Vector2(0, -34), 1.0, 0)
+	live.append({"k": "rain", "s": s, "p": world.player.position, "t": 0.0, "dur": float(spec.get("duration", 6)), "heal": power * 0.8})
+
 # ---------------------------------------------------------------- оновлення
 func _process(delta: float) -> void:
 	for e in live.duplicate():
@@ -125,6 +159,16 @@ func _process(delta: float) -> void:
 				_upd_shield(e, delta)
 			"breath":
 				_upd_breath(e, delta)
+			"spear":
+				_upd_spear(e, delta)
+			"frost":
+				_upd_frost(e, delta)
+			"spring":
+				_upd_spring(e, delta)
+			"vortex":
+				_upd_vortex(e, delta)
+			"rain":
+				_upd_rain(e, delta)
 	update()
 
 func _draw() -> void:
@@ -246,5 +290,97 @@ func _upd_breath(e: Dictionary, delta: float) -> void:
 				Quests.notify("hit", c.creature_id)
 				world.spell_hurt(c, e["power"] * 0.6, o, 18.0)
 	if k >= 1.0:
+		s.queue_free()
+		_end(e)
+
+# ---------------------------------------------------------------- вода: оновлення
+func _upd_spear(e: Dictionary, delta: float) -> void:
+	var s: Sprite = e["s"]
+	var step = 330.0 * delta
+	s.position += e["dir"] * step
+	e["left"] -= step
+	for c in world.spell_targets(s.position + Vector2(0, 8), 16.0):
+		if not e["hit"].has(c):                      # пробиває наскрізь: кожну істоту б'є один раз
+			e["hit"][c] = true
+			Quests.notify("hit", c.creature_id)
+			world.spell_hurt(c, e["power"], s.position - e["dir"] * 20.0, 10.0)
+			_splash(s.position, 0.35)
+	if e["left"] <= 0.0 or _blocked(s.position):
+		_splash(s.position, 0.45)
+		s.queue_free()
+		_end(e)
+
+func _splash(pos: Vector2, scale_: float) -> void:
+	var s = _sprite("water_spear", pos, scale_, 2)
+	live.append({"k": "fade", "s": s, "t": 0.0, "dur": 0.3, "grow": 0.25})
+
+func _upd_frost(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var t: float = e["t"]
+	var s: Sprite = e["s"]
+	var grow = clamp(t / 0.5, 0.0, 1.0)
+	var rad = e["r"] * grow
+	s.position = world.player.position + Vector2(0, -2)
+	s.frame = min(3, int(t / 0.12))
+	s.scale = Vector2.ONE * (e["r"] * 2.3 / 178.0) * (0.45 + 0.55 * grow)
+	s.modulate.a = 1.0 - clamp((t - 0.55) / 0.45, 0.0, 1.0)
+	for c in world.spell_targets(world.player.position, rad):
+		if not e["hit"].has(c):
+			e["hit"][c] = true
+			Quests.notify("hit", c.creature_id)
+			world.spell_hurt(c, e["power"], world.player.position, 14.0)
+			if c.alive:
+				c.apply_status("slow", e["slow"], 0.5)
+	if t >= 1.0:
+		s.queue_free()
+		_end(e)
+
+func _upd_spring(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var t: float = e["t"]
+	var s: Sprite = e["s"]
+	s.frame = min(3, int(t / 0.2))
+	var left = e["dur"] - t
+	s.modulate.a = clamp(left / 0.6, 0.0, 1.0)
+	if t > 0.4 and world.player.position.distance_to(e["p"]) <= 70.0:
+		Game.change_stat("health", e["heal"] / e["dur"] * delta)
+	if left <= 0.0:
+		s.queue_free()
+		_end(e)
+
+func _upd_vortex(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	e["tick"] += delta
+	var t: float = e["t"]
+	var s: Sprite = e["s"]
+	s.frame = 0 if t < 0.3 else 1 + (int(t * 6.0) % 2)     # 4-й кадр аркуша з дефектом — не використовуємо
+	s.rotation += delta * 1.6
+	var left = e["dur"] - t
+	s.modulate.a = clamp(left / 0.5, 0.0, 1.0)
+	var center: Vector2 = e["p"]
+	var radius = 70.0
+	for c in world.spell_targets(center, radius):
+		var v = center - c.position
+		if v.length() > 6.0:
+			c.position += v.normalized() * min(70.0 * delta, v.length())       # затягує до центру
+		c.apply_status("slow", 0.4, 0.5)
+	if e["tick"] >= 0.5 and t > 0.3:
+		e["tick"] = 0.0
+		_hurt_area(center, radius, e["power"] * 0.12, 4.0)
+	if left <= 0.0:
+		s.queue_free()
+		_end(e)
+
+func _upd_rain(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var t: float = e["t"]
+	var s: Sprite = e["s"]
+	s.frame = int(t * 5.0) % 4
+	var left = e["dur"] - t
+	s.modulate.a = clamp(left / 0.6, 0.0, 1.0) * clamp(t / 0.3, 0.0, 1.0)
+	if world.player.position.distance_to(e["p"]) <= 80.0:
+		Game.change_stat("health", e["heal"] / e["dur"] * delta)
+		Game.change_stat("cleanliness", 60.0 / e["dur"] * delta)
+	if left <= 0.0:
 		s.queue_free()
 		_end(e)

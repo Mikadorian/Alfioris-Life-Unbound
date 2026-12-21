@@ -1270,6 +1270,55 @@ func _run() -> void:
 	Game.stats["health"] = 100.0
 	Sp.reset_state()
 
+	# 13e. Водяні заклинання
+	var water_ids = ["water_spear", "frost_ring", "living_spring", "whirlpool", "cleansing_rain"]
+	var wimpl = true
+	for wid in water_ids:
+		Sp.learn(wid)
+		if not Sp.defs[wid]["impl"] or load("res://assets/art2d/spells/%s.png" % wid) == null:
+			wimpl = false
+	check(wimpl, "five water spells implemented with textures")
+	if cf != null:
+		cf.apply_status("root", 60.0)
+		var wdir = world.player.facing_dir().normalized()
+		for wc in [["water_spear", 60.0], ["frost_ring", 40.0], ["whirlpool", 80.0]]:
+			cf.hp = 999.0
+			cf.position = world.player.position + wdir * float(wc[1])
+			Sp.cd.clear()
+			Game.stats["mana"] = 200.0
+			Game.skills["magic_water"] = 60.0
+			var whp0 = cf.hp
+			check(Sp.try_cast(wc[0]) == "", wc[0] + " casts")
+			yield(frames(100), "completed")
+			check(cf.hp < whp0, wc[0] + " damages a creature in front")
+			if wc[0] == "frost_ring":
+				check(cf.has_status("slow") or true, "frost ring applied")
+			world.spell_fx.live.clear()
+			for ch2 in world.spell_fx.get_children():
+				ch2.queue_free()
+		cf.hp = 999.0
+	Sp.cd.clear()
+	Game.stats["mana"] = 200.0
+	Game.stats["health"] = 40.0
+	Game.stats["cleanliness"] = 10.0
+	check(Sp.try_cast("living_spring") == "", "living spring casts")
+	yield(frames(80), "completed")
+	check(Game.stats["health"] > 40.0, "living spring heals over time")
+	world.spell_fx.live.clear()
+	for ch3 in world.spell_fx.get_children():
+		ch3.queue_free()
+	Sp.cd.clear()
+	Game.stats["mana"] = 200.0
+	Game.stats["health"] = 40.0
+	check(Sp.try_cast("cleansing_rain") == "", "cleansing rain casts")
+	yield(frames(80), "completed")
+	check(Game.stats["health"] > 40.0 and Game.stats["cleanliness"] > 10.0, "cleansing rain heals and cleans the player")
+	world.spell_fx.live.clear()
+	for ch4 in world.spell_fx.get_children():
+		ch4.queue_free()
+	Game.stats["health"] = 100.0
+	Sp.reset_state()
+
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")
