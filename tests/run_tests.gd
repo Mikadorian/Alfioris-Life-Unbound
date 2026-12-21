@@ -1430,6 +1430,57 @@ func _run() -> void:
 	Game.stats["health"] = 100.0
 	Sp.reset_state()
 
+	# 13h. Заклинання світла
+	var light_ids = ["dawn_ray", "life_blessing", "dawn_shield", "truth_flash", "heavenly_judgment"]
+	var limpl = load("res://assets/art2d/spells/dawn_ray_beam.png") != null
+	for lid in light_ids:
+		Sp.learn(lid)
+		if not Sp.defs[lid]["impl"] or load("res://assets/art2d/spells/%s.png" % lid) == null:
+			limpl = false
+	check(limpl, "five light spells implemented with textures")
+	if cf != null:
+		cf.apply_status("root", 60.0)
+		var ldir = world.player.facing_dir().normalized()
+		for lc in [["dawn_ray", 80.0], ["heavenly_judgment", 80.0]]:
+			cf.hp = 999.0
+			cf.position = world.player.position + ldir * float(lc[1])
+			Sp.cd.clear()
+			Game.stats["mana"] = 200.0
+			Game.skills["magic_light"] = 60.0
+			var lhp0 = cf.hp
+			check(Sp.try_cast(lc[0]) == "", lc[0] + " casts")
+			yield(frames(120), "completed")
+			check(cf.hp < lhp0, lc[0] + " damages a creature in front")
+			world.spell_fx.live.clear()
+			for ch9 in world.spell_fx.get_children():
+				ch9.queue_free()
+			world.spell_fx.marks.clear()
+		cf.position = world.player.position + ldir * 50.0
+		Sp.cd.clear()
+		Game.stats["mana"] = 200.0
+		check(Sp.try_cast("truth_flash") == "" and cf.has_status("blind"), "truth flash blinds creatures nearby")
+		world.spell_fx.live.clear()
+		for ch10 in world.spell_fx.get_children():
+			ch10.queue_free()
+		cf.position = Vector2(100, 100)
+	Sp.cd.clear()
+	Game.stats["mana"] = 200.0
+	Game.stats["health"] = 30.0
+	check(Sp.try_cast("life_blessing") == "" and Game.stats["health"] > 30.0, "life blessing heals instantly")
+	Sp.cd.clear()
+	Game.stats["mana"] = 200.0
+	Sp.ward_time = 0.0
+	check(Sp.try_cast("dawn_shield") == "" and Sp.ward_time > 0.0, "dawn shield casts")
+	Game.stats["health"] = 100.0
+	Game.damage_player(10.0)
+	check(Game.stats["health"] > 90.0 and Game.stats["health"] < 100.0, "dawn shield reduces damage")
+	Sp.ward_time = 0.0
+	world.spell_fx.live.clear()
+	for ch11 in world.spell_fx.get_children():
+		ch11.queue_free()
+	Game.stats["health"] = 100.0
+	Sp.reset_state()
+
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")

@@ -451,7 +451,7 @@
    "skill": "magic_light",
    "skill_req": 0,
    "price": 60,
-   "impl": false
+   "impl": true
   },
   {
    "id": "life_blessing",
@@ -471,7 +471,7 @@
    "skill": "magic_light",
    "skill_req": 5,
    "price": 120,
-   "impl": false
+   "impl": true
   },
   {
    "id": "dawn_shield",
@@ -491,7 +491,7 @@
    "skill": "magic_light",
    "skill_req": 15,
    "price": 260,
-   "impl": false
+   "impl": true
   },
   {
    "id": "truth_flash",
@@ -511,7 +511,7 @@
    "skill": "magic_light",
    "skill_req": 30,
    "price": 520,
-   "impl": false
+   "impl": true
   },
   {
    "id": "heavenly_judgment",
@@ -531,7 +531,7 @@
    "skill": "magic_light",
    "skill_req": 50,
    "price": 1100,
-   "impl": false
+   "impl": true
   },
   {
    "id": "shadow_bolt",

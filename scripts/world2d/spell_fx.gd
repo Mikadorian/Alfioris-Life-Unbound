@@ -236,6 +236,72 @@ func cast_crystal_refuge(spec: Dictionary, power: float) -> void:
 	var s = _sprite("crystal_refuge", _player_pos() + Vector2(0, 4), 0.4, 0)
 	live.append({"k": "crystal", "s": s, "t": 0.0})
 
+# ---------------------------------------------------------------- СВІТЛО
+func cast_dawn_ray(spec: Dictionary, power: float) -> void:
+	var dir = _facing()
+	var origin = _player_pos() + dir * 10.0
+	var rng_ = float(spec.get("range", 200))
+	var len_ = 0.0                                     # промінь зупиняється на перешкоді
+	while len_ < rng_ and not _blocked(origin + dir * len_):
+		len_ += 8.0
+	len_ = max(24.0, min(len_, rng_))
+	var s = Sprite.new()
+	s.texture = load("res://assets/art2d/spells/dawn_ray_beam.png")
+	s.position = origin + dir * (len_ * 0.5)
+	s.rotation = dir.angle()
+	s.scale = Vector2(len_ / 330.0, 0.42)
+	add_child(s)
+	var hit = 0
+	for c in world.spell_targets(origin + dir * (len_ * 0.5), len_ * 0.5 + 14.0):       # шкодить усім на лінії променя
+		var v: Vector2 = c.position - origin
+		var along = v.dot(dir)
+		if along >= -6.0 and along <= len_ + 10.0 and abs(v.dot(dir.rotated(PI * 0.5))) <= 16.0:
+			Quests.notify("hit", c.creature_id)
+			world.spell_hurt(c, power, origin, 12.0)
+			hit += 1
+	live.append({"k": "fade", "s": s, "t": 0.0, "dur": 0.35, "grow": 0.0})
+	var st = _sprite("dawn_ray", origin, 0.35, 0)
+	live.append({"k": "fade", "s": st, "t": 0.0, "dur": 0.25, "grow": 0.5})
+
+func cast_life_blessing(spec: Dictionary, power: float) -> void:
+	Game.change_stat("health", power * 1.2)
+	var s = _sprite("life_blessing", world.player.position + Vector2(0, -26), 0.55, 0)
+	live.append({"k": "bless", "s": s, "t": 0.0})
+
+func cast_dawn_shield(spec: Dictionary, power: float) -> void:
+	var secs = float(spec.get("duration", 10))
+	Spells.add_ward(0.2 + power / 160.0, secs)
+	var s = _sprite("dawn_shield", _player_pos(), 0.36, 0)
+	live.append({"k": "ward", "s": s, "t": 0.0})
+
+func cast_truth_flash(spec: Dictionary, power: float) -> void:
+	var rad = float(spec.get("range", 100))
+	var secs = float(spec.get("duration", 3))
+	var s = _sprite("truth_flash", world.player.position + Vector2(0, -8), 0.3, 0)
+	live.append({"k": "flash", "s": s, "t": 0.0, "r": rad})
+	for c in world.spell_targets(world.player.position, rad):
+		c.apply_status("blind", secs, 1.0)
+		if c.has_method("flinch"):
+			pass
+	# виявляє приховані місця: схованки й стоянки з книгами поруч позначаються іскрами на кілька секунд
+	var marks_ = []
+	for it in world.interactables:
+		if is_instance_valid(it) and str(it.node_id).begins_with("book_find_") and it.position.distance_to(world.player.position) <= rad * 3.0:
+			marks_.append(_sprite("dawn_ray", it.position + Vector2(0, -34), 0.3, 0))
+	if not marks_.empty():
+		live.append({"k": "sparks", "list": marks_, "t": 0.0, "dur": 8.0})
+
+func cast_heavenly_judgment(spec: Dictionary, power: float) -> void:
+	var center = _aim_point(float(spec.get("range", 170)), 0.7)
+	var pillars = []
+	for i in range(3):
+		var off = Vector2(0, 0) if i == 0 else Vector2(1, 0).rotated(i * 2.1 + randf()) * 46.0
+		var p = center + off
+		var sp = _sprite("heavenly_judgment", p + Vector2(0, -50), 0.6, 0)
+		sp.modulate.a = 0.0
+		pillars.append({"s": sp, "p": p, "at": 0.3 * i, "done": false})
+	live.append({"k": "judgment", "pillars": pillars, "t": 0.0, "power": power})
+
 # ---------------------------------------------------------------- оновлення
 func _process(delta: float) -> void:
 	for e in live.duplicate():
@@ -282,6 +348,16 @@ func _process(delta: float) -> void:
 				_upd_roots(e, delta)
 			"crystal":
 				_upd_crystal(e, delta)
+			"bless":
+				_upd_bless(e, delta)
+			"ward":
+				_upd_ward(e, delta)
+			"flash":
+				_upd_flash(e, delta)
+			"sparks":
+				_upd_sparks(e, delta)
+			"judgment":
+				_upd_judgment(e, delta)
 	update()
 
 func _draw() -> void:
@@ -690,4 +766,84 @@ func _upd_crystal(e: Dictionary, delta: float) -> void:
 	if left <= 0.0 or Spells.shield_hp <= 0.0:
 		Spells.shield_time = 0.0
 		s.queue_free()
+		_end(e)
+
+# ---------------------------------------------------------------- світло: оновлення
+func _upd_bless(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var s: Sprite = e["s"]
+	s.position = world.player.position + Vector2(0, -26 - 14.0 * e["t"])
+	s.frame = min(3, int(e["t"] / 0.15))
+	s.modulate.a = 1.0 - clamp((e["t"] - 0.5) / 0.4, 0.0, 1.0)
+	if e["t"] >= 0.9:
+		s.queue_free()
+		_end(e)
+
+func _upd_ward(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var s: Sprite = e["s"]
+	s.position = _player_pos()
+	if e["t"] < 0.6:
+		s.frame = int(e["t"] / 0.15)
+		s.modulate.a = 1.0 - 0.45 * clamp((e["t"] - 0.45) / 0.15, 0.0, 1.0)
+	else:
+		s.frame = 0                                    # кільце іскор, поки діє щит
+		s.rotation += delta * 0.7
+		s.modulate.a = 0.55 if Spells.ward_time > 0.6 else 0.55 * Spells.ward_time / 0.6
+	if Spells.ward_time <= 0.0:
+		s.queue_free()
+		_end(e)
+
+func _upd_flash(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var t: float = e["t"]
+	var s: Sprite = e["s"]
+	s.position = world.player.position + Vector2(0, -8)
+	s.frame = min(3, int(t / 0.1))
+	s.scale = Vector2.ONE * (e["r"] * 2.2 / 178.0) * (0.4 + 0.6 * clamp(t / 0.35, 0.0, 1.0))
+	s.modulate.a = 1.0 - clamp((t - 0.3) / 0.35, 0.0, 1.0)
+	if t >= 0.7:
+		s.queue_free()
+		_end(e)
+
+func _upd_sparks(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var left = e["dur"] - e["t"]
+	for s in e["list"]:
+		s.scale = Vector2.ONE * 0.3 * (1.0 + 0.2 * sin(e["t"] * 7.0))
+		s.modulate.a = clamp(left / 1.0, 0.0, 1.0)
+	if left <= 0.0:
+		for s in e["list"]:
+			s.queue_free()
+		_end(e)
+
+func _upd_judgment(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var all_done = true
+	for pl in e["pillars"]:
+		var t = e["t"] - pl["at"]
+		var s: Sprite = pl["s"]
+		if t < 0.0:
+			all_done = false
+			continue
+		if t < 0.5:
+			s.frame = 0 if t < 0.25 else 1             # коло-попередження, потім світло наростає
+			s.modulate.a = clamp(t / 0.15, 0.0, 1.0)
+			all_done = false
+		elif t < 1.1:
+			s.frame = 2 if t < 0.8 else 3
+			s.modulate.a = 1.0
+			all_done = false
+			if not pl["done"]:
+				pl["done"] = true
+				_hurt_area(pl["p"], 36.0, e["power"], 18.0)
+		elif t < 1.5:
+			s.frame = 3
+			s.modulate.a = 1.0 - (t - 1.1) / 0.4
+			all_done = false
+		else:
+			s.modulate.a = 0.0
+	if all_done:
+		for pl in e["pillars"]:
+			pl["s"].queue_free()
 		_end(e)

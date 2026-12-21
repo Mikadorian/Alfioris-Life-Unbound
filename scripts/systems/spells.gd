@@ -34,6 +34,12 @@ var reduce_frac = 0.0        # повітряний бар'єр: частка ш
 var reduce_time = 0.0
 var skin_frac = 0.0          # кам'яна шкіра: окремий відсоток зменшення фізичної шкоди
 var skin_time = 0.0
+var ward_frac = 0.0          # щит світанку: зменшення шкоди
+var ward_time = 0.0
+
+func add_ward(frac: float, secs: float) -> void:
+	ward_frac = clamp(frac, 0.0, 0.8)
+	ward_time = secs
 
 func add_skin(frac: float, secs: float) -> void:
 	skin_frac = clamp(frac, 0.0, 0.8)
@@ -53,6 +59,8 @@ func absorb_damage(amount: float) -> float:
 		amount *= (1.0 - reduce_frac)
 	if skin_time > 0.0:
 		amount *= (1.0 - skin_frac)
+	if ward_time > 0.0:
+		amount *= (1.0 - ward_frac)
 	if shield_time <= 0.0 or shield_hp <= 0.0:
 		return amount
 	var taken = min(shield_hp, amount)
@@ -68,6 +76,8 @@ func _process(delta: float) -> void:
 		reduce_time = max(0.0, reduce_time - delta)
 	if skin_time > 0.0:
 		skin_time = max(0.0, skin_time - delta)
+	if ward_time > 0.0:
+		ward_time = max(0.0, ward_time - delta)
 	var any = false
 	for k in cd.keys():
 		cd[k] = max(0.0, float(cd[k]) - delta)
