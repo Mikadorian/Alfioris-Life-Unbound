@@ -27,7 +27,7 @@ func _run() -> void:
 	yield(wait(5), "completed")
 	var bk = {}
 	for x in world._books():
-		if x["id"] == "kingdoms":
+		if x["id"] == "golden_chronicle":
 			bk = x
 	world.hud.book_panel.open_book(bk, true)
 	world.hud.book_panel.turn(1)

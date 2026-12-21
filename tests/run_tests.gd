@@ -530,8 +530,12 @@ func _run() -> void:
 	yield(create_timer(1.5), "timeout")
 	check(br.spread == bk_sp, "book page turns back")
 	var b_before = br.book.get("id", "")
+	var multi = world.reading.get("shelf", []).size() > 1
 	world._on_book_other()
-	check(br.book.get("id", "") != b_before and br.visible, "another book from the shelf")
+	if multi:
+		check(br.book.get("id", "") != b_before and br.visible, "another book from the shelf")
+	else:
+		check(br.book.get("id", "") == b_before and br.visible, "single-book shelf stays on its book")
 	world.hud.close_panels()
 	check(not br.visible and world.reading.empty(), "book closes")
 	check(world.fires.size() >= 13 and world.fires[0].hframes == 8, "fires burn in hearths", str(world.fires.size()))

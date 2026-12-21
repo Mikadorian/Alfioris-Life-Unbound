@@ -103,6 +103,7 @@ func _ready() -> void:
 	_build_bounds()
 	_build_interior()
 	_build_spots()
+	_spawn_world_books()
 	_build_atmosphere()
 	add_child(glow_root)
 	camera = Camera2D.new()
@@ -778,6 +779,15 @@ func _build_spots() -> void:
 	var f = map["forest"]
 	info["forest_edge"] = Rect2(f[0], f[1], f[2], f[3])
 
+func _spawn_world_books() -> void:
+	# книги, що лежать не на полицях (where = "world"): знаходяться на мапі біля точки spot
+	for b in _books():
+		var sp = str(b.get("spot", ""))
+		if str(b.get("where", "shelf")) != "world" or not info["spots"].has(sp):
+			continue
+		var bid = str(b["id"])
+		_interactable("read", "book_find_" + bid, "f_book_find", info["spots"][sp] + Vector2(18, 10), {"book_id": bid}, null, 30.0)
+
 func _interactable(kind: String, id: String, label: String, pos: Vector2, params: Dictionary, visual, radius: float):
 	var n = Node2D.new()
 	n.set_script(Interactable2D)
@@ -861,10 +871,27 @@ func _read_book(it) -> void:
 	var bs = _books()
 	if bs.empty():
 		return
-	var seed_ = int(it.params.get("book_seed", 0))
 	var shelf = []
-	for i in range(3):
-		shelf.append((seed_ + i * 7) % bs.size())
+	var bid = str(it.params.get("book_id", ""))
+	if bid != "":
+		for i in range(bs.size()):
+			if str(bs[i]["id"]) == bid:
+				shelf.append(i)
+	else:
+		# полиці мають випадковий набір книг (деякі порожні); книги з where = "world" тут не стоять
+		var pool = []
+		for i in range(bs.size()):
+			if str(bs[i].get("where", "shelf")) == "shelf":
+				pool.append(i)
+		var seed_ = int(it.params.get("book_seed", 0))
+		var n = [0, 1, 2, 2, 3][seed_ % 5]
+		for i in range(min(n, pool.size())):
+			shelf.append(pool[(seed_ + i * 7) % pool.size()])
+		if shelf.empty():
+			hud.show_toast(I18n.t("shelf_empty"), "")
+			return
+	if shelf.empty():
+		return
 	reading = {"shelf": shelf, "i": 0, "page": 0}
 	player.reading_pose = true
 	_show_book()
