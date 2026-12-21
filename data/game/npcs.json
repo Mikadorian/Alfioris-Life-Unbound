@@ -376,7 +376,8 @@
    "sb_dawn_ray",
    "sb_life_blessing",
    "sb_shadow_bolt",
-   "sb_shadow_step"
+   "sb_shadow_step",
+   "affinity_crystal"
   ],
   "schedule": [
    {

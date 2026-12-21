@@ -2,6 +2,7 @@ extends Node
 # Game — стан гравця і світу, час/сезони/погода, навички, лояльність, збереження.
 # Світ (сцена) лише відображає цей стан і викликає методи звідси.
 
+signal gift_revealed
 signal stats_changed
 signal inventory_changed
 signal money_changed
@@ -185,6 +186,27 @@ func roll_gift(rng) -> Dictionary:
 		els.append(pool[k])
 		pool.remove(k)
 	return {"tier": tier, "elements": els, "revealed": false}
+
+# Тиха перевірка схильності (кристал): відкриває дар гравцю, один раз і назавжди.
+func reveal_gift() -> void:
+	var gf: Dictionary = profile.get("gift", {})
+	gf["revealed"] = true
+	profile["gift"] = gf
+	var sps = get_node_or_null("/root/Spells")
+	var els = []
+	for e in gf.get("elements", []):
+		var nm = str(e)
+		if sps != null:
+			nm = str(sps.data.get("elements", {}).get(e, {}).get("en" if I18n.lang == "en" else "uk", e))
+		els.append(nm)
+	if int(gf.get("tier", 0)) == 0:
+		emit_signal("toast", I18n.t("gift_none"), "crystal_blue")
+	else:
+		emit_signal("toast", I18n.t("gift_tier_%d" % int(gf["tier"])) + ": " + PoolStringArray(els).join(", "), "crystal_blue")
+	emit_signal("gift_revealed")
+
+func gift_revealed() -> bool:
+	return bool(profile.get("gift", {}).get("revealed", false))
 
 func gift_tier() -> int:
 	return int(profile.get("gift", {}).get("tier", 0))
@@ -454,6 +476,11 @@ func use_item(id: String) -> bool:
 	if str(it.get("wear", "")) != "":
 		var lk = get_node_or_null("/root/Look")
 		return lk != null and lk.toggle_wear(id)
+	if it.has("affinity_test"):
+		if not remove_item(id, 1):
+			return false
+		reveal_gift()
+		return true
 	if it.has("spellbook"):
 		var sps = get_node_or_null("/root/Spells")
 		return sps != null and sps.read_book(id)

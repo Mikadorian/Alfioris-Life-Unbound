@@ -1969,5 +1969,14 @@
   "spellbook": "abyss_echo",
   "uk": "Книга: Відлуння безодні",
   "en": "Spell book: Echo of the Abyss"
+ },
+ "affinity_crystal": {
+  "icon": "crystal_blue",
+  "rarity": "uncommon",
+  "price": 80,
+  "weight": 0.3,
+  "affinity_test": true,
+  "uk": "Кристал схильності",
+  "en": "Affinity crystal"
  }
 }

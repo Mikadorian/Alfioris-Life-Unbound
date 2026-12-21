@@ -1638,6 +1638,16 @@ func _run() -> void:
 	check(Game.max_stat("mana") > m0_gift, "gift: strong gift raises max mana")
 	Game.profile["gift"] = gift_bak
 
+	# 13m. Кристал схильності
+	var gbak2 = Game.profile.get("gift", {})
+	Game.profile["gift"] = {"tier": 1, "elements": ["water"], "revealed": false}
+	check(not Game.gift_revealed(), "gift hidden before the crystal")
+	check(Data.items.has("affinity_crystal") and Data.items["affinity_crystal"].has("affinity_test"), "affinity crystal item exists")
+	Game.add_item("affinity_crystal", 1, false)
+	check(Game.use_item("affinity_crystal") and Game.gift_revealed(), "crystal reveals the gift")
+	check(not Game.has_item("affinity_crystal"), "crystal is consumed")
+	Game.profile["gift"] = gbak2
+
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")

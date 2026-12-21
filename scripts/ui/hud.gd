@@ -1218,6 +1218,8 @@ func refresh_inventory() -> void:
 	for c in inventory_grid.get_children():
 		c.queue_free()
 	for id in Game.inventory_order:
+		if not Game.inventory.has(id):
+			continue
 		var b = Button.new()
 		b.rect_min_size = Vector2(68, 68)
 		b.icon = Data.item_icon(id)
