@@ -931,6 +931,8 @@ func _on_book_end(bid: String) -> void:
 	Game.practice("literacy", 1.0)
 	if b.has("skill"):
 		Game.practice(str(b["skill"]), 3.0)
+	for sk in b.get("skills", []):
+		Game.practice(str(sk), 3.0)
 	for rid in b.get("unlocks", []):
 		Game.world_flags["recipe_" + str(rid)] = 1
 		hud.show_toast(I18n.t("recipe_learned") % Data.item_name(str(rid)), "scroll")

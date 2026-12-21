@@ -539,6 +539,12 @@ func _run() -> void:
 		if str(it_.node_id).begins_with("book_find_"):
 			found += 1
 	check(found == 3, "three hidden books on the map")
+	check(float(Game.skills.get("magic_fire", 0.0)) >= 10.0 and Game.skills.has("magic_dark"), "test magic skills present")
+	var mb_ok = false
+	for bk_m in world._books():
+		if str(bk_m["id"]) == "magic_basics" and bk_m.get("skills", []).size() == 6:
+			mb_ok = true
+	check(mb_ok, "magic book trains six magic skills")
 	var br = world.hud.book_panel
 	var bk_sp = br.spread
 	br.turn(1)

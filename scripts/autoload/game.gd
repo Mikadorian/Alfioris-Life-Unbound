@@ -81,6 +81,9 @@ func reset_new_game(p: Dictionary) -> void:
 	skills["farming"] = 2.0
 	skills["lockpicking"] = 3.0
 	skills["stealth"] = 2.0
+	# TEST: навички магії для перевірки (прибрати перед релізом)
+	for m_id in ["magic_fire", "magic_water", "magic_earth", "magic_air", "magic_light", "magic_dark"]:
+		skills[m_id] = 10.0
 	inventory = {}
 	inventory_order = []
 	add_item("apple", 2, false)
