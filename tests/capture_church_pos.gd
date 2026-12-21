@@ -13,7 +13,7 @@ func _run() -> void:
 	yield(wait(10), "completed")
 	Game.set_time(12.0)
 	world.npcs["priest_anselm"].teleport_to("church_door")
-	world.player.position = Vector2(1330, 1540)
+	world.player.position = Vector2(1360, 1580)
 	yield(wait(90), "completed")
 	var img: Image = root.get_viewport().get_texture().get_data()
 	img.flip_y()
