@@ -1150,6 +1150,8 @@ func _run() -> void:
 	check(not Sp.learn("nonexistent") and Sp.learn("fireball") and not Sp.learn("fireball"), "learn: once, unknown ignored")
 	check(Sp.selected_id() == "fireball" and Sp.known_list() == ["fireball"], "first learned spell gets selected")
 	Game.stats["mana"] = 50.0
+	var impl0 = Sp.defs["fireball"]["impl"]
+	Sp.defs["fireball"]["impl"] = false
 	check(Sp.try_cast("fireball") == "not_impl" and Game.stats["mana"] == 50.0, "unfinished spell refuses and keeps mana")
 	check(Sp.try_cast("water_spear") == "unknown", "unknown spell cannot be cast")
 	Sp.defs["fireball"]["impl"] = true
@@ -1158,7 +1160,7 @@ func _run() -> void:
 	Sp.cd.erase("fireball")
 	Game.stats["mana"] = 1.0
 	check(Sp.try_cast("fireball") == "mana", "not enough mana blocks the cast")
-	Sp.defs["fireball"]["impl"] = false
+	Sp.defs["fireball"]["impl"] = impl0
 	Game.skills["magic_fire"] = 0.0
 	var pw0 = Sp.power_of("fireball")
 	Game.skills["magic_fire"] = 50.0
@@ -1220,6 +1222,52 @@ func _run() -> void:
 			loot_ok += 1
 	check(loot_ok == 3, "three hidden sites each hold a rare spell book")
 	Game.inventory = inv_bak
+	Sp.reset_state()
+
+	# 13d. Вогняні заклинання: ефекти й шкода
+	check(Sp.defs["fireball"]["impl"] and Sp.defs["fire_wall"]["impl"] and Sp.defs["meteor"]["impl"] and Sp.defs["flame_shield"]["impl"] and Sp.defs["phoenix_breath"]["impl"], "five fire spells marked implemented")
+	var tex_ok = true
+	for fid in ["fireball", "fire_wall", "meteor", "flame_shield", "phoenix_breath"]:
+		Sp.learn(fid)
+		if load("res://assets/art2d/spells/%s.png" % fid) == null:
+			tex_ok = false
+	check(tex_ok, "fire spell textures load")
+	var cf = null
+	for c_f in world.creatures:
+		if c_f.alive:
+			cf = c_f
+			break
+	if cf != null:
+		cf.apply_status("root", 30.0)
+		var fdir = world.player.facing_dir().normalized()
+		for tc in [["fireball", 60.0], ["fire_wall", 60.0], ["meteor", 80.0], ["phoenix_breath", 70.0]]:
+			cf.hp = 999.0
+			cf.position = world.player.position + fdir * float(tc[1])
+			Sp.cd.clear()
+			Game.stats["mana"] = 200.0
+			Game.skills["magic_fire"] = 60.0
+			var fhp0 = cf.hp
+			check(Sp.try_cast(tc[0]) == "", tc[0] + " casts")
+			yield(frames(100), "completed")
+			check(cf.hp < fhp0, tc[0] + " damages a creature in front")
+			world.spell_fx.live.clear()
+			for ch_ in world.spell_fx.get_children():
+				ch_.queue_free()
+			world.spell_fx.marks.clear()
+	else:
+		check(false, "creature available for fire tests")
+	Sp.cd.clear()
+	Game.stats["mana"] = 200.0
+	check(Sp.try_cast("flame_shield") == "" and Sp.shield_hp > 0.0 and Sp.shield_time > 0.0, "flame shield casts and holds a damage pool")
+	var hp_before = Game.stats["health"]
+	var sh0 = Sp.shield_hp
+	Game.damage_player(5.0)
+	check(Game.stats["health"] == hp_before and Sp.shield_hp < sh0, "shield absorbs player damage")
+	Sp.shield_time = 0.0
+	Sp.shield_hp = 0.0
+	Game.damage_player(5.0)
+	check(Game.stats["health"] < hp_before, "damage goes through after the shield ends")
+	Game.stats["health"] = 100.0
 	Sp.reset_state()
 
 	# 14. Головне меню

@@ -1,0 +1,250 @@
+extends Node2D
+# SpellFx — візуальні ефекти й ефекти шкоди заклинань. Спрайти: assets/art2d/spells/<id>.png
+# (смужка з 4 кадрів 178×178). Вузол — дитина світу, координати спільні зі світом.
+# Кожне заклинання — функція cast_<id>(spec, power); оновлення — у _process (без зайвих вузлів).
+
+var world = null
+var live = []          # активні ефекти: словники з ключем "k" (вид)
+var marks = []         # круги-позначки на землі {p, r, a}
+var _tex = {}
+
+const FRAME = 178.0
+
+func _ready() -> void:
+	z_index = 46
+
+func _texture(id: String) -> Texture:
+	if not _tex.has(id):
+		_tex[id] = load("res://assets/art2d/spells/%s.png" % id)
+	return _tex[id]
+
+func _sprite(id: String, pos: Vector2, scale_: float, frame := 0) -> Sprite:
+	var s = Sprite.new()
+	s.texture = _texture(id)
+	s.hframes = 4
+	s.frame = frame
+	s.scale = Vector2(scale_, scale_)
+	s.position = pos
+	add_child(s)
+	return s
+
+func _player_pos() -> Vector2:
+	return world.player.position + Vector2(0, -14)
+
+func _facing() -> Vector2:
+	var d: Vector2 = world.player.facing_dir()
+	return d.normalized() if d.length() > 0.01 else Vector2.DOWN
+
+func has_cast(id: String) -> bool:
+	return has_method("cast_" + id)
+
+func cast(id: String, spec: Dictionary, power: float) -> void:
+	if has_method("cast_" + id):
+		call("cast_" + id, spec, power)
+
+# ---------------------------------------------------------------- спільне
+func _hurt_area(center: Vector2, radius: float, amount: float, knock: float) -> int:
+	var n = 0
+	for c in world.spell_targets(center, radius):
+		Quests.notify("hit", c.creature_id)
+		world.spell_hurt(c, amount, center, knock)
+		n += 1
+	return n
+
+func _blocked(p: Vector2) -> bool:
+	return not get_world_2d().direct_space_state.intersect_point(p + Vector2(0, 10), 1, [], 1).empty()
+
+func _boom(pos: Vector2, scale_: float, secs := 0.45) -> void:
+	var s = _sprite("fireball", pos, scale_, 3)
+	live.append({"k": "fade", "s": s, "t": 0.0, "dur": secs, "grow": 0.35})
+
+# ---------------------------------------------------------------- ВОГОНЬ
+func cast_fireball(spec: Dictionary, power: float) -> void:
+	var dir = _facing()
+	var s = _sprite("fireball", _player_pos() + dir * 14.0, 0.42, 1)
+	s.rotation = dir.angle()
+	live.append({"k": "ball", "s": s, "dir": dir, "left": float(spec.get("range", 220)), "power": power, "t": 0.0})
+
+func cast_fire_wall(spec: Dictionary, power: float) -> void:
+	var dir = _facing()
+	var side = dir.rotated(PI * 0.5)
+	var center = world.player.position + dir * (float(spec.get("range", 110)) * 0.55)
+	var segs = []
+	for i in range(-1, 2):
+		var p = center + side * (i * 34.0)
+		var s = _sprite("fire_wall", p + Vector2(0, -22), 0.42, 0)
+		segs.append({"s": s, "p": p})
+	live.append({"k": "wall", "segs": segs, "t": 0.0, "dur": float(spec.get("duration", 6)), "tick": 0.0, "power": power})
+
+func cast_meteor(spec: Dictionary, power: float) -> void:
+	var dir = _facing()
+	var origin: Vector2 = world.player.position
+	var rng_ = float(spec.get("range", 180))
+	var target = origin + dir * rng_ * 0.75
+	var best = rng_
+	for c in world.spell_targets(origin, rng_):
+		var dd = origin.distance_to(c.position)
+		if dd < best and (c.position - origin).normalized().dot(dir) > 0.2:
+			best = dd
+			target = c.position
+	var s = _sprite("meteor", target + Vector2(-95, -175), 0.42, 0)
+	marks.append({"p": target, "r": 40.0, "a": 0.05})
+	live.append({"k": "meteor", "s": s, "from": target + Vector2(-95, -175), "to": target, "t": 0.0, "dur": 0.75, "power": power, "mark": marks[marks.size() - 1]})
+
+func cast_flame_shield(spec: Dictionary, power: float) -> void:
+	var secs = float(spec.get("duration", 10))
+	Spells.add_shield(power * 0.8, secs)
+	for e in live:
+		if e["k"] == "shield":
+			e["s"].queue_free()
+			live.erase(e)
+			break
+	var s = _sprite("flame_shield", _player_pos(), 0.42, 0)
+	live.append({"k": "shield", "s": s, "t": 0.0, "tick": 0.0, "power": power})
+
+func cast_phoenix_breath(spec: Dictionary, power: float) -> void:
+	var dir = _facing()
+	var s = _sprite("phoenix_breath", _player_pos() + dir * 30.0, 0.5, 0)
+	s.rotation = dir.angle()
+	live.append({"k": "breath", "s": s, "dir": dir, "t": 0.0, "dur": 1.0, "len": float(spec.get("range", 140)),
+		"power": power, "origin": world.player.position, "pulse": 0})
+
+# ---------------------------------------------------------------- оновлення
+func _process(delta: float) -> void:
+	for e in live.duplicate():
+		match e["k"]:
+			"ball":
+				_upd_ball(e, delta)
+			"fade":
+				_upd_fade(e, delta)
+			"wall":
+				_upd_wall(e, delta)
+			"meteor":
+				_upd_meteor(e, delta)
+			"shield":
+				_upd_shield(e, delta)
+			"breath":
+				_upd_breath(e, delta)
+	update()
+
+func _draw() -> void:
+	for m in marks:
+		draw_circle(m["p"], m["r"], Color(0.9, 0.25, 0.05, m["a"]))
+		draw_arc(m["p"], m["r"], 0.0, TAU, 28, Color(1.0, 0.6, 0.15, min(1.0, m["a"] * 2.5)), 2.0)
+
+func _end(e: Dictionary) -> void:
+	live.erase(e)
+
+func _upd_ball(e: Dictionary, delta: float) -> void:
+	var s: Sprite = e["s"]
+	var step = 260.0 * delta
+	s.position += e["dir"] * step
+	e["left"] -= step
+	e["t"] += delta
+	s.frame = 1
+	s.scale = Vector2(0.42, 0.42) * (1.0 + 0.08 * sin(e["t"] * 30.0))
+	var hit = e["left"] <= 0.0 or _blocked(s.position)
+	if not hit:
+		for c in world.spell_targets(s.position + Vector2(0, 8), 16.0):
+			hit = true
+			break
+	if hit:
+		_hurt_area(s.position + Vector2(0, 8), 34.0, e["power"], 14.0)
+		_boom(s.position, 0.4)
+		s.queue_free()
+		_end(e)
+
+func _upd_fade(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var k = clamp(e["t"] / e["dur"], 0.0, 1.0)
+	var s: Sprite = e["s"]
+	var base = s.get_meta("base", s.scale.x)
+	s.set_meta("base", base)
+	s.scale = Vector2.ONE * base * (1.0 + e["grow"] * k)
+	s.modulate.a = 1.0 - k * k
+	if k >= 1.0:
+		s.queue_free()
+		_end(e)
+
+func _upd_wall(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	e["tick"] += delta
+	var t: float = e["t"]
+	var frame = 0
+	if t < 0.25:
+		frame = 0
+	elif t < 0.5:
+		frame = 1
+	else:
+		frame = 2 + (int(t * 6.0) % 2)
+	var left = e["dur"] - t
+	for sg in e["segs"]:
+		sg["s"].frame = frame
+		sg["s"].modulate.a = clamp(left / 0.6, 0.0, 1.0)
+	if e["tick"] >= 0.5 and t > 0.3:
+		e["tick"] = 0.0
+		for sg in e["segs"]:
+			_hurt_area(sg["p"], 24.0, e["power"] * 0.15, 6.0)
+	if left <= 0.0:
+		for sg in e["segs"]:
+			sg["s"].queue_free()
+		_end(e)
+
+func _upd_meteor(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var k = clamp(e["t"] / e["dur"], 0.0, 1.0)
+	var s: Sprite = e["s"]
+	s.position = e["from"].linear_interpolate(e["to"], k * k)
+	s.frame = 0 if k < 0.5 else 1
+	e["mark"]["a"] = 0.05 + 0.17 * k
+	if k >= 1.0:
+		_hurt_area(e["to"], 52.0, e["power"], 22.0)
+		_boom(e["to"] + Vector2(0, -10), 0.6, 0.6)
+		marks.erase(e["mark"])
+		s.queue_free()
+		_end(e)
+
+func _upd_shield(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	e["tick"] += delta
+	var s: Sprite = e["s"]
+	s.position = _player_pos()
+	if e["t"] < 0.6:
+		s.frame = int(e["t"] / 0.15)
+	else:
+		s.frame = 3
+		s.rotation += delta * 0.9
+		var left = Spells.shield_time
+		s.scale = Vector2.ONE * 0.42 * (1.0 + 0.04 * sin(e["t"] * 6.0))
+		s.modulate.a = clamp(left / 0.8, 0.0, 1.0) if left < 0.8 else 1.0
+	if e["tick"] >= 0.5:
+		e["tick"] = 0.0
+		_hurt_area(s.position + Vector2(0, 12), 34.0, e["power"] * 0.1, 8.0)
+	if Spells.shield_time <= 0.0 or Spells.shield_hp <= 0.0:
+		Spells.shield_time = 0.0
+		s.queue_free()
+		_end(e)
+
+func _upd_breath(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var k = clamp(e["t"] / e["dur"], 0.0, 1.0)
+	var s: Sprite = e["s"]
+	var dir: Vector2 = e["dir"]
+	s.frame = min(3, int(k * 4.0))
+	s.position = _player_pos() + dir * (30.0 + e["len"] * 0.55 * k)
+	s.scale = Vector2.ONE * (0.5 + 0.55 * k)
+	s.rotation = dir.angle() if s.frame < 3 else 0.0
+	s.modulate.a = 1.0 - max(0.0, k - 0.75) * 4.0
+	# два імпульси шкоди по конусу перед гравцем
+	var due = 0 if k < 0.15 else (1 if k < 0.45 else 2)
+	while e["pulse"] < due:
+		e["pulse"] += 1
+		var o: Vector2 = world.player.position
+		for c in world.spell_targets(o, e["len"]):
+			var v = (c.position - o)
+			if v.length() < 8.0 or abs(dir.angle_to(v.normalized())) <= 0.65:
+				Quests.notify("hit", c.creature_id)
+				world.spell_hurt(c, e["power"] * 0.6, o, 18.0)
+	if k >= 1.0:
+		s.queue_free()
+		_end(e)

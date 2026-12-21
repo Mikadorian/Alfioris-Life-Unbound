@@ -1940,6 +1940,14 @@ func _unhandled_input(event: InputEvent) -> void:
 					hud.show_toast(Data.item_name(held2), str(Data.items.get(held2, {}).get("icon", "")))
 
 # ================================================================ МАГІЯ
+var spell_fx = null
+
+func _ensure_spell_fx() -> void:
+	if spell_fx == null:
+		spell_fx = load("res://scripts/world2d/spell_fx.gd").new()
+		spell_fx.world = self
+		add_child(spell_fx)
+
 func _cast_selected() -> void:
 	var id = Spells.selected_id()
 	if id == "":
@@ -1951,7 +1959,10 @@ func _cast_selected() -> void:
 
 # Ефект заклинання: кожне робиться окремою функцією _spell_<id>(spec, power), коли воно готове.
 func _on_spell_cast(id: String, spec: Dictionary, power: float) -> void:
-	if has_method("_spell_" + id):
+	_ensure_spell_fx()
+	if spell_fx != null and spell_fx.has_cast(id):
+		spell_fx.cast(id, spec, power)
+	elif has_method("_spell_" + id):
 		call("_spell_" + id, spec, power)
 
 # Спільні помічники для ефектів: найближчі істоти в радіусі та шкода з відкидом.

@@ -355,6 +355,11 @@ var _invuln_until = 0
 func damage_player(amount: float) -> bool:
 	if amount <= 0.0 or OS.get_ticks_msec() < _invuln_until:
 		return false
+	var sps = get_node_or_null("/root/Spells")
+	if sps != null:
+		amount = sps.absorb_damage(amount)
+		if amount <= 0.0:
+			return false
 	_invuln_until = OS.get_ticks_msec() + 1000
 	stats["health"] = max(0.0, stats["health"] - amount)
 	emit_signal("player_hurt", amount)

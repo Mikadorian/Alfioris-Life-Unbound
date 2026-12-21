@@ -51,7 +51,7 @@
    "skill": "magic_fire",
    "skill_req": 0,
    "price": 60,
-   "impl": false
+   "impl": true
   },
   {
    "id": "fire_wall",
@@ -71,7 +71,7 @@
    "skill": "magic_fire",
    "skill_req": 5,
    "price": 120,
-   "impl": false
+   "impl": true
   },
   {
    "id": "meteor",
@@ -91,7 +91,7 @@
    "skill": "magic_fire",
    "skill_req": 15,
    "price": 260,
-   "impl": false
+   "impl": true
   },
   {
    "id": "flame_shield",
@@ -111,7 +111,7 @@
    "skill": "magic_fire",
    "skill_req": 30,
    "price": 520,
-   "impl": false
+   "impl": true
   },
   {
    "id": "phoenix_breath",
@@ -126,12 +126,12 @@
    "mana": 45,
    "cooldown": 18.0,
    "power": 55,
-   "range": 70,
+   "range": 140,
    "duration": 0,
    "skill": "magic_fire",
    "skill_req": 50,
    "price": 1100,
-   "impl": false
+   "impl": true
   },
   {
    "id": "water_spear",

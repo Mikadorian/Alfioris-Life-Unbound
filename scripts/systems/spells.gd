@@ -27,7 +27,27 @@ func _ready() -> void:
 		order.append(str(s["id"]))
 	Game.register_saver("spells", self)
 
+# Вогняний щит тощо: пул поглинання шкоди з таймером. Game.damage_player віддає шкоду сюди.
+var shield_hp = 0.0
+var shield_time = 0.0
+
+func add_shield(hp: float, secs: float) -> void:
+	shield_hp = hp
+	shield_time = secs
+
+# Повертає шкоду, що лишилась після поглинання.
+func absorb_damage(amount: float) -> float:
+	if shield_time <= 0.0 or shield_hp <= 0.0:
+		return amount
+	var taken = min(shield_hp, amount)
+	shield_hp -= taken
+	if shield_hp <= 0.0:
+		shield_time = 0.0
+	return amount - taken
+
 func _process(delta: float) -> void:
+	if shield_time > 0.0:
+		shield_time = max(0.0, shield_time - delta)
 	var any = false
 	for k in cd.keys():
 		cd[k] = max(0.0, float(cd[k]) - delta)
