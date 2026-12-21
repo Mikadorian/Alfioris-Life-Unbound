@@ -128,7 +128,9 @@ func _page_num(i: int) -> String:
 func _apply_page(lab: Label, num: Label, i: int, alpha: float) -> void:
 	lab.text = _page_text(i)
 	var title = i == 0
-	lab.add_font_override("font", UITheme.font("title" if title else "body", 30 if title else 21))
+	var hand = bool(book.get("hand", false))   # щоденники, листи, нотатки — Pangolin; фоліанти й бестіарії — Kurale
+	var kind = "pangolin" if hand else "kurale"
+	lab.add_font_override("font", UITheme.font(kind, (30 if hand else 27) if title else (23 if hand else 19)))
 	lab.align = Label.ALIGN_CENTER if title else Label.ALIGN_FILL
 	lab.modulate.a = alpha
 	num.text = _page_num(i)

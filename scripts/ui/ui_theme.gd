@@ -21,6 +21,10 @@ static func font(kind: String, size: int) -> DynamicFont:
 	var path = "res://assets/fonts/Alegreya-Regular.ttf"
 	if kind == "title":
 		path = "res://assets/fonts/AlegreyaSC-Bold.ttf"
+	elif kind == "kurale":
+		path = "res://assets/fonts/Kurale-Regular.ttf"
+	elif kind == "pangolin":
+		path = "res://assets/fonts/Pangolin-Regular.ttf"
 	elif kind == "caps":
 		path = "res://assets/fonts/AlegreyaSC-Regular.ttf"
 	f.font_data = load(path)
