@@ -829,6 +829,8 @@ func refresh_shop() -> void:
 		for c in g.get_children():
 			c.queue_free()
 	for id in Data.npcs[shop_npc].get("shop", []):
+		if not Economy.unlocked_for(shop_npc, id):
+			continue
 		var q = Economy.qty(shop_npc, id)
 		shop_left.add_child(_shop_btn(id, q, Economy.buy_price(shop_npc, id), true, q > 0))
 	for id in Game.inventory_order:

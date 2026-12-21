@@ -1648,6 +1648,26 @@ func _run() -> void:
 	check(not Game.has_item("affinity_crystal"), "crystal is consumed")
 	Game.profile["gift"] = gbak2
 
+	# 13n. Епічні й легендарні книги: за довіру Мірани
+	var Ecn = root.get_node("/root/Economy")
+	var shop_m = Data.npcs["alchemist_mirana"]["shop"]
+	var rare_ok = true
+	var rare_n = 0
+	for it_id in Data.items.keys():
+		if str(it_id).begins_with("sb_") and Data.items[it_id].get("rarity", "") in ["epic", "legendary"]:
+			rare_n += 1
+			if not (it_id in shop_m) or int(Data.items[it_id].get("min_tier", 0)) < 3:
+				rare_ok = false
+	check(rare_n == 12 and rare_ok, "all 12 epic/legendary books are in Mirana's shop, gated by trust")
+	check(Ecn.unlocked_for("alchemist_mirana", "sb_fireball"), "common book needs no trust")
+	var lo_bak = Game.loyalty.get("alchemist_mirana", 0.0)
+	Game.loyalty["alchemist_mirana"] = 0.0
+	check(not Ecn.unlocked_for("alchemist_mirana", "sb_flame_shield"), "epic book locked for a stranger")
+	check(Ecn.buy("alchemist_mirana", "sb_flame_shield") == "out_of_stock", "cannot buy a locked book")
+	Game.loyalty["alchemist_mirana"] = 100.0
+	check(Ecn.unlocked_for("alchemist_mirana", "sb_flame_shield") and Ecn.unlocked_for("alchemist_mirana", "sb_phoenix_breath"), "epic and legendary unlock with high trust")
+	Game.loyalty["alchemist_mirana"] = lo_bak
+
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")

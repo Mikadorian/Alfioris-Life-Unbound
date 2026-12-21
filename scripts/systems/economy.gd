@@ -39,7 +39,7 @@ func base_qty(item: String) -> int:
 	if it.has("tool") or it.has("weapon"):
 		return int(E.get("tool_stock", 2))
 	if it.has("spellbook"):
-		return 2
+		return 1 if it.has("min_tier") else 2
 	return int(E.get("base_stock", {}).get(str(it.get("rarity", "common")), 6))
 
 func _ensure(npc: String) -> void:
@@ -55,6 +55,11 @@ func _ensure(npc: String) -> void:
 	purse[npc] = int(E.get("purse", {}).get(npc, E.get("purse", {}).get("default", 180)))
 	saturation[npc] = {}
 	restocked[npc] = Game.day_index()
+
+# Рідкісні товари (епічні/легендарні книги) продаються лише тому, хто заслужив довіру продавця.
+func unlocked_for(npc: String, item: String) -> bool:
+	var need = int(Data.items.get(item, {}).get("min_tier", 0))
+	return need <= 0 or Society.tier_index(npc) >= need
 
 func qty(npc: String, item: String) -> int:
 	_ensure(npc)
@@ -115,6 +120,8 @@ func sell_price(npc: String, item: String) -> int:
 # Повертає "" при успіху або ключ причини відмови (для I18n).
 func buy(npc: String, item: String, n := 1) -> String:
 	_ensure(npc)
+	if not unlocked_for(npc, item):
+		return "out_of_stock"
 	for i in range(n):
 		if qty(npc, item) <= 0:
 			return "out_of_stock" if i == 0 else ""

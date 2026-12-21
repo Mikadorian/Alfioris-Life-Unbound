@@ -377,7 +377,19 @@
    "sb_life_blessing",
    "sb_shadow_bolt",
    "sb_shadow_step",
-   "affinity_crystal"
+   "affinity_crystal",
+   "sb_flame_shield",
+   "sb_phoenix_breath",
+   "sb_whirlpool",
+   "sb_cleansing_rain",
+   "sb_air_barrier",
+   "sb_sky_step",
+   "sb_root_trap",
+   "sb_crystal_refuge",
+   "sb_truth_flash",
+   "sb_heavenly_judgment",
+   "sb_essence_drain",
+   "sb_abyss_echo"
   ],
   "schedule": [
    {

@@ -1734,7 +1734,8 @@
   "weight": 0.5,
   "spellbook": "flame_shield",
   "uk": "Книга: Полум'яний щит",
-  "en": "Spell book: Flame Shield"
+  "en": "Spell book: Flame Shield",
+  "min_tier": 3
  },
  "sb_phoenix_breath": {
   "icon": "scroll",
@@ -1743,7 +1744,8 @@
   "weight": 0.5,
   "spellbook": "phoenix_breath",
   "uk": "Книга: Подих фенікса",
-  "en": "Spell book: Phoenix Breath"
+  "en": "Spell book: Phoenix Breath",
+  "min_tier": 4
  },
  "sb_water_spear": {
   "icon": "scroll",
@@ -1779,7 +1781,8 @@
   "weight": 0.5,
   "spellbook": "whirlpool",
   "uk": "Книга: Водяний вир",
-  "en": "Spell book: Whirlpool"
+  "en": "Spell book: Whirlpool",
+  "min_tier": 3
  },
  "sb_cleansing_rain": {
   "icon": "scroll",
@@ -1788,7 +1791,8 @@
   "weight": 0.5,
   "spellbook": "cleansing_rain",
   "uk": "Книга: Дощ очищення",
-  "en": "Spell book: Cleansing Rain"
+  "en": "Spell book: Cleansing Rain",
+  "min_tier": 4
  },
  "sb_air_blade": {
   "icon": "scroll",
@@ -1824,7 +1828,8 @@
   "weight": 0.5,
   "spellbook": "air_barrier",
   "uk": "Книга: Повітряний бар'єр",
-  "en": "Spell book: Air Barrier"
+  "en": "Spell book: Air Barrier",
+  "min_tier": 3
  },
  "sb_sky_step": {
   "icon": "scroll",
@@ -1833,7 +1838,8 @@
   "weight": 0.5,
   "spellbook": "sky_step",
   "uk": "Книга: Крок небес",
-  "en": "Spell book: Step of the Skies"
+  "en": "Spell book: Step of the Skies",
+  "min_tier": 4
  },
  "sb_stone_spikes": {
   "icon": "scroll",
@@ -1869,7 +1875,8 @@
   "weight": 0.5,
   "spellbook": "root_trap",
   "uk": "Книга: Коріння пастки",
-  "en": "Spell book: Root Snare"
+  "en": "Spell book: Root Snare",
+  "min_tier": 3
  },
  "sb_crystal_refuge": {
   "icon": "scroll",
@@ -1878,7 +1885,8 @@
   "weight": 0.5,
   "spellbook": "crystal_refuge",
   "uk": "Книга: Кристальний прихисток",
-  "en": "Spell book: Crystal Refuge"
+  "en": "Spell book: Crystal Refuge",
+  "min_tier": 4
  },
  "sb_dawn_ray": {
   "icon": "scroll",
@@ -1914,7 +1922,8 @@
   "weight": 0.5,
   "spellbook": "truth_flash",
   "uk": "Книга: Спалах істини",
-  "en": "Spell book: Flash of Truth"
+  "en": "Spell book: Flash of Truth",
+  "min_tier": 3
  },
  "sb_heavenly_judgment": {
   "icon": "scroll",
@@ -1923,7 +1932,8 @@
   "weight": 0.5,
   "spellbook": "heavenly_judgment",
   "uk": "Книга: Небесний суд",
-  "en": "Spell book: Heavenly Judgment"
+  "en": "Spell book: Heavenly Judgment",
+  "min_tier": 4
  },
  "sb_shadow_bolt": {
   "icon": "scroll",
@@ -1959,7 +1969,8 @@
   "weight": 0.5,
   "spellbook": "essence_drain",
   "uk": "Книга: Поглинання сутності",
-  "en": "Spell book: Essence Drain"
+  "en": "Spell book: Essence Drain",
+  "min_tier": 3
  },
  "sb_abyss_echo": {
   "icon": "scroll",
@@ -1968,7 +1979,8 @@
   "weight": 0.5,
   "spellbook": "abyss_echo",
   "uk": "Книга: Відлуння безодні",
-  "en": "Spell book: Echo of the Abyss"
+  "en": "Spell book: Echo of the Abyss",
+  "min_tier": 4
  },
  "affinity_crystal": {
   "icon": "crystal_blue",
