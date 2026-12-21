@@ -1319,6 +1319,68 @@ func _run() -> void:
 	Game.stats["health"] = 100.0
 	Sp.reset_state()
 
+	# 13f. Повітряні заклинання
+	var air_ids = ["air_blade", "swift_gust", "twister", "air_barrier", "sky_step"]
+	var aimpl = true
+	for aid in air_ids:
+		Sp.learn(aid)
+		if not Sp.defs[aid]["impl"] or load("res://assets/art2d/spells/%s.png" % aid) == null:
+			aimpl = false
+	check(aimpl, "five air spells implemented with textures")
+	if cf != null:
+		cf.apply_status("root", 60.0)
+		var adir = world.player.facing_dir().normalized()
+		for ac in [["air_blade", 60.0], ["twister", 70.0]]:
+			cf.hp = 999.0
+			cf.position = world.player.position + adir * float(ac[1])
+			Sp.cd.clear()
+			Game.stats["mana"] = 200.0
+			Game.skills["magic_air"] = 60.0
+			var ahp0 = cf.hp
+			check(Sp.try_cast(ac[0]) == "", ac[0] + " casts")
+			yield(frames(100), "completed")
+			check(cf.hp < ahp0, ac[0] + " damages a creature in front")
+			world.spell_fx.live.clear()
+			for ch5 in world.spell_fx.get_children():
+				ch5.queue_free()
+		cf.position = Vector2(100, 100)
+	Sp.cd.clear()
+	Game.stats["mana"] = 200.0
+	Sp.reduce_time = 0.0
+	Sp.shield_time = 0.0
+	check(Sp.try_cast("air_barrier") == "" and Sp.reduce_time > 0.0, "air barrier casts")
+	var hpb = Game.stats["health"]
+	Game.damage_player(10.0)
+	check(Game.stats["health"] > hpb - 10.0 and Game.stats["health"] < hpb, "air barrier reduces damage but not to zero")
+	Sp.reduce_time = 0.0
+	Game.stats["health"] = 100.0
+	# ривок не заходить у річку і не виходить за карту
+	var pl = world.player
+	pl.position = Vector2(850, 900)
+	pl.actor.face_vector(Vector2.RIGHT)
+	Game.skills["magic_air"] = 0.0
+	Sp.cd.clear()
+	Game.stats["mana"] = 200.0
+	pl.velocity = Vector2.ZERO
+	check(Sp.try_cast("swift_gust") == "", "swift gust casts")
+	var dash_dir = world.player.facing_dir()
+	yield(frames(60), "completed")
+	check(not world.is_water(pl.position) and pl.position.x > 852.0 and pl.position.x < 890.0, "dash moves toward the river but stops at the bank", str(pl.position))
+	check(pl.input_enabled, "controls come back after the dash")
+	# ширяння: у річці на посадці гравця повертає на берег
+	Sp.cd.clear()
+	Game.stats["mana"] = 200.0
+	pl.position = Vector2(700, 900)
+	check(Sp.try_cast("sky_step") == "" and pl.collision_mask == 0, "sky step lifts collisions")
+	pl.position = Vector2(930, 900)
+	yield(frames(260), "completed")
+	check(pl.collision_mask == 1 and not world.is_water(pl.position), "after hovering over the river the player lands on dry ground")
+	world.spell_fx.live.clear()
+	for ch6 in world.spell_fx.get_children():
+		ch6.queue_free()
+	Game.stats["health"] = 100.0
+	Sp.reset_state()
+
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")

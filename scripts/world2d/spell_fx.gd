@@ -143,6 +143,51 @@ func cast_cleansing_rain(spec: Dictionary, power: float) -> void:
 	var s = _sprite("cleansing_rain", world.player.position + Vector2(0, -34), 1.0, 0)
 	live.append({"k": "rain", "s": s, "p": world.player.position, "t": 0.0, "dur": float(spec.get("duration", 6)), "heal": power * 0.8})
 
+# ---------------------------------------------------------------- ПОВІТРЯ
+func cast_air_blade(spec: Dictionary, power: float) -> void:
+	var dir = _facing()
+	var s = _sprite("air_blade", _player_pos() + dir * 14.0, 0.5, 1)
+	s.rotation = dir.angle()
+	live.append({"k": "blade", "s": s, "dir": dir, "left": float(spec.get("range", 220)), "power": power})
+
+func cast_swift_gust(spec: Dictionary, power: float) -> void:
+	var p = world.player
+	var dir: Vector2 = p.velocity.normalized() if p.velocity.length() > 10.0 else _facing()
+	var s = _sprite("swift_gust", _player_pos(), 0.55, 1)
+	s.rotation = dir.angle()
+	p.input_enabled = false
+	live.append({"k": "dash", "s": s, "dir": dir, "left": float(spec.get("range", 80)), "power": power, "hit": {}, "t": 0.0})
+
+func cast_twister(spec: Dictionary, power: float) -> void:
+	var dir = _facing()
+	var origin: Vector2 = world.player.position
+	var rng_ = float(spec.get("range", 150))
+	var target = origin + dir * rng_ * 0.6
+	var best = rng_
+	for c in world.spell_targets(origin, rng_):
+		var dd = origin.distance_to(c.position)
+		if dd < best and (c.position - origin).normalized().dot(dir) > 0.2:
+			best = dd
+			target = c.position
+	var s = _sprite("twister", target + Vector2(0, -34), 0.7, 0)
+	live.append({"k": "twister", "s": s, "p": target, "t": 0.0, "dur": float(spec.get("duration", 4)), "tick": 0.0, "power": power})
+
+func cast_air_barrier(spec: Dictionary, power: float) -> void:
+	var secs = float(spec.get("duration", 10))
+	Spells.add_reduction(0.25 + power / 150.0, secs)
+	var s = _sprite("air_barrier", _player_pos(), 0.5, 0)
+	live.append({"k": "barrier", "s": s, "t": 0.0})
+
+func cast_sky_step(spec: Dictionary, power: float) -> void:
+	var p = world.player
+	if p.collision_mask == 0 and p.get_meta("hover", false):
+		return
+	var s = _sprite("sky_step", p.position + Vector2(0, 4), 0.45, 0)
+	p.set_meta("hover", true)
+	p.collision_mask = 0                    # на час ширяння перешкоди не заважають
+	p.actor.position = Vector2(0, -9)
+	live.append({"k": "hover", "s": s, "t": 0.0, "dur": float(spec.get("duration", 3)), "origin": p.position})
+
 # ---------------------------------------------------------------- оновлення
 func _process(delta: float) -> void:
 	for e in live.duplicate():
@@ -169,6 +214,16 @@ func _process(delta: float) -> void:
 				_upd_vortex(e, delta)
 			"rain":
 				_upd_rain(e, delta)
+			"blade":
+				_upd_blade(e, delta)
+			"dash":
+				_upd_dash(e, delta)
+			"twister":
+				_upd_twister(e, delta)
+			"barrier":
+				_upd_barrier(e, delta)
+			"hover":
+				_upd_hover(e, delta)
 	update()
 
 func _draw() -> void:
@@ -384,3 +439,107 @@ func _upd_rain(e: Dictionary, delta: float) -> void:
 	if left <= 0.0:
 		s.queue_free()
 		_end(e)
+
+# ---------------------------------------------------------------- повітря: оновлення
+func _upd_blade(e: Dictionary, delta: float) -> void:
+	var s: Sprite = e["s"]
+	var step = 380.0 * delta
+	s.position += e["dir"] * step
+	e["left"] -= step
+	s.scale = Vector2.ONE * 0.5 * (1.0 + 0.05 * sin(e["left"] * 0.3))
+	var hit = e["left"] <= 0.0 or _blocked(s.position)
+	for c in world.spell_targets(s.position + Vector2(0, 8), 16.0):
+		Quests.notify("hit", c.creature_id)
+		world.spell_hurt(c, e["power"], s.position - e["dir"] * 20.0, 12.0)
+		hit = true
+		break
+	if hit:
+		var fx = _sprite("air_blade", s.position, 0.5, 2)
+		live.append({"k": "fade", "s": fx, "t": 0.0, "dur": 0.3, "grow": 0.3})
+		s.queue_free()
+		_end(e)
+
+# Ривок: рухається кроками з перевіркою зіткнень, води й меж карти; шкодить тим, кого зачепив.
+func _upd_dash(e: Dictionary, delta: float) -> void:
+	var p = world.player
+	e["t"] += delta
+	var step = min(520.0 * delta, e["left"])
+	var move: Vector2 = e["dir"] * step
+	var stop = step <= 0.0
+	if not stop:
+		var nxt: Vector2 = p.position + e["dir"] * (step + 6.0)
+		var sz = world.map["size"]
+		if world.is_water(nxt) or nxt.x < 8.0 or nxt.y < 8.0 or nxt.x > float(sz[0]) - 8.0 or nxt.y > float(sz[1]) - 8.0:
+			stop = true
+		else:
+			var col = p.move_and_collide(move)
+			if col != null:
+				stop = true
+			e["left"] -= step
+	for c in world.spell_targets(p.position, 22.0):
+		if not e["hit"].has(c):
+			e["hit"][c] = true
+			Quests.notify("hit", c.creature_id)
+			world.spell_hurt(c, e["power"] * 0.4, p.position - e["dir"] * 10.0, 16.0)
+	var s: Sprite = e["s"]
+	s.position = _player_pos() - e["dir"] * 24.0
+	s.modulate.a = clamp(1.0 - e["t"] / 0.4, 0.0, 1.0)
+	if stop or e["left"] <= 0.0:
+		p.input_enabled = true
+		p.velocity = Vector2.ZERO
+		e["left"] = 0.0
+		if e["t"] > 0.4 or stop:
+			s.queue_free()
+			_end(e)
+
+func _upd_twister(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	e["tick"] += delta
+	var t: float = e["t"]
+	var s: Sprite = e["s"]
+	s.frame = 0 if t < 0.25 else (1 if t < 0.5 else 2 + (int(t * 7.0) % 2))
+	var left = e["dur"] - t
+	s.modulate.a = clamp(left / 0.5, 0.0, 1.0)
+	if e["tick"] >= 0.5 and t > 0.3:
+		e["tick"] = 0.0
+		for c in world.spell_targets(e["p"], 46.0):         # шкодить і відкидає від центру
+			Quests.notify("hit", c.creature_id)
+			world.spell_hurt(c, e["power"] * 0.15, e["p"], 20.0)
+	if left <= 0.0:
+		s.queue_free()
+		_end(e)
+
+func _upd_barrier(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var s: Sprite = e["s"]
+	s.position = _player_pos()
+	s.frame = int(e["t"] / 0.15) if e["t"] < 0.45 else (2 + int(e["t"] * 3.0) % 2)
+	var left = Spells.reduce_time
+	s.modulate.a = clamp(left / 0.8, 0.0, 1.0)
+	if left <= 0.0:
+		s.queue_free()
+		_end(e)
+
+# Ширяння: проходить крізь перешкоди; на посадці, якщо опинився в перешкоді чи воді, повертається в безпечне місце.
+func _upd_hover(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var p = world.player
+	var s: Sprite = e["s"]
+	s.position = p.position + Vector2(0, 4)
+	s.frame = int(e["t"] * 4.0) % 2
+	var left = e["dur"] - e["t"]
+	s.modulate.a = clamp(left / 0.5, 0.0, 1.0)
+	if left <= 0.0:
+		_land(p, e["origin"])
+		s.queue_free()
+		_end(e)
+
+func _land(p, origin: Vector2) -> void:
+	p.collision_mask = 1
+	p.actor.position = Vector2.ZERO
+	p.set_meta("hover", false)
+	var bad = world.is_water(p.position) or p.test_move(p.global_transform, Vector2(0.5, 0.0)) or p.test_move(p.global_transform, Vector2(-0.5, 0.0))
+	if bad:
+		p.unstick()
+		if world.is_water(p.position) or p.test_move(p.global_transform, Vector2(0.5, 0.0)):
+			p.position = origin

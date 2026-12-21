@@ -30,6 +30,12 @@ func _ready() -> void:
 # Вогняний щит тощо: пул поглинання шкоди з таймером. Game.damage_player віддає шкоду сюди.
 var shield_hp = 0.0
 var shield_time = 0.0
+var reduce_frac = 0.0        # повітряний бар'єр: частка шкоди, що гаситься
+var reduce_time = 0.0
+
+func add_reduction(frac: float, secs: float) -> void:
+	reduce_frac = clamp(frac, 0.0, 0.9)
+	reduce_time = secs
 
 func add_shield(hp: float, secs: float) -> void:
 	shield_hp = hp
@@ -37,6 +43,8 @@ func add_shield(hp: float, secs: float) -> void:
 
 # Повертає шкоду, що лишилась після поглинання.
 func absorb_damage(amount: float) -> float:
+	if reduce_time > 0.0:
+		amount *= (1.0 - reduce_frac)
 	if shield_time <= 0.0 or shield_hp <= 0.0:
 		return amount
 	var taken = min(shield_hp, amount)
@@ -48,6 +56,8 @@ func absorb_damage(amount: float) -> float:
 func _process(delta: float) -> void:
 	if shield_time > 0.0:
 		shield_time = max(0.0, shield_time - delta)
+	if reduce_time > 0.0:
+		reduce_time = max(0.0, reduce_time - delta)
 	var any = false
 	for k in cd.keys():
 		cd[k] = max(0.0, float(cd[k]) - delta)

@@ -251,7 +251,7 @@
    "skill": "magic_air",
    "skill_req": 0,
    "price": 60,
-   "impl": false
+   "impl": true
   },
   {
    "id": "swift_gust",
@@ -271,7 +271,7 @@
    "skill": "magic_air",
    "skill_req": 5,
    "price": 120,
-   "impl": false
+   "impl": true
   },
   {
    "id": "twister",
@@ -291,7 +291,7 @@
    "skill": "magic_air",
    "skill_req": 15,
    "price": 260,
-   "impl": false
+   "impl": true
   },
   {
    "id": "air_barrier",
@@ -311,7 +311,7 @@
    "skill": "magic_air",
    "skill_req": 30,
    "price": 520,
-   "impl": false
+   "impl": true
   },
   {
    "id": "sky_step",
@@ -331,7 +331,7 @@
    "skill": "magic_air",
    "skill_req": 50,
    "price": 1100,
-   "impl": false
+   "impl": true
   },
   {
    "id": "stone_spikes",
