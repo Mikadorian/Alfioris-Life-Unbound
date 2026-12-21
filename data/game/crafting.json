@@ -264,6 +264,159 @@
    "ings": {
     "wood": 4
    }
+  },
+  {
+   "id": "fn_trunk",
+   "station": "workbench",
+   "ings": {
+    "wood": 3,
+    "nails": 1
+   },
+   "lvl": 7
+  },
+  {
+   "id": "fn_desk",
+   "station": "workbench",
+   "ings": {
+    "wood": 5,
+    "nails": 2
+   },
+   "lvl": 9
+  },
+  {
+   "id": "fn_workbench",
+   "station": "workbench",
+   "ings": {
+    "wood": 6,
+    "nails": 3
+   },
+   "lvl": 10
+  },
+  {
+   "id": "fn_spinning_wheel",
+   "station": "workbench",
+   "ings": {
+    "wood": 4,
+    "nails": 2
+   },
+   "lvl": 8
+  },
+  {
+   "id": "fn_dresser",
+   "station": "workbench",
+   "ings": {
+    "wood": 5,
+    "nails": 3
+   },
+   "lvl": 12
+  },
+  {
+   "id": "fn_bed_quilt",
+   "station": "workbench",
+   "ings": {
+    "wood": 4,
+    "nails": 2,
+    "cloth": 4
+   },
+   "lvl": 12
+  },
+  {
+   "id": "fn_armchair",
+   "station": "workbench",
+   "ings": {
+    "wood": 4,
+    "nails": 2,
+    "cloth": 3
+   },
+   "lvl": 14
+  },
+  {
+   "id": "fn_bed_red",
+   "station": "workbench",
+   "ings": {
+    "wood": 4,
+    "nails": 2,
+    "cloth": 5
+   },
+   "lvl": 14
+  },
+  {
+   "id": "fn_rocking_chair",
+   "station": "workbench",
+   "ings": {
+    "wood": 5,
+    "nails": 2
+   },
+   "lvl": 15
+  },
+  {
+   "id": "fn_sofa",
+   "station": "workbench",
+   "ings": {
+    "wood": 5,
+    "nails": 3,
+    "cloth": 6
+   },
+   "lvl": 16
+  },
+  {
+   "id": "fn_hutch",
+   "station": "workbench",
+   "ings": {
+    "wood": 7,
+    "nails": 3
+   },
+   "lvl": 18
+  },
+  {
+   "id": "fn_rug_round",
+   "station": "spinning_wheel",
+   "ings": {
+    "cloth": 3
+   },
+   "lvl": 3
+  },
+  {
+   "id": "fn_curtains",
+   "station": "spinning_wheel",
+   "ings": {
+    "cloth": 3
+   },
+   "lvl": 5
+  },
+  {
+   "id": "fn_banner",
+   "station": "spinning_wheel",
+   "ings": {
+    "cloth": 2,
+    "wood": 1
+   },
+   "lvl": 4
+  },
+  {
+   "id": "fn_rug_persian",
+   "station": "spinning_wheel",
+   "ings": {
+    "cloth": 8
+   },
+   "lvl": 12
+  },
+  {
+   "id": "fn_candelabra",
+   "station": "anvil_stump",
+   "ings": {
+    "ingot_iron": 1
+   },
+   "lvl": 4
+  },
+  {
+   "id": "fn_wall_lantern",
+   "station": "anvil_stump",
+   "ings": {
+    "ingot_iron": 1,
+    "coal": 1
+   },
+   "lvl": 5
   }
  ]
 }

@@ -104,6 +104,8 @@ func setup(id: String, zone: Rect2, seed_v: int) -> void:
 	sh.texture = Art2D.sprite_tex("shadow_small")
 	sh.modulate = Color(1, 1, 1, 0.4)
 	sh.scale = Vector2(0.8, 0.8)
+	sh.set_meta("base_scale", Vector2(0.8, 0.8))
+	sh.add_to_group("blob_shadow")
 	add_child(sh)
 	sprite = Sprite.new()
 	sprite.texture = Art2D.sprite_tex("char_" + id)

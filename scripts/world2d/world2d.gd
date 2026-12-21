@@ -779,14 +779,26 @@ func _build_spots() -> void:
 	var f = map["forest"]
 	info["forest_edge"] = Rect2(f[0], f[1], f[2], f[3])
 
+const SITE_PARTS = {
+	"camp": [["f_log_pile", Vector2(-26, 8)], ["f_camp_pot", Vector2(0, 0)], ["f_crates_sacks", Vector2(30, 10)]],
+	"stash": [["f_barrel_lying", Vector2(-24, 6)], ["f_crates_sacks", Vector2(6, 0)], ["f_chest_side", Vector2(36, 10)]],
+}
+
 func _spawn_world_books() -> void:
-	# книги, що лежать не на полицях (where = "world"): знаходяться на мапі біля точки spot
+	# книги, що лежать не на полицях (where = "world"): покинута стоянка або схованка біля точки spot
 	for b in _books():
 		var sp = str(b.get("spot", ""))
 		if str(b.get("where", "shelf")) != "world" or not info["spots"].has(sp):
 			continue
 		var bid = str(b["id"])
-		_interactable("read", "book_find_" + bid, "f_book_find", info["spots"][sp] + Vector2(18, 10), {"book_id": bid}, null, 30.0)
+		var site = str(b.get("site", "camp"))
+		var o = info["spots"][sp]
+		var vis = null
+		for part in SITE_PARTS.get(site, SITE_PARTS["camp"]):
+			var spr = _add_sprite(part[0], o + part[1])
+			if vis == null:
+				vis = spr
+		_interactable("read", "book_find_" + bid, "f_site_" + site, o + Vector2(0, 14), {"book_id": bid}, null, 46.0)
 
 func _interactable(kind: String, id: String, label: String, pos: Vector2, params: Dictionary, visual, radius: float):
 	var n = Node2D.new()
@@ -1461,13 +1473,13 @@ func _update_sun() -> void:
 		if in_interior:
 			n.position = Vector2.ZERO
 			n.rotation = 0.0
-			n.scale = Vector2.ONE
+			n.scale = n.get_meta("base_scale", Vector2.ONE)
 			n.modulate.a = 0.5
 		else:
 			var v = Vector2(d.x, d.y * 0.5)
 			n.position = v * (3.0 + 9.0 * shear) * k
 			n.rotation = v.angle()
-			n.scale = Vector2(1.0 + shear * 0.9 * k, 1.0)
+			n.scale = n.get_meta("base_scale", Vector2.ONE) * Vector2(1.0 + shear * 0.9 * k, 1.0)
 			n.modulate.a = 0.22 + 0.3 * k
 
 # Ключові кадри доби: [година, колір множення (освітлення)]

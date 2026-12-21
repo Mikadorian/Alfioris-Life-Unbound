@@ -521,6 +521,24 @@ func _run() -> void:
 	world.interact(shelf)
 	yield(frames(2), "completed")
 	check(world.hud.book_panel != null and world.hud.book_panel.visible and world.reading.size() > 0, "bookshelf opens a book")
+	# сайти з книгами: усі частини й точки взаємодії поза річками
+	var bad_site = 0
+	for bk_s in world._books():
+		if str(bk_s.get("where", "")) != "world":
+			continue
+		var o_ = world.info["spots"][str(bk_s["spot"])]
+		var offs = world.SITE_PARTS[str(bk_s.get("site", "camp"))]
+		for part in offs:
+			var px = o_.x + part[1].x
+			for r_ in world.map["rivers"]:
+				if px > float(r_[0]) - 12.0 and px < float(r_[1]) + 12.0:
+					bad_site += 1
+	check(bad_site == 0, "book sites are not in or at the river")
+	var found = 0
+	for it_ in world.interactables:
+		if str(it_.node_id).begins_with("book_find_"):
+			found += 1
+	check(found == 3, "three hidden books on the map")
 	var br = world.hud.book_panel
 	var bk_sp = br.spread
 	br.turn(1)
