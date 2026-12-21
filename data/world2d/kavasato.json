@@ -1339,18 +1339,6 @@
   },
   {
    "kind": "tree",
-   "x": 1515,
-   "y": 1561,
-   "variant": "oak_a"
-  },
-  {
-   "kind": "tree",
-   "x": 1449,
-   "y": 1572,
-   "variant": "oak_a"
-  },
-  {
-   "kind": "tree",
    "x": 601,
    "y": 1575,
    "variant": "oak_a"
@@ -2572,8 +2560,8 @@
   },
   {
    "kind": "house",
-   "x": 1300,
-   "y": 1520,
+   "x": 1485,
+   "y": 1500,
    "variant": "church",
    "w": 210,
    "collide": [
@@ -2703,8 +2691,8 @@
    300
   ],
   "church_door": [
-   1296,
-   1548
+   1485,
+   1536
   ]
  },
  "meadow": [
