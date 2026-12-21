@@ -1481,6 +1481,82 @@ func _run() -> void:
 	Game.stats["health"] = 100.0
 	Sp.reset_state()
 
+	# 13i. Заклинання темряви
+	var dark_ids = ["shadow_bolt", "shadow_step", "dark_chains", "essence_drain", "abyss_echo"]
+	var dimpl = true
+	for dkid in dark_ids:
+		Sp.learn(dkid)
+		if not Sp.defs[dkid]["impl"] or load("res://assets/art2d/spells/%s.png" % dkid) == null:
+			dimpl = false
+	check(dimpl, "five darkness spells implemented with textures")
+	var all_impl = world.spell_fx != null
+	for aid2 in Sp.order:
+		if not Sp.defs[aid2]["impl"] or not world.spell_fx.has_cast(aid2):
+			all_impl = false
+	check(all_impl, "all 30 spells marked implemented and have an effect function")
+	if cf != null:
+		cf.apply_status("root", 60.0)
+		var ddir = world.player.facing_dir().normalized()
+		for dc in [["shadow_bolt", 60.0], ["abyss_echo", 50.0]]:
+			cf.hp = 999.0
+			cf.position = world.player.position + ddir * float(dc[1])
+			Sp.cd.clear()
+			Game.stats["mana"] = 200.0
+			Game.skills["magic_dark"] = 60.0
+			Game.stats["health"] = 50.0
+			var dhp0 = cf.hp
+			check(Sp.try_cast(dc[0]) == "", dc[0] + " casts")
+			yield(frames(200), "completed")
+			check(cf.hp < dhp0, dc[0] + " damages a creature")
+			if dc[0] == "shadow_bolt":
+				check(Game.stats["health"] > 50.0, "shadow bolt drains health to the caster")
+			world.spell_fx.live.clear()
+			for ch12 in world.spell_fx.get_children():
+				ch12.queue_free()
+		cf.hp = 999.0
+		cf.position = world.player.position + ddir * 80.0
+		Sp.cd.clear()
+		Game.stats["mana"] = 200.0
+		Game.stats["health"] = 50.0
+		check(Sp.try_cast("essence_drain") == "", "essence drain casts")
+		yield(frames(150), "completed")
+		check(cf.hp < 999.0 and Game.stats["health"] > 50.0, "essence drain hurts the target and heals the caster")
+		world.spell_fx.live.clear()
+		world.spell_fx.beams.clear()
+		for ch13 in world.spell_fx.get_children():
+			ch13.queue_free()
+		cf.hp = 999.0
+		cf.position = world.player.position + ddir * 60.0
+		Sp.cd.clear()
+		Game.stats["mana"] = 200.0
+		cf.status.clear()
+		check(Sp.try_cast("dark_chains") == "" and cf.has_status("root"), "dark chains root the target")
+		world.spell_fx.live.clear()
+		for ch14 in world.spell_fx.get_children():
+			ch14.queue_free()
+		cf.position = Vector2(100, 100)
+		# без цілі: мана повертається (усіх істот поблизу відсуваємо)
+		for cz in world.creatures:
+			if cz.position.distance_to(world.player.position) < 260.0:
+				cz.position = Vector2(5, 5)
+		Sp.cd.clear()
+		Game.stats["mana"] = 50.0
+		check(Sp.try_cast("dark_chains") == "" and Game.stats["mana"] >= 49.0 and not Sp.cd.has("dark_chains"), "no target: mana is refunded")
+	# крок тіні не закінчується у воді
+	var pl2 = world.player
+	pl2.position = Vector2(850, 900)
+	pl2.actor.face_vector(Vector2.RIGHT)
+	pl2.velocity = Vector2.ZERO
+	Sp.cd.clear()
+	Game.stats["mana"] = 200.0
+	check(Sp.try_cast("shadow_step") == "", "shadow step casts")
+	check(not world.is_water(pl2.position) and pl2.position.x > 850.0, "shadow step lands on dry ground ahead", str(pl2.position))
+	Game.stats["health"] = 100.0
+	world.spell_fx.live.clear()
+	for ch15 in world.spell_fx.get_children():
+		ch15.queue_free()
+	Sp.reset_state()
+
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")

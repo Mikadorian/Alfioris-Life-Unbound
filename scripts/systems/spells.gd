@@ -87,6 +87,15 @@ func _process(delta: float) -> void:
 	if any:
 		emit_signal("changed")
 
+# Повертає ману й скидає перезарядку, якщо заклинанню не знайшлося цілі.
+func refund(id: String) -> void:
+	var s: Dictionary = defs.get(id, {})
+	if s.empty():
+		return
+	Game.change_stat("mana", float(s.get("mana", 0)))
+	cd.erase(id)
+	emit_signal("changed")
+
 # Прочитати книгу заклинання з інвентаря: вимагає навичку, вивчає, книга зникає (одноразова).
 # Вже відоме заклинання — книгу не витрачаємо (її можна продати). Повертає true, якщо книгу прочитано.
 func read_book(item_id: String) -> bool:

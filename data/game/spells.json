@@ -551,7 +551,7 @@
    "skill": "magic_dark",
    "skill_req": 0,
    "price": 60,
-   "impl": false
+   "impl": true
   },
   {
    "id": "shadow_step",
@@ -571,7 +571,7 @@
    "skill": "magic_dark",
    "skill_req": 5,
    "price": 120,
-   "impl": false
+   "impl": true
   },
   {
    "id": "dark_chains",
@@ -591,7 +591,7 @@
    "skill": "magic_dark",
    "skill_req": 15,
    "price": 260,
-   "impl": false
+   "impl": true
   },
   {
    "id": "essence_drain",
@@ -611,7 +611,7 @@
    "skill": "magic_dark",
    "skill_req": 30,
    "price": 520,
-   "impl": false
+   "impl": true
   },
   {
    "id": "abyss_echo",
@@ -631,7 +631,7 @@
    "skill": "magic_dark",
    "skill_req": 50,
    "price": 1100,
-   "impl": false
+   "impl": true
   }
  ]
 }

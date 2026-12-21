@@ -302,6 +302,84 @@ func cast_heavenly_judgment(spec: Dictionary, power: float) -> void:
 		pillars.append({"s": sp, "p": p, "at": 0.3 * i, "done": false})
 	live.append({"k": "judgment", "pillars": pillars, "t": 0.0, "power": power})
 
+# ---------------------------------------------------------------- ТЕМРЯВА
+# Найближча жива істота в радіусі (спершу ті, що попереду). Повертає null, якщо нікого.
+func _nearest_target(rng_: float):
+	var origin: Vector2 = world.player.position
+	var dir = _facing()
+	var best = null
+	var best_score = 1e9
+	for c in world.spell_targets(origin, rng_):
+		var v: Vector2 = c.position - origin
+		var score = v.length() + (60.0 if v.normalized().dot(dir) < 0.0 else 0.0)
+		if score < best_score:
+			best_score = score
+			best = c
+	return best
+
+func _no_target(id: String) -> void:
+	Spells.refund(id)
+	if world.hud:
+		world.hud.show_toast(I18n.t("spell_no_target"), "")
+
+func cast_shadow_bolt(spec: Dictionary, power: float) -> void:
+	var dir = _facing()
+	var s = _sprite("shadow_bolt", _player_pos() + dir * 14.0, 0.42, 1)
+	s.rotation = dir.angle()
+	live.append({"k": "dbolt", "s": s, "dir": dir, "left": float(spec.get("range", 220)), "power": power})
+
+func cast_shadow_step(spec: Dictionary, power: float) -> void:
+	var p = world.player
+	var dir: Vector2 = p.velocity.normalized() if p.velocity.length() > 10.0 else _facing()
+	var rng_ = float(spec.get("range", 110))
+	var from: Vector2 = p.position
+	var dest = from
+	if world.in_interior:
+		p.move_and_collide(dir * rng_)                 # у будинку — лише до першої перешкоди
+		dest = p.position
+	else:
+		var sz = world.map["size"]
+		var d = rng_
+		while d >= 10.0:
+			var cand: Vector2 = from + dir * d
+			var ok = cand.x > 12.0 and cand.y > 12.0 and cand.x < float(sz[0]) - 12.0 and cand.y < float(sz[1]) - 12.0 and not world.is_water(cand)
+			if ok:
+				var tr = Transform2D(0.0, cand)
+				ok = not p.test_move(tr, Vector2(1.0, 0.0)) and not p.test_move(tr, Vector2(-1.0, 0.0)) and not p.test_move(tr, Vector2(0.0, 1.0)) and not p.test_move(tr, Vector2(0.0, -1.0))
+			if ok:
+				dest = cand
+				break
+			d -= 10.0
+		p.position = dest
+	var a = _sprite("shadow_step", from + Vector2(0, -18), 0.45, 0)
+	live.append({"k": "fade", "s": a, "t": 0.0, "dur": 0.45, "grow": 0.3})
+	var b = _sprite("shadow_step", dest + Vector2(0, -18), 0.45, 3)
+	live.append({"k": "fade", "s": b, "t": 0.0, "dur": 0.5, "grow": 0.2})
+
+func cast_dark_chains(spec: Dictionary, power: float) -> void:
+	var c = _nearest_target(float(spec.get("range", 170)))
+	if c == null:
+		_no_target("dark_chains")
+		return
+	var secs = float(spec.get("duration", 4))
+	c.apply_status("root", secs, 1.0)
+	var s = _sprite("dark_chains", c.position + Vector2(0, -12), 0.4, 0)
+	live.append({"k": "chains", "s": s, "c": c, "t": 0.0, "dur": secs, "tick": 0.0, "power": power})
+
+func cast_essence_drain(spec: Dictionary, power: float) -> void:
+	var rng_ = float(spec.get("range", 150))
+	var c = _nearest_target(rng_)
+	if c == null:
+		_no_target("essence_drain")
+		return
+	var s = _sprite("essence_drain", c.position + Vector2(0, -12), 0.4, 0)
+	live.append({"k": "drain", "s": s, "c": c, "t": 0.0, "dur": float(spec.get("duration", 5)), "tick": 0.0, "power": power, "rng": rng_ * 1.3})
+
+func cast_abyss_echo(spec: Dictionary, power: float) -> void:
+	var s = _sprite("abyss_echo", world.player.position + Vector2(24, -14), 0.24, 3)
+	s.modulate = Color(0.85, 0.6, 1.0, 0.9)
+	live.append({"k": "echo", "s": s, "t": 0.0, "dur": float(spec.get("duration", 8)), "cool": 0.0, "power": power})
+
 # ---------------------------------------------------------------- оновлення
 func _process(delta: float) -> void:
 	for e in live.duplicate():
@@ -358,9 +436,22 @@ func _process(delta: float) -> void:
 				_upd_sparks(e, delta)
 			"judgment":
 				_upd_judgment(e, delta)
+			"dbolt":
+				_upd_dbolt(e, delta)
+			"chains":
+				_upd_chains(e, delta)
+			"drain":
+				_upd_drain(e, delta)
+			"echo":
+				_upd_echo(e, delta)
 	update()
 
+var beams = []          # лінії витоку сутності {a, b}
+
 func _draw() -> void:
+	for bm in beams:
+		draw_line(bm["a"], bm["b"], Color(0.55, 0.2, 0.8, 0.8), 3.0)
+		draw_line(bm["a"], bm["b"], Color(0.9, 0.6, 1.0, 0.7), 1.0)
 	for m in marks:
 		draw_circle(m["p"], m["r"], Color(0.9, 0.25, 0.05, m["a"]))
 		draw_arc(m["p"], m["r"], 0.0, TAU, 28, Color(1.0, 0.6, 0.15, min(1.0, m["a"] * 2.5)), 2.0)
@@ -846,4 +937,106 @@ func _upd_judgment(e: Dictionary, delta: float) -> void:
 	if all_done:
 		for pl in e["pillars"]:
 			pl["s"].queue_free()
+		_end(e)
+
+# ---------------------------------------------------------------- темрява: оновлення
+func _upd_dbolt(e: Dictionary, delta: float) -> void:
+	var s: Sprite = e["s"]
+	var step = 300.0 * delta
+	s.position += e["dir"] * step
+	e["left"] -= step
+	var hit = e["left"] <= 0.0 or _blocked(s.position)
+	for c in world.spell_targets(s.position + Vector2(0, 8), 16.0):
+		var before = c.hp
+		Quests.notify("hit", c.creature_id)
+		world.spell_hurt(c, e["power"], s.position - e["dir"] * 20.0, 12.0)
+		var dealt = max(0.0, before - max(c.hp, 0.0))
+		Game.change_stat("health", dealt * 0.35)         # частково висмоктує здоров'я
+		hit = true
+		break
+	if hit:
+		var fx = _sprite("shadow_bolt", s.position, 0.45, 2)
+		live.append({"k": "fade", "s": fx, "t": 0.0, "dur": 0.35, "grow": 0.4})
+		s.queue_free()
+		_end(e)
+
+func _upd_chains(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	e["tick"] += delta
+	var s: Sprite = e["s"]
+	var c = e["c"]
+	var left = e["dur"] - e["t"]
+	if not is_instance_valid(c) or not c.alive:
+		left = 0.0
+	else:
+		s.position = c.position + Vector2(0, -12)
+		c.apply_status("root", 0.5, 1.0)
+		s.frame = min(3, 1 + int(e["t"] / 0.15)) if e["t"] < 0.45 else 3
+		if e["tick"] >= 1.0:
+			e["tick"] = 0.0
+			world.spell_hurt(c, e["power"] * 0.1, c.position, 0.0)
+	s.modulate.a = clamp(left / 0.5, 0.0, 1.0)
+	if left <= 0.0:
+		s.queue_free()
+		_end(e)
+
+func _upd_drain(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	e["tick"] += delta
+	var s: Sprite = e["s"]
+	var c = e["c"]
+	var left = e["dur"] - e["t"]
+	var ok = is_instance_valid(c) and c.alive and c.position.distance_to(world.player.position) <= e["rng"]
+	if not ok:
+		left = 0.0
+	else:
+		s.position = c.position + Vector2(0, -12)
+		s.frame = 1 + (int(e["t"] * 5.0) % 2)
+		s.rotation += delta * 1.2
+		e["beam"] = {"a": c.position + Vector2(0, -12), "b": _player_pos()}
+		if not beams.has(e["beam"]):
+			beams.append(e["beam"])
+		e["beam"]["a"] = c.position + Vector2(0, -12)
+		e["beam"]["b"] = _player_pos()
+		if e["tick"] >= 0.5:
+			e["tick"] = 0.0
+			var before = c.hp
+			world.spell_hurt(c, e["power"] * 0.1, c.position, 0.0)
+			Game.change_stat("health", max(0.0, before - max(c.hp, 0.0)) * 0.5)
+	s.modulate.a = clamp(left / 0.5, 0.0, 1.0)
+	if left <= 0.0:
+		if e.has("beam"):
+			beams.erase(e["beam"])
+		s.queue_free()
+		_end(e)
+
+# Тіньова сфера-двійник: слідує за героєм, кидається на найближчу істоту й б'є її кілька секунд.
+func _upd_echo(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	e["cool"] -= delta
+	var s: Sprite = e["s"]
+	var left = e["dur"] - e["t"]
+	var target = null
+	var best = 220.0
+	for c in world.spell_targets(world.player.position, 220.0):
+		var dd = c.position.distance_to(s.position)
+		if dd < best:
+			best = dd
+			target = c
+	var goal: Vector2 = world.player.position + Vector2(24, -14)
+	if target != null:
+		goal = target.position + Vector2(0, -12)
+	var v = goal - s.position
+	if v.length() > 4.0:
+		s.position += v.normalized() * min(v.length(), 130.0 * delta)
+	s.rotation += delta * 2.0
+	s.modulate.a = clamp(left / 0.6, 0.0, 0.9)
+	if target != null and e["cool"] <= 0.0 and s.position.distance_to(goal) < 26.0:
+		e["cool"] = 0.8
+		Quests.notify("hit", target.creature_id)
+		world.spell_hurt(target, e["power"] * 0.35, s.position, 14.0)
+		var fx = _sprite("shadow_bolt", target.position + Vector2(0, -12), 0.3, 2)
+		live.append({"k": "fade", "s": fx, "t": 0.0, "dur": 0.3, "grow": 0.3})
+	if left <= 0.0:
+		s.queue_free()
 		_end(e)

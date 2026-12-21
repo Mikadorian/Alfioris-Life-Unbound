@@ -244,6 +244,7 @@ const S = {
 	"rarity_rare": ["рідкісне", "rare"],
 	"rarity_epic": ["епічне", "epic"],
 	"rarity_legendary": ["легендарне", "legendary"],
+	"spell_no_target": ["Немає цілі поруч", "No target nearby"],
 	"spell_soon": ["скоро", "soon"],
 	"mana_short": ["мана", "mana"],
 	"sec_short": ["с", "s"],
