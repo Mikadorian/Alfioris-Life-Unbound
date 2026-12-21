@@ -1032,7 +1032,7 @@ func refresh_all() -> void:
 	var p = Game.profile
 	var race = I18n.t("race_" + str(p.get("race", "human")))
 	name_label.text = str(p.get("name", ""))
-	sub_label.text = "%s, %d %s" % [race, int(p.get("age", 16)), I18n.t("years")]
+	sub_label.text = "%s, %d %s · %s" % [race, Game.age_years(), I18n.t("years"), I18n.t("age_stage_" + Game.age_stage())]
 	var port = "portrait_f" if p.get("gender", "f") == "f" else "portrait_m"
 	if p.get("race", "") == "dwarf":
 		port = "portrait_dwarf"

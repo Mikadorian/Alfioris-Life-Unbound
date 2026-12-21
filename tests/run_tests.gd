@@ -1568,6 +1568,40 @@ func _run() -> void:
 	check(mana1 > mana0 and abs((mana1 - mana0) - 300.0 * Game.MANA_PER_MAGIC) < 0.01, "max mana grows with magic skills", "%s -> %s" % [mana0, mana1])
 	Game.skills = sk_bak
 
+	# 13k. Вік і життєві етапи
+	var prof_bak = Game.profile.duplicate()
+	var day_bak = Game.day_of_year
+	var year_bak = Game.year
+	Game.profile = {"name": "Тест", "race": "human", "age": 16}
+	Game.day_of_year = 100
+	Game.year = 412
+	Game._init_birth()
+	check(Game.age_years() == 16 and Game.age_stage() == "teen", "new character is 16 and a teen")
+	Game.profile["birth_day"] = 150
+	Game.profile["birth_year"] = 396
+	Game.day_of_year = 149
+	check(Game.age_years() == 15, "age counts down to the birthday")
+	Game.day_of_year = 150
+	check(Game.age_years() == 16, "age increases on the birthday")
+	Game.year = 414
+	check(Game.age_years() == 18 and Game.age_stage() == "adult", "turns adult at 18")
+	Game.year = 460
+	check(Game.age_stage() == "elder", "human becomes elder at 60")
+	Game.profile["race"] = "elf"
+	check(Game.age_stage() == "adult", "elves age slower: same age is still adult")
+	Game.profile["race"] = "human"
+	var gain_elder = Game.skill_gain_amount("cooking")
+	Game.year = 414
+	var gain_adult = Game.skill_gain_amount("cooking")
+	Game.year = 412
+	Game.profile["birth_year"] = 396
+	Game.day_of_year = 150
+	var gain_teen = Game.skill_gain_amount("cooking")
+	check(gain_teen > gain_adult and gain_adult > gain_elder, "teens learn faster, elders slower")
+	Game.profile = prof_bak
+	Game.day_of_year = day_bak
+	Game.year = year_bak
+
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")

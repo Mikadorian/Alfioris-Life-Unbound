@@ -70,7 +70,7 @@ func warm_up(hours := 3.0) -> void:
 
 # множник відновлення витривалості та втрата за хвилину
 func stamina_regen_mult() -> float:
-	return 0.5 if is_cold() else 1.0
+	return (0.5 if is_cold() else 1.0) * Game.age_body_mult()
 
 func cold_drain_per_minute() -> float:
 	if not is_cold():

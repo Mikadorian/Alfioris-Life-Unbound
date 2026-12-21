@@ -97,6 +97,7 @@ func reset_new_game(p: Dictionary) -> void:
 		loyalty[nid] = 0.0
 	day_of_year = 184
 	year = 412
+	_init_birth()
 	minutes = 9 * 60.0
 	weather = "clear"
 	world_flags = {}
@@ -150,6 +151,61 @@ func _tick_minute() -> void:
 		emit_signal("hour_changed", h)
 		emit_signal("stats_changed")
 
+# ---------------- Вік і життєві етапи ----------------
+# День народження — випадковий, але стабільний для імені (зберігається в profile). Рік має 360 днів.
+const AGING = {"human": 1.0, "elf": 3.0, "dwarf": 2.0, "beastfolk": 0.9}      # раси старіють по-різному
+const ADULT_AGE = 18
+const ELDER_AGE = 60.0                                                         # × множник раси
+
+func _init_birth() -> void:
+	var age0 = int(profile.get("age", 16))
+	var bd = (int(abs(str(profile.get("name", "")).hash())) % 360) + 1
+	profile["birth_day"] = bd
+	profile["birth_year"] = year - age0 - (1 if bd > day_of_year else 0)
+
+func age_years() -> int:
+	if not profile.has("birth_year"):
+		_init_birth()
+	var a = year - int(profile["birth_year"]) - (1 if day_of_year < int(profile["birth_day"]) else 0)
+	return int(max(0, a))
+
+# "child" (до 13) | "teen" (13-17) | "adult" | "elder"
+func age_stage() -> String:
+	var a = age_years()
+	var f = float(AGING.get(str(profile.get("race", "human")), 1.0))
+	if a >= ELDER_AGE * f:
+		return "elder"
+	if a >= ADULT_AGE:
+		return "adult"
+	if a >= 13:
+		return "teen"
+	return "child"
+
+# Вплив віку: підлітки вчаться швидше, старші — повільніше й слабші.
+func age_learn_mult() -> float:
+	match age_stage():
+		"teen", "child":
+			return 1.15
+		"elder":
+			return 0.9
+	return 1.0
+
+func age_body_mult() -> float:
+	return 0.85 if age_stage() == "elder" else 1.0
+
+func _check_birthday() -> void:
+	if int(profile.get("birth_day", 0)) != day_of_year:
+		return
+	var a = age_years()
+	emit_signal("toast", I18n.t("age_birthday") % a, "q_star")
+	var st = age_stage()
+	if st != str(profile.get("stage_seen", "")):
+		if profile.has("stage_seen"):
+			emit_signal("toast", I18n.t("age_stage_" + st), "")
+		profile["stage_seen"] = st
+	profile["age"] = a
+	emit_signal("stats_changed")
+
 func _next_day() -> void:
 	var old_season = season()
 	day_of_year += 1
@@ -161,6 +217,7 @@ func _next_day() -> void:
 		for nid in loyalty.keys():
 			change_loyalty(nid, -float(Data.constant("hygiene_loyalty_penalty", 0.5)), false)
 	emit_signal("day_changed", day_of_year)
+	_check_birthday()
 	if season() != old_season:
 		if season() != 3 and weather == "snow":
 			set_weather("clear")
@@ -337,7 +394,7 @@ func carried_weight() -> float:
 	return w
 
 func carry_capacity() -> float:
-	return float(Data.constant("carry_base", 20)) + attributes.get("strength", 5) * float(Data.constant("carry_strength", 0.5)) + attributes.get("endurance", 5) * float(Data.constant("carry_endurance", 0.3))
+	return (float(Data.constant("carry_base", 20)) + attributes.get("strength", 5) * float(Data.constant("carry_strength", 0.5)) + attributes.get("endurance", 5) * float(Data.constant("carry_endurance", 0.3))) * age_body_mult()
 
 func use_item(id: String) -> bool:
 	var it: Dictionary = Data.items.get(id, {})
@@ -392,7 +449,7 @@ func skill_gain_amount(skill_id: String, difficulty := 1.0) -> float:
 	var stat = float(attributes.get(SKILL_STAT.get(skill_id, "mind"), 5))
 	var stat_bonus = stat / 25.0      # 5 → 0.2 (припущення з Баланс_навичок)
 	var base = 0.02                   # «База приросту за дію»
-	return base * (1.0 + stat_bonus) * difficulty / (1.0 + level / 50.0)
+	return base * (1.0 + stat_bonus) * difficulty * age_learn_mult() / (1.0 + level / 50.0)
 
 func practice(skill_id: String, difficulty := 1.0) -> float:
 	if not skills.has(skill_id):
