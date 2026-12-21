@@ -113,6 +113,8 @@ func _ready() -> void:
 	add_child(camera)
 	_spawn_npcs()
 	_spawn_kids()
+	if not Spells.is_connected("cast", self, "_on_spell_cast"):
+		Spells.connect("cast", self, "_on_spell_cast")
 	build = Node2D.new()
 	build.set_script(BuildMode)
 	add_child(build)
@@ -169,6 +171,8 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	Game.time_running = false
+	if Spells.is_connected("cast", self, "_on_spell_cast"):
+		Spells.disconnect("cast", self, "_on_spell_cast")
 
 # ================================================================ ПОБУДОВА
 func _build_ground() -> void:
@@ -1913,6 +1917,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		Game.cycle_weather_debug()
 	elif event.is_action_pressed("debug_time"):
 		Game.set_time(fmod(Game.hour() + 3, 24))
+	elif event.is_action_pressed("cast") and not hud.dialogue_panel.visible and not hud.any_panel_open():
+		_cast_selected()
+	elif event.is_action_pressed("spell_next") and not hud.any_panel_open():
+		Spells.cycle(1)
+	elif event.is_action_pressed("spell_prev") and not hud.any_panel_open():
+		Spells.cycle(-1)
 	elif event.is_action_pressed("use_held") and not hud.dialogue_panel.visible and not hud.any_panel_open():
 		var held = Game.held_item()
 		if str(Data.items.get(held, {}).get("tool", "")) == "rod":
@@ -1926,6 +1936,32 @@ func _unhandled_input(event: InputEvent) -> void:
 				var held2 = Game.held_item()
 				if held2 != "":
 					hud.show_toast(Data.item_name(held2), str(Data.items.get(held2, {}).get("icon", "")))
+
+# ================================================================ МАГІЯ
+func _cast_selected() -> void:
+	var id = Spells.selected_id()
+	if id == "":
+		hud.show_toast(I18n.t("spell_none"), "")
+		return
+	var why = Spells.try_cast(id)
+	if why != "":
+		hud.show_toast(I18n.t("spell_" + why) % Spells.name_of(id) if why == "not_impl" else I18n.t("spell_" + why), "")
+
+# Ефект заклинання: кожне робиться окремою функцією _spell_<id>(spec, power), коли воно готове.
+func _on_spell_cast(id: String, spec: Dictionary, power: float) -> void:
+	if has_method("_spell_" + id):
+		call("_spell_" + id, spec, power)
+
+# Спільні помічники для ефектів: найближчі істоти в радіусі та шкода з відкидом.
+func spell_targets(center: Vector2, radius: float) -> Array:
+	var out = []
+	for c in creatures:
+		if c.alive and not c.hidden and c.position.distance_to(center) <= radius:
+			out.append(c)
+	return out
+
+func spell_hurt(c, amount: float, from: Vector2, knock := 12.0) -> bool:
+	return c.take_damage(amount, from, knock)
 
 # ================================================================ ВЗАЄМОДІЯ
 func interact(it) -> void:

@@ -9,6 +9,8 @@ var area = Rect2()
 var sprite: Sprite
 var target = Vector2.ZERO
 var speed = 40.0
+var status = {}          # slow / root / blind / drain: секунд, що лишилось (від заклинань)
+var status_power = {}    # slow: частка зниження швидкості
 var flee_speed = 170.0
 var wait = 0.0
 var hop = 0.0
@@ -82,6 +84,32 @@ func set_hidden(h: bool) -> void:
 		if not h:
 			position = _random_point()
 			settle()
+
+# Статуси від заклинань: slow (повільніше), root (стоїть), blind (не помічає гравця).
+func apply_status(kind: String, secs: float, power := 0.5) -> void:
+	if not alive or hidden:
+		return
+	status[kind] = max(float(status.get(kind, 0.0)), secs)
+	status_power[kind] = power
+
+func has_status(kind: String) -> bool:
+	return float(status.get(kind, 0.0)) > 0.0
+
+func _tick_status(delta: float) -> void:
+	for k in status.keys():
+		status[k] = float(status[k]) - delta
+		if status[k] <= 0.0:
+			status.erase(k)
+			status_power.erase(k)
+	if flash <= 0.0 and sprite:
+		var col = Color(1, 1, 1)
+		if has_status("root"):
+			col = Color(0.65, 1.0, 0.65)
+		elif has_status("slow"):
+			col = Color(0.7, 0.85, 1.0)
+		elif has_status("blind"):
+			col = Color(1.0, 1.0, 0.7)
+		sprite.modulate = col
 
 # Влучання: тварина відскакує й довго тікає.
 func hit(from: Vector2, knock := 10.0) -> void:
@@ -182,6 +210,7 @@ func _physics_process(delta: float) -> void:
 			return
 		delta = _acc
 	_acc = 0.0
+	_tick_status(delta)
 	var sp = speed
 	if flash > 0.0:
 		flash -= delta
@@ -193,7 +222,7 @@ func _physics_process(delta: float) -> void:
 		sp = flee_speed
 	elif _hunt():
 		sp = flee_speed * 0.75
-	elif player and player.is_inside_tree():
+	elif player and player.is_inside_tree() and not has_status("blind"):
 		var to_p: Vector2 = player.global_position - global_position
 		var rad = (player.noise_radius() if player.has_method("noise_radius") else 130.0) * Climate.animal_alert_mult()
 		if to_p.length() < rad:
@@ -222,6 +251,10 @@ func _physics_process(delta: float) -> void:
 			eating = wait
 		target = _random_point()
 		return
+	if has_status("root"):
+		return
+	if has_status("slow"):
+		sp *= 1.0 - float(status_power.get("slow", 0.5))
 	var vel = d.normalized() * sp
 	var before = position
 	move_and_slide(vel)

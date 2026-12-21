@@ -1132,6 +1132,65 @@ func _run() -> void:
 	check(intro2.finished, "any key skips the intro")
 	intro2.queue_free()
 	yield(frames(2), "completed")
+	# 13b. Магія: каркас (дані, вивчення, каст, статуси, збереження)
+	var Sp = root.get_node("/root/Spells")
+	var sp_all = Sp.defs
+	check(sp_all.size() == 30 and Sp.order.size() == 30, "30 spells in data")
+	var by_el = {}
+	var tiers_ok = true
+	for sid in Sp.order:
+		var sd = Sp.defs[sid]
+		by_el[sd["element"]] = int(by_el.get(sd["element"], 0)) + 1
+		if float(sd["mana"]) <= 0.0 or float(sd["cooldown"]) <= 0.0 or float(sd["power"]) <= 0.0 or str(sd["book_text"]) == "":
+			tiers_ok = false
+	check(by_el.size() == 6 and by_el.values().min() == 5 and by_el.values().max() == 5, "6 elements x 5 spells")
+	check(tiers_ok, "every spell has mana, cooldown, power and book text")
+	check(Sp.defs["fireball"]["mana"] < Sp.defs["heavenly_judgment"]["mana"] and Sp.defs["fireball"]["rarity"] == "common" and Sp.defs["phoenix_breath"]["rarity"] == "legendary", "mana and rarity grow with the spell number")
+	Sp.reset_state()
+	check(not Sp.learn("nonexistent") and Sp.learn("fireball") and not Sp.learn("fireball"), "learn: once, unknown ignored")
+	check(Sp.selected_id() == "fireball" and Sp.known_list() == ["fireball"], "first learned spell gets selected")
+	Game.stats["mana"] = 50.0
+	check(Sp.try_cast("fireball") == "not_impl" and Game.stats["mana"] == 50.0, "unfinished spell refuses and keeps mana")
+	check(Sp.try_cast("water_spear") == "unknown", "unknown spell cannot be cast")
+	Sp.defs["fireball"]["impl"] = true
+	check(Sp.try_cast("fireball") == "" and Game.stats["mana"] < 50.0, "cast spends mana")
+	check(Sp.try_cast("fireball") == "cooldown", "cooldown blocks a second cast")
+	Sp.cd.erase("fireball")
+	Game.stats["mana"] = 1.0
+	check(Sp.try_cast("fireball") == "mana", "not enough mana blocks the cast")
+	Sp.defs["fireball"]["impl"] = false
+	Game.skills["magic_fire"] = 0.0
+	var pw0 = Sp.power_of("fireball")
+	Game.skills["magic_fire"] = 50.0
+	check(Sp.power_of("fireball") > pw0 and Sp.power_of("phoenix_breath") > Sp.power_of("fireball"), "power grows with skill and rarity")
+	Sp.learn("water_spear")
+	Sp.selected = "fireball"
+	Sp.cycle(1)
+	check(Sp.selected_id() == "water_spear", "cycle moves to the next known spell")
+	var sv_sp = Game.to_dict()
+	Sp.reset_state()
+	check(Sp.known_list().empty(), "reset clears known spells")
+	Game.from_dict(sv_sp)
+	check(Sp.has("fireball") and Sp.has("water_spear") and Sp.selected_id() == "water_spear", "known spells survive save and load")
+	check(InputMap.has_action("cast") and InputMap.has_action("spell_next") and InputMap.has_action("spell_prev"), "spell input actions exist")
+	yield(frames(2), "completed")
+	check(world.hud.spell_label != null and world.hud.spell_label.visible and world.hud.spell_label.text.find("[F]") >= 0, "HUD shows the selected spell")
+	var cr_sp = null
+	for c_sp in world.creatures:
+		if c_sp.alive:
+			cr_sp = c_sp
+			break
+	if cr_sp != null:
+		cr_sp.apply_status("root", 1.0)
+		cr_sp.apply_status("slow", 2.0, 0.5)
+		check(cr_sp.has_status("root") and cr_sp.has_status("slow"), "creature takes statuses")
+		cr_sp._tick_status(1.5)
+		check(not cr_sp.has_status("root") and cr_sp.has_status("slow"), "statuses expire on their own timers")
+		cr_sp._tick_status(1.5)
+		check(not cr_sp.has_status("slow"), "slow expires")
+	else:
+		check(false, "a living creature exists for the status test")
+	Sp.reset_state()
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")

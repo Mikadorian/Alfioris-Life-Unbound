@@ -1,0 +1,140 @@
+extends Node
+# Spells — магічні заклинання: вивчені (зберігаються), вибір, мана, перезарядка, вимоги до навички.
+# Дані: data/game/spells.json (30 заклинань, 6 стихій × 5). Ефекти кожного заклинання роблять
+# поетапно: spec["impl"] = true лише там, де ефект готовий і перевірений (інакше каст відмовляє,
+# мана не витрачається). Сам ефект виконує світ (world2d.spell_effect) за сигналом "cast".
+
+signal changed
+signal cast(id, spec, power)
+signal learned(id)
+
+var data = {}
+var defs = {}                 # id -> spec
+var order = []                # id у порядку файлу (стихія, потім номер)
+var known = {}                # id -> true (зберігається)
+var selected = ""             # id вибраного заклинання (зберігається)
+var cd = {}                   # id -> секунд до готовності (не зберігається)
+
+func _ready() -> void:
+	var f = File.new()
+	if f.open("res://data/game/spells.json", File.READ) == OK:
+		var r = JSON.parse(f.get_as_text())
+		f.close()
+		if r.error == OK:
+			data = r.result
+	for s in data.get("spells", []):
+		defs[str(s["id"])] = s
+		order.append(str(s["id"]))
+	Game.register_saver("spells", self)
+
+func _process(delta: float) -> void:
+	var any = false
+	for k in cd.keys():
+		cd[k] = max(0.0, float(cd[k]) - delta)
+		if cd[k] <= 0.0:
+			cd.erase(k)
+		any = true
+	if any:
+		emit_signal("changed")
+
+# ---------------- Вивчені ----------------
+func has(id: String) -> bool:
+	return known.has(id)
+
+func known_list() -> Array:
+	var out = []
+	for id in order:
+		if known.has(id):
+			out.append(id)
+	return out
+
+# Вивчити заклинання. Повертає false, якщо воно невідоме грі або вже вивчене.
+func learn(id: String) -> bool:
+	if not defs.has(id) or known.has(id):
+		return false
+	known[id] = true
+	if selected == "":
+		selected = id
+	emit_signal("learned", id)
+	emit_signal("changed")
+	return true
+
+func spec(id: String) -> Dictionary:
+	return defs.get(id, {})
+
+func name_of(id: String) -> String:
+	var s = defs.get(id, {})
+	return str(s.get("en" if I18n.lang == "en" else "uk", id))
+
+# ---------------- Вибір ----------------
+func selected_id() -> String:
+	if selected != "" and known.has(selected):
+		return selected
+	var l = known_list()
+	return str(l[0]) if l.size() > 0 else ""
+
+func cycle(dir: int) -> void:
+	var l = known_list()
+	if l.size() < 2:
+		return
+	var i = l.find(selected_id())
+	selected = str(l[(i + dir + l.size()) % l.size()])
+	emit_signal("changed")
+
+# ---------------- Каст ----------------
+# Повертає "" якщо можна, або ключ причини: unknown, not_impl, cooldown, mana, skill.
+func check(id: String) -> String:
+	if not known.has(id) or not defs.has(id):
+		return "unknown"
+	var s = defs[id]
+	if not bool(s.get("impl", false)):
+		return "not_impl"
+	if cd.has(id) and float(cd[id]) > 0.0:
+		return "cooldown"
+	if float(Game.stats.get("mana", 0.0)) < float(s["mana"]):
+		return "mana"
+	return ""
+
+func skill_level(id: String) -> float:
+	return float(Game.skills.get(str(defs.get(id, {}).get("skill", "")), 0.0))
+
+# Сила: база × множник рідкості × (1 + навичка/100) — та сама логіка, що й у бою (combat.json).
+func power_of(id: String) -> float:
+	var s = defs.get(id, {})
+	var combat_cls = load("res://scripts/systems/combat.gd")      # не preload: автозавантаження ще збирається
+	var rm = float(combat_cls.data().get("rarity_mult", {}).get(str(s.get("rarity", "common")), 1.0))
+	return float(s.get("power", 0)) * rm * (1.0 + skill_level(id) / 100.0)
+
+func cooldown_left(id: String) -> float:
+	return float(cd.get(id, 0.0))
+
+func try_cast(id: String) -> String:
+	var why = check(id)
+	if why != "":
+		return why
+	var s = defs[id]
+	Game.change_stat("mana", -float(s["mana"]))
+	cd[id] = float(s["cooldown"])
+	Game.practice(str(s["skill"]), 0.6 + 0.3 * float(s["tier"]))
+	emit_signal("cast", id, s, power_of(id))
+	emit_signal("changed")
+	return ""
+
+# ---------------- Збереження ----------------
+func save_state() -> Dictionary:
+	return {"known": known.keys(), "selected": selected}
+
+func load_state(d: Dictionary) -> void:
+	known = {}
+	for id in d.get("known", []):
+		if defs.has(str(id)):
+			known[str(id)] = true
+	selected = str(d.get("selected", ""))
+	cd = {}
+	emit_signal("changed")
+
+func reset_state() -> void:
+	known = {}
+	selected = ""
+	cd = {}
+	emit_signal("changed")

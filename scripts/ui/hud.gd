@@ -64,6 +64,7 @@ func _ready() -> void:
 	_build_toasts()
 	_build_relations()
 	_build_hotbar()
+	_build_spell_label()
 	_build_prompt()
 	_build_dialogue()
 	_build_inventory()
@@ -228,6 +229,38 @@ func _build_toasts() -> void:
 	toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toasts.add_constant_override("separation", 6)
 	root.add_child(toasts)
+
+var spell_label: Label
+
+func _build_spell_label() -> void:
+	spell_label = UITheme.label("", 16, "body", UITheme.GOLD)
+	_anchor(spell_label, 0, 1, 0, 1)
+	spell_label.rect_position = Vector2(14, -118)
+	spell_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	spell_label.visible = false
+	root.add_child(spell_label)
+	Spells.connect("changed", self, "_refresh_spell")
+	_refresh_spell()
+
+func _exit_tree() -> void:
+	if Spells.is_connected("changed", self, "_refresh_spell"):
+		Spells.disconnect("changed", self, "_refresh_spell")
+
+func _refresh_spell() -> void:
+	if spell_label == null:
+		return
+	var id = Spells.selected_id()
+	spell_label.visible = id != ""
+	if id == "":
+		return
+	var sp = Spells.spec(id)
+	var cdl = Spells.cooldown_left(id)
+	var line = "%s  ·  %s %d" % [Spells.name_of(id), I18n.t("mana_short"), int(sp.get("mana", 0))]
+	if cdl > 0.0:
+		line += "  ·  %.1f %s" % [cdl, I18n.t("sec_short")]
+	elif not bool(sp.get("impl", false)):
+		line += "  ·  " + I18n.t("spell_soon")
+	spell_label.text = "[F] " + line
 
 func _build_hotbar() -> void:
 	var panel = PanelContainer.new()
