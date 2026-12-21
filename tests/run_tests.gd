@@ -1602,6 +1602,42 @@ func _run() -> void:
 	Game.day_of_year = day_bak
 	Game.year = year_bak
 
+	# 13l. Прихований магічний дар
+	var rng_g = RandomNumberGenerator.new()
+	rng_g.seed = 12345
+	var cnt = [0, 0, 0, 0]
+	var gift_ok = true
+	for i_g in range(4000):
+		var gf = Game.roll_gift(rng_g)
+		cnt[int(gf["tier"])] += 1
+		var ne = gf["elements"].size()
+		if (gf["tier"] == 0 and ne != 0) or (gf["tier"] > 0 and (ne < 1 or ne > 3)):
+			gift_ok = false
+		for e_g in gf["elements"]:
+			if not (e_g in Game.GIFT_ELEMENTS):
+				gift_ok = false
+		var uniq = {}
+		for e_g in gf["elements"]:
+			uniq[e_g] = true
+		if uniq.size() != ne:
+			gift_ok = false
+	check(gift_ok, "gift: element counts valid, unique, known")
+	check(cnt[0] > 2640 and cnt[0] < 2960, "gift: ~70% have none")
+	check(cnt[1] > 640 and cnt[1] < 960, "gift: ~20% weak")
+	check(cnt[2] > 220 and cnt[2] < 420, "gift: ~8% medium")
+	check(cnt[3] > 30 and cnt[3] < 140, "gift: ~2% strong")
+	var gift_bak = Game.profile.get("gift", {})
+	Game.profile["gift"] = {"tier": 2, "elements": ["fire"], "revealed": false}
+	check(Game.gift_power_mult("fire") > 1.0 and Game.gift_power_mult("water") < 1.0, "gift: affinity strengthens, other elements weaker")
+	check(Game.gift_cost_mult("fire") < 1.0 and Game.gift_cost_mult("water") > 1.0, "gift: affinity cheaper mana, other costlier")
+	var Spg = root.get_node("/root/Spells")
+	check(Spg.cost_of("fireball") < float(Spg.defs["fireball"]["mana"]), "gift: fireball cost reduced for fire affinity")
+	Game.profile["gift"] = {"tier": 0, "elements": [], "revealed": false}
+	var m0_gift = Game.max_stat("mana")
+	Game.profile["gift"] = {"tier": 3, "elements": ["fire", "air"], "revealed": false}
+	check(Game.max_stat("mana") > m0_gift, "gift: strong gift raises max mana")
+	Game.profile["gift"] = gift_bak
+
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")

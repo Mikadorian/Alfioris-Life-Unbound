@@ -92,7 +92,7 @@ func refund(id: String) -> void:
 	var s: Dictionary = defs.get(id, {})
 	if s.empty():
 		return
-	Game.change_stat("mana", float(s.get("mana", 0)))
+	Game.change_stat("mana", cost_of(id))
 	cd.erase(id)
 	emit_signal("changed")
 
@@ -168,9 +168,13 @@ func check(id: String) -> String:
 		return "not_impl"
 	if cd.has(id) and float(cd[id]) > 0.0:
 		return "cooldown"
-	if float(Game.stats.get("mana", 0.0)) < float(s["mana"]):
+	if float(Game.stats.get("mana", 0.0)) < cost_of(id):
 		return "mana"
 	return ""
+
+func cost_of(id: String) -> float:
+	var s = defs.get(id, {})
+	return float(s.get("mana", 0)) * Game.gift_cost_mult(str(s.get("element", "")))
 
 func skill_level(id: String) -> float:
 	return float(Game.skills.get(str(defs.get(id, {}).get("skill", "")), 0.0))
@@ -180,7 +184,7 @@ func power_of(id: String) -> float:
 	var s = defs.get(id, {})
 	var combat_cls = load("res://scripts/systems/combat.gd")      # не preload: автозавантаження ще збирається
 	var rm = float(combat_cls.data().get("rarity_mult", {}).get(str(s.get("rarity", "common")), 1.0))
-	return float(s.get("power", 0)) * rm * (1.0 + skill_level(id) / 100.0)
+	return float(s.get("power", 0)) * rm * (1.0 + skill_level(id) / 100.0) * Game.gift_power_mult(str(s.get("element", "")))
 
 func cooldown_left(id: String) -> float:
 	return float(cd.get(id, 0.0))
@@ -190,7 +194,7 @@ func try_cast(id: String) -> String:
 	if why != "":
 		return why
 	var s = defs[id]
-	Game.change_stat("mana", -float(s["mana"]))
+	Game.change_stat("mana", -cost_of(id))
 	cd[id] = float(s["cooldown"])
 	Game.practice(str(s["skill"]), 0.6 + 0.3 * float(s["tier"]))
 	emit_signal("cast", id, s, power_of(id))

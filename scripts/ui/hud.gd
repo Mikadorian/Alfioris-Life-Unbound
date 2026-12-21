@@ -330,7 +330,7 @@ func _refresh_spell() -> void:
 		return
 	var sp = Spells.spec(id)
 	var cdl = Spells.cooldown_left(id)
-	var line = "%s  ·  %s %d" % [Spells.name_of(id), I18n.t("mana_short"), int(sp.get("mana", 0))]
+	var line = "%s  ·  %s %d" % [Spells.name_of(id), I18n.t("mana_short"), int(round(Spells.cost_of(id)))]
 	if cdl > 0.0:
 		line += "  ·  %.1f %s" % [cdl, I18n.t("sec_short")]
 	elif not bool(sp.get("impl", false)):

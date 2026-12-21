@@ -70,6 +70,7 @@ func reset_new_game(p: Dictionary) -> void:
 		"homeland": p.get("homeland", "mizavala"),
 		"age": int(p.get("age", 16)),
 	}
+	profile["gift"] = p.get("gift", roll_gift(null))
 	attributes = p.get("attributes", {"strength": 5, "agility": 5, "endurance": 5, "mind": 5, "charisma": 5, "luck": 5}).duplicate()
 	stats = {"health": 100.0, "stamina": 100.0, "mana": 60.0, "hunger": 70.0, "cleanliness": 80.0}
 	skills = {}
@@ -150,6 +151,58 @@ func _tick_minute() -> void:
 	if h != old_hour:
 		emit_signal("hour_changed", h)
 		emit_signal("stats_changed")
+
+# ---------------- Прихований магічний дар ----------------
+# 70% без дару, 20% слабкий (1), 8% середній (2), 2% сильний (3). Стихій: 1 (рідко 2), сильний — 2 (рідко 3).
+# Гравцю дар НЕ показується: він лише відчувається (сила/ціна заклинань, запас мани), а точно його називає перевірка.
+const GIFT_ELEMENTS = ["fire", "water", "earth", "air", "light", "dark"]
+
+func roll_gift(rng) -> Dictionary:
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.randomize()
+	var r = rng.randf()
+	var tier = 0
+	if r >= 0.98:
+		tier = 3
+	elif r >= 0.90:
+		tier = 2
+	elif r >= 0.70:
+		tier = 1
+	var n = 0
+	if tier > 0:
+		n = tier if tier < 3 else 2
+		if tier == 1:
+			n = 1
+		elif tier == 2:
+			n = 1 + (1 if rng.randf() < 0.35 else 0)
+		else:
+			n = 2 + (1 if rng.randf() < 0.25 else 0)
+	var pool = GIFT_ELEMENTS.duplicate()
+	var els = []
+	for i in range(n):
+		var k = rng.randi() % pool.size()
+		els.append(pool[k])
+		pool.remove(k)
+	return {"tier": tier, "elements": els, "revealed": false}
+
+func gift_tier() -> int:
+	return int(profile.get("gift", {}).get("tier", 0))
+
+func has_affinity(element: String) -> bool:
+	return element in profile.get("gift", {}).get("elements", [])
+
+# Множник сили заклинання стихії: з нахилом сильніше, без нього слабше (у дарованого без цієї стихії — найслабше).
+func gift_power_mult(element: String) -> float:
+	if has_affinity(element):
+		return 1.0 + 0.15 * gift_tier()
+	return 0.8 if gift_tier() == 0 else 0.75
+
+# Множник ціни мани.
+func gift_cost_mult(element: String) -> float:
+	if has_affinity(element):
+		return 0.9 - 0.05 * gift_tier()
+	return 1.25
 
 # ---------------- Вік і життєві етапи ----------------
 # День народження — випадковий, але стабільний для імені (зберігається в profile). Рік має 360 днів.
@@ -289,7 +342,7 @@ func cycle_weather_debug() -> void:
 # ---------------- Стати ----------------
 func max_stat(key: String) -> float:
 	if key == "mana":
-		return 40.0 + attributes.get("mind", 5) * 4.0 + magic_total() * MANA_PER_MAGIC
+		return 40.0 + attributes.get("mind", 5) * 4.0 + magic_total() * MANA_PER_MAGIC + gift_tier() * 8.0
 	return 100.0
 
 # Запас мани росте з магічними навичками (шість стихій): сума навичок × MANA_PER_MAGIC.
