@@ -1557,6 +1557,17 @@ func _run() -> void:
 		ch15.queue_free()
 	Sp.reset_state()
 
+	# 13j. Запас мани росте з магією
+	var sk_bak = Game.skills.duplicate()
+	for mk in Game.MAGIC_SKILLS:
+		Game.skills[mk] = 0.0
+	var mana0 = Game.max_stat("mana")
+	for mk in Game.MAGIC_SKILLS:
+		Game.skills[mk] = 50.0
+	var mana1 = Game.max_stat("mana")
+	check(mana1 > mana0 and abs((mana1 - mana0) - 300.0 * Game.MANA_PER_MAGIC) < 0.01, "max mana grows with magic skills", "%s -> %s" % [mana0, mana1])
+	Game.skills = sk_bak
+
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")

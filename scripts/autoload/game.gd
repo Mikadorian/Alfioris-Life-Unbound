@@ -136,7 +136,8 @@ func _tick_minute() -> void:
 	# потреби тіла (за ігрову хвилину)
 	stats["hunger"] = max(0.0, stats["hunger"] - 4.0 / 60.0)
 	stats["cleanliness"] = max(0.0, stats["cleanliness"] - 2.0 / 60.0)
-	stats["mana"] = min(max_stat("mana"), stats["mana"] + 3.0 / 60.0)
+	var mmax = max_stat("mana")
+	stats["mana"] = min(mmax, stats["mana"] + 3.0 / 60.0 * max(1.0, mmax / 60.0))      # більший запас — швидше відновлення
 	if stats["hunger"] <= 0.0:
 		stats["health"] = max(1.0, stats["health"] - 3.0 / 60.0)
 	elif stats["hunger"] > 30.0:
@@ -231,8 +232,18 @@ func cycle_weather_debug() -> void:
 # ---------------- Стати ----------------
 func max_stat(key: String) -> float:
 	if key == "mana":
-		return 40.0 + attributes.get("mind", 5) * 4.0
+		return 40.0 + attributes.get("mind", 5) * 4.0 + magic_total() * MANA_PER_MAGIC
 	return 100.0
+
+# Запас мани росте з магічними навичками (шість стихій): сума навичок × MANA_PER_MAGIC.
+const MANA_PER_MAGIC = 0.35
+const MAGIC_SKILLS = ["magic_fire", "magic_water", "magic_earth", "magic_air", "magic_light", "magic_dark"]
+
+func magic_total() -> float:
+	var t = 0.0
+	for k in MAGIC_SKILLS:
+		t += float(skills.get(k, 0.0))
+	return t
 
 func change_stat(key: String, delta: float) -> void:
 	stats[key] = clamp(stats.get(key, 0.0) + delta, 0.0, max_stat(key))
