@@ -104,6 +104,7 @@ func _ready() -> void:
 	_build_interior()
 	_build_spots()
 	_spawn_world_books()
+	_spawn_altar()
 	_build_atmosphere()
 	add_child(glow_root)
 	camera = Camera2D.new()
@@ -803,6 +804,73 @@ func _spawn_world_books() -> void:
 			if vis == null:
 				vis = spr
 		_interactable("read", "book_find_" + bid, "f_site_" + site, o + Vector2(0, 14), {"book_id": bid}, null, 46.0)
+
+# ---------------- Кристалічний вівтар схильності (на площі) ----------------
+# Спрайти: assets/art2d/altar/altar_<стихія>.png, 8 кадрів (згасає → спалахує → згасає).
+var altar_sp: Sprite
+var altar_tex = {}
+var altar_seq = []          # стихії, які вівтар по черзі показує після перевірки
+var altar_t = -1.0          # час анімації результату (-1: спокій)
+const ALTAR_SHOW = 3.2      # секунд на одну стихію
+
+func _altar_texture(e: String):
+	if not altar_tex.has(e):
+		altar_tex[e] = load("res://assets/art2d/altar/altar_%s.png" % e)
+	return altar_tex[e]
+
+func _spawn_altar() -> void:
+	if not info["spots"].has("square"):
+		return
+	var pos: Vector2 = info["spots"]["square"] + Vector2(112, 6)
+	altar_sp = Sprite.new()
+	altar_sp.centered = false
+	altar_sp.hframes = 8
+	altar_sp.texture = _altar_texture("light")
+	altar_sp.offset = Vector2(-50, -108)
+	altar_sp.position = pos
+	ysort.add_child(altar_sp)
+	_circle_shape(pos + Vector2(0, -8), 14.0)
+	_interactable("altar", "affinity_altar", "f_altar", pos + Vector2(0, 8), {}, null, 52.0)
+
+func _use_altar() -> void:
+	if altar_t >= 0.0:
+		return
+	var gf: Dictionary = Game.profile.get("gift", {})
+	Game.profile["gift"] = gf
+	gf["revealed"] = true
+	altar_seq = []
+	for e in gf.get("elements", []):
+		altar_seq.append(str(e))
+	if altar_seq.empty():
+		altar_seq = ["light"]
+	altar_t = 0.0
+	Game.reveal_gift()
+
+func _tick_altar(delta: float) -> void:
+	if altar_sp == null:
+		return
+	if altar_t < 0.0:
+		# спокій: ледь пульсує (кадри 0–1)
+		altar_sp.texture = _altar_texture("light")
+		altar_sp.frame = 1 if int(OS.get_ticks_msec() / 900) % 2 == 1 else 0
+		return
+	altar_t += delta
+	var gf: Dictionary = Game.profile.get("gift", {})
+	var none = int(gf.get("tier", 0)) == 0
+	var idx = int(altar_t / ALTAR_SHOW)
+	if idx >= altar_seq.size():
+		altar_t = -1.0
+		return
+	var ph = fmod(altar_t, ALTAR_SHOW) / ALTAR_SHOW         # 0..1 в межах стихії
+	altar_sp.texture = _altar_texture(altar_seq[idx])
+	# аркуш — повний цикл: 0 тьмяний → 4 пік → 7 тьмяний
+	var tier = int(gf.get("tier", 0))
+	var f = int(ph * 8.0)
+	if tier == 1:
+		f = int(round(sin(ph * PI) * 3.0))                      # слабкий дар: до кадру 3
+	elif tier == 0:
+		f = int(round(sin(ph * PI) * 1.0))                      # без дару: ледь ворухнеться
+	altar_sp.frame = clamp(f, 0, 7)
 
 func _interactable(kind: String, id: String, label: String, pos: Vector2, params: Dictionary, visual, radius: float):
 	var n = Node2D.new()
@@ -1785,6 +1853,7 @@ func apply_quality() -> void:
 var wf_t = 0.0
 
 func _process(delta: float) -> void:
+	_tick_altar(delta)
 	wf_t += delta * 10.0
 	for wf in waterfalls:
 		wf.frame = int(wf_t) % 4
@@ -1981,6 +2050,8 @@ func interact(it) -> void:
 	match it.kind:
 		"apple_tree", "garden_bed", "herb", "rock":
 			_gather(it)
+		"altar":
+			_use_altar()
 		"well":
 			Game.add_item("water_clean", 1)
 			Game.change_stat("cleanliness", 100.0)

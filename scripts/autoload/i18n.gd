@@ -209,6 +209,8 @@ const S = {
 	"v_clock": ["глянути на час", "check the time"],
 	"v_mirror": ["подивитися", "look"],
 	"v_look": ["роздивитися", "look"],
+	"v_altar": ["торкнутися кристала", "touch the crystal"],
+	"f_altar": ["Кристал схильності", "Affinity crystal"],
 	"v_table": ["роздивитися", "look"],
 	"v_map_table": ["подивитися мапу", "study the map"],
 	"v_craft": ["попрацювати (1 год)", "work (1 h)"],

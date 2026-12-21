@@ -1646,6 +1646,11 @@ func _run() -> void:
 	Game.add_item("affinity_crystal", 1, false)
 	check(Game.use_item("affinity_crystal") and Game.gift_revealed(), "crystal reveals the gift")
 	check(not Game.has_item("affinity_crystal"), "crystal is consumed")
+	check(world.altar_sp != null, "affinity altar is built on the square")
+	Game.profile["gift"] = {"tier": 2, "elements": ["water"], "revealed": false}
+	world._use_altar()
+	check(Game.gift_revealed() and world.altar_t >= 0.0 and world.altar_seq == ["water"], "altar reveals the gift and plays the element")
+	world.altar_t = -1.0
 	Game.profile["gift"] = gbak2
 
 	# 13n. Епічні й легендарні книги: за довіру Мірани
