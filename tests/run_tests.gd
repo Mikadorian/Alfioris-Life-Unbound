@@ -160,7 +160,7 @@ func _run() -> void:
 	check(Game.inventory.get("water_clean", 0) == w_before + 1, "E at the well gives clean water", str(Game.inventory))
 	Game.stats["stamina"] = 100.0
 	p.position = Vector2(1280, 1100)
-	p.test_input = Vector2(0, 1)
+	p.test_input = Vector2(0, -1)
 	p.test_run = true
 	yield(frames(60), "completed")
 	p.test_input = Vector2.ZERO
@@ -390,7 +390,7 @@ func _run() -> void:
 	for it in world.interiors:
 		if it["e"].get("gallery", []).size() > 2 and it["e"].get("stairs_poly", []).size() > 2:
 			two += 1
-	check(two == world.houses.size() and world.interiors.size() == world.houses.size(), "every house has stairs to a gallery", "%d/%d" % [two, world.interiors.size()])
+	check(two == world.houses.size() - 1 and world.interiors.size() == world.houses.size(), "every house but the church has stairs to a gallery", "%d/%d" % [two, world.interiors.size()])
 	var far_i = -1
 	for i in range(world.houses.size()):
 		if str(world.houses[i].get("role", "")) == "far":
@@ -1646,7 +1646,10 @@ func _run() -> void:
 	Game.add_item("affinity_crystal", 1, false)
 	check(Game.use_item("affinity_crystal") and Game.gift_revealed(), "crystal reveals the gift")
 	check(not Game.has_item("affinity_crystal"), "crystal is consumed")
-	check(world.altar_sp != null, "affinity altar is built on the square")
+	check(world.altar_sp != null, "affinity altar is built in the church")
+	var ch_in = world.interior_of(13, 0)
+	check(ch_in != null and str(ch_in["e"]["role"]) == "church" and world.door_lock_level(13) == 0, "church interior exists and is always open")
+	check(ch_in["rect"].has_point(world.altar_sp.position), "altar stands inside the church")
 	Game.profile["gift"] = {"tier": 2, "elements": ["water"], "revealed": false}
 	world._use_altar()
 	check(Game.gift_revealed() and world.altar_t >= 0.0 and world.altar_seq == ["water"], "altar reveals the gift and plays the element")

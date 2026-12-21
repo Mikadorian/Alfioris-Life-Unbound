@@ -2569,6 +2569,24 @@
    "kind": "grass",
    "x": 401,
    "y": 1100
+  },
+  {
+   "kind": "house",
+   "x": 1300,
+   "y": 1520,
+   "variant": "church",
+   "w": 210,
+   "collide": [
+    -100,
+    -95,
+    100,
+    -6
+   ],
+   "door": [
+    0,
+    6
+   ],
+   "role": "church"
   }
  ],
  "spawn": [

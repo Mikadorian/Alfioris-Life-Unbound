@@ -331,7 +331,7 @@ func _build_objects() -> void:
 		# взаємодії
 		match k:
 			"house":
-				_interactable("door_in", "door_h%d" % idx["house"], "home" if o.get("role", "") == "home" else "door",
+				_interactable("door_in", "door_h%d" % idx["house"], "home" if o.get("role", "") == "home" else ("church" if o.get("role", "") == "church" else "door"),
 					pos + Vector2(0, 10), {"house": idx["house"], "locked": 0}, null, 30.0)
 				idx["house"] += 1
 			"well":
@@ -632,6 +632,8 @@ func door_lock_level(hi: int) -> int:
 	match role:
 		"home":
 			return 0
+		"church":
+			return 0                                  # храм відчинений завжди
 		"bakery":
 			return 0 if h >= 7 and h < 20 else 1
 		"livia", "trader_home":
@@ -819,18 +821,24 @@ func _altar_texture(e: String):
 	return altar_tex[e]
 
 func _spawn_altar() -> void:
-	if not info["spots"].has("square"):
+	# кристал стоїть у церкві (лор: кристали в церквах, академіях, згодом у гільдії авантюристів)
+	var room = null
+	for it in interiors:
+		if str(it["e"].get("role", "")) == "church":
+			room = it
+	if room == null:
 		return
-	var pos: Vector2 = info["spots"]["square"] + Vector2(112, 6)
+	var pos: Vector2 = room["rect"].position + Vector2(563, 382)
 	altar_sp = Sprite.new()
 	altar_sp.centered = false
 	altar_sp.hframes = 8
 	altar_sp.texture = _altar_texture("light")
 	altar_sp.offset = Vector2(-50, -108)
 	altar_sp.position = pos
+	altar_sp.scale = Vector2(0.85, 0.85)
 	ysort.add_child(altar_sp)
-	_circle_shape(pos + Vector2(0, -8), 14.0)
-	_interactable("altar", "affinity_altar", "f_altar", pos + Vector2(0, 8), {}, null, 52.0)
+	_circle_shape(pos + Vector2(0, -6), 12.0)
+	_interactable("altar", "affinity_altar", "f_altar", pos + Vector2(0, 10), {}, null, 52.0)
 
 func _use_altar() -> void:
 	if altar_t >= 0.0:

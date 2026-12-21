@@ -6990,5 +6990,122 @@
    118
   ],
   "src": "nano_banana"
+ },
+ "int_church": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "lit": false,
+  "size": [
+   1108,
+   623
+  ],
+  "src": "author_church_interior"
+ },
+ "int_church_lit": {
+  "anchor": [
+   0,
+   0
+  ],
+  "kind": "interior",
+  "size": [
+   1108,
+   623
+  ],
+  "src": "author_church_interior"
+ },
+ "house_church_210_spring": {
+  "anchor": [
+   155,
+   226
+  ],
+  "kind": "house",
+  "lamp": [
+   -50,
+   -40
+  ],
+  "lit": false,
+  "size": [
+   310,
+   233
+  ],
+  "smoke": [
+   [
+    37,
+    -120
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_church_210_summer": {
+  "anchor": [
+   155,
+   226
+  ],
+  "kind": "house",
+  "lamp": [
+   -50,
+   -40
+  ],
+  "lit": false,
+  "size": [
+   310,
+   233
+  ],
+  "smoke": [
+   [
+    37,
+    -120
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_church_210_autumn": {
+  "anchor": [
+   155,
+   226
+  ],
+  "kind": "house",
+  "lamp": [
+   -50,
+   -40
+  ],
+  "lit": false,
+  "size": [
+   310,
+   233
+  ],
+  "smoke": [
+   [
+    37,
+    -120
+   ]
+  ],
+  "src": "nano_banana"
+ },
+ "house_church_210_winter": {
+  "anchor": [
+   155,
+   226
+  ],
+  "kind": "house",
+  "lamp": [
+   -50,
+   -40
+  ],
+  "lit": false,
+  "size": [
+   310,
+   233
+  ],
+  "smoke": [
+   [
+    37,
+    -120
+   ]
+  ],
+  "src": "nano_banana"
  }
 }

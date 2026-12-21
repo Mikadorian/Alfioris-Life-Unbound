@@ -21,17 +21,26 @@ func _run() -> void:
 	root.add_child(world)
 	yield(wait(10), "completed")
 	Game.set_time(12.0)
+	world._enter_house(13)
+	yield(wait(60), "completed")
+	grab("church_in")
 	var ap = world.altar_sp.position
-	world.player.position = ap + Vector2(-20, 50)
-	world.camera.position = ap
-	world.camera.reset_smoothing()
-	yield(wait(30), "completed")
-	grab("idle")
+	world.player.position = ap + Vector2(0, 30)
+	yield(wait(40), "completed")
+	grab("church_altar")
 	world._use_altar()
 	var t0 = OS.get_ticks_msec()
-	for tt in [1.6, 4.8]:
-		while (OS.get_ticks_msec() - t0) < tt * 1000.0:
-			yield(wait(2), "completed")
-		grab("t%d" % int(tt * 10))
+	while (OS.get_ticks_msec() - t0) < 1700.0:
+		yield(wait(2), "completed")
+	grab("church_fire")
+	world.altar_t = -1.0
+	world._exit_house()
+	yield(wait(60), "completed")
+	grab("church_out")
+	for sn in [[100, "spring"], [190, "summer"], [280, "autumn"], [350, "winter"]]:
+		Game.day_of_year = sn[0]
+		Game.emit_signal("season_changed", Game.season())
+		yield(wait(40), "completed")
+		grab("ext_" + sn[1])
 	print("DONE altar_t=", world.altar_t, " revealed=", Game.gift_revealed())
 	quit()
