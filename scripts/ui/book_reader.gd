@@ -31,6 +31,9 @@ var num_l: Label
 var num_r: Label
 var hint: Label
 var shade: ColorRect
+var wear: TextureRect
+const WEAR_POS = Vector2(60, 72)
+const WEAR_SIZE = Vector2(400, 250)
 
 func _ready() -> void:
 	visible = false
@@ -50,10 +53,17 @@ func _ready() -> void:
 	pic.rect_size = FRAME_SIZE * SCALE
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(pic)
+	wear = TextureRect.new()
+	wear.texture = load("res://assets/ui/book/worn.png")
+	wear.expand = true
+	wear.stretch_mode = TextureRect.STRETCH_SCALE
+	wear.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wear.visible = false
 	lab_l = _mk_label(PAGE_L, 21)
 	lab_r = _mk_label(PAGE_R, 21)
 	num_l = _mk_num(PAGE_L)
 	num_r = _mk_num(PAGE_R)
+	add_child(wear)
 	hint = Label.new()
 	hint.add_font_override("font", UITheme.font("body", 17))
 	hint.add_color_override("font_color", Color(0.85, 0.78, 0.62))
@@ -69,7 +79,7 @@ func _mk_label(r: Rect2, sz: int) -> Label:
 	l.autowrap = true
 	l.align = Label.ALIGN_FILL
 	l.add_font_override("font", UITheme.font("body", sz))
-	l.add_color_override("font_color", Color(0.20, 0.12, 0.07))
+	l.add_color_override("font_color", Color(0.30, 0.20, 0.12))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(l)
 	return l
@@ -87,6 +97,8 @@ func _layout() -> void:
 	var vs = get_viewport_rect().size
 	var o = Vector2((vs.x - FRAME_SIZE.x * SCALE) / 2.0, (vs.y - FRAME_SIZE.y * SCALE) / 2.0 - 14.0)
 	pic.rect_position = o
+	wear.rect_position = o + WEAR_POS * SCALE
+	wear.rect_size = WEAR_SIZE * SCALE
 	for pair in [[lab_l, PAGE_L], [lab_r, PAGE_R]]:
 		var r: Rect2 = pair[1]
 		pair[0].rect_position = o + r.position * SCALE
@@ -106,6 +118,7 @@ func open_book(b: Dictionary, can_switch: bool) -> void:
 	spread = 0
 	anim = false
 	seen_end = false
+	wear.visible = not bool(b.get("hand", false))   # затерті старі книги; рукописні — чисті
 	hint.text = I18n.t("book_hint_sw") if can_switch else I18n.t("book_hint")
 	visible = true
 	_show_static()
@@ -133,7 +146,8 @@ func _apply_page(lab: Label, num: Label, i: int, alpha: float) -> void:
 	var kind = "pangolin" if hand else "calli"
 	lab.add_font_override("font", UITheme.font(kind, (30 if hand else 34) if title else (23 if hand else 24)))
 	lab.align = Label.ALIGN_CENTER if title else (Label.ALIGN_LEFT if not hand else Label.ALIGN_FILL)
-	lab.modulate.a = alpha
+	# затерті старі книги: чорнило трохи блідіше, місцями ніби стерте
+	lab.modulate = Color(1, 1, 1, alpha * (1.0 if hand else 0.78))
 	num.text = _page_num(i)
 	num.modulate.a = alpha
 
