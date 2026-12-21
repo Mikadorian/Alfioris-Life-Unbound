@@ -1,0 +1,47 @@
+extends SceneTree
+# Знімки вогняних заклинань у світі (xvfb + GLES2). Запуск див. у README/історії.
+var out_dir := "/home/claude/shots"
+func _initialize() -> void:
+	for a in OS.get_cmdline_args():
+		if a.begins_with("--out="):
+			out_dir = a.substr(6)
+	Directory.new().make_dir_recursive(out_dir)
+	call_deferred("_run")
+func wait(n: int) -> void:
+	for i in range(n):
+		yield(self, "idle_frame")
+func grab(name: String) -> void:
+	var img: Image = root.get_viewport().get_texture().get_data()
+	img.flip_y()
+	img.save_png("%s/%s.png" % [out_dir, name])
+func _run() -> void:
+	var Game = root.get_node("Game")
+	var Spells = root.get_node("Spells")
+	Game.reset_new_game({"name": "Ейра", "gender": "f"})
+	Game.time_running = false
+	var world = load("res://scenes/world2d.tscn").instance()
+	root.add_child(world)
+	yield(wait(10), "completed")
+	Game.set_time(12.0)
+	world.player.position = world.info["spots"]["camp_west"] + Vector2(0, 60)
+	world.camera.position = world.player.position
+	world.camera.reset_smoothing()
+	yield(wait(40), "completed")
+	for id in ["fireball", "fire_wall", "meteor", "flame_shield", "phoenix_breath", "stone_spikes", "stone_skin", "rockfall", "root_trap", "crystal_refuge"]:
+		Spells.learn(id)
+	world.hud._close_learn()
+	yield(wait(5), "completed")
+	var shots = {"stone_spikes": [0.1, 0.4], "stone_skin": [0.2, 1.0], "rockfall": [0.5, 0.9, 1.3], "root_trap": [0.3, 1.0], "crystal_refuge": [0.2, 1.0]}
+	for id in shots.keys():
+		Spells.cd.clear()
+		Game.stats["mana"] = 200.0
+		Spells.try_cast(id)
+		var t0 = OS.get_ticks_msec()
+		for tt in shots[id]:
+			while (OS.get_ticks_msec() - t0) < int(tt * 1000.0):
+				yield(self, "idle_frame")
+			grab("%s_%d" % [id, int(tt * 100)])
+		yield(wait(90), "completed")
+		world.hud._close_learn()
+	print("done")
+	quit()

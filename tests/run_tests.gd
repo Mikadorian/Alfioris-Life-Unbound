@@ -1381,6 +1381,55 @@ func _run() -> void:
 	Game.stats["health"] = 100.0
 	Sp.reset_state()
 
+	# 13g. Земляні заклинання
+	var earth_ids = ["stone_spikes", "stone_skin", "rockfall", "root_trap", "crystal_refuge"]
+	var eimpl = true
+	for eid in earth_ids:
+		Sp.learn(eid)
+		if not Sp.defs[eid]["impl"] or load("res://assets/art2d/spells/%s.png" % eid) == null:
+			eimpl = false
+	check(eimpl, "five earth spells implemented with textures")
+	if cf != null:
+		cf.apply_status("root", 60.0)
+		var edir = world.player.facing_dir().normalized()
+		for ec in [["stone_spikes", 60.0], ["rockfall", 80.0], ["root_trap", 80.0]]:
+			cf.hp = 999.0
+			cf.position = world.player.position + edir * float(ec[1])
+			Sp.cd.clear()
+			Game.stats["mana"] = 200.0
+			Game.skills["magic_earth"] = 60.0
+			var ehp0 = cf.hp
+			check(Sp.try_cast(ec[0]) == "", ec[0] + " casts")
+			yield(frames(130), "completed")
+			check(cf.hp < ehp0, ec[0] + " damages a creature in front")
+			world.spell_fx.live.clear()
+			for ch7 in world.spell_fx.get_children():
+				ch7.queue_free()
+			world.spell_fx.marks.clear()
+		cf.position = Vector2(100, 100)
+	Sp.cd.clear()
+	Game.stats["mana"] = 200.0
+	Sp.skin_time = 0.0
+	check(Sp.try_cast("stone_skin") == "" and Sp.skin_time > 0.0, "stone skin casts")
+	var hps = Game.stats["health"]
+	Game.damage_player(10.0)
+	check(Game.stats["health"] > hps - 10.0 and Game.stats["health"] < hps, "stone skin reduces damage")
+	Sp.skin_time = 0.0
+	Game.stats["health"] = 100.0
+	Sp.cd.clear()
+	Game.stats["mana"] = 200.0
+	check(Sp.try_cast("crystal_refuge") == "" and Sp.shield_hp > 0.0, "crystal refuge casts and holds a damage pool")
+	var chp = Game.stats["health"]
+	Game.damage_player(5.0)
+	check(Game.stats["health"] == chp, "crystal refuge absorbs damage")
+	Sp.shield_time = 0.0
+	Sp.shield_hp = 0.0
+	world.spell_fx.live.clear()
+	for ch8 in world.spell_fx.get_children():
+		ch8.queue_free()
+	Game.stats["health"] = 100.0
+	Sp.reset_state()
+
 	# 14. Головне меню
 	world.queue_free()
 	yield(frames(3), "completed")

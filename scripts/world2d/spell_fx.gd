@@ -188,6 +188,54 @@ func cast_sky_step(spec: Dictionary, power: float) -> void:
 	p.actor.position = Vector2(0, -9)
 	live.append({"k": "hover", "s": s, "t": 0.0, "dur": float(spec.get("duration", 3)), "origin": p.position})
 
+# ---------------------------------------------------------------- ЗЕМЛЯ
+# Ціль для заклинань «на ділянку»: найближча істота попереду, інакше точка попереду.
+func _aim_point(rng_: float, k := 0.7) -> Vector2:
+	var dir = _facing()
+	var origin: Vector2 = world.player.position
+	var target = origin + dir * rng_ * k
+	var best = rng_
+	for c in world.spell_targets(origin, rng_):
+		var dd = origin.distance_to(c.position)
+		if dd < best and (c.position - origin).normalized().dot(dir) > 0.2:
+			best = dd
+			target = c.position
+	return target
+
+func cast_stone_spikes(spec: Dictionary, power: float) -> void:
+	var dir = _facing()
+	var rng_ = float(spec.get("range", 90))
+	var items = []
+	for i in range(3):
+		var d = rng_ * (0.35 + 0.325 * i)
+		var p = world.player.position + dir * d
+		items.append({"s": _sprite("stone_spikes", p + Vector2(0, -22), 0.3 + 0.05 * i, 0), "p": p})
+	live.append({"k": "spikes", "items": items, "t": 0.0, "dur": 1.0 + float(spec.get("duration", 1)), "power": power, "hit": {}})
+
+func cast_stone_skin(spec: Dictionary, power: float) -> void:
+	var secs = float(spec.get("duration", 12))
+	Spells.add_skin(0.15 + power / 200.0, secs)
+	var s = _sprite("stone_skin", _player_pos(), 0.3, 0)
+	live.append({"k": "skin", "s": s, "t": 0.0})
+
+func cast_rockfall(spec: Dictionary, power: float) -> void:
+	var target = _aim_point(float(spec.get("range", 180)))
+	var s = _sprite("rockfall", target + Vector2(0, -150), 0.6, 0)
+	var m = {"p": target, "r": 46.0, "a": 0.05}
+	marks.append(m)
+	live.append({"k": "rockfall", "s": s, "p": target, "t": 0.0, "power": power, "mark": m, "done": false})
+
+func cast_root_trap(spec: Dictionary, power: float) -> void:
+	var target = _aim_point(float(spec.get("range", 150)))
+	var s = _sprite("root_trap", target + Vector2(0, -26), 0.7, 0)
+	live.append({"k": "roots", "s": s, "p": target, "t": 0.0, "dur": float(spec.get("duration", 4)), "tick": 0.0, "power": power})
+
+func cast_crystal_refuge(spec: Dictionary, power: float) -> void:
+	var secs = float(spec.get("duration", 10))
+	Spells.add_shield(power * 1.0, secs)
+	var s = _sprite("crystal_refuge", _player_pos() + Vector2(0, 4), 0.4, 0)
+	live.append({"k": "crystal", "s": s, "t": 0.0})
+
 # ---------------------------------------------------------------- оновлення
 func _process(delta: float) -> void:
 	for e in live.duplicate():
@@ -224,6 +272,16 @@ func _process(delta: float) -> void:
 				_upd_barrier(e, delta)
 			"hover":
 				_upd_hover(e, delta)
+			"spikes":
+				_upd_spikes(e, delta)
+			"skin":
+				_upd_skin(e, delta)
+			"rockfall":
+				_upd_rockfall(e, delta)
+			"roots":
+				_upd_roots(e, delta)
+			"crystal":
+				_upd_crystal(e, delta)
 	update()
 
 func _draw() -> void:
@@ -543,3 +601,93 @@ func _land(p, origin: Vector2) -> void:
 		p.unstick()
 		if world.is_water(p.position) or p.test_move(p.global_transform, Vector2(0.5, 0.0)):
 			p.position = origin
+
+# ---------------------------------------------------------------- земля: оновлення
+func _upd_spikes(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var t: float = e["t"]
+	var frame = min(3, int(t / 0.12))
+	var left = e["dur"] - t
+	for it in e["items"]:
+		it["s"].frame = frame
+		it["s"].modulate.a = clamp(left / 0.4, 0.0, 1.0)
+		if t > 0.15:
+			for c in world.spell_targets(it["p"], 26.0):
+				if not e["hit"].has(c):
+					e["hit"][c] = true
+					Quests.notify("hit", c.creature_id)
+					world.spell_hurt(c, e["power"], it["p"] + Vector2(0, 12), 14.0)
+	if left <= 0.0:
+		for it in e["items"]:
+			it["s"].queue_free()
+		_end(e)
+
+func _upd_skin(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var s: Sprite = e["s"]
+	s.position = _player_pos()
+	if e["t"] < 0.5:
+		s.frame = int(e["t"] / 0.125)
+		s.modulate.a = 1.0
+	else:
+		s.frame = 1                                   # кільце уламків навколо героя, поки діє захист
+		s.rotation += delta * 0.8
+		s.modulate.a = 0.55 if Spells.skin_time > 0.6 else 0.55 * Spells.skin_time / 0.6
+	if Spells.skin_time <= 0.0:
+		s.queue_free()
+		_end(e)
+
+func _upd_rockfall(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var t: float = e["t"]
+	var s: Sprite = e["s"]
+	if t < 0.8:
+		var k = t / 0.8
+		s.frame = 0
+		s.position = e["p"] + Vector2(0, -150.0 * (1.0 - k * k) - 20.0)
+		e["mark"]["a"] = 0.05 + 0.15 * k
+	elif t < 0.95:
+		s.frame = 2
+		s.position = e["p"] + Vector2(0, -26)
+		if not e["done"]:
+			e["done"] = true
+			_hurt_area(e["p"], 50.0, e["power"], 20.0)
+	else:
+		s.frame = 3
+		s.position = e["p"] + Vector2(0, -26)
+		marks.erase(e["mark"])
+		s.modulate.a = clamp(1.0 - (t - 1.6) / 0.8, 0.0, 1.0)
+	if t >= 2.4:
+		marks.erase(e["mark"])
+		s.queue_free()
+		_end(e)
+
+func _upd_roots(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	e["tick"] += delta
+	var t: float = e["t"]
+	var s: Sprite = e["s"]
+	s.frame = min(3, int(t / 0.18))
+	var left = e["dur"] - t
+	s.modulate.a = clamp(left / 0.5, 0.0, 1.0)
+	if t > 0.2:
+		for c in world.spell_targets(e["p"], 62.0):
+			c.apply_status("root", 0.6, 1.0)             # тримає, поки в зоні, плюс мить після виходу
+	if e["tick"] >= 0.5 and t > 0.4:
+		e["tick"] = 0.0
+		_hurt_area(e["p"], 62.0, e["power"] * 0.08, 0.0)
+	if left <= 0.0:
+		s.queue_free()
+		_end(e)
+
+func _upd_crystal(e: Dictionary, delta: float) -> void:
+	e["t"] += delta
+	var s: Sprite = e["s"]
+	s.position = _player_pos() + Vector2(0, 4)
+	s.frame = min(3, int(e["t"] / 0.12))
+	var left = Spells.shield_time
+	s.modulate.a = 0.55 * (clamp(left / 0.8, 0.0, 1.0))
+	if left <= 0.0 or Spells.shield_hp <= 0.0:
+		Spells.shield_time = 0.0
+		s.queue_free()
+		_end(e)
