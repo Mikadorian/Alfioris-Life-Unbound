@@ -1,0 +1,31 @@
+{
+ "_note": "Спрайт священника від автора (капюшон зі світлим посохом), 64x76 на кадр",
+ "directions": [
+  "down",
+  "left",
+  "right",
+  "up"
+ ],
+ "hframes": 5,
+ "vframes": 4,
+ "animations": {
+  "idle": {
+   "block": 0,
+   "start": 0,
+   "frames": 1,
+   "fps": 4,
+   "loop": true
+  },
+  "walk": {
+   "block": 0,
+   "start": 1,
+   "frames": 4,
+   "fps": 8,
+   "loop": true
+  }
+ },
+ "anchor": [
+  32,
+  73
+ ]
+}

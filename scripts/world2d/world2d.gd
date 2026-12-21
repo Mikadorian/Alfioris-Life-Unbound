@@ -574,7 +574,7 @@ func _update_banisters() -> void:
 var home_props = []           # предмети в домі героя (перший поверх): {pr, spr, shape, it}
 
 func _spawn_prop(o: Vector2, pr: Dictionary, hi: int, home: bool, k_store: int) -> Dictionary:
-	var fs = Art2D.make_sprite(str(pr["sprite"]))
+	var fs = Sprite.new() if pr.get("invisible", false) else Art2D.make_sprite(str(pr["sprite"]))
 	fs.position = o + Vector2(pr["pos"][0], pr["pos"][1])
 	fs.flip_h = pr.get("flip", false)
 	var layer = str(pr.get("layer", ""))
@@ -922,7 +922,7 @@ func _furniture_interactable(pr: Dictionary, spr: Sprite, hi: int, home: bool, k
 			pos = Vector2(spr.position.x, interior_floor_y(spr.position))
 	if kind == "chest":
 		var cid = str(pr["id"])
-		var lvl = 0 if home else 1 + (hi + k_store) % 2
+		var lvl = 0 if (home or pr.get("open", false)) else 1 + (hi + k_store) % 2
 		if cid.begins_with("store_") and not home and name in ["wardrobe", "wardrobe_carved", "wardrobe_white", "dresser", "nightstand", "hutch", "china_cabinet", "corner_cupboard", "crates", "flour_sacks", "herb_dresser", "display_case", "corner_shelf"]:
 			lvl = 0          # шафи й ящики без замка (але чужі — це крадіжка, якщо бачать)
 		params["chest_id"] = cid
@@ -2576,6 +2576,8 @@ func _show_main_dialogue(npc_id: String, text: String) -> void:
 	if lo >= -39 and d.has("shop"):
 		opts.append({"id": "trade", "text": I18n.t("trade")})
 	opts.append({"id": "talk", "text": I18n.t("talk_topic")})
+	if npc_id == "priest_anselm":
+		opts.append({"id": "priest_gift", "text": I18n.t("priest_ask_gift")})
 	for qid in Quests.active_for(npc_id):
 		if Quests.ready(qid):
 			opts.push_front({"id": "qdone:" + qid, "text": "%s: %s" % [I18n.t("quest_turn_in"), Quests.t(Quests.defs[qid], "title")]})
@@ -2866,6 +2868,18 @@ func _do_gift(npc_id: String, item: String) -> void:
 		_:
 			_show_topics(npc_id, _fill_npc(_pick(g["thanks"]), npc_id))
 
+# Священник про дар: до перевірки кристалом шле до вівтаря, після — коментує результат.
+func priest_gift_line() -> String:
+	if not Game.gift_revealed():
+		return I18n.t("priest_gift_unknown")
+	var t = Game.gift_tier()
+	if t <= 0:
+		return I18n.t("priest_gift_none")
+	var els = []
+	for e in Game.profile.get("gift", {}).get("elements", []):
+		els.append(str(Spells.data.get("elements", {}).get(e, {}).get("en" if I18n.lang == "en" else "uk", e)))
+	return I18n.t("priest_gift_tier") % [I18n.t("gift_tier_%d" % t), PoolStringArray(els).join(", ")]
+
 func _on_dialogue_choice(id: String) -> void:
 	if id.begins_with("book:"):
 		_on_book_choice(id)
@@ -2906,6 +2920,8 @@ func _on_dialogue_choice(id: String) -> void:
 		var tn = npc_id
 		_end_dialogue()
 		hud.show_shop(tn)
+	elif id == "priest_gift":
+		_show_main_dialogue(npc_id, priest_gift_line())
 	elif id == "news":
 		var rn = Society.rumor_for(npc_id)
 		_show_main_dialogue(npc_id, str(rn.get("text", "…")))

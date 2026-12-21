@@ -114,7 +114,7 @@ func _run() -> void:
 	check(world.ground.texture != null and world.ground.texture.get_width() == 2560, "painted ground loaded (2560×1680)")
 	check(world.ysort.get_child_count() > 250, "objects placed in Y-sort", str(world.ysort.get_child_count()))
 	check(world.player.get_parent() == world.ysort, "player depth-sorted with objects")
-	check(world.npcs.size() == 9, "9 NPCs spawned (baker, farmer, trader + 6 crafts)", str(world.npcs.size()))
+	check(world.npcs.size() == 10, "10 NPCs spawned (baker, farmer, trader + 6 crafts + priest)", str(world.npcs.size()))
 	check(world.interactables.size() >= 30, "interactables placed", str(world.interactables.size()))
 	check(world.lit_sprites.size() >= 14 and world.smokes.size() >= 7, "window lights and chimney smoke", "%d/%d" % [world.lit_sprites.size(), world.smokes.size()])
 	_log("      objects: %d, interactables: %d, colliders: %d" % [world.ysort.get_child_count(), world.interactables.size(), world.colliders.get_child_count()])
@@ -1654,6 +1654,19 @@ func _run() -> void:
 	world._use_altar()
 	check(Game.gift_revealed() and world.altar_t >= 0.0 and world.altar_seq == ["water"], "altar reveals the gift and plays the element")
 	world.altar_t = -1.0
+	Game.profile["gift"] = {"tier": 0, "elements": [], "revealed": false}
+	check(world.priest_gift_line() == I18n.t("priest_gift_unknown"), "priest sends an unknown gift to the altar")
+	Game.profile["gift"] = {"tier": 2, "elements": ["water"], "revealed": true}
+	check(world.priest_gift_line().find(I18n.t("gift_tier_2")) >= 0, "priest names the revealed gift")
+	check(world.npcs.has("priest_anselm") and Data.npcs["priest_anselm"]["profession"] == "priest", "priest NPC exists")
+	var pw = 0
+	var pseat = 0
+	for itp in world.interactables:
+		if is_instance_valid(itp) and str(itp.params.get("furn", "")) == "pew":
+			pseat += 1
+		if is_instance_valid(itp) and str(itp.params.get("furn", "")) in ["lectern", "donations"]:
+			pw += 1
+	check(pw == 2 and pseat == 4, "church has lectern, donation chest and 4 pew seats", "%d %d" % [pw, pseat])
 	Game.profile["gift"] = gbak2
 
 	# 13n. Епічні й легендарні книги: за довіру Мірани

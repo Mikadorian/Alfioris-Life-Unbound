@@ -2266,5 +2266,21 @@
     -7.6
    ]
   ]
+ },
+ "ch_lectern": {
+  "w": 30,
+  "h": 54,
+  "angled": false,
+  "act": "read",
+  "dz": 4,
+  "dside": 8
+ },
+ "ch_donations": {
+  "w": 44,
+  "h": 40,
+  "angled": false,
+  "act": "store",
+  "dz": 8,
+  "dside": 10
  }
 }

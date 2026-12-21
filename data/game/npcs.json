@@ -453,5 +453,29 @@
     "hidden": true
    }
   ]
+ },
+ "priest_anselm": {
+  "name": "Отець Ансельм",
+  "name_en": "Father Anselm",
+  "profession": "priest",
+  "race": "human",
+  "gender": "m",
+  "sprite": "npc_priest",
+  "portrait": "portrait_m",
+  "home_spot": "church_door",
+  "held": "",
+  "schedule": [
+   {
+    "from": 6,
+    "to": 20,
+    "spot": "church_door"
+   },
+   {
+    "from": 20,
+    "to": 6,
+    "spot": "home",
+    "hidden": true
+   }
+  ]
  }
 }

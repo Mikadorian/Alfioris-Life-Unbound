@@ -7107,5 +7107,29 @@
    ]
   ],
   "src": "nano_banana"
+ },
+ "ch_lectern": {
+  "anchor": [
+   15,
+   53
+  ],
+  "kind": "furniture",
+  "size": [
+   30,
+   54
+  ],
+  "src": "author_church_furniture"
+ },
+ "ch_donations": {
+  "anchor": [
+   22,
+   39
+  ],
+  "kind": "furniture",
+  "size": [
+   44,
+   40
+  ],
+  "src": "author_church_furniture"
  }
 }

@@ -2701,6 +2701,10 @@
   "stash_north": [
    1810,
    300
+  ],
+  "church_door": [
+   1296,
+   1548
   ]
  },
  "meadow": [

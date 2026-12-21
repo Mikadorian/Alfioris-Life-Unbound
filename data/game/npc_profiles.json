@@ -1,142 +1,550 @@
 {
  "_note": "Профілі жителів Кавасато. Імена й професії — з канону; прізвиська — за правилами канону (ім'я + прізвисько / ім'я + «з» + місце, аркуші Правила_імен, Прізвиська, Королівства). Вік, характер, уподобання, звички, потреби й біографії — DRAFT, можна переписати.",
  "tiers": [
-  {"min": -100, "id": "hostile", "uk": "Неприязнь", "en": "Hostile"},
-  {"min": -20, "id": "stranger", "uk": "Незнайомець", "en": "Stranger"},
-  {"min": 10, "id": "acquaintance", "uk": "Знайомий", "en": "Acquaintance"},
-  {"min": 30, "id": "friend", "uk": "Друг", "en": "Friend"},
-  {"min": 55, "id": "close_friend", "uk": "Близький друг", "en": "Close friend"},
-  {"min": 80, "id": "confidant", "uk": "Довірена особа", "en": "Confidant"}
+  {
+   "min": -100,
+   "id": "hostile",
+   "uk": "Неприязнь",
+   "en": "Hostile"
+  },
+  {
+   "min": -20,
+   "id": "stranger",
+   "uk": "Незнайомець",
+   "en": "Stranger"
+  },
+  {
+   "min": 10,
+   "id": "acquaintance",
+   "uk": "Знайомий",
+   "en": "Acquaintance"
+  },
+  {
+   "min": 30,
+   "id": "friend",
+   "uk": "Друг",
+   "en": "Friend"
+  },
+  {
+   "min": 55,
+   "id": "close_friend",
+   "uk": "Близький друг",
+   "en": "Close friend"
+  },
+  {
+   "min": 80,
+   "id": "confidant",
+   "uk": "Довірена особа",
+   "en": "Confidant"
+  }
  ],
- "gift_effect": {"loved": 8, "liked": 4, "neutral": 2, "disliked": -3},
+ "gift_effect": {
+  "loved": 8,
+  "liked": 4,
+  "neutral": 2,
+  "disliked": -3
+ },
  "npcs": {
   "baker_teobald": {
-   "epithet": "Мірошник", "epithet_en": "the Miller", "age": 46, "temperament": "friendly",
-   "loved": ["honey", "fish_trout"], "liked": ["flour", "apple", "herb_tea"], "disliked": ["stone", "coal"],
+   "epithet": "Мірошник",
+   "epithet_en": "the Miller",
+   "age": 46,
+   "temperament": "friendly",
+   "loved": [
+    "honey",
+    "fish_trout"
+   ],
+   "liked": [
+    "flour",
+    "apple",
+    "herb_tea"
+   ],
+   "disliked": [
+    "stone",
+    "coal"
+   ],
    "habits": "Встає до світанку, щоб розпалити піч. Увечері сидить на площі й рахує, скільки хліба продав.",
    "needs": "Борошна завжди замало, особливо перед святами.",
    "bio": "Народився в Кавасато, пекарню успадкував від батька. Колись хотів поїхати до Вітаури, але залишився, бо «хто ж тоді годуватиме село».",
-   "relations": {"farmer_livia": "friend", "trader_goran": "partner", "smith_ormond": "friend"},
-   "visit": {"hour": 13, "spot": "market"}
+   "relations": {
+    "farmer_livia": "friend",
+    "trader_goran": "partner",
+    "smith_ormond": "friend"
+   },
+   "visit": {
+    "hour": 13,
+    "spot": "market"
+   }
   },
   "farmer_livia": {
-   "epithet": "Полем-Ходяща", "epithet_en": "Field-Walker", "age": 31, "temperament": "talkative",
-   "loved": ["mint", "bread"], "liked": ["carrot", "honey", "cloth"], "disliked": ["fish_eel", "meat"],
+   "epithet": "Полем-Ходяща",
+   "epithet_en": "Field-Walker",
+   "age": 31,
+   "temperament": "talkative",
+   "loved": [
+    "mint",
+    "bread"
+   ],
+   "liked": [
+    "carrot",
+    "honey",
+    "cloth"
+   ],
+   "disliked": [
+    "fish_eel",
+    "meat"
+   ],
    "habits": "Розмовляє з рослинами. Після дощу першою біжить дивитися грядки.",
    "needs": "Їй потрібні міцні руки на городі, коли достигає врожай.",
    "bio": "Прийшла до Кавасато з Сатопрату п'ять років тому і взяла занедбаний город. Тепер її моркву купує навіть торговець.",
-   "relations": {"baker_teobald": "friend", "alchemist_mirana": "friend", "trader_goran": "rival"},
-   "visit": {"hour": 17, "spot": "well"}
+   "relations": {
+    "baker_teobald": "friend",
+    "alchemist_mirana": "friend",
+    "trader_goran": "rival"
+   },
+   "visit": {
+    "hour": 17,
+    "spot": "well"
+   }
   },
   "trader_goran": {
-   "epithet": "з Вітаури", "epithet_en": "of Vitaura", "age": 52, "temperament": "grumpy",
-   "loved": ["fish_gold", "ingot_iron"], "liked": ["cloth", "leather", "bread"], "disliked": ["mint", "apple"],
+   "epithet": "з Вітаури",
+   "epithet_en": "of Vitaura",
+   "age": 52,
+   "temperament": "grumpy",
+   "loved": [
+    "fish_gold",
+    "ingot_iron"
+   ],
+   "liked": [
+    "cloth",
+    "leather",
+    "bread"
+   ],
+   "disliked": [
+    "mint",
+    "apple"
+   ],
    "habits": "Двічі перераховує монети. Не любить, коли торгуються.",
    "needs": "Шукає товар, який можна вигідно перепродати у Вітаурі.",
    "bio": "Колись водив каравани між Мізавалою і Сабаремою. Осів у Кавасато після того, як розбійники забрали його останній віз.",
-   "relations": {"baker_teobald": "partner", "farmer_livia": "rival", "smith_ormond": "partner"},
-   "visit": {"hour": 19, "spot": "square"}
+   "relations": {
+    "baker_teobald": "partner",
+    "farmer_livia": "rival",
+    "smith_ormond": "partner"
+   },
+   "visit": {
+    "hour": 19,
+    "spot": "square"
+   }
   },
   "smith_ormond": {
-   "epithet": "з Пірогави", "epithet_en": "of Pirogava", "age": 44, "temperament": "grumpy",
-   "loved": ["meat", "ingot_iron"], "liked": ["bread", "coal", "wood"], "disliked": ["mint", "cloth"],
+   "epithet": "з Пірогави",
+   "epithet_en": "of Pirogava",
+   "age": 44,
+   "temperament": "grumpy",
+   "loved": [
+    "meat",
+    "ingot_iron"
+   ],
+   "liked": [
+    "bread",
+    "coal",
+    "wood"
+   ],
+   "disliked": [
+    "mint",
+    "cloth"
+   ],
    "habits": "Співає під час кування, хоча й заперечує це. Вечорами точить ножі всьому селу задарма.",
    "needs": "Йому бракує вугілля і доброї руди.",
    "bio": "Учився ковальства у Пірогаві. Повернувся додому, коли старий коваль Кавасато помер і село лишилося без підков.",
-   "relations": {"miner_lavren": "friend", "hunter_orvelin": "friend", "trader_goran": "partner"},
-   "visit": {"hour": 12, "spot": "bakery_door"}
+   "relations": {
+    "miner_lavren": "friend",
+    "hunter_orvelin": "friend",
+    "trader_goran": "partner"
+   },
+   "visit": {
+    "hour": 12,
+    "spot": "bakery_door"
+   }
   },
   "tailor_adelin": {
-   "epithet": "Добросерда", "epithet_en": "the Kind-Hearted", "age": 27, "temperament": "friendly",
-   "loved": ["cloth", "honey"], "liked": ["herb_tea", "leather", "apple"], "disliked": ["fish_carp", "coal"],
+   "epithet": "Добросерда",
+   "epithet_en": "the Kind-Hearted",
+   "age": 27,
+   "temperament": "friendly",
+   "loved": [
+    "cloth",
+    "honey"
+   ],
+   "liked": [
+    "herb_tea",
+    "leather",
+    "apple"
+   ],
+   "disliked": [
+    "fish_carp",
+    "coal"
+   ],
    "habits": "Носить у кишені шпильки й нитку. Помічає, якщо в когось розірваний рукав.",
    "needs": "Шукає добре полотно, а ще мріє про шовк із Талассумі.",
    "bio": "Донька мельника з Сатопрату. Шиє для всього села, а дітям — безкоштовно.",
-   "relations": {"alchemist_mirana": "friend", "fisher_ravenar": "family", "farmer_livia": "friend"},
-   "visit": {"hour": 13, "spot": "market"}
+   "relations": {
+    "alchemist_mirana": "friend",
+    "fisher_ravenar": "family",
+    "farmer_livia": "friend"
+   },
+   "visit": {
+    "hour": 13,
+    "spot": "market"
+   }
   },
   "fisher_ravenar": {
-   "epithet": "Весняний", "epithet_en": "the Spring-Born", "age": 58, "temperament": "talkative",
-   "loved": ["bread", "herb_tea"], "liked": ["wood", "honey", "apple"], "disliked": ["fish_carp", "stone"],
+   "epithet": "Весняний",
+   "epithet_en": "the Spring-Born",
+   "age": 58,
+   "temperament": "talkative",
+   "loved": [
+    "bread",
+    "herb_tea"
+   ],
+   "liked": [
+    "wood",
+    "honey",
+    "apple"
+   ],
+   "disliked": [
+    "fish_carp",
+    "stone"
+   ],
    "habits": "Встає раніше за всіх, бо «риба не чекає». Розповідає одну й ту саму історію про золоту рибку.",
    "needs": "Сіті часто рвуться, а нові дорогі.",
    "bio": "Рибалить на річці під водоспадом сорок років. Аделін — його небога, він виховав її після смерті сестри.",
-   "relations": {"tailor_adelin": "family", "hunter_orvelin": "friend", "trader_goran": "partner"},
-   "visit": {"hour": 12, "spot": "market"}
+   "relations": {
+    "tailor_adelin": "family",
+    "hunter_orvelin": "friend",
+    "trader_goran": "partner"
+   },
+   "visit": {
+    "hour": 12,
+    "spot": "market"
+   }
   },
   "hunter_orvelin": {
-   "epithet": "з Сатопрату", "epithet_en": "of Satoprat", "age": 35, "temperament": "grumpy",
-   "loved": ["veg_soup", "apple"], "liked": ["bread", "leather", "knife_hunting"], "disliked": ["honey", "cloth"],
+   "epithet": "з Сатопрату",
+   "epithet_en": "of Satoprat",
+   "age": 35,
+   "temperament": "grumpy",
+   "loved": [
+    "veg_soup",
+    "apple"
+   ],
+   "liked": [
+    "bread",
+    "leather",
+    "knife_hunting"
+   ],
+   "disliked": [
+    "honey",
+    "cloth"
+   ],
    "habits": "Ходить тихо, навіть у селі. Знає кожну лисячу нору довкола Кавасато.",
    "needs": "Хоче, щоб хтось допоміг відстежувати лисиць, які крадуть курей.",
    "bio": "Вирос у лісах біля Сатопрату. Говорить мало, але завжди попереджає, коли в лісі неспокійно.",
-   "relations": {"smith_ormond": "friend", "fisher_ravenar": "friend", "alchemist_mirana": "rival"},
-   "visit": {"hour": 19, "spot": "square"}
+   "relations": {
+    "smith_ormond": "friend",
+    "fisher_ravenar": "friend",
+    "alchemist_mirana": "rival"
+   },
+   "visit": {
+    "hour": 19,
+    "spot": "square"
+   }
   },
   "alchemist_mirana": {
-   "epithet": "Світлоока", "epithet_en": "the Bright-Eyed", "age": 40, "temperament": "talkative",
-   "loved": ["mint", "honey"], "liked": ["herb_tea", "fish_eel", "apple"], "disliked": ["meat", "coal"],
+   "epithet": "Світлоока",
+   "epithet_en": "the Bright-Eyed",
+   "age": 40,
+   "temperament": "talkative",
+   "loved": [
+    "mint",
+    "honey"
+   ],
+   "liked": [
+    "herb_tea",
+    "fish_eel",
+    "apple"
+   ],
+   "disliked": [
+    "meat",
+    "coal"
+   ],
    "habits": "Записує все в товстий зошит. Нюхає кожну рослину, перш ніж зірвати.",
    "needs": "Їй завжди бракує свіжих трав і чистої води.",
    "bio": "Вчилася в магічній академії Люменари, але не закінчила її. Каже, що трави навчили її більше, ніж книги.",
-   "relations": {"farmer_livia": "friend", "tailor_adelin": "friend", "hunter_orvelin": "rival"},
-   "visit": {"hour": 13, "spot": "well"}
+   "relations": {
+    "farmer_livia": "friend",
+    "tailor_adelin": "friend",
+    "hunter_orvelin": "rival"
+   },
+   "visit": {
+    "hour": 13,
+    "spot": "well"
+   }
   },
   "miner_lavren": {
-   "epithet": "Кам'яна Рука", "epithet_en": "Stone-Hand", "age": 39, "temperament": "friendly",
-   "loved": ["meat", "veg_soup"], "liked": ["bread", "coal", "wood"], "disliked": ["mint", "cloth"],
+   "epithet": "Кам'яна Рука",
+   "epithet_en": "Stone-Hand",
+   "age": 39,
+   "temperament": "friendly",
+   "loved": [
+    "meat",
+    "veg_soup"
+   ],
+   "liked": [
+    "bread",
+    "coal",
+    "wood"
+   ],
+   "disliked": [
+    "mint",
+    "cloth"
+   ],
    "habits": "Ходить вкритий пилом і сміється так гучно, що чути на площі.",
    "needs": "Кайла швидко тупляться, а коваль не встигає.",
    "bio": "Прізвисько дістав, коли сам підняв брилу, що придавила товариша в копальні Феріями. Повернувся додому з грошима й поганою спиною.",
-   "relations": {"smith_ormond": "friend", "baker_teobald": "friend", "trader_goran": "partner"},
-   "visit": {"hour": 18, "spot": "bakery_door"}
+   "relations": {
+    "smith_ormond": "friend",
+    "baker_teobald": "friend",
+    "trader_goran": "partner"
+   },
+   "visit": {
+    "hour": 18,
+    "spot": "bakery_door"
+   }
+  },
+  "priest_anselm": {
+   "epithet": "Лагідний",
+   "epithet_en": "the Gentle",
+   "age": 46,
+   "temperament": "friendly",
+   "loved": [
+    "herb_tea",
+    "honey"
+   ],
+   "liked": [
+    "bread",
+    "apple"
+   ],
+   "disliked": [
+    "coal"
+   ],
+   "habits": "Щоранку сам підмітає кам'яну підлогу церкви й підливає олію в лампади.",
+   "needs": "Хоче, щоб до церкви зазирали не лише у біді.",
+   "bio": "Служить світлу Лукаріана ще з молодості. Вважає, що дар — це не нагорода, а доручення.",
+   "relations": {
+    "alchemist_mirana": "friend",
+    "baker_teobald": "friend"
+   },
+   "visit": {
+    "hour": 12,
+    "spot": "square"
+   }
   }
  },
- "relation_names": {"friend": ["друг", "friend"], "partner": ["діловий партнер", "business partner"], "rival": ["суперник", "rival"], "family": ["рідня", "family"]},
+ "relation_names": {
+  "friend": [
+   "друг",
+   "friend"
+  ],
+  "partner": [
+   "діловий партнер",
+   "business partner"
+  ],
+  "rival": [
+   "суперник",
+   "rival"
+  ],
+  "family": [
+   "рідня",
+   "family"
+  ]
+ },
  "chatter": {
-  "friend": ["Як там твої справи?", "Чула новину з ринку?", "Заходь увечері на чай.", "Ну й погодка сьогодні!"],
-  "partner": ["Скільки візьмеш за десяток?", "Привезли нову партію?", "Ціни знову ростуть."],
-  "rival": ["Знову ти тут…", "Я своє діло знаю.", "Подивимося, чий товар кращий."],
-  "family": ["Ти хоч поїв сьогодні?", "Не забудь плащ, буде дощ.", "Заходь до мене ввечері."],
-  "neutral": ["Добрий день.", "Гарно сьогодні.", "Бачилися на ринку?"]
+  "friend": [
+   "Як там твої справи?",
+   "Чула новину з ринку?",
+   "Заходь увечері на чай.",
+   "Ну й погодка сьогодні!"
+  ],
+  "partner": [
+   "Скільки візьмеш за десяток?",
+   "Привезли нову партію?",
+   "Ціни знову ростуть."
+  ],
+  "rival": [
+   "Знову ти тут…",
+   "Я своє діло знаю.",
+   "Подивимося, чий товар кращий."
+  ],
+  "family": [
+   "Ти хоч поїв сьогодні?",
+   "Не забудь плащ, буде дощ.",
+   "Заходь до мене ввечері."
+  ],
+  "neutral": [
+   "Добрий день.",
+   "Гарно сьогодні.",
+   "Бачилися на ринку?"
+  ]
  },
  "chatter_en": {
-  "friend": ["How are things?", "Heard the news from the market?", "Come by for tea tonight.", "What weather today!"],
-  "partner": ["How much for ten?", "New stock arrived?", "Prices are up again."],
-  "rival": ["You again…", "I know my trade.", "We'll see whose goods are better."],
-  "family": ["Have you eaten today?", "Take your cloak, it'll rain.", "Come over tonight."],
-  "neutral": ["Good day.", "Nice day.", "Saw you at the market?"]
+  "friend": [
+   "How are things?",
+   "Heard the news from the market?",
+   "Come by for tea tonight.",
+   "What weather today!"
+  ],
+  "partner": [
+   "How much for ten?",
+   "New stock arrived?",
+   "Prices are up again."
+  ],
+  "rival": [
+   "You again…",
+   "I know my trade.",
+   "We'll see whose goods are better."
+  ],
+  "family": [
+   "Have you eaten today?",
+   "Take your cloak, it'll rain.",
+   "Come over tonight."
+  ],
+  "neutral": [
+   "Good day.",
+   "Nice day.",
+   "Saw you at the market?"
+  ]
  },
  "greet": {
-  "hostile": ["Тримайся від мене подалі.", "Тебе тут не чекали."],
-  "stranger": ["Добрий день.", "Ти нова в селі?"],
-  "acquaintance": ["О, {name}! Привіт.", "Добрий день, {name}."],
-  "friend": ["{name}! Рада тебе бачити.", "А ось і {name}!"],
-  "close_friend": ["{name}, заходь, поговоримо!", "Як я рада тебе бачити, {name}!"],
-  "confidant": ["{name}, мені треба тобі дещо розповісти…", "Нарешті ти, {name}!"]
+  "hostile": [
+   "Тримайся від мене подалі.",
+   "Тебе тут не чекали."
+  ],
+  "stranger": [
+   "Добрий день.",
+   "Ти нова в селі?"
+  ],
+  "acquaintance": [
+   "О, {name}! Привіт.",
+   "Добрий день, {name}."
+  ],
+  "friend": [
+   "{name}! Рада тебе бачити.",
+   "А ось і {name}!"
+  ],
+  "close_friend": [
+   "{name}, заходь, поговоримо!",
+   "Як я рада тебе бачити, {name}!"
+  ],
+  "confidant": [
+   "{name}, мені треба тобі дещо розповісти…",
+   "Нарешті ти, {name}!"
+  ]
  },
  "greet_en": {
-  "hostile": ["Keep away from me.", "Nobody asked for you."],
-  "stranger": ["Good day.", "New in the village?"],
-  "acquaintance": ["Oh, {name}! Hello.", "Good day, {name}."],
-  "friend": ["{name}! Good to see you.", "There's {name}!"],
-  "close_friend": ["{name}, come, let's talk!", "So glad to see you, {name}!"],
-  "confidant": ["{name}, I need to tell you something…", "Finally, {name}!"]
+  "hostile": [
+   "Keep away from me.",
+   "Nobody asked for you."
+  ],
+  "stranger": [
+   "Good day.",
+   "New in the village?"
+  ],
+  "acquaintance": [
+   "Oh, {name}! Hello.",
+   "Good day, {name}."
+  ],
+  "friend": [
+   "{name}! Good to see you.",
+   "There's {name}!"
+  ],
+  "close_friend": [
+   "{name}, come, let's talk!",
+   "So glad to see you, {name}!"
+  ],
+  "confidant": [
+   "{name}, I need to tell you something…",
+   "Finally, {name}!"
+  ]
  },
- "weather_lines": {"rain": ["Ох і ллє!", "Треба сховатися."], "storm": ["Гроза! Додому, швидше!"], "snow": ["Холодно сьогодні…"], "fog": ["Нічого не видно."]},
+ "weather_lines": {
+  "rain": [
+   "Ох і ллє!",
+   "Треба сховатися."
+  ],
+  "storm": [
+   "Гроза! Додому, швидше!"
+  ],
+  "snow": [
+   "Холодно сьогодні…"
+  ],
+  "fog": [
+   "Нічого не видно."
+  ]
+ },
  "rumor_templates": {
-  "theft": {"true": "Кажуть, {player} поцупила щось зі скрині в {owner}.", "twisted": "Чула? {player} обчистила пів хати в {owner}!"},
-  "lockpick": {"true": "Бачили, як {player} длубалася відмичкою в замку.", "twisted": "Кажуть, {player} — злодійка, що зламала всі замки в селі."},
-  "attack": {"true": "{player} вдарила {owner} посеред вулиці!", "twisted": "{player} напала на {owner} з ножем, уявляєш?"},
-  "help": {"true": "{player} допомогла {owner} з роботою. Добра душа.", "twisted": "Кажуть, {player} цілий тиждень працювала на {owner} задарма!"},
-  "gift": {"true": "{player} подарувала {owner} гарний подарунок.", "twisted": "{player}, кажуть, задарувала {owner} так, що той аж розплакався."},
-  "quest": {"true": "{player} виконала прохання {owner}. На неї можна покластися.", "twisted": "Кажуть, без {player} {owner} би пропав."}
+  "theft": {
+   "true": "Кажуть, {player} поцупила щось зі скрині в {owner}.",
+   "twisted": "Чула? {player} обчистила пів хати в {owner}!"
+  },
+  "lockpick": {
+   "true": "Бачили, як {player} длубалася відмичкою в замку.",
+   "twisted": "Кажуть, {player} — злодійка, що зламала всі замки в селі."
+  },
+  "attack": {
+   "true": "{player} вдарила {owner} посеред вулиці!",
+   "twisted": "{player} напала на {owner} з ножем, уявляєш?"
+  },
+  "help": {
+   "true": "{player} допомогла {owner} з роботою. Добра душа.",
+   "twisted": "Кажуть, {player} цілий тиждень працювала на {owner} задарма!"
+  },
+  "gift": {
+   "true": "{player} подарувала {owner} гарний подарунок.",
+   "twisted": "{player}, кажуть, задарувала {owner} так, що той аж розплакався."
+  },
+  "quest": {
+   "true": "{player} виконала прохання {owner}. На неї можна покластися.",
+   "twisted": "Кажуть, без {player} {owner} би пропав."
+  }
  },
  "tips": [
-  {"text": "Кажуть, сьогодні біля водоспаду клює форель.", "en": "They say trout bite by the waterfall today.", "effect": "fish_luck"},
-  {"text": "У каменоломні після дощу видно вугільні жили.", "en": "After rain you can see coal seams at the quarry.", "effect": "coal_luck"},
-  {"text": "На галявині за північною дорогою виросла свіжа м'ята.", "en": "Fresh mint grew in the clearing past the north road.", "effect": "herb_luck"},
-  {"text": "Торговець Горан шукає рибу — дає за неї більше, ніж зазвичай.", "en": "Goran the trader is after fish and pays extra.", "effect": "fish_demand"},
-  {"text": "Коваль Ормонд скуповує вугілля, у нього скінчилося.", "en": "Ormond the smith is buying coal, he ran out.", "effect": "coal_demand"}
+  {
+   "text": "Кажуть, сьогодні біля водоспаду клює форель.",
+   "en": "They say trout bite by the waterfall today.",
+   "effect": "fish_luck"
+  },
+  {
+   "text": "У каменоломні після дощу видно вугільні жили.",
+   "en": "After rain you can see coal seams at the quarry.",
+   "effect": "coal_luck"
+  },
+  {
+   "text": "На галявині за північною дорогою виросла свіжа м'ята.",
+   "en": "Fresh mint grew in the clearing past the north road.",
+   "effect": "herb_luck"
+  },
+  {
+   "text": "Торговець Горан шукає рибу — дає за неї більше, ніж зазвичай.",
+   "en": "Goran the trader is after fish and pays extra.",
+   "effect": "fish_demand"
+  },
+  {
+   "text": "Коваль Ормонд скуповує вугілля, у нього скінчилося.",
+   "en": "Ormond the smith is buying coal, he ran out.",
+   "effect": "coal_demand"
+  }
  ]
 }

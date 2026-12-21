@@ -7616,7 +7616,91 @@
     556,
     536
    ],
-   "props": [],
+   "props": [
+    {
+     "sprite": "ch_lectern",
+     "pos": [
+      506,
+      418
+     ],
+     "flip": false,
+     "act": "read",
+     "base": "lectern",
+     "col": [
+      497,
+      411,
+      18,
+      8
+     ],
+     "id": "church_lectern"
+    },
+    {
+     "sprite": "ch_donations",
+     "pos": [
+      930,
+      490
+     ],
+     "flip": false,
+     "act": "store",
+     "base": "donations",
+     "open": true,
+     "col": [
+      908,
+      478,
+      44,
+      12
+     ],
+     "id": "store_church_donations"
+    },
+    {
+     "sprite": "f_bench",
+     "invisible": true,
+     "pos": [
+      498,
+      470
+     ],
+     "act": "sit",
+     "face": "up",
+     "base": "pew",
+     "id": "church_pew_0"
+    },
+    {
+     "sprite": "f_bench",
+     "invisible": true,
+     "pos": [
+      498,
+      512
+     ],
+     "act": "sit",
+     "face": "up",
+     "base": "pew",
+     "id": "church_pew_1"
+    },
+    {
+     "sprite": "f_bench",
+     "invisible": true,
+     "pos": [
+      612,
+      470
+     ],
+     "act": "sit",
+     "face": "up",
+     "base": "pew",
+     "id": "church_pew_2"
+    },
+    {
+     "sprite": "f_bench",
+     "invisible": true,
+     "pos": [
+      612,
+      512
+     ],
+     "act": "sit",
+     "face": "up",
+     "base": "pew",
+     "id": "church_pew_3"
+    }
+   ],
    "overlays": [],
    "fires": [],
    "fire_sort": [],

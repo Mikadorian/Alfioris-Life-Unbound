@@ -251,6 +251,10 @@
   "miner_lavren": [
    "meat",
    "veg_soup"
+  ],
+  "priest_anselm": [
+   "veg_soup",
+   "bread"
   ]
  },
  "talk": "Поговорити",
